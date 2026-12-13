@@ -143,6 +143,10 @@ Three rules make it distinct:
 - Use only unscaled logical pixels from `AppSpacingTokens`, `AppRadiusTokens`, `AppComponentTokens`, `AppColorTokens`, `AppTypographyTokens`, `AppElevationTokens`, and `AppMotionTokens`. No raw hex literals (except documented brand-mark/third-party constants `#0B0B10`, `#1877F2`, `#E60000`) and no `BorderRadius.circular(<literal>)`.
 - All user-facing copy MUST use existing localization keys (`assets/translations/ar.json`, `en.json`), never hardcoded strings. All numbers/prices/codes MUST use Western digits in an LTR isolate (`Directionality(textDirection: TextDirection.ltr, ...)` + `FontFeature.tabularFigures()`).
 - Minimum interactive hit area is 48×48 logical px on every tappable control even when visual chrome is smaller (e.g., 38 px icon button, 36 px chip, 32 px stepper/segment, 27 px heart).
+- **RTL directionality & icon mirroring convention (mandatory for every block):**
+  - Use an icon that mirrors on its own (`matchTextDirection: true`) where one exists (e.g., `Icons.arrow_back_rounded`, `Icons.chevron_right`, `Icons.arrow_forward_ios`, `Icons.star_half_rounded`), and **never** flip it by hand (`Transform.flip` or `Transform.scale(scaleX: -1)`).
+  - Where no auto-mirroring icon exists, flip it **exactly once**, and list in the block report which icons were flipped by hand and why.
+  - Any component that positions something `left` or `right` (rather than leading/trailing via directional widgets) MUST include an RTL test assertion.
 - Every block ends with `dart format --output=none --set-exit-if-changed lib test`, `flutter analyze --fatal-infos`, and `flutter test`.
 
 ---
@@ -473,6 +477,7 @@ Three rules make it distinct:
   - Clamp every non-looping transition duration in the 20 PR #120 Section F files to `≤ 200 ms` via `AppMotionTokens.resolveDuration(context, ...)`.
   - Gate all 5 looping animations (`play_spot_live_pulse`, `app_loader`, `logo_widget`, `lounge_status_badge`, `active_session_banner`) and `base_shimmer` / `app_images` shimmer with `MediaQuery.disableAnimationsOf(context)` so zero motion runs under reduced motion.
   - Audit every interactive widget in Blocks 1A–8 for: (a) ≥ 48×48 logical px hit area, (b) `Semantics` label on icon-only buttons, (c) visible `focusRing` on keyboard focus, (d) zero `Text` / `ElevatedButton` / `OutlinedButton` / `TextButton` bypasses, (e) zero raw hex or off-scale radii (`6, 8, 10, 13, 14, 15, 22, 25, 30`).
+  - Run a systematic **dark-mode contrast check** across `success`, `warning`, `danger`, the tinted alert and countdown backgrounds (`successSoft`, `warningSoft`, `dangerSoft`, `accentSoft`), and text rendered on dark/hero cards (`KazmoTierCard`, `KazmoTournamentCard`, `KazmoLiveBanner`, `KazmoMatchScoreboard`, lounge/room photo heroes).
 - **Definition of Done:** Automated widget test verifies reduced-motion freezes all shimmers/loops, every transition constant is ≤ 200 ms, and a repo grep confirms zero raw Flutter buttons and zero unguarded `AnimationController`s on the 25 PR #120 sites. `format`, `analyze --fatal-infos`, and full `flutter test` pass.
 - **Prerequisites:** Blocks 2–8 merged onto `ui/build`.
 - **Must NOT do:** Do not redesign any screen layout, do not alter business logic, and do not touch dashboard code.
