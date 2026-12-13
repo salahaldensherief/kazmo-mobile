@@ -1,0 +1,170 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:playspot/art_core/debug/kazmo_component_gallery.dart';
+import 'package:playspot/art_core/theme/app_theme.dart';
+import 'package:playspot/art_core/widgets/cards/kazmo_stat_tile.dart';
+import 'package:playspot/art_core/widgets/cards/kazmo_tier_card.dart';
+import 'package:playspot/art_core/widgets/cards/lounge_card.dart';
+import 'package:playspot/art_core/widgets/cards/search_lounge_card.dart';
+import 'package:playspot/art_core/widgets/shimmer/base_shimmer.dart';
+import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
+
+Widget _app(
+  Widget child, {
+  bool dark = false,
+  TextDirection direction = TextDirection.ltr,
+  bool disableAnimations = false,
+}) {
+  return MaterialApp(
+    theme: dark ? AppTheme.buildDark() : AppTheme.buildLight(),
+    home: MediaQuery(
+      data: MediaQueryData(disableAnimations: disableAnimations),
+      child: Directionality(
+        textDirection: direction,
+        child: Scaffold(
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: child,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+void main() {
+  testWidgets('tier, stats and cards render in light/dark AR/EN', (
+    tester,
+  ) async {
+    for (final dark in [false, true]) {
+      for (final direction in [TextDirection.ltr, TextDirection.rtl]) {
+        await tester.pumpWidget(
+          _app(
+            Column(
+              children: [
+                const KazmoTierCard(
+                  tier: 'Gold',
+                  multiplier: 'Ã—1.25',
+                  points: '450',
+                  pointsLabel: 'points available',
+                  nextTierText: '550 points to Platinum',
+                  progress: 0.45,
+                  progressLabel: '450 / 1000 Â· 45%',
+                ),
+                const SizedBox(height: 8),
+                const Row(
+                  children: [
+                    Expanded(
+                      child: KazmoStatTile(
+                        value: '12',
+                        label: 'Sessions',
+                        accent: true,
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: KazmoStatTile(
+                        value: '4.8',
+                        label: 'Rating',
+                        tone: KazmoStatTileTone.darkTranslucent,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                const KazmoLoungeCard(
+                  name: 'Neon Arena',
+                  isOpen: true,
+                  rating: 4.8,
+                  location: 'Nasr City',
+                  distance: '2.4 km',
+                  price: 96,
+                ),
+                const SizedBox(height: 8),
+                const KazmoSearchLoungeCard(
+                  name: 'Neon Arena',
+                  isOpen: true,
+                  rating: 4.8,
+                  area: 'Nasr City',
+                  distance: '2.4 km',
+                  priceText: '96',
+                  activityIcons: [Icons.sports_esports_outlined],
+                ),
+              ],
+            ),
+            dark: dark,
+            direction: direction,
+            disableAnimations: true,
+          ),
+        );
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+      }
+    }
+  });
+
+  testWidgets('lounge card uses fallback and never a bare discount badge', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        const KazmoLoungeCard(
+          name: 'Neon Arena',
+          isOpen: true,
+          rating: 4.8,
+          price: 96,
+          hasDiscount: true,
+          discountNote: 'Save 20% Â· was 120 EGP',
+        ),
+      ),
+    );
+    expect(find.byIcon(Icons.sports_esports_outlined), findsOneWidget);
+    expect(find.text('Save 20% Â· was 120 EGP'), findsOneWidget);
+    expect(find.text('-20%'), findsNothing);
+  });
+
+  testWidgets('all five skeleton variants render', (tester) async {
+    for (final variant in KazmoSkeletonVariant.values) {
+      await tester.pumpWidget(
+        _app(KazmoSkeleton(variant: variant, rows: 2), disableAnimations: true),
+      );
+      expect(find.byType(KazmoSkeleton), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('shimmer is static when animations are disabled', (tester) async {
+    await tester.pumpWidget(
+      _app(const BaseShimmer(width: 120, height: 24), disableAnimations: true),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(BaseShimmer),
+        matching: find.byType(AnimatedBuilder),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('shimmer animates when allowed', (tester) async {
+    await tester.pumpWidget(_app(const BaseShimmer(width: 120, height: 24)));
+    expect(
+      find.descendant(
+        of: find.byType(BaseShimmer),
+        matching: find.byType(AnimatedBuilder),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('debug gallery builds', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(const KazmoComponentGallery());
+    await tester.pump();
+    expect(find.byType(KazmoComponentGallery), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}
