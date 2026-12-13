@@ -1,16 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:playspot/art_core/presentation/locale_cubit.dart';
 
 import '../../app_strings.dart';
-import '../../theme/app_sizes.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
+import '../../theme/app_radius_tokens.dart';
+import '../../theme/app_spacing_tokens.dart';
 import '../buttons/app_button.dart';
 import '../buttons/res/button_behavior.dart';
 import '../buttons/res/button_content.dart';
-import '../buttons/res/button_style_config.dart';
 import '../text/app_text.dart';
 
 enum AppStateViewType { error, empty }
@@ -23,6 +20,7 @@ class AppStateView extends StatelessWidget {
   final VoidCallback? onRetry;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final bool retrying;
 
   const AppStateView({
     super.key,
@@ -33,10 +31,11 @@ class AppStateView extends StatelessWidget {
     this.onRetry,
     this.actionLabel,
     this.onAction,
+    this.retrying = false,
   });
 
   factory AppStateView.error({
-    String title = "somethingWentWrong",
+    String title = 'somethingWentWrong',
     String? subtitle,
     VoidCallback? onRetry,
   }) => AppStateView(
@@ -63,89 +62,76 @@ class AppStateView extends StatelessWidget {
   );
 
   String _safeTranslate(String text) {
-    if (text.isEmpty) return text;
-    if (text.contains(' ') || text.contains('\n')) {
-      return text;
-    }
+    if (text.isEmpty || text.contains(' ') || text.contains('\n')) return text;
     return text.tr();
   }
 
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    try {
-      context.watch<LocaleCubit>();
-    } on ProviderNotFoundException catch (_) {}
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isError = type == AppStateViewType.error;
+    final soft = isError ? tokens.dangerSoft : tokens.accentSoft;
+    final strong = isError ? tokens.danger : tokens.accent;
+    final action = onAction ?? onRetry;
+    final label = actionLabel ?? (onRetry != null ? AppStrings.retry : null);
+
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(AppSizes.w24),
+        padding: const EdgeInsets.symmetric(
+          vertical: AppSpacingTokens.s32,
+          horizontal: AppSpacingTokens.s16,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon ??
-                  (type == AppStateViewType.error
-                      ? Icons.error_outline
-                      : Icons.inbox_outlined),
-              size: 64.sp,
-              color: type == AppStateViewType.error
-                  ? colors.danger
-                  : colors.inkSecondary,
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: soft,
+                borderRadius: AppRadiusTokens.dialogBorderRadius,
+              ),
+              child: Icon(
+                icon ??
+                    (isError
+                        ? Icons.error_outline_rounded
+                        : Icons.inbox_outlined),
+                size: 32,
+                color: strong,
+              ),
             ),
-            SizedBox(height: AppSizes.s16),
+            const SizedBox(height: AppSpacingTokens.s8),
             AppText(
               text: _safeTranslate(title),
-              fontSize: 18.sp,
-              fontWeight: FontWeight.bold,
-              color: colors.ink,
+              variant: AppTextVariant.heading,
+              fontWeight: FontWeight.w700,
+              color: tokens.ink,
               textAlign: TextAlign.center,
             ),
-            if (subtitle case final sub?) ...[
-              SizedBox(height: AppSizes.s8),
-              AppText(
-                text: _safeTranslate(sub),
-                fontSize: 14.sp,
-                color: colors.inkSecondary,
-                textAlign: TextAlign.center,
+            if (subtitle != null) ...[
+              const SizedBox(height: AppSpacingTokens.s8),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 300),
+                child: AppText(
+                  text: _safeTranslate(subtitle ?? ''),
+                  variant: AppTextVariant.body,
+                  color: tokens.ink2,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ],
-            if (onAction != null && actionLabel != null) ...[
-              SizedBox(height: AppSizes.s24),
+            if (action != null && label != null) ...[
+              const SizedBox(height: AppSpacingTokens.s24),
               AppButton(
-                content: ButtonContent(
-                  body: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: AppText(
-                      text: _safeTranslate(actionLabel ?? ''),
-                      fontSize: 13.5.sp,
-                      fontWeight: FontWeight.bold,
-                      color: colors.onAccent,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ),
-                behavior: ButtonBehavior.tap(onTap: onAction),
-                buttonConfig: ButtonConfig(
-                  height: 48.h,
-                  width: null,
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  gradient: colors.primaryGradient,
-                  borderRadius: AppSizes.r12,
-                ),
-              ),
-            ] else if (onRetry != null) ...[
-              SizedBox(height: AppSizes.s24),
-              AppButton(
-                content: ButtonContent(label: AppStrings.retry.tr()),
-                behavior: ButtonBehavior.tap(onTap: onRetry),
-                buttonConfig: ButtonConfig(
-                  height: 44.h,
-                  width: 120.w,
-                  backgroundColor: colors.accent,
-                  borderRadius: AppSizes.r12,
+                variant: AppButtonVariant.secondary,
+                size: AppButtonSize.compact,
+                loading: retrying,
+                content: ButtonContent(label: _safeTranslate(label)),
+                behavior: ButtonBehavior.tap(
+                  onTap: retrying ? null : action,
+                  isEnabled: !retrying,
                 ),
               ),
             ],
@@ -154,6 +140,28 @@ class AppStateView extends StatelessWidget {
       ),
     );
   }
+}
+
+class KazmoEmptyState extends AppStateView {
+  const KazmoEmptyState({
+    super.key,
+    required super.title,
+    super.subtitle,
+    super.icon,
+    super.actionLabel,
+    super.onAction,
+  }) : super(type: AppStateViewType.empty);
+}
+
+class KazmoErrorState extends AppStateView {
+  const KazmoErrorState({
+    super.key,
+    required super.title,
+    super.subtitle,
+    super.icon,
+    super.onRetry,
+    super.retrying,
+  }) : super(type: AppStateViewType.error);
 }
 
 class SliverAppStateView extends StatelessWidget {
@@ -183,7 +191,6 @@ class SliverAppStateView extends StatelessWidget {
       type: type,
       onRetry: onRetry,
     );
-
     return fillRemaining
         ? SliverFillRemaining(hasScrollBody: false, child: child)
         : SliverToBoxAdapter(child: child);

@@ -1,17 +1,20 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../app_strings.dart';
-import '../../theme/app_sizes.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
+import '../../theme/app_component_tokens.dart';
+import '../../theme/app_elevation_tokens.dart';
+import '../../theme/app_radius_tokens.dart';
+import '../../theme/app_spacing_tokens.dart';
 import '../buttons/app_button.dart';
 import '../buttons/res/button_behavior.dart';
 import '../buttons/res/button_content.dart';
-import '../buttons/res/button_style_config.dart';
+import '../feedback/kazmo_alert.dart';
 import '../text/app_text.dart';
 
 typedef AppConfirmDialog = AppDialog;
+typedef KazmoDialog = AppDialog;
 
 enum AppDialogType { success, error, confirm }
 
@@ -26,6 +29,9 @@ class AppDialog extends StatelessWidget {
   final VoidCallback? onConfirm;
   final VoidCallback? onCancel;
   final IconData? icon;
+  final Widget? extra;
+  final String? errorText;
+  final bool busy;
 
   const AppDialog({
     super.key,
@@ -39,6 +45,9 @@ class AppDialog extends StatelessWidget {
     this.onConfirm,
     this.onCancel,
     this.icon,
+    this.extra,
+    this.errorText,
+    this.busy = false,
   });
 
   static Future<void> show(
@@ -53,11 +62,15 @@ class AppDialog extends StatelessWidget {
     VoidCallback? onConfirm,
     VoidCallback? onCancel,
     IconData? icon,
+    Widget? extra,
+    String? errorText,
+    bool busy = false,
     bool barrierDismissible = true,
   }) {
     return showDialog(
       context: context,
       barrierDismissible: barrierDismissible,
+      barrierColor: AppColorTokens.of(context).scrim,
       builder: (context) => AppDialog(
         type: type,
         title: title,
@@ -69,152 +82,141 @@ class AppDialog extends StatelessWidget {
         onConfirm: onConfirm,
         onCancel: onCancel,
         icon: icon,
+        extra: extra,
+        errorText: errorText,
+        busy: busy,
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    return Dialog(
-      backgroundColor: colors.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20.r),
-        side: BorderSide(color: colors.border),
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(20.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildIcon(colors),
-            SizedBox(height: 14.h),
-            AppText(
-              text: title.tr(args: titleArgs),
-              fontSize: 18.sp,
-              fontWeight: FontWeight.w800,
-              color: colors.ink,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 6.h),
-            AppText(
-              text: description.tr(args: descriptionArgs),
-              fontSize: 13.sp,
-              color: colors.inkSecondary,
-              textAlign: TextAlign.center,
-              height: 1.45,
-            ),
-            SizedBox(height: 18.h),
-            _buildActions(context, colors),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildIcon(PlaySpotColors colors) {
+    final tokens = AppColorTokens.of(context);
     final (IconData displayIcon, Color color, Color softColor) = switch (type) {
       AppDialogType.success => (
         icon ?? Icons.check_circle_rounded,
-        colors.success,
-        colors.successSoft,
+        tokens.success,
+        tokens.successSoft,
       ),
       AppDialogType.error => (
         icon ?? Icons.error_outline_rounded,
-        colors.danger,
-        colors.dangerSoft,
+        tokens.danger,
+        tokens.dangerSoft,
       ),
       AppDialogType.confirm => (
         icon ?? Icons.warning_amber_rounded,
-        colors.warning,
-        colors.warningSoft,
+        tokens.warning,
+        tokens.warningSoft,
       ),
     };
 
-    return Container(
-      width: 52.w,
-      height: 52.w,
-      decoration: BoxDecoration(color: softColor, shape: BoxShape.circle),
-      child: Icon(displayIcon, color: color, size: 26.sp),
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s16,
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: AppComponentTokens.dialogWidth,
+        ),
+        child: Container(
+          key: const ValueKey('kazmo-dialog'),
+          padding: const EdgeInsets.all(AppSpacingTokens.s24),
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            borderRadius: AppRadiusTokens.dialogBorderRadius,
+            boxShadow: AppElevationTokens.shadowDialog(
+              Theme.of(context).brightness,
+            ),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: AppComponentTokens.dialogIcon,
+                height: AppComponentTokens.dialogIcon,
+                decoration: BoxDecoration(
+                  color: softColor,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(displayIcon, color: color, size: 26),
+              ),
+              const SizedBox(height: AppSpacingTokens.s12),
+              AppText(
+                text: title.tr(args: titleArgs),
+                variant: AppTextVariant.heading,
+                fontWeight: FontWeight.w700,
+                color: tokens.ink,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: AppSpacingTokens.s8),
+              AppText(
+                text: description.tr(args: descriptionArgs),
+                variant: AppTextVariant.caption,
+                color: tokens.ink2,
+                textAlign: TextAlign.center,
+              ),
+              if (extra != null) ...[
+                const SizedBox(height: AppSpacingTokens.s12),
+                extra ?? const SizedBox.shrink(),
+              ],
+              if (errorText != null) ...[
+                const SizedBox(height: AppSpacingTokens.s12),
+                KazmoAlert(
+                  tone: KazmoAlertTone.danger,
+                  icon: Icons.error_outline_rounded,
+                  body: errorText ?? '',
+                ),
+              ],
+              const SizedBox(height: AppSpacingTokens.s16),
+              _buildActions(context),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
-  Widget _buildActions(BuildContext context, PlaySpotColors colors) {
-    if (type == AppDialogType.confirm) {
-      return Row(
-        children: [
-          Expanded(
-            child: AppButton(
-              content: ButtonContent(
-                label: (cancelText ?? AppStrings.cancel).tr(),
-              ),
-              behavior: ButtonBehavior.tap(
-                onTap: () {
-                  Navigator.pop(context);
-                  onCancel?.call();
-                },
-              ),
-              buttonConfig: ButtonConfig(
-                height: 46.h,
-                backgroundColor: colors.surfaceSubtle,
-                borderColor: colors.border,
-                borderRadius: 999,
-                textStyle: TextStyle(
-                  color: colors.ink,
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+  Widget _buildActions(BuildContext context) {
+    final isConfirm = type == AppDialogType.confirm;
+    return Column(
+      children: [
+        if (isConfirm) ...[
+          AppButton(
+            block: true,
+            variant: AppButtonVariant.secondary,
+            content: ButtonContent(
+              label: (cancelText ?? AppStrings.cancel).tr(),
+            ),
+            behavior: TapBehavior(
+              isEnabled: !busy,
+              onTap: () {
+                Navigator.pop(context);
+                onCancel?.call();
+              },
             ),
           ),
-          SizedBox(width: AppSizes.w12),
-          Expanded(
-            child: AppButton(
-              content: ButtonContent(
-                label: (confirmText ?? AppStrings.next).tr(),
-              ),
-              behavior: ButtonBehavior.tap(
-                onTap: () {
-                  Navigator.pop(context);
-                  onConfirm?.call();
-                },
-              ),
-              buttonConfig: ButtonConfig(
-                height: 46.h,
-                backgroundColor: colors.danger,
-                borderRadius: 999,
-                textStyle: TextStyle(
-                  color: colors.onAccent,
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
+          const SizedBox(height: AppSpacingTokens.s8),
         ],
-      );
-    }
-
-    return AppButton(
-      content: ButtonContent(
-        label: (confirmText ?? AppStrings.continueText).tr(),
-      ),
-      behavior: ButtonBehavior.tap(
-        onTap: () {
-          Navigator.pop(context);
-          onConfirm?.call();
-        },
-      ),
-      buttonConfig: ButtonConfig(
-        height: 46.h,
-        borderRadius: 999,
-        gradient: colors.primaryGradient,
-        textStyle: TextStyle(
-          color: colors.onAccent,
-          fontSize: 13.sp,
-          fontWeight: FontWeight.w700,
+        AppButton(
+          block: true,
+          variant: isConfirm
+              ? AppButtonVariant.danger
+              : AppButtonVariant.primary,
+          loading: busy,
+          content: ButtonContent(
+            label: (confirmText ?? AppStrings.continueText).tr(),
+          ),
+          behavior: TapBehavior(
+            isEnabled: !busy,
+            onTap: () {
+              Navigator.pop(context);
+              onConfirm?.call();
+            },
+          ),
         ),
-      ),
+      ],
     );
   }
 }
