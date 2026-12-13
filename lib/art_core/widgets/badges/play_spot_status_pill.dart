@@ -45,6 +45,7 @@ class PlaySpotStatusPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final resolved = _resolveColors(tokens);
+    final border = resolved.border;
     final dotColor = tone == PlaySpotStatusTone.live
         ? tokens.success
         : resolved.foreground;
@@ -61,9 +62,7 @@ class PlaySpotStatusPill extends StatelessWidget {
       decoration: BoxDecoration(
         color: resolved.background,
         borderRadius: AppRadiusTokens.pillBorderRadius,
-        border: resolved.border == null
-            ? null
-            : Border.all(color: resolved.border!),
+        border: border == null ? null : Border.all(color: border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -102,14 +101,15 @@ class PlaySpotStatusPill extends StatelessWidget {
   }
 
   _StatusColors _resolveColors(AppColorTokens tokens) {
-    if (tone == null) {
+    final currentTone = tone;
+    if (currentTone == null) {
       return _StatusColors(
         foreground: foregroundColor ?? tokens.ink2,
         background: backgroundColor ?? tokens.surfaceSubtle,
         border: borderColor,
       );
     }
-    return switch (tone!) {
+    return switch (currentTone) {
       PlaySpotStatusTone.neutral => _StatusColors(
         foreground: tokens.ink2,
         background: tokens.surfaceSubtle,

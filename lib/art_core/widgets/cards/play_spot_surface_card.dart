@@ -38,7 +38,8 @@ class PlaySpotSurfaceCard extends StatelessWidget {
   });
 
   EdgeInsetsGeometry get _resolvedPadding {
-    if (padding != null) return padding!;
+    final customPadding = padding;
+    if (customPadding != null) return customPadding;
     return switch (tone) {
       PlaySpotCardTone.padded ||
       PlaySpotCardTone.dark ||

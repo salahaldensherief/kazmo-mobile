@@ -20,7 +20,8 @@ class ButtonContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (content.body != null) return content.body!;
+    final body = content.body;
+    if (body != null) return body;
     final maxLines = content.maxLines ?? 1;
     final textWidget = AppText(
       text: content.label ?? 'Button',

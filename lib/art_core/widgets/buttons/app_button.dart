@@ -271,7 +271,8 @@ class _AppButtonState extends State<AppButton>
     PlaySpotColors colors,
     AppColorTokens tokenColors,
   ) {
-    if (!_isVariant) {
+    final variant = widget.variant;
+    if (variant == null) {
       return _legacyStyle(context, colors);
     }
 
@@ -285,7 +286,6 @@ class _AppButtonState extends State<AppButton>
       );
     }
 
-    final variant = widget.variant!;
     final isPressed = _pressed;
     return switch (variant) {
       AppButtonVariant.primary => _ButtonStyle(

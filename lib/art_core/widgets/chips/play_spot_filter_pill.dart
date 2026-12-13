@@ -47,6 +47,7 @@ class _PlaySpotFilterPillState extends State<PlaySpotFilterPill> {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final appearance = _appearance(tokens);
+    final border = appearance.border;
     final duration = AppMotionTokens.resolveDuration(
       context,
       AppMotionTokens.standard,
@@ -77,9 +78,7 @@ class _PlaySpotFilterPillState extends State<PlaySpotFilterPill> {
                   decoration: BoxDecoration(
                     color: appearance.background,
                     borderRadius: AppRadiusTokens.pillBorderRadius,
-                    border: appearance.border == null
-                        ? null
-                        : Border.all(color: appearance.border!),
+                    border: border == null ? null : Border.all(color: border),
                     boxShadow: _focused
                         ? AppElevationTokens.focusRing(tokens)
                         : AppElevationTokens.shadowCard,

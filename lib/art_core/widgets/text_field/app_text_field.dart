@@ -87,7 +87,7 @@ class AppTextField extends StatefulWidget {
 
 class _AppTextFieldState extends State<AppTextField> {
   late bool obscureText;
-  late final FocusNode _focusNode;
+  late FocusNode _focusNode;
   bool _focused = false;
 
   bool get _isDisabled => !widget.enabled || widget.readOnly;
@@ -105,9 +105,10 @@ class _AppTextFieldState extends State<AppTextField> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.focusNode != widget.focusNode) {
       _focusNode.removeListener(_handleFocus);
-      _focusNode.dispose();
+      if (oldWidget.focusNode == null) _focusNode.dispose();
       _focusNode = widget.focusNode ?? FocusNode();
       _focusNode.addListener(_handleFocus);
+      _focused = _focusNode.hasFocus;
     }
     if (oldWidget.isPassword != widget.isPassword) {
       obscureText = widget.isPassword;
@@ -131,11 +132,12 @@ class _AppTextFieldState extends State<AppTextField> {
     final hasError = widget.errorText != null;
     final labelText = widget.label;
     final hintIconPath = widget.hintIcon;
-    final borderRadius = widget.borderRadius == null
+    final customRadius = widget.borderRadius;
+    final borderRadius = customRadius == null
         ? AppRadiusTokens.controlBorderRadius
-        : BorderRadius.circular(widget.borderRadius!);
+        : BorderRadius.circular(customRadius);
     final minHeight = (widget.maxLines ?? 1) > 1
-        ? 88.0
+        ? AppComponentTokens.fieldMultilineMinHeight
         : AppComponentTokens.fieldHeight;
 
     return Column(

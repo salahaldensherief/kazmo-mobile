@@ -222,30 +222,34 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
   PlaySpotColors lerp(PlaySpotColors? other, double t) {
     if (other == null) return this;
     return PlaySpotColors(
-      canvas: Color.lerp(canvas, other.canvas, t)!,
-      surface: Color.lerp(surface, other.surface, t)!,
-      surfaceRaised: Color.lerp(surfaceRaised, other.surfaceRaised, t)!,
-      surfaceSunken: Color.lerp(surfaceSunken, other.surfaceSunken, t)!,
-      border: Color.lerp(border, other.border, t)!,
-      borderStrong: Color.lerp(borderStrong, other.borderStrong, t)!,
-      ink: Color.lerp(ink, other.ink, t)!,
-      inkSecondary: Color.lerp(inkSecondary, other.inkSecondary, t)!,
-      inkMuted: Color.lerp(inkMuted, other.inkMuted, t)!,
-      accent: Color.lerp(accent, other.accent, t)!,
-      accentPress: Color.lerp(accentPress, other.accentPress, t)!,
-      accentSoft: Color.lerp(accentSoft, other.accentSoft, t)!,
-      secondaryAccent: Color.lerp(secondaryAccent, other.secondaryAccent, t)!,
-      secondaryAccentSoft: Color.lerp(
-        secondaryAccentSoft,
-        other.secondaryAccentSoft,
-        t,
-      )!,
-      coral: Color.lerp(coral, other.coral, t)!,
-      coralSoft: Color.lerp(coralSoft, other.coralSoft, t)!,
-      success: Color.lerp(success, other.success, t)!,
-      warning: Color.lerp(warning, other.warning, t)!,
-      danger: Color.lerp(danger, other.danger, t)!,
-      onAccent: Color.lerp(onAccent, other.onAccent, t)!,
+      canvas: Color.lerp(canvas, other.canvas, t) ?? canvas,
+      surface: Color.lerp(surface, other.surface, t) ?? surface,
+      surfaceRaised:
+          Color.lerp(surfaceRaised, other.surfaceRaised, t) ?? surfaceRaised,
+      surfaceSunken:
+          Color.lerp(surfaceSunken, other.surfaceSunken, t) ?? surfaceSunken,
+      border: Color.lerp(border, other.border, t) ?? border,
+      borderStrong:
+          Color.lerp(borderStrong, other.borderStrong, t) ?? borderStrong,
+      ink: Color.lerp(ink, other.ink, t) ?? ink,
+      inkSecondary:
+          Color.lerp(inkSecondary, other.inkSecondary, t) ?? inkSecondary,
+      inkMuted: Color.lerp(inkMuted, other.inkMuted, t) ?? inkMuted,
+      accent: Color.lerp(accent, other.accent, t) ?? accent,
+      accentPress: Color.lerp(accentPress, other.accentPress, t) ?? accentPress,
+      accentSoft: Color.lerp(accentSoft, other.accentSoft, t) ?? accentSoft,
+      secondaryAccent:
+          Color.lerp(secondaryAccent, other.secondaryAccent, t) ??
+          secondaryAccent,
+      secondaryAccentSoft:
+          Color.lerp(secondaryAccentSoft, other.secondaryAccentSoft, t) ??
+          secondaryAccentSoft,
+      coral: Color.lerp(coral, other.coral, t) ?? coral,
+      coralSoft: Color.lerp(coralSoft, other.coralSoft, t) ?? coralSoft,
+      success: Color.lerp(success, other.success, t) ?? success,
+      warning: Color.lerp(warning, other.warning, t) ?? warning,
+      danger: Color.lerp(danger, other.danger, t) ?? danger,
+      onAccent: Color.lerp(onAccent, other.onAccent, t) ?? onAccent,
     );
   }
 }

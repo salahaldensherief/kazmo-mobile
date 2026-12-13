@@ -174,6 +174,38 @@ void main() {
     );
   });
 
+  testWidgets('swapping caller FocusNodes does not dispose them', (
+    tester,
+  ) async {
+    final first = FocusNode();
+    final second = FocusNode();
+    addTearDown(first.dispose);
+    addTearDown(second.dispose);
+
+    await tester.pumpWidget(
+      _app(const SizedBox(width: 320, child: AppTextField(label: 'Focus'))),
+    );
+    await tester.pumpWidget(
+      _app(
+        SizedBox(
+          width: 320,
+          child: AppTextField(label: 'Focus', focusNode: first),
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      _app(
+        SizedBox(
+          width: 320,
+          child: AppTextField(label: 'Focus', focusNode: second),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    expect(() => first.addListener(() {}), returnsNormally);
+    expect(() => second.addListener(() {}), returnsNormally);
+  });
+
   testWidgets('card is flat, bordered and 16 radius', (tester) async {
     await tester.pumpWidget(
       _app(
