@@ -1,11 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
+import 'package:playspot/art_core/widgets/controls/kazmo_toggle.dart';
+import 'package:playspot/art_core/widgets/text_field/app_text_field.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 class CancelBookingReasonDialog extends StatefulWidget {
@@ -49,110 +54,117 @@ class _CancelBookingReasonDialogState extends State<CancelBookingReasonDialog> {
   @override
   Widget build(BuildContext context) {
     final otherSelected = _selectedReason == AppStrings.cancelReasonOther;
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
     return Dialog(
-      backgroundColor: colors.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      backgroundColor: tokens.surface,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s20,
+        vertical: AppSpacingTokens.s12,
+      ),
+      shape: const RoundedRectangleBorder(
+        borderRadius: AppRadiusTokens.dialogBorderRadius,
+      ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
+        constraints: const BoxConstraints(
+          maxWidth: AppComponentTokens.dialogWidth,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacingTokens.s16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AppText(
-                text: AppStrings.cancelBookingTitle.tr(),
-                color: colors.ink,
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-              ),
-              const SizedBox(height: 8),
-              AppText(
-                text: AppStrings.cancelReasonPrompt.tr(),
-                color: colors.inkSecondary,
-                fontSize: 13,
-              ),
-              const SizedBox(height: 16),
-              for (final reason in _reasons) ...[
-                _reasonOption(colors, reason),
-                const SizedBox(height: 8),
-              ],
-              if (otherSelected) ...[
-                TextField(
-                  controller: _detailsController,
-                  autofocus: true,
-                  maxLength: 300,
-                  maxLines: 3,
-                  minLines: 2,
-                  style: TextStyle(color: colors.ink),
-                  onChanged: (_) {
-                    if (_showError) setState(() => _showError = false);
-                  },
-                  decoration: InputDecoration(
-                    hintText: AppStrings.cancelReasonDetailsHint.tr(),
-                    hintStyle: TextStyle(color: colors.inkSecondary),
-                    filled: true,
-                    fillColor: colors.surfaceSunken,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
-              ],
-              if (_showError) ...[
-                const SizedBox(height: 4),
-                AppText(
-                  text: AppStrings.cancelReasonRequired.tr(),
-                  color: colors.danger,
-                  fontSize: 12,
-                ),
-              ],
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: AppButton(
-                      content: ButtonContent(
-                        label: AppStrings.keepBooking.tr(),
-                      ),
-                      buttonConfig: ButtonConfig(
-                        height: 46,
-                        borderRadius: 12,
-                        backgroundColor: colors.surfaceSunken,
-                        borderColor: colors.border,
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        textStyle: TextStyle(
-                          color: colors.ink,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: tokens.warningSoft,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.warning_amber_rounded,
+                            color: tokens.warning,
+                            size: 22,
+                          ),
                         ),
                       ),
-                      behavior: ButtonBehavior.tap(
-                        onTap: () => Navigator.of(context).pop(),
+                      const SizedBox(height: AppSpacingTokens.s8),
+                      AppText(
+                        text: AppStrings.cancelBookingTitle.tr(),
+                        variant: AppTextVariant.subheading,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.ink,
+                        textAlign: TextAlign.center,
                       ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: AppButton(
-                      content: ButtonContent(label: AppStrings.yesCancel.tr()),
-                      buttonConfig: ButtonConfig(
-                        height: 46,
-                        borderRadius: 12,
-                        backgroundColor: colors.danger,
-                        borderColor: colors.danger,
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        textStyle: TextStyle(
-                          color: colors.onAccent,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
+                      const SizedBox(height: AppSpacingTokens.s4),
+                      AppText(
+                        text: AppStrings.cancelReasonPrompt.tr(),
+                        variant: AppTextVariant.caption,
+                        color: tokens.ink2,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s12),
+                      for (final reason in _reasons) ...[
+                        _ReasonOption(
+                          reasonKey: reason,
+                          selected: _selectedReason == reason,
+                          onTap: () => setState(() {
+                            _selectedReason = reason;
+                            _showError = false;
+                          }),
                         ),
-                      ),
-                      behavior: ButtonBehavior.tap(onTap: _submit),
-                    ),
+                        const SizedBox(height: AppSpacingTokens.s8),
+                      ],
+                      if (otherSelected) ...[
+                        AppTextField(
+                          controller: _detailsController,
+                          hint: AppStrings.cancelReasonDetailsHint.tr(),
+                          maxLines: 2,
+                          maxLength: 300,
+                          errorText: _showError
+                              ? AppStrings.cancelReasonRequired.tr()
+                              : null,
+                          onChanged: (_) {
+                            if (_showError) setState(() => _showError = false);
+                          },
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s8),
+                      ] else if (_showError) ...[
+                        AppText(
+                          text: AppStrings.cancelReasonRequired.tr(),
+                          variant: AppTextVariant.caption,
+                          color: tokens.danger,
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s8),
+                      ],
+                    ],
                   ),
-                ],
+                ),
+              ),
+              const SizedBox(height: AppSpacingTokens.s8),
+              AppButton(
+                variant: AppButtonVariant.secondary,
+                size: AppButtonSize.compact,
+                block: true,
+                content: ButtonContent(label: AppStrings.keepBooking.tr()),
+                behavior: ButtonBehavior.tap(
+                  onTap: () => Navigator.of(context).pop(),
+                ),
+              ),
+              const SizedBox(height: AppSpacingTokens.s4),
+              AppButton(
+                variant: AppButtonVariant.danger,
+                size: AppButtonSize.compact,
+                block: true,
+                content: ButtonContent(label: AppStrings.yesCancel.tr()),
+                behavior: ButtonBehavior.tap(onTap: _submit),
               ),
             ],
           ),
@@ -160,42 +172,61 @@ class _CancelBookingReasonDialogState extends State<CancelBookingReasonDialog> {
       ),
     );
   }
+}
 
-  Widget _reasonOption(PlaySpotColors colors, String reason) {
-    final selected = _selectedReason == reason;
+class _ReasonOption extends StatelessWidget {
+  final String reasonKey;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _ReasonOption({
+    required this.reasonKey,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return Semantics(
       selected: selected,
       button: true,
       child: InkWell(
-        key: ValueKey(reason),
-        onTap: () => setState(() {
-          _selectedReason = reason;
-          _showError = false;
-        }),
-        borderRadius: BorderRadius.circular(12),
+        key: ValueKey(reasonKey),
+        onTap: onTap,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          constraints: const BoxConstraints(
+            minHeight: AppComponentTokens.minHitTarget,
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacingTokens.s12,
+            vertical: AppSpacingTokens.s8,
+          ),
           decoration: BoxDecoration(
-            color: selected
-                ? colors.danger.withValues(alpha: 0.12)
-                : colors.surfaceSunken,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: selected ? colors.danger : colors.border),
+            color: selected ? tokens.accentSoft : tokens.surfaceSubtle,
+            borderRadius: AppRadiusTokens.controlBorderRadius,
+            border: Border.all(
+              color: selected ? tokens.accent : tokens.border,
+              width: selected ? 1.5 : 1,
+            ),
           ),
           child: Row(
             children: [
-              Icon(
-                selected ? Icons.radio_button_checked : Icons.radio_button_off,
-                size: 20,
-                color: selected ? colors.danger : colors.inkSecondary,
+              IgnorePointer(
+                child: KazmoToggle(
+                  kind: KazmoToggleKind.radio,
+                  value: selected,
+                  onChanged: (_) {},
+                ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: AppText(
-                  text: reason.tr(),
-                  color: colors.ink,
-                  fontSize: 14,
+                  text: reasonKey.tr(),
+                  variant: AppTextVariant.body,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  color: tokens.ink,
                 ),
               ),
             ],
