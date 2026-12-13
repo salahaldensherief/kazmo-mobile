@@ -1,13 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/lists/kazmo_list_row.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 class ProfileMenuSection extends StatelessWidget {
@@ -16,182 +17,116 @@ class ProfileMenuSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _buildMenuGroup(context, AppStrings.profileActivitySection.tr(), [
-          _buildMenuItem(
-            context: context,
-            icon: TablerIcons.trophy,
-            svgAsset: PlaySpotIcons.trophy,
-            title: AppStrings.tournaments.tr(),
-            onTap: () => context.pushNamed(RouterKeys.tournaments),
-            showBorder: true,
-          ),
-          _buildMenuItem(
-            context: context,
-            icon: TablerIcons.history,
-            svgAsset: PlaySpotIcons.bracket,
-            title: AppStrings.myTournamentHistory.tr(),
-            onTap: () => context.pushNamed(RouterKeys.tournamentHistory),
-            showBorder: true,
-          ),
-          _buildMenuItem(
-            context: context,
-            icon: TablerIcons.heart,
-            svgAsset: PlaySpotIcons.heartLounge,
-            title: AppStrings.favorite.tr(),
-            onTap: () => context.pushNamed(RouterKeys.favorites),
-            showBorder: false,
-          ),
-        ]),
-        SizedBox(height: 20.h),
-        _buildMenuGroup(context, AppStrings.profileRewardsSection.tr(), [
-          _buildMenuItem(
-            context: context,
-            icon: TablerIcons.stars,
-            svgAsset: PlaySpotIcons.medalCrown,
-            title: AppStrings.redeemPoints.tr(),
-            onTap: () => context.pushNamed(RouterKeys.redeemPoints),
-            showBorder: true,
-          ),
-          _buildMenuItem(
-            context: context,
-            icon: TablerIcons.history,
-            svgAsset: PlaySpotIcons.liveTimer,
-            title: AppStrings.pointsHistory.tr(),
-            onTap: () => context.pushNamed(RouterKeys.pointsHistory),
-            showBorder: true,
-          ),
-          _buildMenuItem(
-            context: context,
-            icon: TablerIcons.ticket,
-            svgAsset: PlaySpotIcons.voucherStub,
-            title: AppStrings.myRewards.tr(),
-            onTap: () => context.pushNamed(RouterKeys.myVouchers),
-            showBorder: false,
-          ),
-        ]),
-        SizedBox(height: 20.h),
-        _buildMenuGroup(context, AppStrings.profileSupportSection.tr(), [
-          _buildMenuItem(
-            context: context,
-            icon: TablerIcons.settings,
-            title: AppStrings.settings.tr(),
-            onTap: () => context.pushNamed(RouterKeys.notificationSettings),
-            showBorder: true,
-          ),
-          _buildMenuItem(
-            context: context,
-            icon: TablerIcons.help,
-            title: AppStrings.helpSupport.tr(),
-            onTap: () => context.pushNamed(RouterKeys.helpSupport),
-            showBorder: true,
-          ),
-          _buildMenuItem(
-            context: context,
-            icon: TablerIcons.file_text,
-            svgAsset: PlaySpotIcons.shieldVerified,
-            title: AppStrings.termsOfService.tr(),
-            onTap: () => context.pushNamed(RouterKeys.termsAndConditions),
-            showBorder: false,
-          ),
-        ]),
+        _MenuGroup(
+          title: AppStrings.profileActivitySection.tr(),
+          children: [
+            KazmoListRow(
+              icon: TablerIcons.trophy,
+              tone: KazmoListRowTone.accent,
+              label: AppStrings.tournaments.tr(),
+              onTap: () => context.pushNamed(RouterKeys.tournaments),
+            ),
+            KazmoListRow(
+              icon: TablerIcons.history,
+              tone: KazmoListRowTone.neutral,
+              label: AppStrings.myTournamentHistory.tr(),
+              onTap: () => context.pushNamed(RouterKeys.tournamentHistory),
+            ),
+            KazmoListRow(
+              icon: TablerIcons.heart,
+              tone: KazmoListRowTone.danger,
+              label: AppStrings.favorite.tr(),
+              isLast: true,
+              onTap: () => context.pushNamed(RouterKeys.favorites),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacingTokens.s16),
+        _MenuGroup(
+          title: AppStrings.profileRewardsSection.tr(),
+          children: [
+            KazmoListRow(
+              icon: TablerIcons.stars,
+              tone: KazmoListRowTone.warning,
+              label: AppStrings.redeemPoints.tr(),
+              onTap: () => context.pushNamed(RouterKeys.redeemPoints),
+            ),
+            KazmoListRow(
+              icon: TablerIcons.clock,
+              tone: KazmoListRowTone.neutral,
+              label: AppStrings.pointsHistory.tr(),
+              onTap: () => context.pushNamed(RouterKeys.pointsHistory),
+            ),
+            KazmoListRow(
+              icon: TablerIcons.ticket,
+              tone: KazmoListRowTone.accent,
+              label: AppStrings.myRewards.tr(),
+              isLast: true,
+              onTap: () => context.pushNamed(RouterKeys.myVouchers),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacingTokens.s16),
+        _MenuGroup(
+          title: AppStrings.profileSupportSection.tr(),
+          children: [
+            KazmoListRow(
+              icon: TablerIcons.settings,
+              tone: KazmoListRowTone.neutral,
+              label: AppStrings.settings.tr(),
+              onTap: () => context.pushNamed(RouterKeys.notificationSettings),
+            ),
+            KazmoListRow(
+              icon: TablerIcons.help,
+              tone: KazmoListRowTone.neutral,
+              label: AppStrings.helpSupport.tr(),
+              onTap: () => context.pushNamed(RouterKeys.helpSupport),
+            ),
+            KazmoListRow(
+              icon: TablerIcons.file_text,
+              tone: KazmoListRowTone.neutral,
+              label: AppStrings.termsOfService.tr(),
+              isLast: true,
+              onTap: () => context.pushNamed(RouterKeys.termsAndConditions),
+            ),
+          ],
+        ),
       ],
     );
   }
+}
 
-  Widget _buildMenuGroup(
-    BuildContext context,
-    String title,
-    List<Widget> items,
-  ) {
-    final colors = PlaySpotColors.of(context);
+class _MenuGroup extends StatelessWidget {
+  final String title;
+  final List<Widget> children;
+
+  const _MenuGroup({required this.title, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: EdgeInsetsDirectional.only(start: 4.w, bottom: 8.h),
+          padding: const EdgeInsetsDirectional.only(
+            start: AppSpacingTokens.s4,
+            bottom: AppSpacingTokens.s8,
+          ),
           child: AppText(
             text: title,
-            fontSize: 14.sp,
-            fontWeight: FontWeight.bold,
-            color: colors.inkSecondary,
+            variant: AppTextVariant.overline,
+            fontWeight: FontWeight.w700,
+            color: tokens.ink2,
           ),
         ),
-        Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(18.r),
-            border: Border.all(color: colors.border),
-            boxShadow: colors.cardShadow,
-          ),
-          child: Column(children: items),
+        PlaySpotSurfaceCard(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
+          child: Column(children: children),
         ),
       ],
-    );
-  }
-
-  Widget _buildMenuItem({
-    required BuildContext context,
-    required IconData icon,
-    String? svgAsset,
-    required String title,
-    String? subtitle,
-    required VoidCallback onTap,
-    required bool showBorder,
-  }) {
-    final isRtl = context.locale.languageCode == 'ar';
-    final colors = PlaySpotColors.of(context);
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 14.h),
-          decoration: BoxDecoration(
-            border: showBorder
-                ? Border(bottom: BorderSide(color: colors.border))
-                : null,
-          ),
-          child: Row(
-            children: [
-              if (svgAsset != null)
-                PlaySpotSvgIcon(svgAsset, size: 22.sp)
-              else
-                Icon(icon, color: colors.accent, size: 21.sp),
-              14.horizontalSpace,
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: title,
-                      fontSize: 14.5.sp,
-                      fontWeight: FontWeight.w600,
-                      color: colors.ink,
-                    ),
-                    if (subtitle != null) ...[
-                      2.verticalSpace,
-                      AppText(
-                        text: subtitle,
-                        fontSize: 12.sp,
-                        color: colors.inkSecondary,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              Icon(
-                isRtl ? TablerIcons.chevron_left : TablerIcons.chevron_right,
-                color: colors.inkMuted,
-                size: 18.sp,
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
