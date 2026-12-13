@@ -1,24 +1,28 @@
 import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/layout/safe_bottom_spacer.dart';
+import 'package:playspot/art_core/widgets/layout/sticky_bottom_bar.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/text/price_widget.dart';
+import 'package:playspot/features/booking/data/models/booking_offer_info.dart';
 import 'package:playspot/features/booking/data/models/booking_params.dart';
 
 import '../booking_cubit.dart';
 import '../booking_state.dart';
+import 'booking_slot_availability.dart';
 
+/// Sticky estimated total, the hold note and the Continue action.
 class BookingBottomBar extends StatefulWidget {
   final BookingDetailsParams params;
 
@@ -33,6 +37,8 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+
     return BlocBuilder<BookingCubit, BookingState>(
       buildWhen: (previous, current) =>
           previous.roomActivityIds != current.roomActivityIds ||
@@ -41,200 +47,181 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
           previous.durationMinutes != current.durationMinutes ||
           previous.playMode != current.playMode ||
           previous.priceQuote != current.priceQuote ||
-          previous.extraControllersCount != current.extraControllersCount,
+          previous.extraControllersCount != current.extraControllersCount ||
+          previous.bookedTimeSlots != current.bookedTimeSlots ||
+          previous.slotPrices != current.slotPrices ||
+          previous.selectedDate != current.selectedDate ||
+          previous.holdToken != current.holdToken,
       builder: (context, state) {
-        final canProceed =
-            state.startTime != null &&
-            state.status != BookingStatus.loading &&
-            !_isVerifying;
-
         final isArabic = context.locale.languageCode == 'ar';
         final subtotals = state.getCalculatedSubtotals(widget.params, isArabic);
         final offerInfo = state.getOfferInfo(widget.params, isArabic);
         final totalPrice = (subtotals['totalPrice'] as num?)?.toDouble() ?? 0.0;
+        final originalTotalPrice =
+            (subtotals['originalTotalPrice'] as num?)?.toDouble() ?? totalPrice;
+        final hasAvailableSlot = BookingSlotAvailability.hasAvailableSlot(
+          state,
+          widget.params.lounge,
+        );
+        final canProceed =
+            state.startTime != null &&
+            state.status != BookingStatus.loading &&
+            hasAvailableSlot &&
+            !_isVerifying;
+        final isLoading = state.status == BookingStatus.loading || _isVerifying;
 
-        final colors = PlaySpotColors.of(context);
-        return Container(
-          padding: EdgeInsets.only(
-            left: 16.w,
-            right: 16.w,
-            top: 12.h,
-            bottom: 12.h,
-          ),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            border: Border(top: BorderSide(color: colors.border)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(
-                  alpha: colors.isDark ? 0.3 : 0.06,
-                ),
-                blurRadius: 12,
-                offset: const Offset(0, -4),
-              ),
-            ],
-          ),
+        return StickyBottomBar(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         AppText(
-                          text: AppStrings.estimatedBookingTotal.tr(),
-                          fontSize: 12.sp,
-                          color: colors.inkSecondary,
+                          text: AppStrings.bookingEstimatedTotal.tr(),
+                          variant: AppTextVariant.overline,
+                          color: tokens.ink2,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        Row(
-                          children: [
-                            if (offerInfo.hasOffer) ...[
-                              AppText(
-                                text:
-                                    "${(subtotals['originalTotalPrice'] ?? subtotals['originalRoomSubtotal'] ?? 0.0).toInt()} ${AppStrings.egp.tr()}",
-                                style: TextStyle(
-                                  color: colors.inkMuted,
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.bold,
-                                  decoration: TextDecoration.lineThrough,
-                                ),
-                              ),
-                              6.horizontalSpace,
-                            ],
-                            Flexible(
-                              child: PriceWidget(
-                                price: totalPrice,
-                                fontSize: 20.sp,
-                                color: offerInfo.hasOffer
-                                    ? colors.success
-                                    : colors.accent,
-                              ),
-                            ),
-                          ],
+                        const SizedBox(height: 2),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: PriceWidget(
+                            price: totalPrice,
+                            originalAmount: offerInfo.hasOffer
+                                ? originalTotalPrice
+                                : null,
+                            variant: offerInfo.hasOffer
+                                ? KazmoMoneyVariant.discountPair
+                                : KazmoMoneyVariant.amount,
+                            size: KazmoMoneySize.price,
+                            color: tokens.accent,
+                          ),
                         ),
                       ],
                     ),
                   ),
-                  16.horizontalSpace,
-                  Expanded(
+                  const SizedBox(width: AppSpacingTokens.s12),
+                  SizedBox(
+                    width: 150,
                     child: AppButton(
+                      variant: AppButtonVariant.primary,
+                      block: true,
+                      loading: isLoading,
+                      content: ButtonContent(
+                        label: _isVerifying
+                            ? AppStrings.checkingAvailability.tr()
+                            : AppStrings.continueText.tr(),
+                      ),
                       behavior: ButtonBehavior.tap(
                         isEnabled: canProceed,
-                        isLoading:
-                            state.status == BookingStatus.loading ||
-                            _isVerifying,
-                        onTap: () async {
-                          if (!canProceed) return;
-
-                          setState(() => _isVerifying = true);
-
-                          final cubit = context.read<BookingCubit>();
-                          final isAvailable = await cubit
-                              .verifyAvailabilityBeforeProceed();
-
-                          if (!mounted) return;
-                          setState(() => _isVerifying = false);
-
-                          if (isAvailable && mounted) {
-                            final currentState = cubit.state;
-                            final startTime = currentState.startTime;
-                            if (startTime == null) return;
-
-                            final params = widget.params;
-                            final room = params.room;
-                            final lounge = params.lounge;
-
-                            final holdToken = currentState.holdToken;
-                            final holdExpiresAt = currentState.holdExpiresAt;
-                            final heldStartAt = currentState.heldStartAt;
-
-                            if (holdToken == null ||
-                                holdExpiresAt == null ||
-                                heldStartAt == null) {
-                              return;
-                            }
-
-                            final rawBreakdown = subtotals['roomsBreakdown'];
-                            final List<Map<String, dynamic>> roomsBreakdown =
-                                (rawBreakdown is List)
-                                ? rawBreakdown
-                                      .whereType<Map<String, dynamic>>()
-                                      .toList()
-                                : <Map<String, dynamic>>[];
-
-                            final checkoutParams = CheckoutParams(
-                              lounge: lounge,
-                              rooms: params.rooms,
-                              roomActivityIds: currentState.roomActivityIds,
-                              roomsBreakdown: roomsBreakdown,
-                              date: currentState.selectedDate,
-                              startTime: startTime,
-                              duration: currentState.durationMinutes,
-                              originalRoomSubtotal:
-                                  subtotals['originalRoomSubtotal'] ?? 0.0,
-                              discountedRoomSubtotal:
-                                  subtotals['discountedRoomSubtotal'] ?? 0.0,
-                              discountAmount:
-                                  subtotals['roomDiscountAmount'] ?? 0.0,
-                              discountPercentage: offerInfo.discountPercentage,
-                              discountLabel: offerInfo.discountLabel,
-                              discountSource: offerInfo.discountSource,
-                              addonsTotal: subtotals['addonsTotal'] ?? 0.0,
-                              totalPrice: totalPrice,
-                              originalTotalPrice:
-                                  subtotals['originalTotalPrice'] ?? totalPrice,
-                              addOns: params.extras,
-                              playMode: currentState.playMode == PlayMode.single
-                                  ? 'single'
-                                  : 'multi',
-                              extraControllers:
-                                  currentState.extraControllersCount,
-                              extraControllerPrice: room.extraControllerPrice,
-                              appliedHourlyRate: offerInfo.discountedHourlyRate,
-                              holdToken: holdToken,
-                              holdExpiresAt: holdExpiresAt,
-                              resolvedStartAt: heldStartAt,
-                            );
-
-                            if (context.mounted) {
-                              unawaited(
-                                context.pushNamed(
-                                  RouterKeys.checkout,
-                                  extra: checkoutParams,
-                                ),
-                              );
-                            }
-                          }
-                        },
-                      ),
-                      buttonConfig: ButtonConfig(
-                        gradient: colors.primaryGradient,
-                        borderRadius: 999,
-                        height: 50.h,
-                        backgroundColor: colors.accent,
-                      ),
-                      content: ButtonContent(
-                        body: AppText(
-                          text: _isVerifying
-                              ? AppStrings.checkingAvailability.tr()
-                              : AppStrings.continueText.tr(),
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.bold,
-                          color: colors.onAccent,
+                        onTap: () => _continue(
+                          context,
+                          subtotals,
+                          offerInfo,
+                          totalPrice,
+                          originalTotalPrice,
                         ),
                       ),
                     ),
                   ),
                 ],
               ),
-              const SafeBottomSpacer(),
+              const SizedBox(height: AppSpacingTokens.s8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.shield_outlined, size: 12, color: tokens.ink2),
+                  const SizedBox(width: AppSpacingTokens.s4),
+                  Flexible(
+                    child: AppText(
+                      text: AppStrings.bookingEstimatedHoldNote.tr(),
+                      variant: AppTextVariant.overline,
+                      color: tokens.ink2,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         );
       },
     );
+  }
+
+  Future<void> _continue(
+    BuildContext context,
+    Map<String, dynamic> subtotals,
+    BookingOfferInfo offerInfo,
+    double totalPrice,
+    double originalTotalPrice,
+  ) async {
+    setState(() => _isVerifying = true);
+    final cubit = context.read<BookingCubit>();
+    final isAvailable = await cubit.verifyAvailabilityBeforeProceed();
+    if (!mounted) return;
+    setState(() => _isVerifying = false);
+    if (!isAvailable || !mounted) return;
+
+    final currentState = cubit.state;
+    final startTime = currentState.startTime;
+    final holdToken = currentState.holdToken;
+    final holdExpiresAt = currentState.holdExpiresAt;
+    final heldStartAt = currentState.heldStartAt;
+    if (startTime == null ||
+        holdToken == null ||
+        holdExpiresAt == null ||
+        heldStartAt == null) {
+      return;
+    }
+
+    final rawBreakdown = subtotals['roomsBreakdown'];
+    final roomsBreakdown = rawBreakdown is List
+        ? rawBreakdown.whereType<Map<String, dynamic>>().toList()
+        : <Map<String, dynamic>>[];
+
+    final params = widget.params;
+    final checkoutParams = CheckoutParams(
+      lounge: params.lounge,
+      rooms: params.rooms,
+      roomActivityIds: currentState.roomActivityIds,
+      roomsBreakdown: roomsBreakdown,
+      date: currentState.selectedDate,
+      startTime: startTime,
+      duration: currentState.durationMinutes,
+      originalRoomSubtotal:
+          (subtotals['originalRoomSubtotal'] as num?)?.toDouble() ?? 0.0,
+      discountedRoomSubtotal:
+          (subtotals['discountedRoomSubtotal'] as num?)?.toDouble() ?? 0.0,
+      discountAmount:
+          (subtotals['roomDiscountAmount'] as num?)?.toDouble() ?? 0.0,
+      discountPercentage: offerInfo.discountPercentage,
+      discountLabel: offerInfo.discountLabel,
+      discountSource: offerInfo.discountSource,
+      addonsTotal: (subtotals['addonsTotal'] as num?)?.toDouble() ?? 0.0,
+      totalPrice: totalPrice,
+      originalTotalPrice: originalTotalPrice,
+      addOns: params.extras,
+      playMode: currentState.playMode == PlayMode.single ? 'single' : 'multi',
+      extraControllers: currentState.extraControllersCount,
+      extraControllerPrice: params.room.extraControllerPrice,
+      appliedHourlyRate: offerInfo.discountedHourlyRate,
+      holdToken: holdToken,
+      holdExpiresAt: holdExpiresAt,
+      resolvedStartAt: heldStartAt,
+    );
+
+    if (!context.mounted) return;
+    unawaited(context.pushNamed(RouterKeys.checkout, extra: checkoutParams));
   }
 }

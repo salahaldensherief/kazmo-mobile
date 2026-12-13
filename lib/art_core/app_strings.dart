@@ -951,4 +951,33 @@ class AppStrings {
   static const String reviewCompletedSession = "reviewCompletedSession";
   static const String reviewVerified = "reviewVerified";
   static const String reviewTrustNote = "reviewTrustNote";
+
+  // Booking screen surfaces.
+  static const String bookingStepOneOfTwo = "bookingStepOneOfTwo";
+  static const String bookingPickDurationTitle = "bookingPickDurationTitle";
+  static const String bookingMinimumHour = "bookingMinimumHour";
+  static const String bookingAddRoom = "bookingAddRoom";
+  static const String bookingSlotsOpen = "bookingSlotsOpen";
+  static const String bookingNoSlotsTitle = "bookingNoSlotsTitle";
+  static const String bookingNoSlotsBody = "bookingNoSlotsBody";
+  static const String bookingJoinWaitlist = "bookingJoinWaitlist";
+  static const String bookingDurationLimitOneHour =
+      "bookingDurationLimitOneHour";
+  static const String bookingDurationLimitHours = "bookingDurationLimitHours";
+  static const String bookingEstimatedTotal = "bookingEstimatedTotal";
+  static const String bookingEstimatedHoldNote = "bookingEstimatedHoldNote";
+  static const String bookingEditable = "bookingEditable";
+  static const String bookingNoExtraControllers = "bookingNoExtraControllers";
+  static const String bookingExtraControllersCount =
+      "bookingExtraControllersCount";
+  static const String bookingPlayModeNote = "bookingPlayModeNote";
+  static const String bookingRequired = "bookingRequired";
+  static const String bookingPriceChangedDifference =
+      "bookingPriceChangedDifference";
+  static const String bookingPriceChangedReason = "bookingPriceChangedReason";
+  static const String bookingPriceChangedNote = "bookingPriceChangedNote";
+  static const String bookingGoBack = "bookingGoBack";
+  static const String bookingAcceptPrice = "bookingAcceptPrice";
+  static const String bookingWaitlistPickerTitle = "bookingWaitlistPickerTitle";
+  static const String bookingWaitlistPickerBody = "bookingWaitlistPickerBody";
 }
