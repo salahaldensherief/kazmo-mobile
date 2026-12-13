@@ -125,41 +125,42 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
       return;
     }
     setState(() => _checkingMenu = true);
+    final bool? hasCanteen;
     try {
-      final hasCanteen = await cubit.refreshBookingCanteen(lounge.id);
-      if (!context.mounted) return;
-      if (hasCanteen == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: AppText(text: AppStrings.canteenRefreshError.tr())),
-        );
-        return;
-      }
-      if (hasCanteen) {
-        final keepExtras = await showModalBottomSheet<bool>(
-          context: context,
-          isScrollControlled: true,
-          useSafeArea: true,
-          constraints: const BoxConstraints(maxWidth: 600),
-          backgroundColor: Colors.transparent,
-          builder: (_) => BlocProvider.value(
-            value: cubit,
-            child: const BookingCanteenOfferDialog(),
-          ),
-        );
-        if (!context.mounted || keepExtras == null) return;
-        if (!keepExtras) cubit.clearSelectedExtras();
-      }
-
-      final currentState = cubit.state;
-      final params = LoungeBookingSelection(
-        currentState,
-        currentState.lounge ?? widget.lounge,
-      ).params;
-      if (params != null && context.mounted) {
-        unawaited(context.pushNamed(RouterKeys.booking, extra: params));
-      }
+      hasCanteen = await cubit.refreshBookingCanteen(lounge.id);
     } finally {
       if (mounted) setState(() => _checkingMenu = false);
+    }
+    if (!context.mounted) return;
+    if (hasCanteen == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: AppText(text: AppStrings.canteenRefreshError.tr())),
+      );
+      return;
+    }
+    if (hasCanteen) {
+      final keepExtras = await showModalBottomSheet<bool>(
+        context: context,
+        isScrollControlled: true,
+        useSafeArea: true,
+        constraints: const BoxConstraints(maxWidth: 600),
+        backgroundColor: Colors.transparent,
+        builder: (_) => BlocProvider.value(
+          value: cubit,
+          child: const BookingCanteenOfferDialog(),
+        ),
+      );
+      if (!context.mounted || keepExtras == null) return;
+      if (!keepExtras) cubit.clearSelectedExtras();
+    }
+
+    final currentState = cubit.state;
+    final params = LoungeBookingSelection(
+      currentState,
+      currentState.lounge ?? widget.lounge,
+    ).params;
+    if (params != null && context.mounted) {
+      unawaited(context.pushNamed(RouterKeys.booking, extra: params));
     }
   }
 }
