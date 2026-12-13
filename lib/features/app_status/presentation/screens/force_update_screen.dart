@@ -3,20 +3,17 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'package:playspot/art_core/app_strings.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/buttons/app_button.dart';
+import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:playspot/features/app_status/domain/entities/app_status_entity.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
-import '../../../../art_core/widgets/buttons/app_button.dart';
-import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
-import '../../../../art_core/widgets/buttons/res/button_content.dart';
-import '../../../../art_core/widgets/buttons/res/button_style_config.dart';
-import '../../../../art_core/widgets/logo/logo_widget.dart';
-import '../../domain/entities/app_status_entity.dart';
 
 class ForceUpdateScreen extends StatelessWidget {
   final AppStatusEntity? statusEntity;
@@ -41,7 +38,6 @@ class ForceUpdateScreen extends StatelessWidget {
     } else {
       url = statusEntity?.storeUrlAndroid;
     }
-
     if (url != null && url.isNotEmpty) {
       final uri = Uri.parse(url);
       if (await canLaunchUrl(uri)) {
@@ -52,118 +48,106 @@ class ForceUpdateScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = AppStrings.updateRequiredTitle.tr();
+    final tokens = AppColorTokens.of(context);
     final localizedMessage = statusEntity?.updateMessageFor(
       context.locale.languageCode,
     );
     final message = localizedMessage != null && localizedMessage.isNotEmpty
         ? localizedMessage
         : AppStrings.updateRequiredDesc.tr();
-
     final minVersion = statusEntity?.minSupportedVersion ?? '1.0.0';
-    final colors = PlaySpotColors.of(context);
 
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: colors.canvas,
+        backgroundColor: tokens.canvas,
         body: SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+            padding: const EdgeInsets.all(AppSpacingTokens.s24),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Spacer(),
-                LogoWidget(
-                  animate: false,
-                  iconColor: colors.accent,
-                  fontSize: 32.sp,
-                  width: 32.w,
-                  height: 32.h,
-                ),
-                24.verticalSpace,
+                const LogoWidget(size: KazmoLogoSize.large),
+                const SizedBox(height: AppSpacingTokens.s24),
                 Container(
-                  width: 84.w,
-                  height: 84.w,
+                  width: 84,
+                  height: 84,
                   decoration: BoxDecoration(
+                    color: tokens.accentSoft,
                     shape: BoxShape.circle,
-                    color: colors.accentSoft,
-                    border: Border.all(
-                      color: colors.isDark
-                          ? colors.secondaryAccent
-                          : colors.accent,
-                      width: 2.w,
-                    ),
+                    border: Border.all(color: tokens.accent, width: 2),
                   ),
-                  child: Center(
-                    child: Icon(
-                      TablerIcons.rocket,
-                      color: colors.isDark
-                          ? colors.secondaryAccent
-                          : colors.accent,
-                      size: 38.sp,
-                    ),
+                  child: Icon(
+                    Icons.system_update_rounded,
+                    color: tokens.accent,
+                    size: 38,
                   ),
                 ),
-                20.verticalSpace,
+                const SizedBox(height: AppSpacingTokens.s16),
                 AppText(
-                  text: title,
+                  text: AppStrings.updateRequiredTitle.tr(),
+                  variant: AppTextVariant.heading,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: colors.ink,
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w800,
-                  ),
                 ),
-                10.verticalSpace,
+                const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
                   text: message,
+                  variant: AppTextVariant.body,
+                  color: tokens.ink2,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: colors.inkSecondary,
-                    fontSize: 13.5.sp,
-                    height: 1.5,
-                  ),
                 ),
-                20.verticalSpace,
-                PlaySpotSurfaceCard(
-                  borderRadius: 18,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 18.w,
-                    vertical: 11.h,
-                  ),
-                  borderColor: colors.accent.withValues(alpha: 0.3),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
+                const SizedBox(height: AppSpacingTokens.s16),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 300),
+                  child: PlaySpotSurfaceCard(
+                    child: Column(
                       children: [
-                        AppText(
-                          text: 'v$currentVersion',
-                          style: TextStyle(
-                            color: colors.inkMuted,
-                            fontSize: 13.sp,
-                            decoration: TextDecoration.lineThrough,
-                          ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            AppText(
+                              text: 'v$currentVersion',
+                              variant: AppTextVariant.caption,
+                              color: tokens.inkMuted,
+                              style: const TextStyle(
+                                decoration: TextDecoration.lineThrough,
+                              ),
+                            ),
+                            const SizedBox(width: AppSpacingTokens.s12),
+                            Icon(
+                              Icons.arrow_forward_rounded,
+                              color: tokens.accent,
+                              size: 18,
+                            ),
+                            const SizedBox(width: AppSpacingTokens.s12),
+                            AppText(
+                              text: 'v$minVersion+',
+                              variant: AppTextVariant.label,
+                              fontWeight: FontWeight.w700,
+                              color: tokens.accent,
+                            ),
+                          ],
                         ),
-                        12.horizontalSpace,
-                        Icon(
-                          Icons.arrow_forward_rounded,
-                          color: colors.isDark
-                              ? colors.secondaryAccent
-                              : colors.accent,
-                          size: 18.sp,
-                        ),
-                        12.horizontalSpace,
-                        AppText(
-                          text: 'v$minVersion+',
-                          style: TextStyle(
-                            color: colors.isDark
-                                ? colors.secondaryAccent
-                                : colors.accent,
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w800,
-                          ),
+                        const SizedBox(height: AppSpacingTokens.s12),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.check_circle_outline_rounded,
+                              color: tokens.success,
+                              size: 16,
+                            ),
+                            const SizedBox(width: AppSpacingTokens.s8),
+                            Expanded(
+                              child: AppText(
+                                text: AppStrings.updateRequiredDesc.tr(),
+                                variant: AppTextVariant.caption,
+                                color: tokens.ink2,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -171,24 +155,14 @@ class ForceUpdateScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 AppButton(
+                  block: true,
                   content: ButtonContent(
                     label: AppStrings.updateNow.tr(),
-                    icon: Icon(
-                      TablerIcons.download,
-                      color: colors.onAccent,
-                      size: 18.sp,
-                    ),
+                    icon: const Icon(Icons.download_rounded),
                   ),
                   behavior: ButtonBehavior.tap(onTap: _openStore),
-                  buttonConfig: ButtonConfig.gradient(
-                    gradient: colors.primaryGradient,
-                    glowColor: colors.accent,
-                    width: double.infinity,
-                    height: 50.h,
-                    borderRadius: 999,
-                  ),
                 ),
-                16.verticalSpace,
+                const SizedBox(height: AppSpacingTokens.s16),
               ],
             ),
           ),
