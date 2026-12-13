@@ -1,24 +1,22 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/widgets/animations/play_spot_entrance.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/avatar_picker/avatar_picker_widget.dart';
+import 'package:playspot/art_core/widgets/buttons/language_toggle_widget.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/layout/safe_bottom_spacer.dart';
+import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
 import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-
-import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
-import '../../../../art_core/widgets/text/app_text.dart';
-import '../widgets/auth_app_bar.dart';
+import 'package:playspot/art_core/widgets/text/app_text.dart';
+import '../widgets/auth_social_row.dart';
 import 'signup_cubit.dart';
 import 'signup_state.dart';
 import 'widgets/signup_button.dart';
 import 'widgets/signup_form.dart';
-import 'widgets/signup_social_section.dart';
 
 class SignUpScreen extends StatelessWidget {
   const SignUpScreen({super.key});
@@ -26,75 +24,85 @@ class SignUpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final cubit = context.read<SignupCubit>();
     return BlocListener<SignupCubit, SignupState>(
       listenWhen: (previous, current) => previous.status != current.status,
       listener: _handleStateChange,
       child: Scaffold(
-        backgroundColor: colors.canvas,
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              AuthAppBar(
-                title: AppStrings.createAnAcc.tr(),
-                subTitle: AppStrings.signUpSubtitle.tr(),
-              ),
-              SizedBox(height: 16.h),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: PlaySpotEntrance(
-                  index: 1,
-                  child: PlaySpotSurfaceCard(
-                    borderRadius: 22,
-                    padding: EdgeInsets.all(16.w),
-                    child: Column(
-                      children: [
-                        const SignupSocialSection(),
-                        SizedBox(height: 14.h),
-                        BlocSelector<SignupCubit, SignupState, String?>(
-                          selector: (state) => state.params.avatarUrl,
-                          builder: (context, _) {
-                            final cubit = context.read<SignupCubit>();
-                            return AvatarPickerWidget(
-                              avatarFile: cubit.avatarFile,
-                              onTap: cubit.pickAvatar,
-                            );
-                          },
-                        ),
-                        SizedBox(height: 14.h),
-                        SignUpForm(cubit: context.read<SignupCubit>()),
-                        SizedBox(height: 16.h),
-                        const SignupButton(),
-                      ],
-                    ),
+        backgroundColor: tokens.canvas,
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacingTokens.s16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: LanguageToggleWidget(isCompact: true),
+                ),
+                const SizedBox(height: AppSpacingTokens.s12),
+                const Center(
+                  child: LogoWidget(
+                    showWordmark: false,
+                    size: KazmoLogoSize.regular,
                   ),
                 ),
-              ),
-              SizedBox(height: 16.h),
-              PlaySpotEntrance(
-                index: 2,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(999),
-                  onTap: () => context.goNamed(RouterKeys.signIn),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 12.h,
-                    ),
-                    child: AppText(
-                      color: colors.isDark
-                          ? colors.secondaryAccent
-                          : colors.accent,
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w700,
-                      text: AppStrings.alreadyHaveAccount.tr(),
-                    ),
+                const SizedBox(height: AppSpacingTokens.s12),
+                AppText(
+                  text: AppStrings.createAnAcc.tr(),
+                  variant: AppTextVariant.heading,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacingTokens.s4),
+                AppText(
+                  text: AppStrings.signUpSubtitle.tr(),
+                  variant: AppTextVariant.body,
+                  color: tokens.ink2,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacingTokens.s16),
+                PlaySpotSurfaceCard(
+                  child: Column(
+                    children: [
+                      AuthSocialRow(
+                        googleOnTap: cubit.signUpWithGoogle,
+                        facebookOnTap: cubit.signUpWithFacebook,
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s16),
+                      BlocSelector<SignupCubit, SignupState, String?>(
+                        selector: (state) => state.params.avatarUrl,
+                        builder: (context, _) {
+                          final activeCubit = context.read<SignupCubit>();
+                          return AvatarPickerWidget(
+                            avatarFile: activeCubit.avatarFile,
+                            onTap: activeCubit.pickAvatar,
+                            radius: 22,
+                          );
+                        },
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s12),
+                      SignUpForm(cubit: cubit),
+                      const SizedBox(height: AppSpacingTokens.s16),
+                      const SignupButton(),
+                    ],
                   ),
                 ),
-              ),
-              SizedBox(height: 16.h),
-              const SafeBottomSpacer(),
-            ],
+                const SizedBox(height: AppSpacingTokens.s16),
+                Center(
+                  child: AppText(
+                    text: AppStrings.alreadyHaveAccount.tr(),
+                    variant: AppTextVariant.label,
+                    fontWeight: FontWeight.w600,
+                    color: tokens.accent,
+                    onTap: () => context.goNamed(RouterKeys.signIn),
+                  ),
+                ),
+                const SizedBox(height: AppSpacingTokens.s24),
+              ],
+            ),
           ),
         ),
       ),
@@ -111,17 +119,14 @@ class SignUpScreen extends StatelessWidget {
       context.goNamed(RouterKeys.verifySignupOTP);
       return;
     }
-
     if (state.status == SignupStatus.successSocial || state.params.isNewUser) {
       context.goNamed(RouterKeys.completeProfile, extra: state.params);
       return;
     }
-
     if (state.status == SignupStatus.success) {
       context.goNamed(RouterKeys.home);
       return;
     }
-
     if (state.status == SignupStatus.failure) {
       GameHudToast.show(
         context,

@@ -5,19 +5,22 @@ import 'dart:ui' as ui;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_motion_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/core/di.dart';
 import 'package:playspot/features/app_status/domain/entities/app_status_type.dart';
 import 'package:playspot/features/app_status/presentation/cubit/app_status_cubit.dart';
 import 'package:playspot/features/app_status/presentation/widgets/soft_update_dialog.dart';
 import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
 
-import '../../../art_core/theme/play_spot_theme.dart';
 import '../../../core/cache/caching_key.dart';
 import '../../../core/cache/preference_manager.dart';
 import '../../../core/services/location_service.dart';
@@ -43,7 +46,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 600),
+      duration: AppMotionTokens.emphasized,
     );
 
     _fadeAnim = Tween<double>(
@@ -166,38 +169,113 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Directionality(
       textDirection: ui.TextDirection.ltr,
       child: Scaffold(
-        backgroundColor: colors.canvas,
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ScaleTransition(
-                scale: _scaleAnim,
-                child: LogoWidget(
-                  animate: true,
-                  vertical: true,
-                  width: 90.w,
-                  fontSize: 34.sp,
-                ),
-              ),
-              SizedBox(height: 14.h),
-              FadeTransition(
-                opacity: _fadeAnim,
-                child: Text(
-                  AppStrings.splashTagline.tr(),
-                  style: TextStyle(
-                    color: colors.inkSecondary,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
+        backgroundColor: tokens.canvas,
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(0, -0.16),
+                    radius: 0.7,
+                    colors: [
+                      tokens.accent.withValues(alpha: isDark ? 0.18 : 0.10),
+                      tokens.accent.withValues(alpha: 0),
+                    ],
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+            SafeArea(
+              child: Column(
+                children: [
+                  const Spacer(),
+                  FadeTransition(
+                    opacity: _fadeAnim,
+                    child: ScaleTransition(
+                      scale: _scaleAnim,
+                      child: Column(
+                        children: [
+                          const LogoWidget(
+                            size: KazmoLogoSize.large,
+                            showWordmark: false,
+                          ),
+                          const SizedBox(height: AppSpacingTokens.s16),
+                          AppText(
+                            text: 'KAZMO',
+                            fontFamily: AppTypographyTokens.wordmarkFontFamily,
+                            fontSize: 30,
+                            fontWeight: FontWeight.w700,
+                            height: 1,
+                            color: tokens.ink,
+                          ),
+                          const SizedBox(height: AppSpacingTokens.s8),
+                          AppText(
+                            text: AppStrings.splashTagline.tr(),
+                            variant: AppTextVariant.overline,
+                            color: tokens.ink2,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacingTokens.s32),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: const [
+                      _SplashDot(opacity: 0.35),
+                      SizedBox(width: AppSpacingTokens.s8),
+                      _SplashDot(opacity: 0.65),
+                      SizedBox(width: AppSpacingTokens.s8),
+                      _SplashDot(opacity: 1),
+                    ],
+                  ),
+                  const Spacer(),
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      bottom: 34,
+                      left: AppSpacingTokens.s24,
+                      right: AppSpacingTokens.s24,
+                    ),
+                    child: AppText(
+                      text:
+                          '${AppStrings.version.tr()} ${const String.fromEnvironment('APP_VERSION', defaultValue: '1.0.0')}',
+                      variant: AppTextVariant.caption,
+                      color: tokens.inkMuted,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SplashDot extends StatelessWidget {
+  final double opacity;
+
+  const _SplashDot({required this.opacity});
+
+  @override
+  Widget build(BuildContext context) {
+    return Opacity(
+      opacity: opacity,
+      child: Container(
+        width: 5,
+        height: 5,
+        decoration: BoxDecoration(
+          color: AppColorTokens.of(context).accent,
+          shape: BoxShape.circle,
         ),
       ),
     );

@@ -1,25 +1,24 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/widgets/layout/safe_bottom_spacer.dart';
+import 'package:playspot/art_core/app_strings.dart';
+import 'package:playspot/art_core/router/router_keys.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/avatar_picker/avatar_picker_widget.dart';
+import 'package:playspot/art_core/widgets/buttons/app_button.dart';
+import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
+import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
 import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:playspot/art_core/widgets/text_field/app_text_field.dart';
 import 'package:playspot/core/utils/app_validators.dart';
-
-import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/router/router_keys.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
-import '../../../../art_core/widgets/buttons/app_button.dart';
-import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
-import '../../../../art_core/widgets/buttons/res/button_content.dart';
-import '../../../../art_core/widgets/buttons/res/button_style_config.dart';
-import '../../../../art_core/widgets/text_field/app_text_field.dart';
-import 'signup_cubit.dart';
 import '../../data/models/user_model.dart';
+import 'signup_cubit.dart';
 import 'signup_state.dart';
-import '../widgets/auth_app_bar.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
   final String userId;
@@ -48,6 +47,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
     return BlocConsumer<SignupCubit, SignupState>(
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
@@ -68,64 +68,83 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       builder: (context, state) {
         final cubit = context.read<SignupCubit>();
         final isLoading = state.status == SignupStatus.loading;
-        final colors = PlaySpotColors.of(context);
         return Scaffold(
-          backgroundColor: colors.canvas,
-          body: SingleChildScrollView(
-            child: Form(
-              key: cubit.formKey,
-              child: Column(
-                children: [
-                  AuthAppBar(
-                    title: AppStrings.completeProfile.tr(),
-                    subTitle: AppStrings.completeProfileSubtitle.tr(),
-                  ),
-                  SizedBox(height: 24.h),
-                  AvatarPickerWidget(
-                    avatarFile: cubit.avatarFile,
-                    imageUrl: state.params.avatarUrl,
-                    onTap: cubit.pickAvatar,
-                    radius: 42,
-                  ),
-                  28.verticalSpace,
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: AppTextField(
-                      controller: cubit.phoneController,
-                      label: AppStrings.phone.tr(),
-                      isRequired: true,
-                      textInputType: TextInputType.phone,
-                      hint: AppStrings.pleaseEnterPhoneNum.tr(),
-                      validator: AppValidators.validatePhone,
+          backgroundColor: tokens.canvas,
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpacingTokens.s16),
+              child: Form(
+                key: cubit.formKey,
+                child: Column(
+                  children: [
+                    const LogoWidget(
+                      showWordmark: false,
+                      size: KazmoLogoSize.regular,
                     ),
-                  ),
-                  24.verticalSpace,
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
-                    child: AppButton(
-                      buttonConfig: ButtonConfig.gradient(
-                        gradient: colors.primaryGradient,
-                        glowColor: colors.accent,
-                        borderRadius: 999,
-                        width: double.infinity,
-                        height: 48.h,
-                      ),
-                      content: ButtonContent(
-                        label: AppStrings.continueText.tr(),
-                      ),
-                      behavior: TapBehavior(
-                        isEnabled: !isLoading,
-                        isLoading: isLoading,
-                        onTap: () {
-                          if (cubit.formKey.currentState?.validate() ?? false) {
-                            cubit.completeProfile(userId: widget.userId);
-                          }
-                        },
+                    const SizedBox(height: AppSpacingTokens.s12),
+                    AppText(
+                      text: AppStrings.completeProfile.tr(),
+                      variant: AppTextVariant.heading,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.ink,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    AppText(
+                      text: AppStrings.completeProfileSubtitle.tr(),
+                      variant: AppTextVariant.body,
+                      color: tokens.ink2,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s24),
+                    AvatarPickerWidget(
+                      avatarFile: cubit.avatarFile,
+                      imageUrl: state.params.avatarUrl,
+                      onTap: cubit.pickAvatar,
+                      radius: 31,
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s16),
+                    PlaySpotSurfaceCard(
+                      child: Column(
+                        children: [
+                          AppTextField(
+                            controller: cubit.phoneController,
+                            label: AppStrings.phone.tr(),
+                            isRequired: true,
+                            textInputType: TextInputType.phone,
+                            hint: AppStrings.pleaseEnterPhoneNum.tr(),
+                            validator: AppValidators.validatePhone,
+                          ),
+                          const SizedBox(height: AppSpacingTokens.s16),
+                          AppButton(
+                            block: true,
+                            loading: isLoading,
+                            content: ButtonContent(
+                              label: AppStrings.continueText.tr(),
+                            ),
+                            behavior: ButtonBehavior.tap(
+                              isEnabled: !isLoading,
+                              onTap: () {
+                                if (cubit.formKey.currentState?.validate() ??
+                                    false) {
+                                  cubit.completeProfile(userId: widget.userId);
+                                }
+                              },
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                  const SafeBottomSpacer(),
-                ],
+                    const SizedBox(height: AppSpacingTokens.s16),
+                    AppText(
+                      text: AppStrings.completeProfileSubtitle.tr(),
+                      variant: AppTextVariant.caption,
+                      color: tokens.inkMuted,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s24),
+                  ],
+                ),
               ),
             ),
           ),

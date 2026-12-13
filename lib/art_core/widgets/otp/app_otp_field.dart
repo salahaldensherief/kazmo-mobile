@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../theme/play_spot_theme.dart';
-import '../text/font_manager.dart';
+
+import '../../theme/app_color_tokens.dart';
+import '../../theme/app_motion_tokens.dart';
+import '../../theme/app_elevation_tokens.dart';
+import '../../theme/app_radius_tokens.dart';
+import '../../theme/app_spacing_tokens.dart';
+import '../../theme/app_typography_tokens.dart';
 
 class AppOtpField extends StatefulWidget {
   final int length;
   final TextEditingController controller;
-  final Function(String)? onCompleted;
+  final ValueChanged<String>? onCompleted;
 
   const AppOtpField({
     super.key,
@@ -27,109 +31,147 @@ class _AppOtpFieldState extends State<AppOtpField> {
   @override
   void initState() {
     super.initState();
-    _focusNodes = List.generate(widget.length, (index) => FocusNode());
-    _controllers = List.generate(
-      widget.length,
-      (index) => TextEditingController(),
-    );
+    _createFields();
+  }
+
+  void _createFields() {
+    _focusNodes = List.generate(widget.length, (_) => FocusNode());
+    for (final node in _focusNodes) {
+      node.addListener(_onFocusChanged);
+    }
+    _controllers = List.generate(widget.length, (_) => TextEditingController());
+  }
+
+  @override
+  void didUpdateWidget(AppOtpField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.length != widget.length) {
+      _disposeFields();
+      _createFields();
+    }
+  }
+
+  void _disposeFields() {
+    for (final node in _focusNodes) {
+      node.dispose();
+    }
+    for (final controller in _controllers) {
+      controller.dispose();
+    }
   }
 
   @override
   void dispose() {
-    for (var node in _focusNodes) {
-      node.dispose();
-    }
-    for (var controller in _controllers) {
-      controller.dispose();
-    }
+    _disposeFields();
     super.dispose();
+  }
+
+  void _onFocusChanged() {
+    if (mounted) setState(() {});
   }
 
   void _onChanged(String value, int index) {
     if (value.isNotEmpty && index < widget.length - 1) {
       _focusNodes[index + 1].requestFocus();
     }
-
     _updateMainController();
   }
 
   void _updateMainController() {
-    String currentOtp = "";
-    for (var controller in _controllers) {
-      currentOtp += controller.text;
+    final value = StringBuffer();
+    for (final controller in _controllers) {
+      value.write(controller.text);
     }
-    widget.controller.text = currentOtp;
-
-    if (currentOtp.length == widget.length) {
-      widget.onCompleted?.call(currentOtp);
+    final otp = value.toString();
+    widget.controller.text = otp;
+    if (otp.length == widget.length) {
+      widget.onCompleted?.call(otp);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(
-        widget.length,
-        (index) => Expanded(
-          child: Container(
-            height: 45.h,
-            margin: EdgeInsets.symmetric(
-              horizontal: 2.w,
-            ), // تقليل المسافات الجانبية
-            child: Focus(
-              onKeyEvent: (_, event) {
-                if (event is KeyDownEvent &&
-                    event.logicalKey == LogicalKeyboardKey.backspace &&
-                    _controllers[index].text.isEmpty &&
-                    index > 0) {
-                  _focusNodes[index - 1].requestFocus();
-                  return KeyEventResult.handled;
-                }
-                return KeyEventResult.ignored;
-              },
-              child: Builder(
-                builder: (context) {
-                  final colors = PlaySpotColors.of(context);
-                  return TextFormField(
-                    controller: _controllers[index],
-                    focusNode: _focusNodes[index],
-                    onChanged: (value) => _onChanged(value, index),
-                    keyboardType: TextInputType.number,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: colors.accent,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: FontsManager.getFontFamily(context),
-                    ),
-                    inputFormatters: [
-                      LengthLimitingTextInputFormatter(1),
-                      FilteringTextInputFormatter.digitsOnly,
-                    ],
-                    decoration: InputDecoration(
-                      counterText: "",
-                      contentPadding: EdgeInsets.zero,
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: BorderSide(color: colors.border, width: 1),
+    final tokens = AppColorTokens.of(context);
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (var index = 0; index < widget.length; index++) ...[
+            if (index > 0) const SizedBox(width: AppSpacingTokens.s8),
+            SizedBox(
+              width: 48,
+              height: 56,
+              child: Focus(
+                onKeyEvent: (_, event) {
+                  if (event is KeyDownEvent &&
+                      event.logicalKey == LogicalKeyboardKey.backspace &&
+                      _controllers[index].text.isEmpty &&
+                      index > 0) {
+                    _focusNodes[index - 1].requestFocus();
+                    return KeyEventResult.handled;
+                  }
+                  return KeyEventResult.ignored;
+                },
+                child: Builder(
+                  builder: (context) {
+                    final focused = _focusNodes[index].hasFocus;
+                    return AnimatedContainer(
+                      duration: AppMotionTokens.resolveDuration(
+                        context,
+                        AppMotionTokens.fast,
                       ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12.r),
-                        borderSide: BorderSide(
-                          color: colors.accent,
-                          width: 1.5,
+                      decoration: BoxDecoration(
+                        borderRadius: AppRadiusTokens.controlBorderRadius,
+                        boxShadow: focused
+                            ? AppElevationTokens.focusRing(tokens)
+                            : null,
+                      ),
+                      child: TextFormField(
+                        controller: _controllers[index],
+                        focusNode: _focusNodes[index],
+                        onChanged: (value) => _onChanged(value, index),
+                        keyboardType: TextInputType.number,
+                        textAlign: TextAlign.center,
+                        style: AppTypographyTokens.display(color: tokens.accent)
+                            .copyWith(
+                              fontSize: 28,
+                              fontWeight: FontWeight.w700,
+                              height: 36 / 28,
+                            ),
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(1),
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        decoration: InputDecoration(
+                          counterText: '',
+                          contentPadding: EdgeInsets.zero,
+                          filled: true,
+                          fillColor: tokens.surface,
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: AppRadiusTokens.controlBorderRadius,
+                            borderSide: BorderSide(
+                              color: _controllers[index].text.isEmpty
+                                  ? tokens.borderControl
+                                  : tokens.accent,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: AppRadiusTokens.controlBorderRadius,
+                            borderSide: BorderSide(
+                              color: tokens.accent,
+                              width: 1.5,
+                            ),
+                          ),
                         ),
                       ),
-                      filled: true,
-                      fillColor: colors.surfaceSubtle,
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-        ),
+          ],
+        ],
       ),
     );
   }
