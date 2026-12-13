@@ -827,6 +827,7 @@ class AppStrings {
   static const String tournamentUpdatesUnavailable =
       "tournamentUpdatesUnavailable";
   static const String clearSearchFilters = "clearSearchFilters";
+  static const String searchFilters = "searchFilters";
   static const String remainingTime = "remainingTime";
   static const String profileActivitySection = "profileActivitySection";
   static const String profileRewardsSection = "profileRewardsSection";
