@@ -12,11 +12,16 @@ class KazmoSummaryRow extends StatelessWidget {
   final String value;
   final KazmoSummaryRowVariant variant;
 
+  /// Optional supplied figure widget (for example a locale-safe `PriceWidget`).
+  /// When present it replaces the plain-text value; nothing is derived here.
+  final Widget? valueWidget;
+
   const KazmoSummaryRow({
     super.key,
     required this.label,
-    required this.value,
+    this.value = '',
     this.variant = KazmoSummaryRowVariant.normal,
+    this.valueWidget,
   });
 
   @override
@@ -53,7 +58,9 @@ class KazmoSummaryRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacingTokens.s12),
-          if (isTotal)
+          if (valueWidget case final supplied?)
+            supplied
+          else if (isTotal)
             PriceWidget(
               amountText: value,
               showCurrency: false,

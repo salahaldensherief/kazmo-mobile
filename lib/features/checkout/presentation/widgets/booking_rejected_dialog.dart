@@ -1,17 +1,30 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
+import 'booking_review_summary.dart';
+import 'booking_review_summary_card.dart';
+import 'booking_review_timeline_card.dart';
+
+/// `booking-rejected`: danger status alert, rejection-reason card, the supplied
+/// booking summary with its meta grid, the request timeline and the explicit
+/// no-QR-until-confirmed policy note.
 class BookingRejectedDialog extends StatelessWidget {
   final String rejectionReason;
+  final String? reviewedAtLabel;
+  final BookingReviewSummary? summary;
   final VoidCallback onRetry;
   final VoidCallback onCancel;
 
@@ -20,6 +33,8 @@ class BookingRejectedDialog extends StatelessWidget {
     required this.rejectionReason,
     required this.onRetry,
     required this.onCancel,
+    this.reviewedAtLabel,
+    this.summary,
   });
 
   static Future<void> show({
@@ -27,12 +42,17 @@ class BookingRejectedDialog extends StatelessWidget {
     required String rejectionReason,
     required VoidCallback onRetry,
     required VoidCallback onCancel,
+    String? reviewedAtLabel,
+    BookingReviewSummary? summary,
   }) {
-    return showDialog(
+    return showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => BookingRejectedDialog(
+      barrierColor: AppColorTokens.of(context).scrim,
+      builder: (context) => BookingRejectedDialog(
         rejectionReason: rejectionReason,
+        reviewedAtLabel: reviewedAtLabel,
+        summary: summary,
         onRetry: onRetry,
         onCancel: onCancel,
       ),
@@ -41,115 +61,184 @@ class BookingRejectedDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final dialogSummary = summary;
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
-      child: PlaySpotSurfaceCard(
-        borderRadius: 24,
-        padding: EdgeInsets.all(24.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: colors.dangerSoft,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.cancel_rounded,
-                color: colors.danger,
-                size: 48.sp,
-              ),
+      elevation: 0,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: AppSpacingTokens.s24,
+      ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: AppComponentTokens.dialogWidth,
+          maxHeight: MediaQuery.sizeOf(context).height * 0.88,
+        ),
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacingTokens.s24),
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            borderRadius: AppRadiusTokens.dialogBorderRadius,
+            boxShadow: AppElevationTokens.shadowDialog(
+              Theme.of(context).brightness,
             ),
-            SizedBox(height: 16.h),
-            AppText(
-              text: AppStrings.bookingDeclinedTitle.tr(),
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
-              color: colors.ink,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 12.h),
-
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: colors.dangerSoft,
-                borderRadius: BorderRadius.circular(18.r),
-                border: Border.all(color: colors.danger.withValues(alpha: 0.3)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    text: AppStrings.bookingDeclinedReasonLabel.tr(),
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.bold,
-                    color: colors.danger,
-                  ),
-                  SizedBox(height: 6.h),
-                  AppText(
-                    text: rejectionReason.isNotEmpty
-                        ? rejectionReason
-                        : AppStrings.bookingDeclinedNoReason.tr(),
-                    fontSize: 13.sp,
-                    color: colors.ink,
-                    height: 1.4,
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 24.h),
-
-            Row(
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: AppButton(
-                    content: ButtonContent(label: AppStrings.cancel.tr()),
-                    buttonConfig: ButtonConfig(
-                      height: 48.h,
-                      backgroundColor: Colors.transparent,
-                      borderColor: colors.borderStrong,
-                      isOutlined: true,
-                      borderRadius: 12.r,
-                      textStyle: TextStyle(
-                        color: colors.inkSecondary,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13.sp,
-                      ),
+                Center(
+                  child: Container(
+                    width: AppComponentTokens.dialogIcon,
+                    height: AppComponentTokens.dialogIcon,
+                    decoration: BoxDecoration(
+                      color: tokens.dangerSoft,
+                      shape: BoxShape.circle,
                     ),
-                    behavior: ButtonBehavior.tap(
-                      onTap: () {
-                        Navigator.pop(context);
-                        onCancel();
-                      },
+                    child: Icon(
+                      Icons.cancel_rounded,
+                      color: tokens.danger,
+                      size: 26,
                     ),
                   ),
                 ),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: AppButton(
-                    content: ButtonContent(label: AppStrings.retryPayment.tr()),
-                    buttonConfig: ButtonConfig(
-                      height: 48.h,
-                      gradient: colors.primaryGradient,
-                      borderRadius: 12.r,
-                    ),
-                    behavior: ButtonBehavior.tap(
-                      onTap: () {
-                        Navigator.pop(context);
-                        onRetry();
-                      },
-                    ),
+                const SizedBox(height: AppSpacingTokens.s12),
+                AppText(
+                  text: AppStrings.bookingStatusRejectedTitle.tr(),
+                  variant: AppTextVariant.heading,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppText(
+                  text: AppStrings.bookingStatusRejectedSubtitle.tr(),
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacingTokens.s12),
+                KazmoAlert(
+                  tone: KazmoAlertTone.danger,
+                  icon: Icons.warning_amber_rounded,
+                  title: AppStrings.bookingDeclinedTitle.tr(),
+                  body: rejectionReason.isNotEmpty
+                      ? rejectionReason
+                      : AppStrings.bookingDeclinedNoReason.tr(),
+                ),
+                const SizedBox(height: AppSpacingTokens.s12),
+                _RejectionReasonCard(
+                  rejectionReason: rejectionReason,
+                  reviewedAtLabel: reviewedAtLabel,
+                ),
+                if (dialogSummary != null) ...[
+                  const SizedBox(height: AppSpacingTokens.s12),
+                  BookingReviewSummaryCard(
+                    summary: dialogSummary,
+                    statusLabel: AppStrings.bookingStatusPillRejected.tr(),
+                    statusTone: PlaySpotStatusTone.danger,
                   ),
+                ],
+                const SizedBox(height: AppSpacingTokens.s12),
+                const BookingReviewTimelineCard(rejected: true),
+                const SizedBox(height: AppSpacingTokens.s12),
+                KazmoAlert(
+                  tone: KazmoAlertTone.warning,
+                  icon: Icons.info_outline_rounded,
+                  body: AppStrings.bookingNoQrPolicy.tr(),
+                ),
+                const SizedBox(height: AppSpacingTokens.s16),
+                AppButton(
+                  block: true,
+                  variant: AppButtonVariant.primary,
+                  content: ButtonContent(
+                    label: AppStrings.bookingUploadNewProof.tr(),
+                  ),
+                  behavior: ButtonBehavior.tap(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onRetry();
+                    },
+                  ),
+                ),
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppButton(
+                  block: true,
+                  variant: AppButtonVariant.secondary,
+                  content: ButtonContent(
+                    label: AppStrings.bookingBackToMyBookings.tr(),
+                  ),
+                  behavior: ButtonBehavior.tap(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onCancel();
+                    },
+                  ),
+                ),
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppText(
+                  text: AppStrings.bookingReuploadHint.tr(),
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),
-          ],
+          ),
         ),
+      ),
+    );
+  }
+}
+
+class _RejectionReasonCard extends StatelessWidget {
+  final String rejectionReason;
+  final String? reviewedAtLabel;
+
+  const _RejectionReasonCard({
+    required this.rejectionReason,
+    this.reviewedAtLabel,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final reviewedAt = reviewedAtLabel;
+    return Container(
+      padding: const EdgeInsets.all(AppSpacingTokens.s12),
+      decoration: BoxDecoration(
+        color: tokens.dangerSoft,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: tokens.danger.withValues(alpha: 0.24)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppText(
+            text: AppStrings.rejectionReason.tr(),
+            variant: AppTextVariant.overline,
+            fontWeight: FontWeight.w700,
+            color: tokens.danger,
+          ),
+          const SizedBox(height: AppSpacingTokens.s4),
+          AppText(
+            text: rejectionReason.isNotEmpty
+                ? rejectionReason
+                : AppStrings.bookingDeclinedNoReason.tr(),
+            variant: AppTextVariant.bodyStrong,
+            color: tokens.ink,
+          ),
+          if (reviewedAt != null && reviewedAt.isNotEmpty) ...[
+            const SizedBox(height: AppSpacingTokens.s4),
+            AppText(
+              text: reviewedAt,
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+            ),
+          ],
+        ],
       ),
     );
   }

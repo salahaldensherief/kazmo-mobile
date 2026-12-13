@@ -1,14 +1,17 @@
+import 'dart:ui' as ui;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/layout/safe_bottom_spacer.dart';
+import 'package:playspot/art_core/widgets/layout/sticky_bottom_bar.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/text/price_widget.dart';
 import 'package:playspot/features/booking/data/models/booking_params.dart';
@@ -18,10 +21,21 @@ import '../checkout_cubit.dart';
 import '../checkout_state.dart';
 import 'vodafone_cash_bottom_sheet.dart';
 
+/// Sticky checkout footer: server total and hold countdown on the top line, one
+/// full-width primary action below. Disabled while the hold has expired.
+///
+/// Set [overlay] when the bar is composed inside a `Stack` (the checkout screen).
+/// Without it the same surface is embedded in normal layout flow, which keeps
+/// the footer usable on hosts that are not a `Stack`.
 class CheckoutBottomPayBar extends StatelessWidget {
   final CheckoutParams params;
+  final bool overlay;
 
-  const CheckoutBottomPayBar({super.key, required this.params});
+  const CheckoutBottomPayBar({
+    super.key,
+    required this.params,
+    this.overlay = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -34,202 +48,255 @@ class CheckoutBottomPayBar extends StatelessWidget {
           previous.isHoldExpired != current.isHoldExpired ||
           previous.isSlotTaken != current.isSlotTaken,
       builder: (context, state) {
-        final finalPrice =
-            state.serverFinalTotal ??
-            params.calculateFinalPrice(state.discountAmount);
-        final transferAmount = state.serverTransferAmount;
-        final paymentAfterPlay =
-            state.serverPaymentAfterPlayAllowed && !state.serverDepositRequired;
-        final isCashOrPostPay =
-            state.selectedMethod == PaymentMethod.cash || paymentAfterPlay;
-        final quoteFailed =
-            (state.serverFinalTotal != null && transferAmount == null ||
-                state.status == CheckoutStatus.failure &&
-                    (state.serverFinalTotal == null ||
-                        state.priceChangedFailure != null)) &&
-            !state.isHoldExpired;
+        final content = _PayBarContent(params: params, state: state);
+        return overlay
+            ? StickyBottomBar(child: content)
+            : _EmbeddedFooter(child: content);
+      },
+    );
+  }
+}
 
-        final buttonText = state.status == CheckoutStatus.loading
-            ? AppStrings.processing.tr()
-            : quoteFailed
-            ? AppStrings.retryPriceCalculation.tr()
-            : (isCashOrPostPay
-                  ? AppStrings.sendBookingRequestWithPrice.tr(
-                      args: [finalPrice.toStringAsFixed(2)],
-                    )
-                  : AppStrings.payNowWithPrice.tr(
-                      args: [(transferAmount ?? 0).toStringAsFixed(2)],
-                    ));
+class _PayBarContent extends StatelessWidget {
+  final CheckoutParams params;
+  final CheckoutState state;
 
-        final bool isButtonEnabled =
-            state.status != CheckoutStatus.loading &&
-            !state.isSlotTaken &&
-            (state.serverFinalTotal != null || quoteFailed);
+  const _PayBarContent({required this.params, required this.state});
 
-        final colors = PlaySpotColors.of(context);
-        return Container(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            border: Border(top: BorderSide(color: colors.border)),
-            boxShadow: colors.isDark
-                ? const []
-                : [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.06),
-                      blurRadius: 12,
-                      offset: const Offset(0, -4),
-                    ),
-                  ],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final finalPrice =
+        state.serverFinalTotal ??
+        params.calculateFinalPrice(state.discountAmount);
+    final transferAmount = state.serverTransferAmount;
+    final paymentAfterPlay =
+        state.serverPaymentAfterPlayAllowed && !state.serverDepositRequired;
+    final isCashOrPostPay =
+        state.selectedMethod == PaymentMethod.cash || paymentAfterPlay;
+    final quoteFailed =
+        (state.serverFinalTotal != null && transferAmount == null ||
+            state.status == CheckoutStatus.failure &&
+                (state.serverFinalTotal == null ||
+                    state.priceChangedFailure != null)) &&
+        !state.isHoldExpired;
+    final expired = state.isHoldExpired;
+    final hasTransferDraft =
+        (state.senderWalletNumber?.trim().isNotEmpty ?? false) ||
+        (state.transactionReference?.trim().isNotEmpty ?? false) ||
+        state.pendingReceiptFile != null;
+    final blockedByExpiry = expired && !hasTransferDraft;
+    final isLoading = state.status == CheckoutStatus.loading;
+
+    final label = blockedByExpiry
+        ? AppStrings.checkoutHoldExpiredCta.tr()
+        : isLoading
+        ? AppStrings.processing.tr()
+        : quoteFailed
+        ? AppStrings.retryPriceCalculation.tr()
+        : isCashOrPostPay
+        ? AppStrings.sendBookingRequestWithPrice.tr(
+            args: [finalPrice.toStringAsFixed(2)],
+          )
+        : AppStrings.checkoutPayNowWithAmount.tr(
+            args: [(transferAmount ?? 0).toStringAsFixed(2)],
+          );
+    final buttonLabel = state.isSlotTaken
+        ? AppStrings.holdExpiredLabel.tr()
+        : label;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(
-                          text: AppStrings.totalPrice.tr(),
-                          fontSize: 12.sp,
-                          color: colors.inkSecondary,
-                        ),
-                        if (params.roomActivityIds.isNotEmpty &&
-                            state.serverFinalTotal == null)
-                          AppText(
-                            text: AppStrings.activityPriceAtCheckout.tr(),
-                            fontSize: 12.sp,
-                          )
-                        else
-                          PriceWidget(
-                            price: finalPrice,
-                            fontSize: 18.sp,
-                            color: colors.accent,
-                          ),
-                      ],
-                    ),
+                  AppText(
+                    text: AppStrings.checkoutTotalLabel.tr(),
+                    variant: AppTextVariant.overline,
+                    color: tokens.ink2,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  Expanded(
-                    child: BlocSelector<CheckoutCubit, CheckoutState, String>(
-                      selector: (current) => current.isHoldExpired
-                          ? AppStrings.holdExpiredLabel.tr()
-                          : current.formattedRemainingTime,
-                      builder: (context, remaining) => Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          AppText(
-                            text: AppStrings.remainingTime.tr(),
-                            fontSize: 12.sp,
-                            color: colors.inkSecondary,
-                          ),
-                          AppText(
-                            text: remaining,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
-                            color: state.isHoldExpired
-                                ? colors.danger
-                                : colors.warning,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.end,
-                          ),
-                        ],
-                      ),
+                  const SizedBox(height: AppSpacingTokens.s4),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: PriceWidget(
+                      price: finalPrice,
+                      size: KazmoMoneySize.price,
+                      color: tokens.accent,
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 10.h),
-              AppButton(
-                content: ButtonContent(
-                  label: state.isSlotTaken
-                      ? AppStrings.holdExpiredLabel.tr()
-                      : buttonText,
-                ),
-                behavior: ButtonBehavior.tap(
-                  isEnabled: isButtonEnabled,
-                  onTap: () {
-                    if (state.isSlotTaken) return;
-
-                    if (quoteFailed) {
-                      context.read<CheckoutCubit>().retryServerQuote();
-                      return;
-                    }
-
-                    if (isCashOrPostPay) {
-                      context.read<CheckoutCubit>().processPayment(
-                        params,
-                        isArabic: context.locale.languageCode == 'ar',
-                        paymentMethod:
-                            state.selectedMethod == PaymentMethod.cash
-                            ? 'cash'
-                            : 'manual_transfer',
-                      );
-                    } else {
-                      final hasVodafoneCash = LoungeModel.hasTransferWallet(
-                        params.lounge,
-                      );
-                      final hasInstaPay = LoungeModel.hasTransferInstaPay(
-                        params.lounge,
-                      );
-                      final String initialMethod;
-                      if (state.selectedMethod == PaymentMethod.instaPay &&
-                          hasInstaPay) {
-                        initialMethod = 'InstaPay';
-                      } else if (state.selectedMethod ==
-                              PaymentMethod.vodafoneCash &&
-                          hasVodafoneCash) {
-                        initialMethod = 'Vodafone Cash';
-                      } else if (hasInstaPay && !hasVodafoneCash) {
-                        initialMethod = 'InstaPay';
-                      } else {
-                        initialMethod = 'Vodafone Cash';
-                      }
-                      VodafoneCashBottomSheet.show(
-                        context: context,
-                        amount: transferAmount ?? 0,
-                        loungeName: params.lounge.name,
-                        walletNumber: params.lounge.effectiveWalletNumber ?? '',
-                        instaPayAccount: params.lounge.effectiveInstapayHandle,
-                        initialMethod: initialMethod,
-                        checkoutParams: params,
-                        onConfirm:
-                            (
-                              method,
-                              receiptFile,
-                              senderAccount,
-                              transactionRef,
-                            ) {
-                              context.read<CheckoutCubit>().processPayment(
-                                params,
-                                isArabic: context.locale.languageCode == 'ar',
-                                receiptFile: receiptFile,
-                                paymentMethod: 'manual_transfer',
-                                senderAccount: senderAccount,
-                                senderWalletPhone: senderAccount,
-                                transactionReference: transactionRef,
-                              );
-                            },
-                      );
-                    }
-                  },
-                ),
-                buttonConfig: ButtonConfig(
-                  height: 52.h,
-                  borderRadius: 999,
-                  gradient: state.isSlotTaken ? null : colors.primaryGradient,
-                  backgroundColor: state.isSlotTaken
-                      ? colors.surfaceSunken
-                      : Colors.transparent,
-                ),
-              ),
-              const SafeBottomSpacer(extraPadding: 40),
-            ],
+            ),
+            const SizedBox(width: AppSpacingTokens.s12),
+            _HoldCountdown(expired: expired),
+          ],
+        ),
+        const SizedBox(height: AppSpacingTokens.s12),
+        AppButton(
+          variant: AppButtonVariant.primary,
+          block: true,
+          loading: isLoading,
+          content: ButtonContent(label: buttonLabel),
+          behavior: ButtonBehavior.tap(
+            isEnabled:
+                !isLoading &&
+                !blockedByExpiry &&
+                !state.isSlotTaken &&
+                (state.serverFinalTotal != null || quoteFailed),
+            onTap: () => _pay(
+              context,
+              quoteFailed: quoteFailed,
+              isCashOrPostPay: isCashOrPostPay,
+              transferAmount: transferAmount,
+              blockedByExpiry: blockedByExpiry,
+            ),
           ),
+        ),
+      ],
+    );
+  }
+
+  void _pay(
+    BuildContext context, {
+    required bool quoteFailed,
+    required bool isCashOrPostPay,
+    required double? transferAmount,
+    required bool blockedByExpiry,
+  }) {
+    final cubit = context.read<CheckoutCubit>();
+    if (state.isSlotTaken || blockedByExpiry) return;
+
+    if (quoteFailed) {
+      cubit.retryServerQuote();
+      return;
+    }
+
+    final isArabic = Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
+    if (isCashOrPostPay) {
+      cubit.processPayment(
+        params,
+        isArabic: isArabic,
+        paymentMethod: state.selectedMethod == PaymentMethod.cash
+            ? 'cash'
+            : 'manual_transfer',
+      );
+      return;
+    }
+
+    final hasVodafoneCash = LoungeModel.hasTransferWallet(params.lounge);
+    final hasInstaPay = LoungeModel.hasTransferInstaPay(params.lounge);
+    final String initialMethod;
+    if (state.selectedMethod == PaymentMethod.instaPay && hasInstaPay) {
+      initialMethod = 'InstaPay';
+    } else if (state.selectedMethod == PaymentMethod.vodafoneCash &&
+        hasVodafoneCash) {
+      initialMethod = 'Vodafone Cash';
+    } else if (hasInstaPay && !hasVodafoneCash) {
+      initialMethod = 'InstaPay';
+    } else {
+      initialMethod = 'Vodafone Cash';
+    }
+
+    VodafoneCashBottomSheet.show(
+      context: context,
+      amount: transferAmount ?? 0,
+      loungeName: params.lounge.name,
+      walletNumber: params.lounge.effectiveWalletNumber ?? '',
+      instaPayAccount: params.lounge.effectiveInstapayHandle,
+      initialMethod: initialMethod,
+      checkoutParams: params,
+      onConfirm: (method, receiptFile, senderAccount, transactionRef) {
+        cubit.processPayment(
+          params,
+          isArabic: isArabic,
+          receiptFile: receiptFile,
+          paymentMethod: 'manual_transfer',
+          senderAccount: senderAccount,
+          senderWalletPhone: senderAccount,
+          transactionReference: transactionRef,
         );
       },
+    );
+  }
+}
+
+class _HoldCountdown extends StatelessWidget {
+  final bool expired;
+
+  const _HoldCountdown({required this.expired});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return BlocSelector<CheckoutCubit, CheckoutState, String>(
+      selector: (state) =>
+          state.isHoldExpired ? '00:00' : state.formattedRemainingTime,
+      builder: (context, remaining) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          AppText(
+            text: AppStrings.checkoutTimeLeft.tr(),
+            variant: AppTextVariant.overline,
+            color: tokens.ink2,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: AppSpacingTokens.s4),
+          AppText(
+            text: remaining,
+            textDirection: ui.TextDirection.ltr,
+            variant: AppTextVariant.bodyStrong,
+            color: expired ? tokens.danger : tokens.warning,
+            maxLines: 1,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Same surface treatment as the shared sticky bar, rendered in normal flow so
+/// embedded hosts do not need a `Stack` ancestor.
+class _EmbeddedFooter extends StatelessWidget {
+  final Widget child;
+
+  const _EmbeddedFooter({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      decoration: BoxDecoration(
+        color: tokens.surface,
+        border: Border(top: BorderSide(color: tokens.border)),
+        boxShadow: isDark
+            ? AppElevationTokens.shadowBarDark
+            : AppElevationTokens.shadowBarLight,
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacingTokens.s16,
+            AppSpacingTokens.s12,
+            AppSpacingTokens.s16,
+            AppSpacingTokens.s16,
+          ),
+          child: child,
+        ),
+      ),
     );
   }
 }
