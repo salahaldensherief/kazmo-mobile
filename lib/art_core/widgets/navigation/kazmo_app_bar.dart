@@ -90,7 +90,6 @@ class _BackButtonState extends State<_BackButton> {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final rtl = Directionality.of(context).name == 'rtl';
     return FocusableActionDetector(
       onShowFocusHighlight: (value) => setState(() => _focused = value),
       child: Semantics(
@@ -114,13 +113,10 @@ class _BackButtonState extends State<_BackButton> {
                       ? AppElevationTokens.focusRing(tokens)
                       : null,
                 ),
-                child: Transform.flip(
-                  flipX: rtl,
-                  child: Icon(
-                    Icons.arrow_back_rounded,
-                    size: 18,
-                    color: tokens.ink,
-                  ),
+                child: Icon(
+                  Icons.arrow_back_rounded,
+                  size: 18,
+                  color: tokens.ink,
                 ),
               ),
             ),

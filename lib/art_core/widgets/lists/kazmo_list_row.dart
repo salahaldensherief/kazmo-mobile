@@ -39,7 +39,6 @@ class KazmoListRow extends StatelessWidget {
       KazmoListRowTone.warning => (tokens.warningSoft, tokens.warning),
       KazmoListRowTone.danger => (tokens.dangerSoft, tokens.danger),
     };
-    final rtl = Directionality.of(context).name == 'rtl';
     final trailingWidget = trailing;
     final content = Container(
       constraints: const BoxConstraints(minHeight: 56),
@@ -90,14 +89,7 @@ class KazmoListRow extends StatelessWidget {
           ],
           if (chevron && onTap != null) ...[
             const SizedBox(width: AppSpacingTokens.s8),
-            Transform.flip(
-              flipX: rtl,
-              child: Icon(
-                Icons.chevron_right,
-                color: tokens.inkMuted,
-                size: 16,
-              ),
-            ),
+            Icon(Icons.chevron_right, color: tokens.inkMuted, size: 16),
           ],
         ],
       ),

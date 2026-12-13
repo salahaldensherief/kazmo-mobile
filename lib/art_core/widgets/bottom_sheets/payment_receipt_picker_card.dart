@@ -10,6 +10,7 @@ import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
 import 'package:playspot/art_core/widgets/images/x_file_image.dart';
+import 'package:playspot/art_core/widgets/layout/kazmo_dashed_border.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 typedef KazmoUploadBox = PaymentReceiptPickerCard;
@@ -48,103 +49,105 @@ class PaymentReceiptPickerCard extends StatelessWidget {
         ? colors.dangerSoft
         : (attached ? colors.successSoft : colors.surfaceSubtle);
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpacingTokens.s12),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: AppRadiusTokens.controlBorderRadius,
-        border: Border.all(color: borderColor, width: 2),
-      ),
-      child: Column(
-        children: [
-          if (selectedFile != null)
-            Stack(
-              children: [
-                ClipRRect(
-                  borderRadius: AppRadiusTokens.controlBorderRadius,
-                  child: XFileImage(
-                    file: selectedFile,
-                    height: 150,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                PositionedDirectional(
-                  top: 4,
-                  end: 4,
-                  child: IconButton(
-                    onPressed: onClear,
-                    icon: const Icon(
-                      Icons.close,
-                      color: Colors.white,
-                      size: 18,
-                    ),
-                    style: IconButton.styleFrom(
-                      backgroundColor: Colors.black.withValues(alpha: 0.7),
-                    ),
-                  ),
-                ),
-              ],
-            )
-          else ...[
-            Icon(
-              TablerIcons.upload,
-              size: 28,
-              color: error ? colors.danger : colors.ink2,
-            ),
-            const SizedBox(height: AppSpacingTokens.s8),
-            AppText(
-              text: title ?? AppStrings.uploadReceipt.tr(),
-              variant: AppTextVariant.bodyStrong,
-              color: colors.ink,
-              textAlign: TextAlign.center,
-            ),
-            if (subtitle != null)
-              AppText(
-                text: subtitle ?? '',
-                variant: AppTextVariant.caption,
-                color: colors.ink2,
-                textAlign: TextAlign.center,
-              ),
-            if (error)
-              AppText(
-                text: errorText ?? '',
-                variant: AppTextVariant.caption,
-                color: colors.danger,
-                textAlign: TextAlign.center,
-              ),
-            if (showSourceButtons) ...[
-              const SizedBox(height: AppSpacingTokens.s12),
-              Row(
+    return KazmoDashedBorder(
+      key: const ValueKey('kazmo-upload-box-border'),
+      color: borderColor,
+      strokeWidth: 2,
+      radius: AppRadiusTokens.control,
+      backgroundColor: background,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacingTokens.s12),
+        child: Column(
+          children: [
+            if (selectedFile != null)
+              Stack(
                 children: [
-                  Expanded(
-                    child: AppButton(
-                      size: AppButtonSize.compact,
-                      variant: AppButtonVariant.secondary,
-                      content: ButtonContent(label: AppStrings.camera.tr()),
-                      behavior: ButtonBehavior.tap(
-                        onTap: () => onPickSource(ImageSource.camera),
-                      ),
+                  ClipRRect(
+                    borderRadius: AppRadiusTokens.controlBorderRadius,
+                    child: XFileImage(
+                      file: selectedFile,
+                      height: 150,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
                     ),
                   ),
-                  const SizedBox(width: AppSpacingTokens.s8),
-                  Expanded(
-                    child: AppButton(
-                      size: AppButtonSize.compact,
-                      variant: AppButtonVariant.secondary,
-                      content: ButtonContent(
-                        label: AppStrings.selectReceiptImage.tr(),
+                  PositionedDirectional(
+                    top: 4,
+                    end: 4,
+                    child: IconButton(
+                      onPressed: onClear,
+                      icon: const Icon(
+                        Icons.close,
+                        color: Colors.white,
+                        size: 18,
                       ),
-                      behavior: ButtonBehavior.tap(
-                        onTap: () => onPickSource(ImageSource.gallery),
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.black.withValues(alpha: 0.7),
                       ),
                     ),
                   ),
                 ],
+              )
+            else ...[
+              Icon(
+                TablerIcons.upload,
+                size: 28,
+                color: error ? colors.danger : colors.ink2,
               ),
+              const SizedBox(height: AppSpacingTokens.s8),
+              AppText(
+                text: title ?? AppStrings.uploadReceipt.tr(),
+                variant: AppTextVariant.bodyStrong,
+                color: colors.ink,
+                textAlign: TextAlign.center,
+              ),
+              if (subtitle != null)
+                AppText(
+                  text: subtitle ?? '',
+                  variant: AppTextVariant.caption,
+                  color: colors.ink2,
+                  textAlign: TextAlign.center,
+                ),
+              if (error)
+                AppText(
+                  text: errorText ?? '',
+                  variant: AppTextVariant.caption,
+                  color: colors.danger,
+                  textAlign: TextAlign.center,
+                ),
+              if (showSourceButtons) ...[
+                const SizedBox(height: AppSpacingTokens.s12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: AppButton(
+                        size: AppButtonSize.compact,
+                        variant: AppButtonVariant.secondary,
+                        content: ButtonContent(label: AppStrings.camera.tr()),
+                        behavior: ButtonBehavior.tap(
+                          onTap: () => onPickSource(ImageSource.camera),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacingTokens.s8),
+                    Expanded(
+                      child: AppButton(
+                        size: AppButtonSize.compact,
+                        variant: AppButtonVariant.secondary,
+                        content: ButtonContent(
+                          label: AppStrings.selectReceiptImage.tr(),
+                        ),
+                        behavior: ButtonBehavior.tap(
+                          onTap: () => onPickSource(ImageSource.gallery),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ],
           ],
-        ],
+        ),
       ),
     );
   }

@@ -69,14 +69,11 @@ class RatingDisplayWidget extends StatelessWidget {
               color: effectiveFilledColor,
             );
           } else if (diff >= 0.25) {
-            final halfIcon = Icon(
+            starWidget = Icon(
               Icons.star_half_rounded,
               size: starSize,
               color: effectiveFilledColor,
             );
-            starWidget = isRtl
-                ? Transform.scale(scaleX: -1.0, child: halfIcon)
-                : halfIcon;
           } else {
             starWidget = Icon(
               Icons.star_rounded,
