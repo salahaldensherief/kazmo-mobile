@@ -1,120 +1,306 @@
+import 'dart:ui' as ui;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:playspot/features/booking/presentation/widgets/booking_date_time_format.dart';
 import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:qr_flutter/qr_flutter.dart';
+
+import 'booking_qr_code.dart';
+
+/// `booking-confirmed` and its `pending` / `upload-failed` variants.
+///
+/// The QR plate and the booking code are rendered only for the confirmed
+/// variant; both pending variants stay explicitly QR-free.
+enum BookingConfirmedVariant { confirmed, pending, uploadFailed }
 
 class BookingConfirmedDialog extends StatelessWidget {
-  final BookingModel booking;
+  final BookingConfirmedVariant variant;
+  final String title;
+  final String description;
+  final String? bookingCode;
+  final String? slotLabel;
+  final String? qrData;
+  final VoidCallback onViewBookings;
 
-  const BookingConfirmedDialog({super.key, required this.booking});
+  const BookingConfirmedDialog({
+    super.key,
+    required this.variant,
+    required this.title,
+    required this.description,
+    required this.onViewBookings,
+    this.bookingCode,
+    this.slotLabel,
+    this.qrData,
+  });
 
-  static Future<void> show(BuildContext context, BookingModel booking) {
-    return showDialog(
+  static Future<void> showConfirmed(
+    BuildContext context,
+    BookingModel booking,
+  ) {
+    final routerContext = context;
+    final slotLabel =
+        '${BookingDateTimeFormat.dayMonth(context, booking.date)} '
+        '\u00b7 '
+        '${BookingDateTimeFormat.timeOfDay(context, TimeOfDay.fromDateTime(booking.startDateTime))}';
+    return showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => BookingConfirmedDialog(booking: booking),
+      barrierColor: AppColorTokens.of(context).scrim,
+      builder: (_) => BookingConfirmedDialog(
+        variant: BookingConfirmedVariant.confirmed,
+        title: AppStrings.bookingConfirmedTitle.tr(),
+        description: AppStrings.bookingConfirmedQrDesc.tr(),
+        bookingCode: booking.id,
+        slotLabel: slotLabel,
+        qrData: 'playspot://booking/${booking.id}',
+        onViewBookings: () {
+          if (routerContext.mounted) {
+            routerContext.goNamed(RouterKeys.myBookings);
+          }
+        },
+      ),
     );
   }
 
+  static Future<void> showPending({
+    required BuildContext context,
+    required bool uploadFailed,
+    required String description,
+    required String slotLabel,
+    required VoidCallback onViewBookings,
+  }) {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: AppColorTokens.of(context).scrim,
+      builder: (_) => BookingConfirmedDialog(
+        variant: uploadFailed
+            ? BookingConfirmedVariant.uploadFailed
+            : BookingConfirmedVariant.pending,
+        title: AppStrings.bookingPendingRequestTitle.tr(),
+        description: description,
+        slotLabel: slotLabel,
+        onViewBookings: onViewBookings,
+      ),
+    );
+  }
+
+  bool get _isConfirmed => variant == BookingConfirmedVariant.confirmed;
+
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isConfirmed = _isConfirmed;
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
-      child: PlaySpotSurfaceCard(
-        borderRadius: 24,
-        padding: EdgeInsets.all(24.w),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: colors.successSoft,
-                shape: BoxShape.circle,
-              ),
-              child: PlaySpotSvgIcon(PlaySpotIcons.bookingCal, size: 52.sp),
+      elevation: 0,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s16,
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: AppComponentTokens.dialogWidth,
+        ),
+        child: Container(
+          padding: const EdgeInsets.all(AppSpacingTokens.s24),
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            borderRadius: AppRadiusTokens.dialogBorderRadius,
+            boxShadow: AppElevationTokens.shadowDialog(
+              Theme.of(context).brightness,
             ),
-            SizedBox(height: 16.h),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: AppComponentTokens.dialogIcon,
+                  height: AppComponentTokens.dialogIcon,
+                  decoration: BoxDecoration(
+                    color: isConfirmed
+                        ? tokens.successSoft
+                        : tokens.warningSoft,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    isConfirmed
+                        ? Icons.check_circle_rounded
+                        : Icons.schedule_rounded,
+                    color: isConfirmed ? tokens.success : tokens.warning,
+                    size: 26,
+                  ),
+                ),
+                const SizedBox(height: AppSpacingTokens.s12),
+                AppText(
+                  text: title,
+                  variant: AppTextVariant.heading,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppText(
+                  text: description,
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacingTokens.s12),
+                _StatusPlate(
+                  variant: variant,
+                  bookingCode: bookingCode,
+                  slotLabel: slotLabel,
+                  qrData: qrData,
+                ),
+                const SizedBox(height: AppSpacingTokens.s16),
+                AppButton(
+                  block: true,
+                  variant: AppButtonVariant.primary,
+                  content: ButtonContent(label: AppStrings.viewMyBookings.tr()),
+                  behavior: ButtonBehavior.tap(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onViewBookings();
+                    },
+                  ),
+                ),
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppButton(
+                  block: true,
+                  variant: AppButtonVariant.secondary,
+                  content: ButtonContent(label: AppStrings.close.tr()),
+                  behavior: ButtonBehavior.tap(
+                    onTap: () => Navigator.of(context).pop(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StatusPlate extends StatelessWidget {
+  final BookingConfirmedVariant variant;
+  final String? bookingCode;
+  final String? slotLabel;
+  final String? qrData;
+
+  const _StatusPlate({
+    required this.variant,
+    this.bookingCode,
+    this.slotLabel,
+    this.qrData,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final confirmed = variant == BookingConfirmedVariant.confirmed;
+    final code = bookingCode;
+    final qr = qrData;
+    final slot = slotLabel;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacingTokens.s12),
+      decoration: BoxDecoration(
+        color: tokens.surfaceSubtle,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              PlaySpotStatusPill(
+                label: confirmed
+                    ? AppStrings.bookingStatusPillConfirmed.tr()
+                    : AppStrings.bookingStatusPillPendingReview.tr(),
+                tone: confirmed
+                    ? PlaySpotStatusTone.success
+                    : PlaySpotStatusTone.warning,
+              ),
+              if (confirmed && code != null && code.isNotEmpty) ...[
+                const SizedBox(width: AppSpacingTokens.s8),
+                Flexible(
+                  child: Directionality(
+                    textDirection: ui.TextDirection.ltr,
+                    child: AppText(
+                      text: code,
+                      variant: AppTextVariant.caption,
+                      color: tokens.ink2,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          if (confirmed && qr != null) ...[
+            const SizedBox(height: AppSpacingTokens.s12),
+            Center(child: KazmoQRCode(data: qr)),
+            const SizedBox(height: AppSpacingTokens.s8),
             AppText(
-              text: AppStrings.bookingConfirmedTitle.tr(),
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
-              color: colors.ink,
+              text: AppStrings.bookingShowQrOnArrival.tr(),
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 8.h),
+          ] else ...[
+            const SizedBox(height: AppSpacingTokens.s8),
             AppText(
-              text: AppStrings.bookingPaymentApprovedQrHint.tr(),
-              fontSize: 13.sp,
-              color: colors.inkSecondary,
+              text: AppStrings.bookingNoQrShort.tr(),
+              variant: AppTextVariant.body,
+              color: tokens.ink2,
               textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 20.h),
-
-            Container(
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20.r),
-                border: Border.all(color: colors.border),
-              ),
-              child: QrImageView(
-                data: 'playspot://booking/${booking.id}',
-                version: QrVersions.auto,
-                size: 180.w,
-                gapless: false,
-              ),
-            ),
-            SizedBox(height: 16.h),
-
-            AppText(
-              text: '${booking.loungeName} · ${booking.roomName}',
-              fontSize: 14.sp,
-              fontWeight: FontWeight.bold,
-              color: colors.accent,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 4.h),
-            AppText(
-              text: AppStrings.bookingIdLabel.tr(
-                namedArgs: {'id': booking.id.toString()},
-              ),
-              fontSize: 12.sp,
-              color: colors.inkSecondary,
-            ),
-            SizedBox(height: 24.h),
-
-            AppButton(
-              content: ButtonContent(label: AppStrings.viewMyBookings.tr()),
-              buttonConfig: ButtonConfig(
-                height: 48.h,
-                gradient: colors.primaryGradient,
-                borderRadius: 12.r,
-              ),
-              behavior: ButtonBehavior.tap(
-                onTap: () {
-                  Navigator.pop(context);
-                  context.goNamed(RouterKeys.myBookings);
-                },
-              ),
             ),
           ],
-        ),
+          if (slot != null && slot.isNotEmpty) ...[
+            const SizedBox(height: AppSpacingTokens.s8),
+            Container(height: 1, color: tokens.border),
+            const SizedBox(height: AppSpacingTokens.s8),
+            Row(
+              children: [
+                AppText(
+                  text: AppStrings.bookingSlotLabel.tr(),
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                ),
+                const SizedBox(width: AppSpacingTokens.s12),
+                Expanded(
+                  child: AppText(
+                    text: slot,
+                    variant: AppTextVariant.bodyStrong,
+                    color: tokens.ink,
+                    textAlign: TextAlign.end,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
       ),
     );
   }
