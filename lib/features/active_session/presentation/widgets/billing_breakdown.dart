@@ -41,16 +41,17 @@ class _FixedSessionBilling extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final orders = session.orders;
+    final isCompleted = session.status == 'completed';
     return PlaySpotSurfaceCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _BillingHeader(),
+          _BillingHeader(isCompleted: isCompleted),
           const SizedBox(height: AppSpacingTokens.s8),
           Divider(color: tokens.border, height: 1),
           const SizedBox(height: AppSpacingTokens.s4),
           KazmoSummaryRow(
-            label: AppStrings.basePlayTime.tr(),
+            label: AppStrings.baseCost.tr(),
             valueWidget: PriceWidget(
               price: session.basePrice,
               size: KazmoMoneySize.compact,
@@ -74,7 +75,9 @@ class _FixedSessionBilling extends StatelessWidget {
             ),
           if (orders.isNotEmpty) _OrderLines(orders: orders),
           KazmoSummaryRow(
-            label: AppStrings.currentTotal.tr(),
+            label: isCompleted
+                ? AppStrings.total.tr()
+                : AppStrings.currentTotal.tr(),
             variant: KazmoSummaryRowVariant.total,
             valueWidget: PriceWidget(
               price: session.grandTotal,
@@ -106,7 +109,9 @@ class _OpenTimeBilling extends StatelessWidget {
     final rate = policy['effective_hourly_rate'];
     final minimum = policy['minimum_minutes'];
     final rounding = policy['rounding_minutes'];
-    final orders = session.orders;
+    final chargeableOrders = session.orders
+        .where((order) => !order.isCancelled)
+        .toList(growable: false);
 
     return PlaySpotSurfaceCard(
       child: Column(
@@ -166,18 +171,25 @@ class _OpenTimeBilling extends StatelessWidget {
             variant: AppTextVariant.caption,
             color: tokens.ink2,
           ),
-          if (orders.isNotEmpty) ...[
+          if (chargeableOrders.isNotEmpty) ...[
             const SizedBox(height: AppSpacingTokens.s12),
             Divider(color: tokens.border, height: 1),
-            const SizedBox(height: AppSpacingTokens.s4),
-            KazmoSummaryRow(
-              label: AppStrings.canteen.tr(),
-              valueWidget: PriceWidget(
-                price: session.ordersTotal,
-                size: KazmoMoneySize.compact,
-              ),
+            const SizedBox(height: AppSpacingTokens.s8),
+            AppText(
+              text: AppStrings.canteenMenu.tr(),
+              variant: AppTextVariant.label,
+              fontWeight: FontWeight.w700,
+              color: tokens.ink,
             ),
-            _OrderLines(orders: orders),
+            _OrderLines(orders: chargeableOrders),
+            const SizedBox(height: AppSpacingTokens.s8),
+            AppText(
+              text: AppStrings.openTimeCanteenCharges.tr(
+                namedArgs: {'amount': session.ordersTotal.toStringAsFixed(2)},
+              ),
+              variant: AppTextVariant.bodyStrong,
+              color: tokens.accent,
+            ),
           ],
         ],
       ),
@@ -186,7 +198,9 @@ class _OpenTimeBilling extends StatelessWidget {
 }
 
 class _BillingHeader extends StatelessWidget {
-  const _BillingHeader();
+  final bool isCompleted;
+
+  const _BillingHeader({this.isCompleted = false});
 
   @override
   Widget build(BuildContext context) {
@@ -204,11 +218,17 @@ class _BillingHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacingTokens.s8),
-        AppText(
-          text: AppStrings.billingEstimate.tr(),
-          variant: AppTextVariant.caption,
-          color: tokens.ink2,
-        ),
+        if (isCompleted)
+          PlaySpotStatusPill(
+            label: AppStrings.completed.tr(),
+            tone: PlaySpotStatusTone.success,
+          )
+        else
+          AppText(
+            text: AppStrings.billingEstimate.tr(),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
+          ),
       ],
     );
   }

@@ -41,6 +41,7 @@ class SessionActions extends StatelessWidget {
           children: [
             if (!session.isOpenTime) ...[
               AppButton(
+                key: const ValueKey('extend-session-button'),
                 block: true,
                 variant: AppButtonVariant.primary,
                 loading: isExtending,

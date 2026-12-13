@@ -69,6 +69,7 @@ class _ExtensionBottomSheetState extends State<ExtensionBottomSheet> {
                 const SizedBox(height: AppSpacingTokens.s12),
                 for (final minutes in _durations) ...[
                   _DurationOption(
+                    key: ValueKey('extension-option-$minutes'),
                     minutes: minutes,
                     selected: _minutes == minutes,
                     price: cubit.calculateExtensionCost(minutes),
@@ -80,6 +81,7 @@ class _ExtensionBottomSheetState extends State<ExtensionBottomSheet> {
                 ],
                 const SizedBox(height: AppSpacingTokens.s8),
                 AppButton(
+                  key: const ValueKey('extension-confirm'),
                   block: true,
                   variant: AppButtonVariant.primary,
                   loading: submitting,
@@ -167,6 +169,7 @@ class _DurationOption extends StatelessWidget {
   final VoidCallback onSelected;
 
   const _DurationOption({
+    super.key,
     required this.minutes,
     required this.selected,
     required this.price,

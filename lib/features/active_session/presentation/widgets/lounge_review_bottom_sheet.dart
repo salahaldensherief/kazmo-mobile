@@ -218,6 +218,7 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
                 content: ButtonContent(label: AppStrings.submitReview.tr()),
                 behavior: ButtonBehavior.tap(
                   isEnabled: _rating > 0 && !_submitting,
+                  isLoading: _submitting,
                   onTap: _submit,
                 ),
               ),

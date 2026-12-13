@@ -9,11 +9,9 @@ import 'package:playspot/features/active_session/domain/entities/active_session.
 import 'package:playspot/features/active_session/domain/entities/canteen_combo.dart';
 import 'package:playspot/features/active_session/domain/entities/order_item.dart';
 import 'package:playspot/features/active_session/domain/entities/out_of_stock_item.dart';
+import 'package:playspot/art_core/widgets/buttons/app_button.dart';
+import 'package:playspot/art_core/widgets/controls/kazmo_stepper.dart';
 import 'package:playspot/features/active_session/presentation/active_session_state.dart';
-import 'package:playspot/features/active_session/presentation/widgets/canteen/canteen_combo_card.dart';
-import 'package:playspot/features/active_session/presentation/widgets/canteen/canteen_dock_bar.dart';
-import 'package:playspot/features/active_session/presentation/widgets/canteen/canteen_extra_card.dart';
-import 'package:playspot/features/active_session/presentation/widgets/canteen/canteen_qty_stepper.dart';
 import 'package:playspot/features/active_session/presentation/widgets/menu_bottom_sheet.dart';
 import 'package:playspot/features/lounge_details/data/models/extra_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -104,20 +102,14 @@ void main() {
         await tester.pumpAndSettle();
 
         verify(() => cubit.loadMenu('lounge', forceRefresh: true)).called(1);
-        final extraStepper = tester.widget<CanteenQtyStepper>(
-          find.descendant(
-            of: find.byType(CanteenExtraCard),
-            matching: find.byType(CanteenQtyStepper),
-          ),
+        final extraStepper = tester.widget<KazmoStepper>(
+          find.byKey(const ValueKey('canteen-extra-extra')),
         );
-        final comboStepper = tester.widget<CanteenQtyStepper>(
-          find.descendant(
-            of: find.byType(CanteenComboCard),
-            matching: find.byType(CanteenQtyStepper),
-          ),
+        final comboStepper = tester.widget<KazmoStepper>(
+          find.byKey(const ValueKey('canteen-combo-combo')),
         );
-        expect(extraStepper.onAdd, isNull);
-        expect(comboStepper.onAdd, isNull);
+        expect(extraStepper.onChanged, isNull);
+        expect(comboStepper.onChanged, isNull);
 
         currentState = state.copyWith(
           menu: const [
@@ -126,25 +118,33 @@ void main() {
         );
         states.add(currentState);
         await tester.pumpAndSettle();
-        final availableStepper = tester.widget<CanteenQtyStepper>(
-          find.descendant(
-            of: find.byType(CanteenExtraCard),
-            matching: find.byType(CanteenQtyStepper),
-          ),
+        final availableStepper = tester.widget<KazmoStepper>(
+          find.byKey(const ValueKey('canteen-extra-extra')),
         );
-        availableStepper.onAdd!();
+        availableStepper.onChanged!(1);
         await tester.pump();
         expect(
-          tester.widget<CanteenDockBar>(find.byType(CanteenDockBar)).totalCount,
-          1,
+          tester
+              .widget<AppButton>(
+                find.byKey(const ValueKey('canteen-order-button')),
+              )
+              .behavior
+              .isEnabled,
+          isTrue,
         );
 
         currentState = state;
         states.add(currentState);
         await tester.pumpAndSettle();
-        final dock = tester.widget<CanteenDockBar>(find.byType(CanteenDockBar));
-        expect(dock.totalCount, 0);
-        expect(dock.total, 0);
+        expect(
+          tester
+              .widget<AppButton>(
+                find.byKey(const ValueKey('canteen-order-button')),
+              )
+              .behavior
+              .isEnabled,
+          isFalse,
+        );
 
         // A server stock rejection overrides a still-available menu preview.
         currentState = state.copyWith(
@@ -169,19 +169,18 @@ void main() {
         );
         states.add(currentState);
         await tester.pumpAndSettle();
-        final extraCards = tester
-            .widgetList<CanteenExtraCard>(find.byType(CanteenExtraCard))
-            .toList();
-        final extraCard = extraCards.firstWhere(
-          (card) => card.item.id == 'extra',
+        final extraStepperAvail = tester.widget<KazmoStepper>(
+          find.byKey(const ValueKey('canteen-extra-extra')),
         );
-        final otherCard = extraCards.firstWhere(
-          (card) => card.item.id == 'other',
+        final otherStepperAvail = tester.widget<KazmoStepper>(
+          find.byKey(const ValueKey('canteen-extra-other')),
         );
-        extraCard.onAdd();
-        extraCard.onAdd();
-        otherCard.onAdd();
-        tester.widget<CanteenComboCard>(find.byType(CanteenComboCard)).onAdd();
+        final comboStepperAvail = tester.widget<KazmoStepper>(
+          find.byKey(const ValueKey('canteen-combo-combo')),
+        );
+        extraStepperAvail.onChanged!(2);
+        otherStepperAvail.onChanged!(1);
+        comboStepperAvail.onChanged!(1);
         await tester.pump();
 
         currentState = currentState.copyWith(
@@ -196,20 +195,28 @@ void main() {
         );
         states.add(currentState);
         await tester.pumpAndSettle();
-        final limitedDock = tester.widget<CanteenDockBar>(
-          find.byType(CanteenDockBar),
-        );
-        expect(limitedDock.totalCount, 2);
-        expect(limitedDock.total, 30);
         expect(
           tester
-              .widget<CanteenQtyStepper>(
-                find.descendant(
-                  of: find.byType(CanteenComboCard),
-                  matching: find.byType(CanteenQtyStepper),
-                ),
+              .widget<KazmoStepper>(
+                find.byKey(const ValueKey('canteen-extra-extra')),
               )
-              .qty,
+              .value,
+          1,
+        );
+        expect(
+          tester
+              .widget<KazmoStepper>(
+                find.byKey(const ValueKey('canteen-extra-other')),
+              )
+              .value,
+          1,
+        );
+        expect(
+          tester
+              .widget<KazmoStepper>(
+                find.byKey(const ValueKey('canteen-combo-combo')),
+              )
+              .value,
           0,
         );
 
@@ -225,12 +232,28 @@ void main() {
         );
         states.add(currentState);
         await tester.pumpAndSettle();
-        final rejectedDock = tester.widget<CanteenDockBar>(
-          find.byType(CanteenDockBar),
+        expect(
+          tester
+              .widget<KazmoStepper>(
+                find.byKey(const ValueKey('canteen-extra-extra')),
+              )
+              .value,
+          0,
         );
-        expect(rejectedDock.totalCount, 1);
-        expect(rejectedDock.total, 10);
-        rejectedDock.onOrder();
+        expect(
+          tester
+              .widget<KazmoStepper>(
+                find.byKey(const ValueKey('canteen-extra-other')),
+              )
+              .value,
+          1,
+        );
+        final orderButton = tester.widget<AppButton>(
+          find.byKey(const ValueKey('canteen-order-button')),
+        );
+        expect(orderButton.behavior.isEnabled, isTrue);
+        await tester.tap(find.byKey(const ValueKey('canteen-order-button')));
+        await tester.pump();
         final orders = verify(() => cubit.placeOrder(captureAny())).captured;
         final items = orders.single as List<OrderItem>;
         expect(items.map((item) => item.id).toList(), ['other']);

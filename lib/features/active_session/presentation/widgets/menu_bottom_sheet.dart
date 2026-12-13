@@ -336,6 +336,7 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
                         _SectionLabel(label: AppStrings.combos.tr()),
                         for (final combo in combos)
                           _MenuRow(
+                            stepperKey: ValueKey('canteen-combo-${combo.id}'),
                             title: combo.getName(isArabic),
                             subtitle: _comboSubtitle(combo, isArabic),
                             price: combo.price,
@@ -363,6 +364,7 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
                           ),
                         for (final item in filteredExtras)
                           _MenuRow(
+                            stepperKey: ValueKey('canteen-extra-${item.id}'),
                             title: _extraName(item, isArabic),
                             subtitle: item.category.trim().isEmpty
                                 ? null
@@ -574,6 +576,7 @@ class _SectionLabel extends StatelessWidget {
 }
 
 class _MenuRow extends StatelessWidget {
+  final Key? stepperKey;
   final String title;
   final String? subtitle;
   final double price;
@@ -585,6 +588,7 @@ class _MenuRow extends StatelessWidget {
   final ValueChanged<int> onChanged;
 
   const _MenuRow({
+    this.stepperKey,
     required this.title,
     required this.price,
     required this.quantity,
@@ -652,6 +656,7 @@ class _MenuRow extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacingTokens.s8),
             KazmoStepper(
+              key: stepperKey,
               value: quantity,
               min: 0,
               max: canChange ? max : 0,
@@ -705,6 +710,7 @@ class _OrderFooter extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacingTokens.s8),
         AppButton(
+          key: const ValueKey('canteen-order-button'),
           block: true,
           variant: AppButtonVariant.primary,
           loading: isOrdering,
