@@ -73,18 +73,7 @@ class LoungeDetailsHero extends StatelessWidget {
                   onTap: () => unawaited(shareLounge(lounge)),
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
-                BlocSelector<FavoritesCubit, FavoritesState, bool>(
-                  selector: (state) => state.favoriteIds.contains(lounge.id),
-                  builder: (context, isFavorite) => KazmoHeroOverlayButton(
-                    icon: isFavorite
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
-                    semanticLabel: AppStrings.favorite.tr(),
-                    onTap: () => context.read<FavoritesCubit>().toggleFavorite(
-                      lounge.id,
-                    ),
-                  ),
-                ),
+                _HeroFavoriteButton(loungeId: lounge.id),
               ],
             ),
           ),
@@ -160,6 +149,35 @@ class LoungeDetailsHero extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _HeroFavoriteButton extends StatelessWidget {
+  final String loungeId;
+
+  const _HeroFavoriteButton({required this.loungeId});
+
+  @override
+  Widget build(BuildContext context) {
+    final favoritesCubit = context.read<FavoritesCubit?>();
+    if (favoritesCubit == null) {
+      return KazmoHeroOverlayButton(
+        icon: Icons.favorite_border_rounded,
+        semanticLabel: AppStrings.favorite.tr(),
+        onTap: null,
+      );
+    }
+    return BlocSelector<FavoritesCubit, FavoritesState, bool>(
+      bloc: favoritesCubit,
+      selector: (state) => state.favoriteIds.contains(loungeId),
+      builder: (context, isFavorite) => KazmoHeroOverlayButton(
+        icon: isFavorite
+            ? Icons.favorite_rounded
+            : Icons.favorite_border_rounded,
+        semanticLabel: AppStrings.favorite.tr(),
+        onTap: () => favoritesCubit.toggleFavorite(loungeId),
       ),
     );
   }

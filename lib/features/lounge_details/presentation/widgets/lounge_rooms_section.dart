@@ -134,6 +134,7 @@ class _RoomEntry extends StatelessWidget {
     final selectable = presentation.isAvailable && !booked;
 
     return KazmoRoomCard(
+      key: ValueKey(room.id),
       name: room.getName(isArabic),
       subtitle: AppStrings.roomCapacity.tr(
         namedArgs: {'count': '${room.capacity}'},

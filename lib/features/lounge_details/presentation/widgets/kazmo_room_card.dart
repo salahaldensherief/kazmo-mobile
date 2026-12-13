@@ -56,7 +56,6 @@ class KazmoRoomCard extends StatelessWidget {
           borderRadius: AppRadiusTokens.card,
           padding: const EdgeInsets.all(AppSpacingTokens.s12),
           selected: selected,
-          onTap: selectable ? onSelect : null,
           child: Row(
             children: [
               _RoomThumb(imageUrl: imageUrl),
@@ -88,26 +87,33 @@ class KazmoRoomCard extends StatelessWidget {
                         Expanded(
                           child: Align(
                             alignment: AlignmentDirectional.centerStart,
-                            child: PriceWidget(
-                              price: price,
-                              originalAmount: originalPrice,
-                              variant: originalPrice == null
-                                  ? KazmoMoneyVariant.amount
-                                  : KazmoMoneyVariant.discountPair,
-                              size: KazmoMoneySize.price,
-                              color: tokens.accent,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: PriceWidget(
+                                price: price,
+                                originalAmount: originalPrice,
+                                variant: originalPrice == null
+                                    ? KazmoMoneyVariant.amount
+                                    : KazmoMoneyVariant.discountPair,
+                                size: KazmoMoneySize.price,
+                                color: tokens.accent,
+                              ),
                             ),
                           ),
                         ),
                         const SizedBox(width: AppSpacingTokens.s8),
-                        booked
-                            ? PlaySpotStatusPill(
-                                label: statusLabel,
-                                tone: PlaySpotStatusTone.warning,
-                              )
-                            : _SelectAction(
-                                onSelect: selectable ? onSelect : null,
-                              ),
+                        Flexible(
+                          flex: 0,
+                          child: booked
+                              ? PlaySpotStatusPill(
+                                  label: statusLabel,
+                                  tone: PlaySpotStatusTone.warning,
+                                )
+                              : _SelectAction(
+                                  onSelect: selectable ? onSelect : null,
+                                ),
+                        ),
                       ],
                     ),
                   ],

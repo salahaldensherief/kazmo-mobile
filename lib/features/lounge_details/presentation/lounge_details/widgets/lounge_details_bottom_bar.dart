@@ -62,10 +62,14 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 if (lounge.pricePerHour > 0)
-                  PriceWidget(
-                    price: lounge.pricePerHour,
-                    size: KazmoMoneySize.price,
-                    color: tokens.ink,
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: PriceWidget(
+                      price: lounge.pricePerHour,
+                      size: KazmoMoneySize.price,
+                      color: tokens.ink,
+                    ),
                   )
                 else
                   AppText(

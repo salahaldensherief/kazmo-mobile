@@ -61,14 +61,20 @@ class LoungeDetailsContent extends StatelessWidget {
 
         final isArabic = context.locale.languageCode == 'ar';
         final amenities = _amenities(state, isArabic);
+        final status = state.operatingStatus?.status;
         final hasNotices =
-            state.operatingStatus?.status == 'closed' ||
+            status == 'closed' ||
+            status == 'technical_issue' ||
+            status == 'unavailable' ||
             (lounge.isDiscountActive && lounge.discountPercentage > 0);
         final sections = <Widget>[
           if (hasNotices)
             LoungeNoticeBanners(
               lounge: lounge,
               operatingStatus: state.operatingStatus,
+              onRetry: () => context
+                  .read<LoungeDetailsCubit>()
+                  .getLoungeDetails(lounge.id),
             ),
           LoungeFactsCard(lounge: lounge),
           if (amenities.isNotEmpty) ...[
