@@ -1,122 +1,228 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
+import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:playspot/features/lounge_details/data/models/room_activity_option.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+
 import '../booking_cubit.dart';
 import '../booking_state.dart';
 
+/// Activity picker and the play mode the room was booked with.
 class BookingActivitySelection extends StatelessWidget {
   final List<RoomModel> rooms;
   final Map<String, String> roomPlayModes;
+
   const BookingActivitySelection({
     super.key,
     required this.rooms,
     this.roomPlayModes = const {},
   });
+
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
+    final isArabic = context.locale.languageCode == 'ar';
+    final roomsWithActivities = rooms
+        .where((room) => room.activityOptions.isNotEmpty)
+        .toList(growable: false);
+
     return BlocBuilder<BookingCubit, BookingState>(
-      buildWhen: (a, b) =>
-          a.roomActivityIds != b.roomActivityIds ||
-          a.status != b.status ||
-          a.playMode != b.playMode,
-      builder: (context, state) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      buildWhen: (previous, current) =>
+          previous.roomActivityIds != current.roomActivityIds ||
+          previous.playMode != current.playMode ||
+          previous.status != current.status,
+      builder: (context, state) {
+        return PlaySpotSurfaceCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (roomsWithActivities.isNotEmpty) ...[
+                const _ActivityHeader(),
+                const SizedBox(height: AppSpacingTokens.s8),
+                for (var index = 0; index < roomsWithActivities.length; index++)
+                  _ActivityRoomChips(
+                    room: roomsWithActivities[index],
+                    showRoomName: roomsWithActivities.length > 1,
+                    selectedActivityId:
+                        state.roomActivityIds[roomsWithActivities[index].id],
+                    playMode: state.playMode,
+                    enabled: state.status != BookingStatus.loading,
+                    isArabic: isArabic,
+                  ),
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppText(
+                  text: AppStrings.activityBaseRateNote.tr(),
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s12),
+                  child: Divider(height: 1),
+                ),
+              ],
+              _PlayModeRow(playMode: state.playMode),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ActivityHeader extends StatelessWidget {
+  const _ActivityHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: AppText(
+            text: AppStrings.roomActivity.tr(),
+            variant: AppTextVariant.bodyStrong,
+            fontWeight: FontWeight.w700,
+            color: tokens.ink,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const SizedBox(width: AppSpacingTokens.s8),
+        PlaySpotStatusPill(
+          label: AppStrings.bookingRequired.tr(),
+          tone: PlaySpotStatusTone.accent,
+          icon: Icons.tune_rounded,
+        ),
+      ],
+    );
+  }
+}
+
+class _ActivityRoomChips extends StatelessWidget {
+  final RoomModel room;
+  final bool showRoomName;
+  final String? selectedActivityId;
+  final PlayMode playMode;
+  final bool enabled;
+  final bool isArabic;
+
+  const _ActivityRoomChips({
+    required this.room,
+    required this.showRoomName,
+    required this.selectedActivityId,
+    required this.playMode,
+    required this.enabled,
+    required this.isArabic,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final cubit = context.read<BookingCubit>();
+    final hasSelection = selectedActivityId?.isNotEmpty ?? false;
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: AppSpacingTokens.s8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final room in rooms.where((r) => r.activityOptions.isNotEmpty))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AppText(
-                    text:
-                        '${AppStrings.roomActivity.tr()} · ${room.getName(context.locale.languageCode == "ar")}',
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                  const SizedBox(height: 8),
-                  DropdownButtonFormField<String>(
-                    initialValue: state.roomActivityIds[room.id] ?? '',
-                    isExpanded: true,
-                    itemHeight: null,
-                    menuMaxHeight: 360,
-                    dropdownColor: colors.surface,
-                    style: TextStyle(color: colors.ink, fontSize: 13.5),
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: colors.surfaceSubtle,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 12,
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(color: colors.border),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide(
-                          color: colors.accent,
-                          width: 1.4,
-                        ),
-                      ),
-                    ),
-                    items: [
-                      DropdownMenuItem(
-                        value: '',
-                        child: AppText(
-                          text: AppStrings.normalRoomBooking.tr(),
-                          color: colors.ink,
-                        ),
-                      ),
-                      for (final a in room.activityOptions)
-                        DropdownMenuItem(
-                          value: a.id,
-                          child: AppText(
-                            text:
-                                '${a.displayName} · ${_rate(room, a.singleRate, a.multiRate, state).toStringAsFixed(2)} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}',
-                            maxLines: 2,
-                            color: colors.ink,
-                          ),
-                        ),
-                    ],
-                    onChanged: state.status == BookingStatus.loading
-                        ? null
-                        : (id) =>
-                              context.read<BookingCubit>().selectRoomActivity(
-                                room.id,
-                                id == '' ? null : id,
-                              ),
-                  ),
-                  const SizedBox(height: 6),
-                  AppText(
-                    text: AppStrings.activityBaseRateNote.tr(),
-                    fontSize: 12,
-                    color: colors.inkSecondary,
-                  ),
-                ],
-              ),
+          if (showRoomName) ...[
+            AppText(
+              text: room.getDisplayTitle(isArabic),
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
+            const SizedBox(height: AppSpacingTokens.s4),
+          ],
+          Wrap(
+            spacing: AppSpacingTokens.s8,
+            runSpacing: AppSpacingTokens.s8,
+            children: [
+              PlaySpotFilterPill(
+                label: AppStrings.normalRoomBooking.tr(),
+                selected: !hasSelection,
+                onTap: enabled
+                    ? () => cubit.selectRoomActivity(room.id, null)
+                    : null,
+              ),
+              for (final activity in room.activityOptions)
+                PlaySpotFilterPill(
+                  label: _activityLabel(activity),
+                  selected: selectedActivityId == activity.id,
+                  onTap: enabled
+                      ? () => cubit.selectRoomActivity(room.id, activity.id)
+                      : null,
+                ),
+            ],
+          ),
         ],
       ),
     );
   }
 
-  double _rate(
-    RoomModel room,
-    double? single,
-    double? multi,
-    BookingState state,
-  ) {
-    final mode = rooms.length == 1
-        ? state.playMode.name
-        : roomPlayModes[room.id] ??
-              (room.isOpenArea ? state.playMode.name : 'single');
-    return (mode == 'multi' ? multi ?? single : single) ?? room.hourlyRate;
+  String _activityLabel(RoomActivityOption activity) {
+    final rate = playMode == PlayMode.multi
+        ? (activity.multiRate ?? activity.singleRate)
+        : activity.singleRate;
+    if (rate == null || rate <= 0) return activity.displayName;
+    return '${activity.displayName} · ${rate.toStringAsFixed(2)} ${AppStrings.egp.tr()}';
+  }
+}
+
+class _PlayModeRow extends StatelessWidget {
+  final PlayMode playMode;
+
+  const _PlayModeRow({required this.playMode});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final isSingle = playMode == PlayMode.single;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppText(
+          text: AppStrings.playMode.tr(),
+          variant: AppTextVariant.bodyStrong,
+          fontWeight: FontWeight.w700,
+          color: tokens.ink,
+        ),
+        const SizedBox(height: 2),
+        AppText(
+          text: AppStrings.bookingPlayModeNote.tr(),
+          variant: AppTextVariant.caption,
+          color: tokens.ink2,
+        ),
+        const SizedBox(height: AppSpacingTokens.s8),
+        Wrap(
+          spacing: AppSpacingTokens.s8,
+          runSpacing: AppSpacingTokens.s8,
+          children: [
+            PlaySpotFilterPill(
+              label: isSingle
+                  ? AppStrings.singlePlay.tr()
+                  : AppStrings.multiPlay.tr(),
+              selected: true,
+            ),
+            PlaySpotFilterPill(
+              label: isSingle
+                  ? AppStrings.multiPlay.tr()
+                  : AppStrings.singlePlay.tr(),
+              variant: PlaySpotFilterPillVariant.disabled,
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }

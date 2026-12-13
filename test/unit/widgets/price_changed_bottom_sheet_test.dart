@@ -70,8 +70,8 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text(AppStrings.priceUpdated.tr()), findsOneWidget);
-        expect(find.text(AppStrings.proceedWithNewPrice.tr()), findsOneWidget);
-        expect(find.text(AppStrings.cancel.tr()), findsOneWidget);
+        expect(find.text(AppStrings.bookingAcceptPrice.tr()), findsOneWidget);
+        expect(find.text(AppStrings.bookingGoBack.tr()), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

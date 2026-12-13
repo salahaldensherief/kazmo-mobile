@@ -185,8 +185,6 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.textContaining('80.00'), findsWidgets);
         expect(tester.takeException(), isNull);
-        await tester.tap(find.byType(DropdownButtonFormField<String>));
-        await tester.pumpAndSettle();
         final normal = language == 'ar'
             ? 'حجز الغرفة العادي'
             : 'Normal room booking';
