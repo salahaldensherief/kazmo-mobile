@@ -152,7 +152,7 @@ class KazmoTransferSheetBody extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacingTokens.s12),
           AppText(
-            text: AppStrings.transferProofNotice.tr(),
+            text: AppStrings.receiptAttachmentPendingNotice.tr(),
             variant: AppTextVariant.caption,
             color: tokens.ink2,
           ),

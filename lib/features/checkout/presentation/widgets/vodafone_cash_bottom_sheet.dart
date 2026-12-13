@@ -377,7 +377,8 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
       onClose: () => Navigator.of(context).maybePop(),
       child: KazmoTransferSheetBody(
         holdBanner: _TransferHoldBanner(cubit: _cubit),
-        methodSelector: _hasVodafoneCash && _hasInstaPay
+        methodSelector:
+            (_hasVodafoneCash && _hasInstaPay) || _activeDestination.isEmpty
             ? PaymentMethodSelectorRow(
                 hasVodafoneCash: _hasVodafoneCash,
                 hasInstaPay: _hasInstaPay,
@@ -391,7 +392,7 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
             : AppStrings.transferDestinationUnavailable.tr(),
         onCopy: _activeDestination.isNotEmpty ? _copyDestination : null,
         amount: widget.amount,
-        originalAmount: widget.checkoutParams?.originalTotalPrice,
+        originalAmount: _originalQuoteAmount(),
         senderField: AppTextField(
           controller: _senderAccountController,
           label: AppStrings.senderWalletOrInstapay.tr(),
@@ -427,6 +428,16 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
         isSubmitting: _isUploading,
       ),
     );
+  }
+
+  double? _originalQuoteAmount() {
+    final quote = _cubit?.state.serverQuote;
+    if (quote == null) return null;
+    final original =
+        (quote['original_total'] as num?)?.toDouble() ??
+        (quote['subtotal'] as num?)?.toDouble();
+    if (original == null || original <= widget.amount) return null;
+    return original;
   }
 }
 

@@ -81,9 +81,14 @@ class _PayBarContent extends StatelessWidget {
                     state.priceChangedFailure != null)) &&
         !state.isHoldExpired;
     final expired = state.isHoldExpired;
+    final hasTransferDraft =
+        (state.senderWalletNumber?.trim().isNotEmpty ?? false) ||
+        (state.transactionReference?.trim().isNotEmpty ?? false) ||
+        state.pendingReceiptFile != null;
+    final blockedByExpiry = expired && !hasTransferDraft;
     final isLoading = state.status == CheckoutStatus.loading;
 
-    final label = expired
+    final label = blockedByExpiry
         ? AppStrings.checkoutHoldExpiredCta.tr()
         : isLoading
         ? AppStrings.processing.tr()
@@ -145,7 +150,7 @@ class _PayBarContent extends StatelessWidget {
           behavior: ButtonBehavior.tap(
             isEnabled:
                 !isLoading &&
-                !expired &&
+                !blockedByExpiry &&
                 !state.isSlotTaken &&
                 (state.serverFinalTotal != null || quoteFailed),
             onTap: () => _pay(
@@ -153,6 +158,7 @@ class _PayBarContent extends StatelessWidget {
               quoteFailed: quoteFailed,
               isCashOrPostPay: isCashOrPostPay,
               transferAmount: transferAmount,
+              blockedByExpiry: blockedByExpiry,
             ),
           ),
         ),
@@ -165,9 +171,10 @@ class _PayBarContent extends StatelessWidget {
     required bool quoteFailed,
     required bool isCashOrPostPay,
     required double? transferAmount,
+    required bool blockedByExpiry,
   }) {
     final cubit = context.read<CheckoutCubit>();
-    if (state.isSlotTaken || state.isHoldExpired) return;
+    if (state.isSlotTaken || blockedByExpiry) return;
 
     if (quoteFailed) {
       cubit.retryServerQuote();

@@ -25,11 +25,18 @@ class PaymentMethodSelectorRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final methods = <String>[
+    final configured = <String>[
       if (hasVodafoneCash) vodafoneCashMethod,
       if (hasInstaPay) instaPayMethod,
     ];
-    if (methods.length < 2) return const SizedBox.shrink();
+    if (configured.isEmpty) return const SizedBox.shrink();
+    final selectedIsConfigured = configured.contains(selectedMethod);
+    if (configured.length < 2 && selectedIsConfigured) {
+      return const SizedBox.shrink();
+    }
+    final methods = configured.length >= 2
+        ? configured
+        : const [vodafoneCashMethod, instaPayMethod];
     final selectedIndex = methods.indexOf(selectedMethod);
 
     return KazmoSegmentedControl(

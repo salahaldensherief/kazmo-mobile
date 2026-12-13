@@ -564,7 +564,7 @@ void main() {
       expect(cubit.state.senderWalletNumber, 'customer@instapay');
 
       // Close sheet
-      await tester.tap(find.byIcon(Icons.close).first);
+      await tester.tap(find.byIcon(Icons.close_rounded).first);
       await tester.pumpAndSettle();
       expect(find.byType(VodafoneCashBottomSheet), findsNothing);
 
