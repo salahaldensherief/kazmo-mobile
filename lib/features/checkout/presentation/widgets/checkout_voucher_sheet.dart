@@ -136,58 +136,60 @@ class _VoucherTicket extends StatelessWidget {
           color: tokens.surface,
           border: Border.all(color: tokens.border),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Container(
-              width: 78,
-              padding: const EdgeInsets.symmetric(
-                vertical: AppSpacingTokens.s12,
-              ),
-              color: tokens.accentSoft,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.confirmation_number_outlined,
-                    color: tokens.accent,
-                    size: 22,
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s4),
-                  AppText(
-                    text: 'KAZMO',
-                    variant: AppTextVariant.overline,
-                    fontWeight: FontWeight.w700,
-                    color: tokens.accent,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacingTokens.s12),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                width: 78,
+                padding: const EdgeInsets.symmetric(
+                  vertical: AppSpacingTokens.s12,
+                ),
+                color: tokens.accentSoft,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    AppText(
-                      text: _rewardTitle(voucher),
-                      variant: AppTextVariant.bodyStrong,
-                      color: tokens.ink,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    Icon(
+                      Icons.confirmation_number_outlined,
+                      color: tokens.accent,
+                      size: 22,
                     ),
                     const SizedBox(height: AppSpacingTokens.s4),
-                    PlaySpotStatusPill(
-                      label: AppStrings.checkoutVoucherAvailable.tr(),
-                      tone: PlaySpotStatusTone.success,
+                    AppText(
+                      text: 'KAZMO',
+                      variant: AppTextVariant.overline,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.accent,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
               ),
-            ),
-          ],
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacingTokens.s12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        text: _rewardTitle(voucher),
+                        variant: AppTextVariant.bodyStrong,
+                        color: tokens.ink,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s4),
+                      PlaySpotStatusPill(
+                        label: AppStrings.checkoutVoucherAvailable.tr(),
+                        tone: PlaySpotStatusTone.success,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
