@@ -922,5 +922,18 @@
     "openSystemSettings":  "فتح الإعدادات",
     "notificationTargetUnavailable":  "هذا العنصر لم يعد متاحاً.",
     "unauthorizedAction":  "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
-    "backButtonLabel":  "رجوع"
+    "backButtonLabel":  "رجوع",
+    "startsAt":  "يبدأ من",
+    "continueToBooking":  "كمّل الحجز",
+    "loungeAmenities":  "المميزات",
+    "loungeClosedBannerMessage":  "الصالة مقفولة دلوقتي. تقدر تتصفح الغرف وترجع لما تفتح.",
+    "roomPlayers":  "اللاعبين",
+    "roomIncluded":  "شامل",
+    "roomSelect":  "اختار",
+    "roomSelectRoom":  "اختار الغرفة",
+    "roomNextSlot":  "أقرب ميعاد",
+    "roomPriceDisclaimer":  "السعر النهائي بيتأكد وقت الدفع. التوفر والأسعار جايين من الصالة.",
+    "reviewCompletedSession":  "جلسة مكتملة",
+    "reviewVerified":  "موثّق",
+    "reviewTrustNote":  "التقييمات من لاعبين خلّصوا جلسة هنا. الصالة مش بتقدر تعدّلها أو تمسحها."
 }
