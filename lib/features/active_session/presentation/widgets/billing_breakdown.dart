@@ -1,15 +1,21 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/theme/app_radius_tokens.dart';
+import '../../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../../art_core/widgets/badges/play_spot_status_pill.dart';
+import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
+import '../../../../art_core/widgets/feedback/kazmo_alert.dart';
+import '../../../../art_core/widgets/lists/kazmo_summary_row.dart';
+import '../../../../art_core/widgets/text/app_text.dart';
+import '../../../../art_core/widgets/text/price_widget.dart';
 import '../../domain/entities/active_session.dart';
 import '../../domain/entities/order_item.dart';
-import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
-import '../../../../art_core/utils/app_logger.dart';
-import '../../../../art_core/widgets/cards/order_summary_card.dart';
-import '../../../../art_core/widgets/layout/dashed_divider.dart';
-import '../../../../art_core/widgets/text/app_text.dart';
 
+/// `Billing breakdown` card: server-supplied figures only, plus an open-time
+/// policy panel that never claims the bill is final.
 class BillingBreakdownWidget extends StatelessWidget {
   final ActiveSession session;
 
@@ -17,384 +23,307 @@ class BillingBreakdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    if (session.isOpenTime &&
-        (session.status == 'active' || session.status == 'in_progress')) {
-      final policy = session.openTimePricingSnapshot;
-      final rate = policy['effective_hourly_rate'];
-      final minimum = policy['minimum_minutes'];
-      final rounding = policy['rounding_minutes'];
+    final isOpenTimeActive =
+        session.isOpenTime &&
+        (session.status == 'active' || session.status == 'in_progress');
+    return isOpenTimeActive
+        ? _OpenTimeBilling(session: session)
+        : _FixedSessionBilling(session: session);
+  }
+}
 
-      final activeOrders = session.orders
-          .where((item) => item.isCommittedCharge)
-          .toList();
+class _FixedSessionBilling extends StatelessWidget {
+  final ActiveSession session;
 
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  const _FixedSessionBilling({required this.session});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final orders = session.orders;
+    return PlaySpotSurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(16.w),
-            decoration: BoxDecoration(
-              color: colors.surface,
-              borderRadius: BorderRadius.circular(18.r),
-              border: Border.all(color: colors.accent.withValues(alpha: 0.35)),
-              boxShadow: colors.cardShadow,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: AppStrings.openTimeElapsed.tr(),
-                  fontWeight: FontWeight.bold,
-                  color: colors.accent,
-                ),
-                SizedBox(height: 8.h),
-                if (rate is num)
-                  AppText(
-                    text: AppStrings.openTimePolicy.tr(
-                      namedArgs: {'rate': rate.toStringAsFixed(2)},
-                    ),
-                  ),
-                if (minimum is num)
-                  AppText(
-                    text: AppStrings.openTimeMinimum.tr(
-                      namedArgs: {'minutes': minimum.toString()},
-                    ),
-                  ),
-                if (rounding is num)
-                  AppText(
-                    text: AppStrings.openTimeRounding.tr(
-                      namedArgs: {'minutes': rounding.toString()},
-                    ),
-                  ),
-                SizedBox(height: 8.h),
-                AppText(
-                  text: AppStrings.openTimeBillPending.tr(),
-                  color: colors.inkSecondary,
-                ),
-                SizedBox(height: 4.h),
-                AppText(
-                  text: AppStrings.openTimeAmountDuePending.tr(),
-                  color: colors.warning,
-                ),
-                SizedBox(height: 4.h),
-                AppText(
-                  text: AppStrings.openTimeCollectionUnconfirmed.tr(),
-                  color: colors.inkSecondary,
-                ),
-                if (activeOrders.isNotEmpty) ...[
-                  SizedBox(height: 8.h),
-                  AppText(
-                    text: AppStrings.openTimeCanteenCharges.tr(
-                      namedArgs: {
-                        'amount': session.ordersTotal.toStringAsFixed(2),
-                      },
-                    ),
-                    fontWeight: FontWeight.w600,
-                    color: colors.ink,
-                  ),
-                ],
-              ],
+          const _BillingHeader(),
+          const SizedBox(height: AppSpacingTokens.s8),
+          Divider(color: tokens.border, height: 1),
+          const SizedBox(height: AppSpacingTokens.s4),
+          KazmoSummaryRow(
+            label: AppStrings.basePlayTime.tr(),
+            valueWidget: PriceWidget(
+              price: session.basePrice,
+              size: KazmoMoneySize.compact,
             ),
           ),
-          if (activeOrders.isNotEmpty) ...[
-            SizedBox(height: 16.h),
-            Container(
-              decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: BorderRadius.circular(20.r),
-                border: Border.all(color: colors.border, width: 1.2),
-                boxShadow: colors.cardShadow,
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(18.w, 18.h, 18.w, 12.h),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.fastfood_outlined,
-                                size: 16.sp,
-                                color: colors.warning,
-                              ),
-                              SizedBox(width: 8.w),
-                              Expanded(
-                                child: AppText(
-                                  text: AppStrings.canteenMenu.tr(),
-                                  fontSize: 15.sp,
-                                  fontWeight: FontWeight.bold,
-                                  color: colors.ink,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 4.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: colors.accentSoft,
-                            borderRadius: BorderRadius.circular(8.r),
-                            border: Border.all(
-                              color: colors.accent.withValues(alpha: 0.35),
-                            ),
-                          ),
-                          child: AppText(
-                            text: AppStrings.inProgress.tr(),
-                            fontSize: 11.sp,
-                            fontWeight: FontWeight.bold,
-                            color: colors.accent,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 18.w),
-                    child: const DashedDivider(),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.all(18.w),
-                    child: Column(
-                      children: [
-                        for (final item in activeOrders)
-                          _buildCanteenOrderRow(context, item, colors),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 18.w),
-                    child: const DashedDivider(),
-                  ),
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20.w,
-                      vertical: 14.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: colors.accentSoft,
-                      border: Border(
-                        top: BorderSide(
-                          color: colors.accent.withValues(alpha: 0.25),
-                          width: 1.2,
-                        ),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: AppText(
-                            text: AppStrings.openTimeCanteenCharges.tr(
-                              namedArgs: {
-                                'amount': session.ordersTotal.toStringAsFixed(
-                                  2,
-                                ),
-                              },
-                            ),
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.bold,
-                            color: colors.accent,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+          if (session.extensionsPrice > 0)
+            KazmoSummaryRow(
+              label: AppStrings.extensions.tr(),
+              valueWidget: PriceWidget(
+                price: session.extensionsPrice,
+                size: KazmoMoneySize.compact,
               ),
             ),
+          if (orders.isNotEmpty)
+            KazmoSummaryRow(
+              label: AppStrings.canteen.tr(),
+              valueWidget: PriceWidget(
+                price: session.ordersTotal,
+                size: KazmoMoneySize.compact,
+              ),
+            ),
+          if (orders.isNotEmpty) _OrderLines(orders: orders),
+          KazmoSummaryRow(
+            label: AppStrings.currentTotal.tr(),
+            variant: KazmoSummaryRowVariant.total,
+            valueWidget: PriceWidget(
+              price: session.grandTotal,
+              size: KazmoMoneySize.price,
+              color: tokens.accent,
+            ),
+          ),
+          const SizedBox(height: AppSpacingTokens.s8),
+          AppText(
+            text: AppStrings.cashierFinalBillNote.tr(),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OpenTimeBilling extends StatelessWidget {
+  final ActiveSession session;
+
+  const _OpenTimeBilling({required this.session});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final policy = session.openTimePricingSnapshot;
+    final rate = policy['effective_hourly_rate'];
+    final minimum = policy['minimum_minutes'];
+    final rounding = policy['rounding_minutes'];
+    final orders = session.orders;
+
+    return PlaySpotSurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: AppText(
+                  text: AppStrings.openTimeElapsed.tr(),
+                  variant: AppTextVariant.heading,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
+                ),
+              ),
+              PlaySpotStatusPill(
+                label: AppStrings.openTimeDuration.tr(),
+                tone: PlaySpotStatusTone.accent,
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacingTokens.s12),
+          if (rate is num)
+            AppText(
+              text: AppStrings.openTimePolicy.tr(
+                namedArgs: {'rate': rate.toStringAsFixed(2)},
+              ),
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+            ),
+          if (minimum is num)
+            AppText(
+              text: AppStrings.openTimeMinimum.tr(
+                namedArgs: {'minutes': minimum.toString()},
+              ),
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+            ),
+          if (rounding is num)
+            AppText(
+              text: AppStrings.openTimeRounding.tr(
+                namedArgs: {'minutes': rounding.toString()},
+              ),
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+            ),
+          const SizedBox(height: AppSpacingTokens.s12),
+          KazmoAlert(
+            tone: KazmoAlertTone.warning,
+            icon: Icons.schedule_rounded,
+            title: AppStrings.openTimeBillPending.tr(),
+            body: AppStrings.openTimeAmountDuePending.tr(),
+          ),
+          const SizedBox(height: AppSpacingTokens.s8),
+          AppText(
+            text: AppStrings.openTimeCollectionUnconfirmed.tr(),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
+          ),
+          if (orders.isNotEmpty) ...[
+            const SizedBox(height: AppSpacingTokens.s12),
+            Divider(color: tokens.border, height: 1),
+            const SizedBox(height: AppSpacingTokens.s4),
+            KazmoSummaryRow(
+              label: AppStrings.canteen.tr(),
+              valueWidget: PriceWidget(
+                price: session.ordersTotal,
+                size: KazmoMoneySize.compact,
+              ),
+            ),
+            _OrderLines(orders: orders),
           ],
         ],
-      );
-    }
+      ),
+    );
+  }
+}
 
-    final List<Map<String, dynamic>> sessionRows = [];
-    if (session.extensionsPrice > 0) {
-      sessionRows.add({
-        'label': AppStrings.extensions.tr(),
-        'value':
-            "${session.extensionsPrice.toStringAsFixed(2)} ${AppStrings.egp.tr()}",
-        'color': colors.accent,
-      });
-    }
+class _BillingHeader extends StatelessWidget {
+  const _BillingHeader();
 
-    bool isArabic = false;
-    try {
-      isArabic = context.locale.languageCode == 'ar';
-    } on Object catch (_) {
-      try {
-        isArabic = Localizations.localeOf(context).languageCode == 'ar';
-      } on Object catch (e) {
-        AppLogger.debug('BillingBreakdownWidget locale lookup skipped: $e');
-      }
-    }
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: AppText(
+            text: AppStrings.billingBreakdown.tr(),
+            variant: AppTextVariant.heading,
+            fontWeight: FontWeight.w700,
+            color: tokens.ink,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const SizedBox(width: AppSpacingTokens.s8),
+        AppText(
+          text: AppStrings.billingEstimate.tr(),
+          variant: AppTextVariant.caption,
+          color: tokens.ink2,
+        ),
+      ],
+    );
+  }
+}
 
-    final canteenItems = session.orders.map((order) {
-      final displayName = isArabic
-          ? (order.nameAr ?? order.name)
-          : (order.nameEn ?? order.name);
-      return OrderItemData(
-        name: displayName,
-        quantity: order.quantity,
-        price: order.price,
-        totalPrice: order.totalPriceOverride,
-        status: order.status,
-      );
-    }).toList();
+class _OrderLines extends StatelessWidget {
+  final List<OrderItem> orders;
 
-    return OrderSummaryCard(
-      title: AppStrings.billingBreakdown.tr(),
-      subtitle: session.status == 'active' || session.status == 'in_progress'
-          ? null
-          : "${session.loungeName} • ${session.roomName} (${session.deviceName})",
-      statusText: session.status == 'active' || session.status == 'in_progress'
-          ? null
-          : AppStrings.completed.tr(),
-      statusColor: colors.success,
-      baseCostLabel: AppStrings.baseCost.tr(),
-      baseCostAmount: session.basePrice,
-      sessionDetailsRows: sessionRows,
-      canteenItems: canteenItems,
-      grandTotal: session.grandTotal,
+  const _OrderLines({required this.orders});
+
+  @override
+  Widget build(BuildContext context) {
+    final isArabic = Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(
+        top: AppSpacingTokens.s4,
+        bottom: AppSpacingTokens.s4,
+      ),
+      child: Column(
+        children: [
+          for (final order in orders)
+            _OrderLine(
+              order: order,
+              displayName: _displayName(order, isArabic),
+            ),
+        ],
+      ),
     );
   }
 
-  Widget _buildCanteenOrderRow(
-    BuildContext context,
-    OrderItem order,
-    PlaySpotColors colors,
-  ) {
-    final isCancelled = order.isCancelled;
-    bool isArabic = false;
-    try {
-      isArabic = context.locale.languageCode == 'ar';
-    } on Object catch (_) {
-      try {
-        isArabic = Localizations.localeOf(context).languageCode == 'ar';
-      } on Object catch (e) {
-        AppLogger.debug('BillingBreakdownWidget locale lookup skipped: $e');
-      }
-    }
-    final displayName = isArabic
-        ? (order.nameAr ?? order.name)
-        : (order.nameEn ?? order.name);
+  String _displayName(OrderItem order, bool isArabic) {
+    final localized = isArabic ? order.nameAr : order.nameEn;
+    final trimmed = localized?.trim() ?? '';
+    return trimmed.isNotEmpty ? trimmed : order.name;
+  }
+}
 
-    String currency = 'EGP';
-    try {
-      currency = AppStrings.egp.tr();
-    } on Object catch (e) {
-      AppLogger.debug('BillingBreakdownWidget currency fallback to EGP: $e');
-    }
+class _OrderLine extends StatelessWidget {
+  final OrderItem order;
+  final String displayName;
 
-    return SizedBox(
-      height: 36.h,
+  const _OrderLine({required this.order, required this.displayName});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final cancelled = order.isCancelled;
+    final status = order.status?.trim() ?? '';
+    final tone = _toneFor(status);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 36),
       child: Row(
         children: [
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 2.5.h),
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: 6,
+              vertical: 2,
+            ),
             decoration: BoxDecoration(
-              color: colors.accentSoft,
-              borderRadius: BorderRadius.circular(6.r),
+              color: tokens.accentSoft,
+              borderRadius: AppRadiusTokens.badgeBorderRadius,
             ),
             child: AppText(
-              text: "${order.quantity}×",
-              fontSize: 11.sp,
-              fontWeight: FontWeight.bold,
-              color: colors.accent,
+              text: '${order.quantity}\u00d7',
+              variant: AppTextVariant.overline,
+              fontWeight: FontWeight.w700,
+              color: tokens.accent,
             ),
           ),
-          SizedBox(width: 8.w),
+          const SizedBox(width: AppSpacingTokens.s8),
           Expanded(
             child: AppText(
               text: displayName,
-              fontSize: 12.5.sp,
+              variant: AppTextVariant.caption,
+              color: cancelled ? tokens.inkMuted : tokens.ink,
               maxLines: 1,
-              color: isCancelled ? colors.inkSecondary : colors.ink,
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          if (order.status case final status? when status.isNotEmpty) ...[
-            SizedBox(width: 4.w),
-            _buildOrderStatusBadge(status, colors),
+          if (status.isNotEmpty) ...[
+            const SizedBox(width: AppSpacingTokens.s4),
+            PlaySpotStatusPill(label: _labelFor(status), tone: tone),
           ],
-          SizedBox(width: 6.w),
-          AppText(
-            text: "${order.total.toStringAsFixed(2)} $currency",
-            fontSize: 12.5.sp,
-            fontWeight: FontWeight.w600,
-            color: isCancelled ? colors.inkSecondary : colors.ink,
+          const SizedBox(width: AppSpacingTokens.s8),
+          PriceWidget(
+            price: order.total,
+            size: KazmoMoneySize.compact,
+            color: cancelled ? tokens.inkMuted : tokens.ink,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildOrderStatusBadge(String status, PlaySpotColors colors) {
-    String label;
-    Color color;
-    switch (status.toLowerCase()) {
-      case 'preparing':
-        label = AppStrings.orderStatusPreparing.tr();
-        color = colors.accent;
-        break;
-      case 'delivered':
-        label = AppStrings.orderStatusDelivered.tr();
-        color = colors.success;
-        break;
-      case 'completed':
-        label = AppStrings.orderStatusCompleted.tr();
-        color = colors.success;
-        break;
-      case 'paid':
-        label = AppStrings.paid.tr();
-        color = colors.success;
-        break;
-      case 'unpaid':
-        label = AppStrings.unpaid.tr();
-        color = colors.warning;
-        break;
-      case 'queued':
-        label = AppStrings.orderStatusQueued.tr();
-        color = colors.accent;
-        break;
-      case 'cancelled':
-        label = AppStrings.orderStatusCancelled.tr();
-        color = colors.danger;
-        break;
-      case 'pending':
-        label = AppStrings.orderStatusPending.tr();
-        color = colors.warning;
-        break;
-      default:
-        label = status.trim();
-        color = colors.inkSecondary;
-        break;
-    }
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.h),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(6.r),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
-      ),
-      child: AppText(
-        text: label,
-        fontSize: 9.5.sp,
-        fontWeight: FontWeight.bold,
-        color: color,
-      ),
-    );
+  PlaySpotStatusTone _toneFor(String status) {
+    return switch (status.toLowerCase()) {
+      'delivered' || 'completed' || 'paid' => PlaySpotStatusTone.success,
+      'preparing' || 'queued' => PlaySpotStatusTone.accent,
+      'cancelled' || 'canceled' => PlaySpotStatusTone.danger,
+      'unpaid' || 'pending' => PlaySpotStatusTone.warning,
+      _ => PlaySpotStatusTone.neutral,
+    };
+  }
+
+  String _labelFor(String status) {
+    return switch (status.toLowerCase()) {
+      'preparing' => AppStrings.orderStatusPreparing.tr(),
+      'delivered' => AppStrings.orderStatusDelivered.tr(),
+      'completed' => AppStrings.orderStatusCompleted.tr(),
+      'paid' => AppStrings.paid.tr(),
+      'unpaid' => AppStrings.unpaid.tr(),
+      'queued' => AppStrings.orderStatusQueued.tr(),
+      'cancelled' || 'canceled' => AppStrings.orderStatusCancelled.tr(),
+      'pending' => AppStrings.orderStatusPending.tr(),
+      _ => status,
+    };
   }
 }

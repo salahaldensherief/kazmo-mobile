@@ -1,24 +1,32 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+
+import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../../art_core/widgets/buttons/app_button.dart';
+import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
+import '../../../../art_core/widgets/buttons/res/button_content.dart';
+import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
+import '../../../../art_core/widgets/chips/play_spot_filter_pill.dart';
+import '../../../../art_core/widgets/controls/kazmo_stepper.dart';
+import '../../../../art_core/widgets/feedback/kazmo_alert.dart';
+import '../../../../art_core/widgets/text/app_text.dart';
+import '../../../../art_core/widgets/text/price_widget.dart';
+import '../../../../art_core/widgets/text_field/app_text_field.dart';
 import '../../../lounge_details/data/models/extra_model.dart';
 import '../../domain/entities/canteen_combo.dart';
 import '../../domain/entities/order_item.dart';
 import '../../domain/entities/out_of_stock_item.dart';
 import '../active_session_cubit.dart';
 import '../active_session_state.dart';
-import 'package:playspot/art_core/widgets/canteen/canteen_category_bar.dart';
-import 'canteen/canteen_combos_section.dart';
-import 'canteen/canteen_dock_bar.dart';
-import 'canteen/canteen_extras_section.dart';
-import 'canteen/canteen_header.dart';
-import 'canteen/canteen_note_field.dart';
-import 'canteen/canteen_stock_warning.dart';
 
+/// Canteen sheet: canteen rows with a stepper, stock-aware carts and one
+/// `Add to order` action. Ordering still goes through the existing cubit RPC.
 class MenuBottomSheet extends StatefulWidget {
   final ActiveSessionCubit cubit;
+
   const MenuBottomSheet({super.key, required this.cubit});
 
   @override
@@ -109,20 +117,22 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
     Map<String, int> extraQuantities,
     Map<String, int> comboQuantities,
   ) {
-    double total = 0.0;
+    var total = 0.0;
     extraQuantities.forEach((id, qty) {
-      if (qty > 0) {
-        final match = extras.where((e) => e.id == id);
-        if (match.isNotEmpty && match.first.isAvailable) {
-          total += match.first.price * qty;
+      if (qty <= 0) return;
+      for (final item in extras) {
+        if (item.id == id && item.isAvailable) {
+          total += item.price * qty;
+          break;
         }
       }
     });
     comboQuantities.forEach((id, qty) {
-      if (qty > 0) {
-        final match = combos.where((c) => c.id == id);
-        if (match.isNotEmpty && match.first.isAvailable) {
-          total += match.first.price * qty;
+      if (qty <= 0) return;
+      for (final combo in combos) {
+        if (combo.id == id && combo.isAvailable) {
+          total += combo.price * qty;
+          break;
         }
       }
     });
@@ -135,9 +145,11 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
     Map<String, int> extraQuantities,
     Map<String, int> comboQuantities,
   ) {
-    int count = 0;
+    var count = 0;
     extraQuantities.forEach((id, qty) {
-      if (extras.any((item) => item.id == id && item.isAvailable)) count += qty;
+      if (extras.any((item) => item.id == id && item.isAvailable)) {
+        count += qty;
+      }
     });
     comboQuantities.forEach((id, qty) {
       if (combos.any((combo) => combo.id == id && combo.isAvailable)) {
@@ -157,16 +169,22 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
     return null;
   }
 
-  OutOfStockItem? _findUnavailableCombo(
-    List<OutOfStockItem> unavailable,
-    CanteenCombo combo,
-  ) {
-    for (final comp in combo.items) {
-      for (final item in unavailable) {
-        if (item.id == comp.extraId) return item;
-      }
+  int _extraMax(ExtraModel item, List<OutOfStockItem> unavailable) {
+    final stock = _findUnavailableExtra(unavailable, item.id);
+    if (stock != null) return stock.available > 0 ? stock.available : 0;
+    return 99;
+  }
+
+  int _comboMax(CanteenCombo combo, List<OutOfStockItem> unavailable) {
+    var max = 99;
+    for (final component in combo.items) {
+      if (component.quantity <= 0) continue;
+      final stock = _findUnavailableExtra(unavailable, component.extraId);
+      if (stock == null) continue;
+      final capacity = stock.available ~/ component.quantity;
+      if (capacity < max) max = capacity;
     }
-    return null;
+    return max;
   }
 
   void _placeOrder(
@@ -177,10 +195,9 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
   ) {
     final List<OrderItem> items = [];
     extraQuantities.forEach((id, qty) {
-      if (qty > 0) {
-        final match = extras.where((e) => e.id == id);
-        if (match.isNotEmpty && match.first.isAvailable) {
-          final item = match.first;
+      if (qty <= 0) return;
+      for (final item in extras) {
+        if (item.id == id && item.isAvailable) {
           items.add(
             OrderItem(
               id: item.id,
@@ -193,15 +210,15 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
               isCombo: false,
             ),
           );
+          break;
         }
       }
     });
 
     comboQuantities.forEach((id, qty) {
-      if (qty > 0) {
-        final match = combos.where((c) => c.id == id);
-        if (match.isNotEmpty && match.first.isAvailable) {
-          final combo = match.first;
+      if (qty <= 0) return;
+      for (final combo in combos) {
+        if (combo.id == id && combo.isAvailable) {
           items.add(
             OrderItem(
               id: combo.id,
@@ -214,6 +231,7 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
               isCombo: true,
             ),
           );
+          break;
         }
       }
     });
@@ -223,11 +241,12 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final isArabic = context.locale.languageCode == 'ar';
+    final isArabic = Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
 
     return BlocConsumer<ActiveSessionCubit, ActiveSessionState>(
       bloc: widget.cubit,
-      listenWhen: (prev, curr) => prev.orderStatus != curr.orderStatus,
+      listenWhen: (previous, current) =>
+          previous.orderStatus != current.orderStatus,
       listener: (context, state) {
         if (state.orderStatus == ActionStatus.success) {
           Navigator.of(context).pop();
@@ -254,121 +273,448 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
         final isLoading = state.orderStatus == ActionStatus.loading;
         final session = state.session;
 
-        final distinctCategories = <String>{};
+        final categories = <String>{};
         for (final extra in extras) {
-          if (extra.category.trim().isNotEmpty) {
-            distinctCategories.add(extra.category.trim());
-          }
+          final category = extra.category.trim();
+          if (category.isNotEmpty) categories.add(category);
         }
-
         final filteredExtras =
             _selectedCategory == 'all' || _selectedCategory == 'combos'
             ? extras
             : extras
-                  .where((e) => e.category.trim() == _selectedCategory)
+                  .where((extra) => extra.category.trim() == _selectedCategory)
                   .toList();
-
         final showCombos =
             (_selectedCategory == 'all' || _selectedCategory == 'combos') &&
             combos.isNotEmpty;
         final showExtras =
             _selectedCategory != 'combos' && filteredExtras.isNotEmpty;
 
-        final stationSubtitle = session != null
-            ? "${session.loungeName} • ${session.roomName}"
-            : null;
-
-        final colors = PlaySpotColors.of(context);
-        return Container(
-          height: 0.90.sh,
-          decoration: BoxDecoration(
-            color: colors.canvas,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-            border: Border(top: BorderSide(color: colors.border, width: 1)),
-            boxShadow: colors.cardShadow,
+        return ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.78,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CanteenHeader(
-                stationSubtitle: stationSubtitle,
-                onClose: () => Navigator.of(context).pop(),
-              ),
-              SizedBox(height: 12.h),
-              CanteenCategoryBar(
-                selectedCategory: _selectedCategory,
-                hasCombos: combos.isNotEmpty,
-                categories: distinctCategories,
-                onSelectCategory: (cat) =>
-                    setState(() => _selectedCategory = cat),
-              ),
-              if (unavailable.isNotEmpty) ...[
-                SizedBox(height: 10.h),
-                const CanteenStockWarning(),
-              ],
-              SizedBox(height: 10.h),
-              Expanded(
-                child: ListView(
-                  padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-                  children: [
-                    if (showCombos)
-                      CanteenCombosSection(
-                        combos: combos,
-                        unavailable: unavailable,
-                        isArabic: isArabic,
-                        getQty: (id) => cart.combos[id] ?? 0,
-                        findUnavailable: _findUnavailableCombo,
-                        onAdd: (combo) {
-                          if (!combo.isAvailable) return;
-                          setState(
-                            () => _comboQuantities[combo.id] =
-                                (cart.combos[combo.id] ?? 0) + 1,
-                          );
-                        },
-                        onRemove: (combo) {
-                          setState(
-                            () => _comboQuantities[combo.id] =
-                                ((cart.combos[combo.id] ?? 0) - 1).clamp(0, 99),
-                          );
-                        },
-                      ),
-                    if (showExtras)
-                      CanteenExtrasSection(
-                        extras: filteredExtras,
-                        unavailable: unavailable,
-                        isArabic: isArabic,
-                        getQty: (id) => cart.extras[id] ?? 0,
-                        findUnavailable: _findUnavailableExtra,
-                        onAdd: (item) {
-                          if (!item.isAvailable) return;
-                          setState(
-                            () => _extraQuantities[item.id] =
-                                (cart.extras[item.id] ?? 0) + 1,
-                          );
-                        },
-                        onRemove: (item) {
-                          setState(
-                            () => _extraQuantities[item.id] =
-                                ((cart.extras[item.id] ?? 0) - 1).clamp(0, 99),
-                          );
-                        },
-                      ),
-                    CanteenNoteField(onChanged: (val) => _note = val),
-                    SizedBox(height: 16.h),
-                  ],
+          child: Padding(
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpacingTokens.s16,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _SheetHeader(
+                  subtitle: session == null
+                      ? null
+                      : '${session.loungeName} \u00b7 ${session.roomName}',
+                  onClose: () => Navigator.of(context).pop(),
                 ),
-              ),
-              CanteenDockBar(
-                totalCount: totalCount,
-                total: total,
-                isLoading: isLoading,
-                onOrder: () =>
-                    _placeOrder(extras, combos, cart.extras, cart.combos),
-              ),
-            ],
+                const SizedBox(height: AppSpacingTokens.s12),
+                _CategoryBar(
+                  categories: categories.toList(growable: false),
+                  hasCombos: combos.isNotEmpty,
+                  selected: _selectedCategory,
+                  onSelected: (category) =>
+                      setState(() => _selectedCategory = category),
+                ),
+                if (unavailable.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacingTokens.s8),
+                  KazmoAlert(
+                    tone: KazmoAlertTone.warning,
+                    icon: Icons.inventory_2_outlined,
+                    body: AppStrings.canteenStockLimited.tr(),
+                  ),
+                ],
+                const SizedBox(height: AppSpacingTokens.s8),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    padding: const EdgeInsetsDirectional.only(
+                      bottom: AppSpacingTokens.s12,
+                    ),
+                    children: [
+                      if (showCombos) ...[
+                        _SectionLabel(label: AppStrings.combos.tr()),
+                        for (final combo in combos)
+                          _MenuRow(
+                            title: combo.getName(isArabic),
+                            subtitle: _comboSubtitle(combo, isArabic),
+                            price: combo.price,
+                            originalAmount:
+                                combo.separateItemsPrice > combo.price
+                                ? combo.separateItemsPrice
+                                : null,
+                            quantity: cart.combos[combo.id] ?? 0,
+                            enabled: combo.isAvailable,
+                            unavailableLabel: combo.isAvailable
+                                ? null
+                                : AppStrings.canteenItemUnavailable.tr(),
+                            max: _comboMax(combo, unavailable),
+                            onChanged: (value) => setState(
+                              () => _comboQuantities[combo.id] = value,
+                            ),
+                          ),
+                      ],
+                      if (showExtras) ...[
+                        if (showCombos)
+                          _SectionLabel(
+                            label: _selectedCategory == 'all'
+                                ? AppStrings.canteenMenu.tr()
+                                : _categoryLabel(_selectedCategory),
+                          ),
+                        for (final item in filteredExtras)
+                          _MenuRow(
+                            title: _extraName(item, isArabic),
+                            subtitle: item.category.trim().isEmpty
+                                ? null
+                                : _categoryLabel(item.category),
+                            price: item.price,
+                            quantity: cart.extras[item.id] ?? 0,
+                            enabled: item.isAvailable,
+                            unavailableLabel: _unavailableLabel(
+                              item,
+                              unavailable,
+                            ),
+                            max: _extraMax(item, unavailable),
+                            onChanged: (value) => setState(
+                              () => _extraQuantities[item.id] = value,
+                            ),
+                          ),
+                      ],
+                      if (!showCombos && !showExtras)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.symmetric(
+                            vertical: AppSpacingTokens.s24,
+                          ),
+                          child: AppText(
+                            text: AppStrings.canteenMenuEmpty.tr(),
+                            variant: AppTextVariant.body,
+                            color: AppColorTokens.of(context).ink2,
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      const SizedBox(height: AppSpacingTokens.s8),
+                      AppTextField(
+                        hint: AppStrings.orderNoteHint.tr(),
+                        maxLines: 2,
+                        onChanged: (value) => _note = value,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacingTokens.s8),
+                _OrderFooter(
+                  totalCount: totalCount,
+                  total: total,
+                  isOrdering: isLoading,
+                  onOrder: () =>
+                      _placeOrder(extras, combos, cart.extras, cart.combos),
+                ),
+              ],
+            ),
           ),
         );
       },
+    );
+  }
+
+  String _extraName(ExtraModel item, bool isArabic) {
+    final localized = isArabic ? item.nameAr : item.nameEn;
+    final trimmed = localized.trim();
+    return trimmed.isNotEmpty ? trimmed : item.name;
+  }
+
+  String? _unavailableLabel(ExtraModel item, List<OutOfStockItem> unavailable) {
+    if (!item.isAvailable) return AppStrings.canteenItemUnavailable.tr();
+    final stock = _findUnavailableExtra(unavailable, item.id);
+    if (stock != null && stock.available <= 0) {
+      return AppStrings.canteenItemUnavailable.tr();
+    }
+    return null;
+  }
+
+  String _comboSubtitle(CanteenCombo combo, bool isArabic) {
+    if (combo.items.isEmpty) return combo.getDescription(isArabic);
+    return combo.items
+        .map(
+          (component) =>
+              '${component.quantity}\u00d7 ${component.getName(isArabic)}',
+        )
+        .join(' \u00b7 ');
+  }
+
+  String _categoryLabel(String category) {
+    return switch (category.toLowerCase()) {
+      'all' => AppStrings.all.tr(),
+      'combos' => AppStrings.combos.tr(),
+      'drinks' => AppStrings.drinks.tr(),
+      'food' => AppStrings.food.tr(),
+      'snacks' => AppStrings.snacks.tr(),
+      'desserts' => AppStrings.desserts.tr(),
+      _ => category,
+    };
+  }
+}
+
+class _SheetHeader extends StatelessWidget {
+  final String? subtitle;
+  final VoidCallback onClose;
+
+  const _SheetHeader({required this.onClose, this.subtitle});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final description = subtitle;
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AppText(
+                text: AppStrings.orderExtras.tr(),
+                variant: AppTextVariant.heading,
+                fontWeight: FontWeight.w700,
+                color: tokens.ink,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              if (description != null && description.isNotEmpty)
+                AppText(
+                  text: description,
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSpacingTokens.s8),
+        IconButton(
+          onPressed: onClose,
+          tooltip: AppStrings.close.tr(),
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          icon: Icon(Icons.close_rounded, color: tokens.ink2),
+        ),
+      ],
+    );
+  }
+}
+
+class _CategoryBar extends StatelessWidget {
+  final List<String> categories;
+  final bool hasCombos;
+  final String selected;
+  final ValueChanged<String> onSelected;
+
+  const _CategoryBar({
+    required this.categories,
+    required this.hasCombos,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final chips = <String>['all', if (hasCombos) 'combos', ...categories];
+    return SizedBox(
+      height: AppSpacingTokens.s48,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: chips.length,
+        separatorBuilder: (context, index) =>
+            const SizedBox(width: AppSpacingTokens.s8),
+        itemBuilder: (context, index) {
+          final category = chips[index];
+          return PlaySpotFilterPill(
+            label: _label(category),
+            selected: selected == category,
+            onTap: () => onSelected(category),
+          );
+        },
+      ),
+    );
+  }
+
+  String _label(String category) {
+    return switch (category.toLowerCase()) {
+      'all' => AppStrings.all.tr(),
+      'combos' => AppStrings.combos.tr(),
+      'drinks' => AppStrings.drinks.tr(),
+      'food' => AppStrings.food.tr(),
+      'snacks' => AppStrings.snacks.tr(),
+      'desserts' => AppStrings.desserts.tr(),
+      _ => category,
+    };
+  }
+}
+
+class _SectionLabel extends StatelessWidget {
+  final String label;
+
+  const _SectionLabel({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(
+        top: AppSpacingTokens.s4,
+        bottom: AppSpacingTokens.s8,
+      ),
+      child: AppText(
+        text: label,
+        variant: AppTextVariant.label,
+        fontWeight: FontWeight.w700,
+        color: AppColorTokens.of(context).ink2,
+      ),
+    );
+  }
+}
+
+class _MenuRow extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  final double price;
+  final double? originalAmount;
+  final int quantity;
+  final bool enabled;
+  final String? unavailableLabel;
+  final int max;
+  final ValueChanged<int> onChanged;
+
+  const _MenuRow({
+    required this.title,
+    required this.price,
+    required this.quantity,
+    required this.enabled,
+    required this.max,
+    required this.onChanged,
+    this.subtitle,
+    this.originalAmount,
+    this.unavailableLabel,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final canChange = enabled && max > 0;
+    final subtitleText = subtitle;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s8),
+      child: PlaySpotSurfaceCard(
+        tone: PlaySpotCardTone.tight,
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AppText(
+                    text: title,
+                    variant: AppTextVariant.bodyStrong,
+                    color: canChange ? tokens.ink : tokens.inkMuted,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (subtitleText != null && subtitleText.isNotEmpty)
+                    AppText(
+                      text: subtitleText,
+                      variant: AppTextVariant.caption,
+                      color: tokens.ink2,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  const SizedBox(height: AppSpacingTokens.s4),
+                  PriceWidget(
+                    price: price,
+                    originalAmount: originalAmount,
+                    variant: originalAmount == null
+                        ? KazmoMoneyVariant.amount
+                        : KazmoMoneyVariant.discountPair,
+                    size: KazmoMoneySize.compact,
+                    color: canChange ? tokens.accent : tokens.inkMuted,
+                  ),
+                  if (unavailableLabel != null) ...[
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    AppText(
+                      text: unavailableLabel ?? '',
+                      variant: AppTextVariant.caption,
+                      color: tokens.danger,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpacingTokens.s8),
+            KazmoStepper(
+              value: quantity,
+              min: 0,
+              max: canChange ? max : 0,
+              onChanged: canChange ? onChanged : null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _OrderFooter extends StatelessWidget {
+  final int totalCount;
+  final double total;
+  final bool isOrdering;
+  final VoidCallback onOrder;
+
+  const _OrderFooter({
+    required this.totalCount,
+    required this.total,
+    required this.isOrdering,
+    required this.onOrder,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: AppText(
+                text: totalCount > 0
+                    ? '$totalCount ${AppStrings.cart.tr()}'
+                    : AppStrings.cartEmpty.tr(),
+                variant: AppTextVariant.caption,
+                color: tokens.ink2,
+              ),
+            ),
+            const SizedBox(width: AppSpacingTokens.s8),
+            PriceWidget(
+              price: total,
+              size: KazmoMoneySize.price,
+              color: tokens.accent,
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacingTokens.s8),
+        AppButton(
+          block: true,
+          variant: AppButtonVariant.primary,
+          loading: isOrdering,
+          content: ButtonContent(label: AppStrings.addToOrder.tr()),
+          behavior: ButtonBehavior.tap(
+            isEnabled: totalCount > 0 && !isOrdering,
+            onTap: onOrder,
+          ),
+        ),
+      ],
     );
   }
 }

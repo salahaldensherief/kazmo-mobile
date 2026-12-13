@@ -1067,4 +1067,26 @@ class AppStrings {
   static const String bookingUploadFailedSubtitle =
       "bookingUploadFailedSubtitle";
   static const String bookingConfirmedQrDesc = "bookingConfirmedQrDesc";
+  static const String live = "live";
+  static const String estCost = "estCost";
+  static const String sessionLabel = "sessionLabel";
+  static const String vipLabel = "vipLabel";
+  static const String helpOrQuestion = "helpOrQuestion";
+  static const String canteenAndDrinks = "canteenAndDrinks";
+  static const String extendSessionTitle = "extendSessionTitle";
+  static const String extendSessionHint = "extendSessionHint";
+  static const String confirmExtension = "confirmExtension";
+  static const String requestSentTitle = "requestSentTitle";
+  static const String staffRequestSentBody = "staffRequestSentBody";
+  static const String basePlayTime = "basePlayTime";
+  static const String canteen = "canteen";
+  static const String billingEstimate = "billingEstimate";
+  static const String currentTotal = "currentTotal";
+  static const String cashierFinalBillNote = "cashierFinalBillNote";
+  static const String addToOrder = "addToOrder";
+  static const String combos = "combos";
+  static const String canteenStockLimited = "canteenStockLimited";
+  static const String activeSessionErrorTitle = "activeSessionErrorTitle";
+  static const String activeSessionErrorBody = "activeSessionErrorBody";
+  static const String connectingSession = "connectingSession";
 }

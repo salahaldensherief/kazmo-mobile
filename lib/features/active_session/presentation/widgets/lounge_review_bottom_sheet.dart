@@ -1,18 +1,19 @@
 import 'package:dartz/dartz.dart' hide State;
-import '../../../../core/error/failures.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/art_core/widgets/rating/interactive_rating_input.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/text_field/app_text_field.dart';
+
+import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/theme/app_radius_tokens.dart';
+import '../../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../../art_core/widgets/buttons/app_button.dart';
+import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
+import '../../../../art_core/widgets/buttons/res/button_content.dart';
+import '../../../../art_core/widgets/notifications/game_hud_toast.dart';
+import '../../../../art_core/widgets/rating/interactive_rating_input.dart';
+import '../../../../art_core/widgets/text/app_text.dart';
+import '../../../../art_core/widgets/text_field/app_text_field.dart';
+import '../../../../core/error/failures.dart';
 
 class LoungeReviewBottomSheet extends StatefulWidget {
   final String loungeName;
@@ -72,7 +73,6 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
         setState(() {
           _submitting = false;
         });
-        // A late result must never pop a different route pushed above this sheet.
         if (route?.isCurrent != true) return;
         GameHudToast.show(
           context,
@@ -84,7 +84,7 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
     );
   }
 
-  String _getRatingLabel(double rating) {
+  String _ratingLabel(double rating) {
     if (rating >= 4.5) return AppStrings.ratingExcellent.tr();
     if (rating >= 3.5) return AppStrings.ratingVeryGood.tr();
     if (rating >= 2.5) return AppStrings.ratingGood.tr();
@@ -92,42 +92,38 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
     return AppStrings.ratingPoor.tr();
   }
 
-  Color _getRatingColor(PlaySpotColors colors, double rating) {
-    if (rating >= 4.0) return colors.warning;
-    if (rating >= 3.0) return colors.gold;
-    if (rating >= 2.0) return colors.coral;
-    return colors.danger;
+  Color _ratingColor(AppColorTokens tokens, double rating) {
+    if (rating >= 3.0) return tokens.warning;
+    return tokens.danger;
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    final ratingColor = _getRatingColor(colors, _rating);
+    final tokens = AppColorTokens.of(context);
+    final ratingColor = _ratingColor(tokens, _rating);
     return PopScope(
       canPop: !_submitting,
       child: Container(
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
-        ),
-        padding: EdgeInsets.only(
-          left: 24.w,
-          right: 24.w,
-          top: 16.h,
-          bottom: 24.h + MediaQuery.of(context).viewInsets.bottom,
+        padding: EdgeInsetsDirectional.only(
+          start: AppSpacingTokens.s16,
+          end: AppSpacingTokens.s16,
+          top: AppSpacingTokens.s8,
+          bottom:
+              AppSpacingTokens.s24 + MediaQuery.viewInsetsOf(context).bottom,
         ),
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Center(
                 child: Container(
-                  width: 40.w,
-                  height: 4.h,
+                  width: 36,
+                  height: 4,
                   decoration: BoxDecoration(
-                    color: colors.borderStrong,
-                    borderRadius: BorderRadius.circular(999),
+                    color: tokens.borderStrong,
+                    borderRadius: AppRadiusTokens.pillBorderRadius,
                   ),
                 ),
               ),
@@ -137,95 +133,92 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
                   key: const ValueKey('review-close'),
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: _submitting ? null : () => Navigator.pop(context),
-                  icon: Icon(Icons.close, color: colors.inkSecondary),
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
+                  icon: Icon(Icons.close_rounded, color: tokens.ink2),
                 ),
               ),
-              20.verticalSpace,
               AppText(
                 text: AppStrings.rateExperience.tr(),
-                fontSize: 20.sp,
-                fontWeight: FontWeight.bold,
-                color: colors.ink,
+                variant: AppTextVariant.heading,
+                fontWeight: FontWeight.w700,
+                color: tokens.ink,
+                textAlign: TextAlign.center,
               ),
-              8.verticalSpace,
+              const SizedBox(height: AppSpacingTokens.s8),
               AppText(
                 text: AppStrings.howWasYourSession.tr(
                   args: [widget.loungeName],
                 ),
-                fontSize: 14.sp,
-                color: colors.inkSecondary,
+                variant: AppTextVariant.body,
+                color: tokens.ink2,
                 textAlign: TextAlign.center,
               ),
-              24.verticalSpace,
+              const SizedBox(height: AppSpacingTokens.s24),
               _buildRatingBar(),
-              12.verticalSpace,
+              const SizedBox(height: AppSpacingTokens.s12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   AppText(
                     text: _rating.toStringAsFixed(1),
-                    fontSize: 24.sp,
-                    fontWeight: FontWeight.bold,
+                    variant: AppTextVariant.display,
+                    fontWeight: FontWeight.w700,
                     color: ratingColor,
                   ),
-                  8.horizontalSpace,
+                  const SizedBox(width: AppSpacingTokens.s8),
                   Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 4.h,
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: AppSpacingTokens.s12,
+                      vertical: AppSpacingTokens.s4,
                     ),
                     decoration: BoxDecoration(
                       color: ratingColor.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: AppRadiusTokens.pillBorderRadius,
                       border: Border.all(
                         color: ratingColor.withValues(alpha: 0.3),
-                        width: 1,
                       ),
                     ),
                     child: AppText(
-                      text: _getRatingLabel(_rating),
-                      fontSize: 13.sp,
-                      fontWeight: FontWeight.w600,
+                      text: _ratingLabel(_rating),
+                      variant: AppTextVariant.label,
                       color: ratingColor,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],
               ),
-              24.verticalSpace,
+              const SizedBox(height: AppSpacingTokens.s24),
               AppTextField(
                 controller: _commentController,
                 hint: AppStrings.feedbackHint.tr(),
                 maxLines: 3,
-                borderRadius: 13.r,
               ),
               if (_error != null)
                 Padding(
-                  padding: EdgeInsets.only(top: 12.h),
+                  padding: const EdgeInsetsDirectional.only(
+                    top: AppSpacingTokens.s12,
+                  ),
                   child: AppText(
                     text: _error ?? '',
                     key: const ValueKey('review-error'),
-                    color: colors.danger,
+                    variant: AppTextVariant.caption,
+                    color: tokens.danger,
                     textAlign: TextAlign.center,
                   ),
                 ),
-              32.verticalSpace,
+              const SizedBox(height: AppSpacingTokens.s32),
               AppButton(
+                block: true,
+                variant: AppButtonVariant.primary,
+                loading: _submitting,
                 content: ButtonContent(label: AppStrings.submitReview.tr()),
-                behavior: TapBehavior(
+                behavior: ButtonBehavior.tap(
                   isEnabled: _rating > 0 && !_submitting,
-                  isLoading: _submitting,
                   onTap: _submit,
-                ),
-                buttonConfig: ButtonConfig(
-                  width: double.infinity,
-                  gradient: _rating > 0 ? colors.primaryGradient : null,
-                  backgroundColor: colors.surfaceSubtle,
-                  borderRadius: 999,
-                  textStyle: TextStyle(
-                    color: _rating > 0 ? colors.onAccent : colors.inkMuted,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14.sp,
-                  ),
                 ),
               ),
             ],
@@ -241,8 +234,8 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
       child: Center(
         child: InteractiveRatingInput(
           initialRating: _rating,
-          starSize: 44.sp,
-          spacing: 8.w,
+          starSize: 44,
+          spacing: AppSpacingTokens.s8,
           onRatingChanged: (newRating) {
             setState(() {
               _rating = newRating;

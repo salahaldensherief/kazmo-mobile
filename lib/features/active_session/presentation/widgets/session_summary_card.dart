@@ -1,24 +1,21 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
 
+import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/router/router_keys.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../../art_core/widgets/buttons/app_button.dart';
+import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
+import '../../../../art_core/widgets/buttons/res/button_content.dart';
+import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
+import '../../../../art_core/widgets/text/app_text.dart';
 import '../../domain/entities/active_session.dart';
 import 'billing_breakdown.dart';
 
+/// Terminal `completed` state: session recap, billing and review entry point.
 class SessionSummaryCard extends StatelessWidget {
   final ActiveSession session;
   final VoidCallback onRateExperience;
@@ -31,184 +28,162 @@ class SessionSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s24,
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s32,
+      ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            padding: EdgeInsets.all(20.w),
-            decoration: BoxDecoration(
-              color: colors.successSoft,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: colors.success.withValues(alpha: 0.35),
-                width: 2,
+          Center(
+            child: Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: tokens.successSoft,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.sports_esports_rounded,
+                size: 30,
+                color: tokens.success,
               ),
             ),
-            child: PlaySpotSvgIcon(PlaySpotIcons.gamepad, size: 56.sp),
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s12),
           AppText(
             text: AppStrings.sessionEndedTitle.tr(),
-            fontSize: 22.sp,
-            fontWeight: FontWeight.w900,
-            color: colors.ink,
+            variant: AppTextVariant.heading,
+            fontWeight: FontWeight.w700,
+            color: tokens.ink,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s4),
           AppText(
             text: AppStrings.sessionEndedSubtitle.tr(),
-            fontSize: 13.5.sp,
-            color: colors.inkSecondary,
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
             textAlign: TextAlign.center,
           ),
-
-          SizedBox(height: 24.h),
-
+          const SizedBox(height: AppSpacingTokens.s16),
           PlaySpotSurfaceCard(
-            padding: EdgeInsets.all(16.w),
-            borderRadius: 18,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    AppText(
-                      text: AppStrings.sessionDetails.tr(),
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: colors.accent,
+                    Expanded(
+                      child: AppText(
+                        text: AppStrings.sessionDetails.tr(),
+                        variant: AppTextVariant.bodyStrong,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.accent,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                    PlaySpotStatusPill(
-                      label: AppStrings.completed.tr(),
-                      foregroundColor: colors.success,
-                      backgroundColor: colors.successSoft,
-                      fontSize: 11,
+                    const SizedBox(width: AppSpacingTokens.s8),
+                    AppText(
+                      text: AppStrings.completed.tr(),
+                      variant: AppTextVariant.overline,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.success,
                     ),
                   ],
                 ),
-                SizedBox(height: 12.h),
-                Divider(color: colors.border, height: 1),
-                SizedBox(height: 12.h),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.storefront_rounded,
-                      size: 18.sp,
-                      color: colors.inkMuted,
-                    ),
-                    SizedBox(width: 8.w),
-                    AppText(
-                      text: session.loungeName.isNotEmpty
-                          ? session.loungeName
-                          : AppStrings.playSpot,
-                      fontSize: 13.5.sp,
-                      fontWeight: FontWeight.bold,
-                      color: colors.ink,
-                    ),
-                  ],
+                const SizedBox(height: AppSpacingTokens.s8),
+                Divider(color: tokens.border, height: 1),
+                _DetailRow(
+                  icon: Icons.storefront_rounded,
+                  label: session.loungeName.isNotEmpty
+                      ? session.loungeName
+                      : AppStrings.playSpot,
                 ),
-                SizedBox(height: 8.h),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.videogame_asset_rounded,
-                      size: 18.sp,
-                      color: colors.inkMuted,
-                    ),
-                    SizedBox(width: 8.w),
-                    AppText(
-                      text: '${session.roomName} • ${session.deviceName}',
-                      fontSize: 13.sp,
-                      color: colors.inkSecondary,
-                    ),
-                  ],
+                _DetailRow(
+                  icon: Icons.videogame_asset_rounded,
+                  label: '${session.roomName} \u00b7 ${session.deviceName}',
                 ),
-                SizedBox(height: 8.h),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.access_time_filled_rounded,
-                      size: 18.sp,
-                      color: colors.inkMuted,
-                    ),
-                    SizedBox(width: 8.w),
-                    AppText(
-                      text: '${AppStrings.totalPlayTime.tr()}: ',
-                      fontSize: 13.sp,
-                      color: colors.inkSecondary,
-                    ),
-                    AppText(
-                      text: session.formattedPlayDuration,
-                      fontSize: 13.5.sp,
-                      fontWeight: FontWeight.bold,
-                      color: colors.accent,
-                    ),
-                  ],
+                _DetailRow(
+                  icon: Icons.access_time_filled_rounded,
+                  label: AppStrings.totalPlayTime.tr(),
+                  value: session.formattedPlayDuration,
                 ),
               ],
             ),
           ),
-
-          SizedBox(height: 16.h),
-
+          const SizedBox(height: AppSpacingTokens.s12),
           BillingBreakdownWidget(session: session),
-
-          SizedBox(height: 24.h),
-
-          Row(
-            children: [
-              Expanded(
-                child: AppButton(
-                  content: ButtonContent(
-                    label: AppStrings.rateExperience.tr(),
-                    icon: Icon(
-                      Icons.star_rounded,
-                      color: colors.gold,
-                      size: 20,
-                    ),
-                  ),
-                  behavior: ButtonBehavior.tap(
-                    onTap: () {
-                      HapticFeedback.mediumImpact();
-                      onRateExperience();
-                    },
-                  ),
-                  buttonConfig: ButtonConfig(
-                    height: 48.h,
-                    gradient: colors.primaryGradient,
-                    borderRadius: 999,
-                  ),
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: AppButton(
-                  content: ButtonContent(label: AppStrings.backToHome.tr()),
-                  behavior: ButtonBehavior.tap(
-                    onTap: () {
-                      HapticFeedback.mediumImpact();
-                      context.goNamed(RouterKeys.home);
-                    },
-                  ),
-                  buttonConfig: ButtonConfig(
-                    height: 48.h,
-                    backgroundColor: Colors.transparent,
-                    borderColor: colors.borderStrong,
-                    isOutlined: true,
-                    borderRadius: 999,
-                    textStyle: TextStyle(
-                      color: colors.ink,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13.5.sp,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          const SizedBox(height: AppSpacingTokens.s16),
+          AppButton(
+            block: true,
+            variant: AppButtonVariant.primary,
+            content: ButtonContent(
+              label: AppStrings.rateExperience.tr(),
+              icon: const Icon(Icons.star_rounded, size: 18),
+            ),
+            behavior: ButtonBehavior.tap(
+              onTap: () {
+                HapticFeedback.mediumImpact();
+                onRateExperience();
+              },
+            ),
           ),
+          const SizedBox(height: AppSpacingTokens.s8),
+          AppButton(
+            block: true,
+            variant: AppButtonVariant.secondary,
+            content: ButtonContent(label: AppStrings.backToHome.tr()),
+            behavior: ButtonBehavior.tap(
+              onTap: () => context.goNamed(RouterKeys.home),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DetailRow extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String? value;
+
+  const _DetailRow({required this.icon, required this.label, this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final trailing = value;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 36),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: tokens.inkMuted),
+          const SizedBox(width: AppSpacingTokens.s8),
+          Expanded(
+            child: AppText(
+              text: label,
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          if (trailing != null) ...[
+            const SizedBox(width: AppSpacingTokens.s8),
+            AppText(
+              text: trailing,
+              variant: AppTextVariant.bodyStrong,
+              color: tokens.accent,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ],
       ),
     );
