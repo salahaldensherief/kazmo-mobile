@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../theme/app_spacing_tokens.dart';
 import '../../text/app_text.dart';
 
 class ButtonContent {
@@ -36,7 +37,7 @@ class ButtonContentWidget extends StatelessWidget {
       children: [
         if (content.icon case final icon?) ...[
           icon,
-          const SizedBox(width: 6.0),
+          const SizedBox(width: AppSpacingTokens.s8),
         ],
         Flexible(
           child: maxLines == 1

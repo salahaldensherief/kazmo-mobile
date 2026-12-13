@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-/// Semantic PlaySpot Mobile surfaces, ink, and accents.
+import 'app_color_tokens.dart';
+
+/// Legacy-compatible semantic colours used by existing screens.
 ///
-/// Mirrors the Dashboard's `PlaySpotColors` Neo-Arcade Royal design tokens so
-/// the Mobile App and Web Dashboard share one cohesive brand identity in Light
-/// Mode while preserving Mobile's signature Dark gaming palette.
+/// The surface, ink and semantic values are now sourced from
+/// [AppColorTokens] so the theme cutover reaches every existing screen without
+/// removing the legacy property names those screens already consume.
 @immutable
 class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
   const PlaySpotColors({
@@ -18,6 +20,7 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
     required this.inkSecondary,
     required this.inkMuted,
     required this.accent,
+    required this.accentPress,
     required this.accentSoft,
     required this.secondaryAccent,
     required this.secondaryAccentSoft,
@@ -39,6 +42,7 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
   final Color inkSecondary;
   final Color inkMuted;
   final Color accent;
+  final Color accentPress;
   final Color accentSoft;
   final Color secondaryAccent;
   final Color secondaryAccentSoft;
@@ -55,85 +59,76 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
         (theme.brightness == Brightness.dark ? dark : light);
   }
 
-  /// Midnight Obsidian Dark Mode — researched WCAG AA 4.5:1 Electric Indigo system.
-  /// Deep indigo-tinted obsidian surfaces (#0D0E14 -> #151722 -> #1E2130) avoid
-  /// pure-black halation; Indigo (#6265F1, darkened minimally from #6366F1)
-  /// anchors filled CTAs & selected chips at >= 4.5:1 contrast with white text
-  /// while #818CF8 handles icons/links.
-  static const dark = PlaySpotColors(
-    canvas: Color(0xFF07080D),
-    surface: Color(0xFF11131D),
-    surfaceRaised: Color(0xFF191C2B),
-    surfaceSunken: Color(0xFF0B0C13),
-    border: Color(0xFF212536),
-    borderStrong: Color(0xFF31364E),
-    ink: Color(0xFFF5F6FA),
-    inkSecondary: Color(0xFFA3A8BD),
-    inkMuted: Color(0xFF808799),
+  static const PlaySpotColors dark = PlaySpotColors(
+    canvas: Color(0xFF0B0F17),
+    surface: Color(0xFF121826),
+    surfaceRaised: Color(0xFF202A3D),
+    surfaceSunken: Color(0xFF1A2233),
+    border: Color(0xFF273244),
+    borderStrong: Color(0xFF3A4A63),
+    ink: Color(0xFFF8FAFC),
+    inkSecondary: Color(0xFF94A3B8),
+    inkMuted: Color(0xFF64748B),
     accent: Color(0xFF6265F1),
-    accentSoft: Color(0xFF202243),
+    accentPress: Color(0xFF7C7FF5),
+    accentSoft: Color(0x296265F1),
     secondaryAccent: Color(0xFF818CF8),
     secondaryAccentSoft: Color(0xFF202243),
     coral: Color(0xFFF43F5E),
     coralSoft: Color(0xFF281724),
-    success: Color(0xFF10B981),
-    warning: Color(0xFFF59E0B),
-    danger: Color(0xFFEF4444),
+    success: Color(0xFF34D399),
+    warning: Color(0xFFFBBF24),
+    danger: Color(0xFFF87171),
     onAccent: Color(0xFFFFFFFF),
   );
 
-  /// DualSense Slate-Mist Light Mode — PlaySpot P1 Electric Indigo system.
-  /// Deeper cool slate-mist canvas (#E6E9F2) eliminates harsh bright glare so
-  /// pure white cards (#FFFFFF) pop cleanly with Electric Indigo (#4338CA).
-  static const light = PlaySpotColors(
-    canvas: Color(0xFFE6E9F2),
+  static const PlaySpotColors light = PlaySpotColors(
+    canvas: Color(0xFFF8F9FB),
     surface: Color(0xFFFFFFFF),
-    surfaceRaised: Color(0xFFFFFFFF),
-    surfaceSunken: Color(0xFFDCE0EC),
-    border: Color(0xFFD2D7E5),
-    borderStrong: Color(0xFFBCC3D6),
-    ink: Color(0xFF11121A),
-    inkSecondary: Color(0xFF4D5166),
-    inkMuted: Color(0xFF646982),
+    surfaceRaised: Color(0xFFFBFCFE),
+    surfaceSunken: Color(0xFFF1F3F6),
+    border: Color(0xFFC0C9D6),
+    borderStrong: Color(0xFFC0C9D6),
+    ink: Color(0xFF111827),
+    inkSecondary: Color(0xFF5B6472),
+    inkMuted: Color(0xFF9CA3AF),
     accent: Color(0xFF4338CA),
-    accentSoft: Color(0xFFEEF2FF),
+    accentPress: Color(0xFF3730A3),
+    accentSoft: Color(0xFFEEF0FF),
     secondaryAccent: Color(0xFF4338CA),
     secondaryAccentSoft: Color(0xFFE0E7FF),
     coral: Color(0xFFBE123C),
     coralSoft: Color(0xFFFFF1F2),
-    success: Color(0xFF047857),
-    warning: Color(0xFFAA4F09),
-    danger: Color(0xFFCD2121),
+    success: Color(0xFF059669),
+    warning: Color(0xFFD97706),
+    danger: Color(0xFFDC2626),
     onAccent: Color(0xFFFFFFFF),
   );
 
   bool get isDark => canvas.computeLuminance() < 0.2;
 
-  /// High-contrast accent color for text/icons (#818CF8 in dark mode; `#6366F1` stays on `accent` for fills).
-  Color get accentText => isDark ? const Color(0xFF818CF8) : accent;
+  Color get accentText => isDark ? Color(0xFF818CF8) : accent;
 
-  /// Saturated coral fill token (`#F43F5E` stays for fills/gradients; light `coral` `#BE123C` handles text).
-  Color get coralFill => const Color(0xFFF43F5E);
+  Color get coralFill => Color(0xFFF43F5E);
 
-  /// Subtle inner surface for inputs, chips, and nested tiles inside cards
-  /// (matches Design Board `--surface-subtle` in both Light and Dark modes).
-  Color get surfaceSubtle => isDark ? surfaceRaised : const Color(0xFFF1F3F8);
+  Color get surfaceSubtle => surfaceSunken;
 
   Color get info => accent;
   Color get purple => secondaryAccent;
-  Color get cyan => isDark ? const Color(0xFF06B6D4) : const Color(0xFF0891B2);
-  Color get gold => isDark ? const Color(0xFFF59E0B) : const Color(0xFFD97706);
-  Color get goldSoft =>
-      isDark ? const Color(0xFF35291A) : const Color(0xFFFEF3C7);
-  Color get onDarkSurface => const Color(0xFFF8FAFC);
-  Color get onDarkMuted => const Color(0xFF94A3B8);
+  Color get cyan => isDark ? Color(0xFF06B6D4) : Color(0xFF0891B2);
+  Color get gold => isDark ? Color(0xFFF59E0B) : Color(0xFFD97706);
+  Color get goldSoft => isDark ? Color(0xFF35291A) : Color(0xFFFEF3C7);
+  Color get onDarkSurface => Color(0xFFF8FAFC);
+  Color get onDarkMuted => Color(0xFF94A3B8);
 
-  Color get successSoft =>
-      isDark ? const Color(0xFF112E2D) : const Color(0xFFECFDF5);
-  Color get warningSoft =>
-      isDark ? const Color(0xFF35291A) : const Color(0xFFFFFBEB);
+  Color get successSoft => isDark
+      ? AppColorTokens.dark.successSoft
+      : AppColorTokens.light.successSoft;
+  Color get warningSoft => isDark
+      ? AppColorTokens.dark.warningSoft
+      : AppColorTokens.light.warningSoft;
   Color get dangerSoft =>
-      isDark ? const Color(0xFF271821) : const Color(0xFFFFF1F2);
+      isDark ? AppColorTokens.dark.dangerSoft : AppColorTokens.light.dangerSoft;
   Color get infoSoft => accentSoft;
   Color get purpleSoft => secondaryAccentSoft;
 
@@ -145,10 +140,8 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
         : const [Color(0xFF181A29), Color(0xFF0D0E14)],
   );
 
-  Color get shimmerBase =>
-      isDark ? const Color(0xFF191B28) : const Color(0xFFE6E8F2);
-  Color get shimmerHighlight =>
-      isDark ? const Color(0xFF25283B) : const Color(0xFFF5F6FB);
+  Color get shimmerBase => isDark ? Color(0xFF1A2233) : Color(0xFFF1F3F6);
+  Color get shimmerHighlight => isDark ? Color(0xFF223047) : Color(0xFFE9ECF1);
 
   LinearGradient get primaryGradient => LinearGradient(
     begin: AlignmentDirectional.centerStart,
@@ -172,36 +165,11 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
         : const [Color(0xFF312E81), Color(0xFF4338CA), Color(0xFF4338CA)],
   );
 
-  List<BoxShadow> get cardShadow => isDark
-      ? const []
-      : [
-          BoxShadow(
-            color: const Color(0xFF11121A).withValues(alpha: 0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-          BoxShadow(
-            color: const Color(0xFF11121A).withValues(alpha: 0.03),
-            blurRadius: 3,
-            offset: const Offset(0, 1),
-          ),
-        ];
+  /// Zero-shadow policy: cards do not cast shadows in either theme.
+  List<BoxShadow> get cardShadow => const [];
 
-  List<BoxShadow> get accentButtonShadow => isDark
-      ? [
-          BoxShadow(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.24),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ]
-      : [
-          BoxShadow(
-            color: const Color(0xFF4338CA).withValues(alpha: 0.18),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ];
+  /// Zero-shadow policy: filled buttons do not cast shadows.
+  List<BoxShadow> get accentButtonShadow => const [];
 
   @override
   PlaySpotColors copyWith({
@@ -215,6 +183,7 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
     Color? inkSecondary,
     Color? inkMuted,
     Color? accent,
+    Color? accentPress,
     Color? accentSoft,
     Color? secondaryAccent,
     Color? secondaryAccentSoft,
@@ -236,6 +205,7 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
       inkSecondary: inkSecondary ?? this.inkSecondary,
       inkMuted: inkMuted ?? this.inkMuted,
       accent: accent ?? this.accent,
+      accentPress: accentPress ?? this.accentPress,
       accentSoft: accentSoft ?? this.accentSoft,
       secondaryAccent: secondaryAccent ?? this.secondaryAccent,
       secondaryAccentSoft: secondaryAccentSoft ?? this.secondaryAccentSoft,
@@ -262,6 +232,7 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
       inkSecondary: Color.lerp(inkSecondary, other.inkSecondary, t)!,
       inkMuted: Color.lerp(inkMuted, other.inkMuted, t)!,
       accent: Color.lerp(accent, other.accent, t)!,
+      accentPress: Color.lerp(accentPress, other.accentPress, t)!,
       accentSoft: Color.lerp(accentSoft, other.accentSoft, t)!,
       secondaryAccent: Color.lerp(secondaryAccent, other.secondaryAccent, t)!,
       secondaryAccentSoft: Color.lerp(
