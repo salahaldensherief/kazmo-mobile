@@ -10,7 +10,7 @@ abstract final class BookingDateTimeFormat {
   static const String _rangeSeparator = '\u2013';
 
   static String _localeCode(BuildContext context) =>
-      context.locale.languageCode == 'ar' ? 'ar' : 'en';
+      Localizations.maybeLocaleOf(context)?.languageCode == 'ar' ? 'ar' : 'en';
 
   /// `Wed 9 Dec` in English, `الأربعاء 9 ديسمبر` in Arabic.
   static String dayMonth(BuildContext context, DateTime date) {

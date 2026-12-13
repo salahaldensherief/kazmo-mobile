@@ -9,6 +9,7 @@ import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:playspot/features/lounge_details/data/models/room_activity_option.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
 
 import '../booking_cubit.dart';
@@ -52,6 +53,7 @@ class BookingActivitySelection extends StatelessWidget {
                     showRoomName: roomsWithActivities.length > 1,
                     selectedActivityId:
                         state.roomActivityIds[roomsWithActivities[index].id],
+                    playMode: state.playMode,
                     enabled: state.status != BookingStatus.loading,
                     isArabic: isArabic,
                   ),
@@ -108,6 +110,7 @@ class _ActivityRoomChips extends StatelessWidget {
   final RoomModel room;
   final bool showRoomName;
   final String? selectedActivityId;
+  final PlayMode playMode;
   final bool enabled;
   final bool isArabic;
 
@@ -115,6 +118,7 @@ class _ActivityRoomChips extends StatelessWidget {
     required this.room,
     required this.showRoomName,
     required this.selectedActivityId,
+    required this.playMode,
     required this.enabled,
     required this.isArabic,
   });
@@ -153,7 +157,7 @@ class _ActivityRoomChips extends StatelessWidget {
               ),
               for (final activity in room.activityOptions)
                 PlaySpotFilterPill(
-                  label: activity.displayName,
+                  label: _activityLabel(activity),
                   selected: selectedActivityId == activity.id,
                   onTap: enabled
                       ? () => cubit.selectRoomActivity(room.id, activity.id)
@@ -164,6 +168,14 @@ class _ActivityRoomChips extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _activityLabel(RoomActivityOption activity) {
+    final rate = playMode == PlayMode.multi
+        ? (activity.multiRate ?? activity.singleRate)
+        : activity.singleRate;
+    if (rate == null || rate <= 0) return activity.displayName;
+    return '${activity.displayName} · ${rate.toStringAsFixed(2)} ${AppStrings.egp.tr()}';
   }
 }
 

@@ -94,15 +94,18 @@ class _PlaySpotFilterPillState extends State<PlaySpotFilterPill> {
                         ),
                         const SizedBox(width: AppSpacingTokens.s4),
                       ],
-                      AppText(
-                        text: widget.label,
-                        variant: AppTextVariant.label,
-                        color: appearance.foreground,
-                        fontWeight:
-                            _variant == PlaySpotFilterPillVariant.selected
-                            ? FontWeight.w700
-                            : AppTypographyTokens.labelWeight,
-                        maxLines: 1,
+                      Flexible(
+                        child: AppText(
+                          text: widget.label,
+                          variant: AppTextVariant.label,
+                          color: appearance.foreground,
+                          fontWeight:
+                              _variant == PlaySpotFilterPillVariant.selected
+                              ? FontWeight.w700
+                              : AppTypographyTokens.labelWeight,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),
