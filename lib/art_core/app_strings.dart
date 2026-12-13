@@ -897,6 +897,9 @@ class AppStrings {
   static const String sortedByLabel = "sortedByLabel";
   static const String registerNow = "registerNow";
   static const String loungeRoomsSection = "lounge_rooms_section";
+  static const String loungeAboutSection = "lounge_about_section";
+  static const String loungeVisitSection = "lounge_visit_section";
+  static const String loungePaymentSection = "lounge_payment_section";
   static const String loungeNoMatchingRooms = "lounge_no_matching_rooms";
   static const String sessionExpired = "sessionExpired";
   static const String avatarTooLarge = "avatarTooLarge";
@@ -931,4 +934,21 @@ class AppStrings {
       "notificationTargetUnavailable";
   static const String unauthorizedAction = "unauthorizedAction";
   static const String backButtonLabel = "backButtonLabel";
+
+  // Lounge details, room details and reviews surfaces.
+  static const String startsAt = "startsAt";
+  static const String continueToBooking = "continueToBooking";
+  static const String loungeAmenities = "loungeAmenities";
+  static const String loungeClosedBannerMessage = "loungeClosedBannerMessage";
+  static const String roomPlayers = "roomPlayers";
+  static const String roomIncluded = "roomIncluded";
+  static const String roomSelect = "roomSelect";
+  static const String roomSelectRoom = "roomSelectRoom";
+  static const String roomBusy = "room_busy";
+  static const String roomAvailable = "room_available";
+  static const String roomNextSlot = "roomNextSlot";
+  static const String roomPriceDisclaimer = "roomPriceDisclaimer";
+  static const String reviewCompletedSession = "reviewCompletedSession";
+  static const String reviewVerified = "reviewVerified";
+  static const String reviewTrustNote = "reviewTrustNote";
 }
