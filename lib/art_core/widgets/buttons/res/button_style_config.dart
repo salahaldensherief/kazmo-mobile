@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../theme/app_motion_tokens.dart';
+import '../../../theme/app_radius_tokens.dart';
 
 abstract class ButtonStyleConfig {
   Color? get backgroundColor;
@@ -58,17 +60,17 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.glowColor,
     this.borderColor,
     TextStyle? textStyle,
-    this.borderRadius = 999.0,
+    this.borderRadius = AppRadiusTokens.pill,
     this.width,
     this.height = 48.0,
     this.padding = const EdgeInsets.symmetric(horizontal: 16.0),
     this.margin = EdgeInsets.zero,
     this.loadingColor,
-    this.animationDuration = const Duration(milliseconds: 200),
+    this.animationDuration = AppMotionTokens.emphasized,
     this.isOutlined = false,
   }) : textStyle =
            textStyle ??
-           const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700);
+           const TextStyle(fontSize: 13, fontWeight: FontWeight.w600);
 
   ButtonConfig.secondary({
     this.backgroundColor,
@@ -77,16 +79,16 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.glowColor,
     this.borderColor,
     TextStyle? textStyle,
-    this.borderRadius = 999.0,
+    this.borderRadius = AppRadiusTokens.pill,
     this.width,
     this.height = 48.0,
     this.padding = const EdgeInsets.symmetric(horizontal: 16.0),
     this.margin = EdgeInsets.zero,
     this.loadingColor,
-    this.animationDuration = const Duration(milliseconds: 200),
+    this.animationDuration = AppMotionTokens.emphasized,
     this.isOutlined = false,
   }) : textStyle =
-           textStyle ?? TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700);
+           textStyle ?? TextStyle(fontSize: 13, fontWeight: FontWeight.w700);
 
   ButtonConfig.outlined({
     this.backgroundColor = Colors.transparent,
@@ -95,32 +97,32 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.glowColor,
     this.borderColor,
     TextStyle? textStyle,
-    this.borderRadius = 999.0,
+    this.borderRadius = AppRadiusTokens.pill,
     this.width,
     this.height = 48.0,
     this.padding = const EdgeInsets.symmetric(horizontal: 16.0),
     this.margin = EdgeInsets.zero,
     this.loadingColor,
-    this.animationDuration = const Duration(milliseconds: 200),
+    this.animationDuration = AppMotionTokens.emphasized,
     this.isOutlined = true,
   }) : textStyle =
-           textStyle ?? TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700);
+           textStyle ?? TextStyle(fontSize: 13, fontWeight: FontWeight.w700);
 
   ButtonConfig.gradient({
     required Gradient this.gradient,
     this.glowColor,
     this.disabledColor,
     TextStyle? textStyle,
-    this.borderRadius = 999.0,
+    this.borderRadius = AppRadiusTokens.pill,
     this.width,
     this.height = 48.0,
     this.borderColor,
     this.padding = const EdgeInsets.symmetric(horizontal: 16.0),
     this.margin = EdgeInsets.zero,
     this.loadingColor,
-    this.animationDuration = const Duration(milliseconds: 200),
+    this.animationDuration = AppMotionTokens.emphasized,
   }) : backgroundColor = Colors.transparent,
        isOutlined = false,
        textStyle =
-           textStyle ?? TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w700);
+           textStyle ?? TextStyle(fontSize: 13, fontWeight: FontWeight.w700);
 }
