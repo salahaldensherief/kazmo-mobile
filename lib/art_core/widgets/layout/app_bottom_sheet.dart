@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../theme/app_sizes.dart';
-import '../../theme/play_spot_theme.dart';
+
+import '../../theme/app_color_tokens.dart';
+import '../../theme/app_component_tokens.dart';
+import '../../theme/app_radius_tokens.dart';
+import '../../theme/app_spacing_tokens.dart';
+import '../text/app_text.dart';
 
 class AppBottomSheet {
   static Future<T?> show<T>({
@@ -12,44 +15,141 @@ class AppBottomSheet {
     bool enableDrag = true,
     bool isDismissible = true,
   }) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return showModalBottomSheet<T>(
       context: context,
       isScrollControlled: isScrollControlled,
       backgroundColor: backgroundColor ?? colors.surface,
+      barrierColor: colors.scrim,
       enableDrag: enableDrag,
       isDismissible: isDismissible,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppSizes.r24)),
+      useSafeArea: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadiusTokens.dialog),
+        ),
       ),
       builder: (context) {
-        final sheetColors = PlaySpotColors.of(context);
-        return GestureDetector(
-          onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-          behavior: HitTestBehavior.opaque,
-          child: Padding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).viewInsets.bottom,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(height: 12.h),
-                // Drag handle
-                Container(
-                  width: 40.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: sheetColors.borderStrong,
-                    borderRadius: BorderRadius.circular(2.r),
+        final sheetColors = AppColorTokens.of(context);
+        final maxHeight = MediaQuery.sizeOf(context).height * 0.90;
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: maxHeight),
+          child: GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            behavior: HitTestBehavior.opaque,
+            child: Padding(
+              padding: EdgeInsets.only(
+                bottom: MediaQuery.viewInsetsOf(context).bottom,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: AppSpacingTokens.s8),
+                  Container(
+                    width: AppComponentTokens.sheetGrabberWidth,
+                    height: AppComponentTokens.sheetGrabberHeight,
+                    decoration: BoxDecoration(
+                      color: sheetColors.borderStrong,
+                      borderRadius: AppRadiusTokens.pillBorderRadius,
+                    ),
                   ),
-                ),
-                Flexible(child: child),
-              ],
+                  const SizedBox(height: AppSpacingTokens.s12),
+                  Flexible(child: child),
+                  const SizedBox(height: AppSpacingTokens.s16),
+                ],
+              ),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class KazmoSheet extends StatelessWidget {
+  final String? eyebrow;
+  final String? title;
+  final VoidCallback? onClose;
+  final Widget child;
+  final Widget? actions;
+
+  const KazmoSheet({
+    super.key,
+    this.eyebrow,
+    this.title,
+    this.onClose,
+    required this.child,
+    this.actions,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColorTokens.of(context);
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s8,
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s16,
+      ),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppRadiusTokens.dialog),
+        ),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Center(
+            child: Container(
+              width: AppComponentTokens.sheetGrabberWidth,
+              height: AppComponentTokens.sheetGrabberHeight,
+              margin: const EdgeInsets.only(bottom: AppSpacingTokens.s12),
+              decoration: BoxDecoration(
+                color: colors.borderStrong,
+                borderRadius: AppRadiusTokens.pillBorderRadius,
+              ),
+            ),
+          ),
+          if (title != null)
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (eyebrow != null)
+                        AppText(
+                          text: eyebrow ?? '',
+                          variant: AppTextVariant.overline,
+                          color: colors.ink2,
+                        ),
+                      AppText(
+                        text: title ?? '',
+                        variant: AppTextVariant.heading,
+                        fontWeight: FontWeight.w700,
+                        color: colors.ink,
+                      ),
+                    ],
+                  ),
+                ),
+                if (onClose != null)
+                  IconButton(
+                    onPressed: onClose,
+                    icon: Icon(Icons.close_rounded, color: colors.ink2),
+                  ),
+              ],
+            ),
+          Flexible(child: child),
+          if (actions != null)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacingTokens.s12),
+              child: actions ?? const SizedBox.shrink(),
+            ),
+        ],
+      ),
     );
   }
 }

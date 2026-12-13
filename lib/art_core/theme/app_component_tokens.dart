@@ -5,7 +5,7 @@ import 'app_radius_tokens.dart';
 /// Shared primitives carry a single canonical value. Split mobile/dashboard
 /// dimensions are named explicitly per platform without silent normalization.
 abstract final class AppComponentTokens {
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Shared Primitives (SHARED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // Shared primitives.
   static const double buttonHeight = 48.0;
   static const double buttonCompactHeight = 40.0;
   static const double chipHeight = 36.0;
@@ -19,8 +19,19 @@ abstract final class AppComponentTokens {
   static const double searchHeight = 44.0;
   static const double navItemHeight = 44.0;
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Mobile Platform Tokens (MOBILE / split) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // Mobile platform tokens.
   static const double mobileStatusChipHeight = 24.0;
+  static const double appBarHeight = 56.0;
+  static const double appBarSideSlot = 40.0;
+  static const double iconButtonLarge = 38.0;
+  static const double dialogIcon = 54.0;
+  static const double dialogWidth = 320.0;
+  static const double sheetGrabberWidth = 36.0;
+  static const double sheetGrabberHeight = 4.0;
+  static const double minHitTarget = 48.0;
+  static const double bottomNavHeight = 64.0;
+  static const double bottomNavBottomOffset = 14.0;
+  static const double toastBottomOffset = 112.0;
   static const double mobileDialogWidth = 320.0;
   static const double mobileAppBarHeight = 56.0;
   static const double mobileBottomSheetMaxHeightFactor = 0.90;
@@ -43,7 +54,7 @@ abstract final class AppComponentTokens {
 
   static const double mobileBadgeSize = 24.0;
 
-  // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Dashboard Platform Tokens (DASHBOARD / split) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+  // Dashboard platform tokens.
   static const double dashboardStatusChipHeight = 28.0;
   static const double dashboardDialogWidthStandard = 390.0;
   static const double dashboardDialogWidthMoney = 470.0;

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../theme/play_spot_theme.dart';
+
+import '../../theme/app_color_tokens.dart';
+import '../../theme/app_elevation_tokens.dart';
+import '../../theme/app_spacing_tokens.dart';
+import '../text/app_text.dart';
 
 class StickyBottomBar extends StatelessWidget {
   final Widget child;
@@ -18,35 +21,97 @@ class StickyBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    return Positioned(
+    final colors = AppColorTokens.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return PositionedDirectional(
+      start: 0,
+      end: 0,
       bottom: 0,
-      left: 0,
-      right: 0,
       child: Container(
         decoration: BoxDecoration(
           color: backgroundColor ?? colors.surface,
           border: border ?? Border(top: BorderSide(color: colors.border)),
-          boxShadow: colors.isDark
-              ? const []
-              : [
-                  BoxShadow(
-                    color: const Color(0xFF0F172A).withValues(alpha: 0.06),
-                    blurRadius: 16,
-                    offset: const Offset(0, -4),
-                  ),
-                ],
+          boxShadow: isDark
+              ? AppElevationTokens.shadowBarDark
+              : AppElevationTokens.shadowBarLight,
         ),
         child: SafeArea(
           top: false,
           child: Padding(
             padding:
                 padding ??
-                EdgeInsets.symmetric(vertical: 10.h, horizontal: 16.w),
+                const EdgeInsetsDirectional.fromSTEB(
+                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s12,
+                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s16,
+                ),
             child: child,
           ),
         ),
       ),
     );
+  }
+}
+
+class KazmoFooterBar extends StatelessWidget {
+  final Widget? summary;
+  final Widget? primaryAction;
+  final String? note;
+  final bool stacked;
+
+  const KazmoFooterBar({
+    super.key,
+    this.summary,
+    this.primaryAction,
+    this.note,
+    this.stacked = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColorTokens.of(context);
+    final action = primaryAction;
+    final content = stacked
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (summary != null) summary ?? const SizedBox.shrink(),
+              if (summary != null) const SizedBox(height: AppSpacingTokens.s12),
+              if (action != null)
+                SizedBox(width: double.infinity, child: action),
+              if (note != null) ...[
+                const SizedBox(height: AppSpacingTokens.s8),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    start: AppSpacingTokens.s4,
+                  ),
+                  child: AppText(
+                    text: note ?? '',
+                    variant: AppTextVariant.overline,
+                    color: colors.ink2,
+                  ),
+                ),
+              ],
+            ],
+          )
+        : Row(
+            children: [
+              if (summary != null)
+                Expanded(child: summary ?? const SizedBox.shrink()),
+              if (summary != null && action != null)
+                const SizedBox(width: AppSpacingTokens.s12),
+              if (action != null)
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minWidth: 150,
+                    maxWidth: 170,
+                  ),
+                  child: action,
+                ),
+            ],
+          );
+    return StickyBottomBar(child: content);
   }
 }
