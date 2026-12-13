@@ -1,17 +1,13 @@
-import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'dart:async';
-import 'dart:io';
-import 'dart:ui';
-import 'package:flutter/foundation.dart';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:easy_localization/easy_localization.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/widgets/navigation/kazmo_bottom_navigation.dart';
 import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:playspot/features/home/presentation/home_cubit.dart';
 import 'package:playspot/features/home/presentation/home_screen.dart';
@@ -179,15 +175,18 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     context.watch<LocaleCubit>();
     final screens = [
-      HomeScreen(isActive: _selectedIndex == 0),
+      HomeScreen(
+        isActive: _selectedIndex == 0,
+        onProfileTap: () => _onItemTapped(2),
+      ),
       const MyBookingsScreen(isTab: true),
       const ProfileScreen(),
     ];
-
-    final bottomPadding = MediaQuery.of(context).padding.bottom;
-    final double navBarBottom = !kIsWeb && Platform.isAndroid
-        ? (bottomPadding > 0 ? bottomPadding + 10.h : 20.h)
-        : 30.h;
+    final navigationItems = <(IconData, String)>[
+      (Icons.home_rounded, AppStrings.home.tr()),
+      (Icons.calendar_month_rounded, AppStrings.bookings.tr()),
+      (Icons.person_rounded, AppStrings.profile.tr()),
+    ];
 
     return MultiBlocListener(
       listeners: [
@@ -296,173 +295,22 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
                       children: screens,
                     ),
                   ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
+                  PositionedDirectional(
+                    start: 0,
+                    end: 0,
                     bottom: 0,
-                    child: IgnorePointer(
-                      child: Container(
-                        height: 84.h,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              PlaySpotColors.of(
-                                context,
-                              ).canvas.withValues(alpha: 0.0),
-                              PlaySpotColors.of(
-                                context,
-                              ).canvas.withValues(alpha: 0.92),
-                            ],
-                          ),
-                        ),
+                    child: RepaintBoundary(
+                      child: KazmoBottomNavigation(
+                        items: navigationItems,
+                        selectedIndex: _selectedIndex,
+                        onChanged: _onItemTapped,
                       ),
                     ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: navBarBottom,
-                    child: RepaintBoundary(child: _buildGlassNavBar()),
                   ),
                 ],
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildGlassNavBar() {
-    final colors = PlaySpotColors.of(context);
-    final isDark = colors.isDark;
-
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 336),
-        child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 24.w),
-          height:
-              58.h +
-              12.h *
-                  (MediaQuery.textScalerOf(context).scale(1) - 1).clamp(0, 2),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
-            boxShadow: isDark
-                ? [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.48),
-                      blurRadius: 24,
-                      offset: const Offset(0, 10),
-                    ),
-                  ]
-                : [
-                    BoxShadow(
-                      color: const Color(0xFF0F172A).withValues(alpha: 0.09),
-                      blurRadius: 22,
-                      offset: const Offset(0, 8),
-                    ),
-                    BoxShadow(
-                      color: const Color(0xFF0F172A).withValues(alpha: 0.03),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-              child: Container(
-                padding: EdgeInsets.all(5.w),
-                decoration: BoxDecoration(
-                  color: colors.surface.withValues(alpha: isDark ? 0.92 : 0.96),
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(
-                    color: colors.borderStrong.withValues(
-                      alpha: isDark ? 0.7 : 0.85,
-                    ),
-                    width: 1.0,
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _buildNavItem(0, TablerIcons.home, AppStrings.home.tr()),
-                    _buildNavItem(
-                      1,
-                      TablerIcons.calendar,
-                      AppStrings.bookings.tr(),
-                    ),
-                    _buildNavItem(2, TablerIcons.user, AppStrings.profile.tr()),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNavItem(int index, IconData icon, String label) {
-    final colors = PlaySpotColors.of(context);
-    final isDark = colors.isDark;
-    final bool isSelected = _selectedIndex == index;
-    final activeBg = isDark
-        ? colors.accent.withValues(alpha: 0.22)
-        : colors.accentSoft;
-    final activeFg = isDark ? colors.secondaryAccent : colors.accent;
-
-    return Expanded(
-      flex: isSelected ? 4 : 3,
-      child: Semantics(
-        button: true,
-        selected: isSelected,
-        label: label,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(999),
-          hoverColor: Colors.transparent,
-          focusColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          splashColor: colors.accent.withValues(alpha: 0.08),
-          onTap: () => _onItemTapped(index),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            height: double.infinity,
-            padding: EdgeInsets.symmetric(horizontal: 10.w),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(999),
-              color: isSelected ? activeBg : Colors.transparent,
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  icon,
-                  color: isSelected ? activeFg : colors.inkMuted,
-                  size: 19.sp,
-                ),
-                if (isSelected) ...[
-                  SizedBox(width: 6.w),
-                  Flexible(
-                    child: AppText(
-                      text: label,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
-                      color: activeFg,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
         ),
       ),
     );

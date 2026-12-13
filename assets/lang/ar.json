@@ -1,4 +1,4 @@
-﻿{
+{
     "appearance":  "المظهر",
     "theme_system":  "تلقائي",
     "theme_light":  "فاتح",
@@ -806,6 +806,7 @@
     "booking_canteen_offer_nothing_selected":  "لسه ما اخترتش منتجات",
     "booking_canteen_checking_menu":  "جاري التحقق من القائمة...",
     "clearSearchFilters":  "مسح البحث والفلاتر",
+    "searchFilters":  "فلاتر البحث",
     "profileActivitySection":  "نشاطي",
     "profileRewardsSection":  "المكافآت",
     "profileSupportSection":  "الحساب والمساعدة",

@@ -1,20 +1,30 @@
 import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/back_button_widget.dart';
-import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/text_field/app_text_field.dart';
-import 'package:playspot/art_core/widgets/layout/app_loader.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/buttons/app_button.dart';
+import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
 import 'package:playspot/art_core/widgets/cards/search_lounge_card.dart';
-import 'package:playspot/art_core/widgets/layout/safe_bottom_spacer.dart';
-import 'search_cubit.dart';
-import 'search_state.dart';
+import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
+import 'package:playspot/art_core/widgets/controls/kazmo_segmented_control.dart';
+import 'package:playspot/art_core/widgets/controls/kazmo_toggle.dart';
+import 'package:playspot/art_core/widgets/layout/app_bottom_sheet.dart';
+import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
+import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
+import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:playspot/art_core/widgets/text_field/home_search_bar.dart';
+import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:playspot/features/search/presentation/search_cubit.dart';
+import 'package:playspot/features/search/presentation/search_state.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -24,16 +34,14 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  final TextEditingController _searchController = TextEditingController();
   Timer? _debounceTimer;
-  String _searchQuery = "";
-
-  bool _isOpenNowFilter = false;
-  int _sortFilterIndex = 0; // 0: None, 1: Highest Rated, 2: Nearest
+  String _searchQuery = '';
+  int _sortFilterIndex = 0; // 0: none, 1: highest rated, 2: nearest
+  _SearchFilterSelection _filters = const _SearchFilterSelection();
+  int _searchFieldResetToken = 0;
 
   @override
   void dispose() {
-    _searchController.dispose();
     _debounceTimer?.cancel();
     super.dispose();
   }
@@ -41,126 +49,110 @@ class _SearchScreenState extends State<SearchScreen> {
   void _onSearchChanged(String value) {
     _debounceTimer?.cancel();
     _debounceTimer = Timer(const Duration(milliseconds: 300), () {
-      if (mounted) {
-        setState(() {
-          _searchQuery = value.trim();
-        });
-        _runSearch();
-      }
+      if (!mounted) return;
+      setState(() => _searchQuery = value.trim());
+      _runSearch();
     });
-  }
-
-  void _resetAllFilters() {
-    setState(() {
-      _isOpenNowFilter = false;
-      _sortFilterIndex = 0;
-      _searchController.clear();
-      _searchQuery = "";
-    });
-    _runSearch();
   }
 
   void _runSearch() {
     final sortType = _sortFilterIndex == 1 ? 'top_rated' : 'nearest';
-    context.read<SearchCubit>().search(
-      query: _searchQuery,
-      isOpenOnly: _isOpenNowFilter,
-      sortType: sortType,
+    unawaited(
+      context.read<SearchCubit>().search(
+        query: _searchQuery,
+        isOpenOnly: _filters.openNow,
+        sortType: sortType,
+      ),
     );
   }
 
+  void _resetAllFilters() {
+    _debounceTimer?.cancel();
+    setState(() {
+      _sortFilterIndex = 0;
+      _filters = const _SearchFilterSelection();
+      _searchQuery = '';
+      _searchFieldResetToken++;
+    });
+    _runSearch();
+  }
+
+  void _toggleOpenNow() {
+    setState(() => _filters = _filters.copyWith(openNow: !_filters.openNow));
+    _runSearch();
+  }
+
+  void _selectSort(int index) {
+    setState(() => _sortFilterIndex = _sortFilterIndex == index ? 0 : index);
+    _runSearch();
+  }
+
+  Future<void> _openFilters() async {
+    final lounges = context.read<SearchCubit>().state.lounges;
+    final selection = await AppBottomSheet.show<_SearchFilterSelection>(
+      context: context,
+      child: _SearchFilterSheet(
+        initial: _filters,
+        cities: _uniqueCities(lounges),
+        activities: _uniqueActivities(lounges),
+      ),
+    );
+    if (!mounted || selection == null) return;
+    final openNowChanged = selection.openNow != _filters.openNow;
+    setState(() => _filters = selection);
+    if (openNowChanged) _runSearch();
+  }
+
+  List<LoungeModel> _applyFilters(List<LoungeModel> lounges) {
+    final city = _filters.city?.trim().toLowerCase();
+    final activity = _filters.activity;
+    final maxDistance = _filters.maxDistanceKm;
+    if (city == null && activity == null && maxDistance == null) return lounges;
+    return lounges.where((lounge) {
+      if (city != null) {
+        final value = lounge.city?.trim().toLowerCase() ?? '';
+        if (value != city) return false;
+      }
+      if (activity != null && !lounge.categoryIcons.contains(activity)) {
+        return false;
+      }
+      if (maxDistance != null && lounge.distance > maxDistance) return false;
+      return true;
+    }).toList();
+  }
+
   bool get _hasActiveFilters =>
-      _isOpenNowFilter || _sortFilterIndex != 0 || _searchQuery.isNotEmpty;
+      _filters.isActive || _searchQuery.isNotEmpty || _sortFilterIndex != 0;
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
     return Scaffold(
-      backgroundColor: colors.canvas,
+      backgroundColor: tokens.canvas,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(context),
-            SizedBox(height: 8.h),
-            _buildCategories(),
-            SizedBox(height: 12.h),
+            _SearchTopBar(
+              resetToken: _searchFieldResetToken,
+              onChanged: _onSearchChanged,
+              onBack: _onBack,
+              onFilterTap: _openFilters,
+            ),
+            _QuickFiltersRow(
+              openNow: _filters.openNow,
+              sortFilterIndex: _sortFilterIndex,
+              hasActiveFilters: _hasActiveFilters,
+              onOpenNowTap: _toggleOpenNow,
+              onSortTap: _selectSort,
+              onClear: _resetAllFilters,
+            ),
             Expanded(
-              child: BlocBuilder<SearchCubit, SearchState>(
-                buildWhen: (previous, current) =>
-                    previous.status != current.status ||
-                    previous.lounges != current.lounges,
-                builder: (context, state) {
-                  if (state.status == SearchStatus.loading &&
-                      state.lounges.isEmpty) {
-                    return const AppLoader(size: 40);
-                  }
-
-                  final lounges = state.lounges;
-
-                  if (state.status == SearchStatus.failure) {
-                    return AppStateView.error(onRetry: _runSearch);
-                  }
-
-                  if (lounges.isEmpty) {
-                    return Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(24.w),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.search_off_outlined,
-                              size: 64.sp,
-                              color: colors.inkSecondary,
-                            ),
-                            SizedBox(height: 16.h),
-                            AppText(
-                              text: AppStrings.noLoungesFound.tr(),
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w600,
-                              color: colors.ink,
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }
-
-                  final sortLabel = _sortFilterIndex == 1
-                      ? AppStrings.highestRated.tr()
-                      : AppStrings.nearest.tr();
-
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 10.h),
-                        child: AppText(
-                          text:
-                              '${AppStrings.loungesFoundCount.tr(args: ['${lounges.length}'])} · ${AppStrings.sortedByLabel.tr(args: [sortLabel])}',
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w600,
-                          color: colors.inkMuted,
-                        ),
-                      ),
-                      Expanded(
-                        child: ListView.separated(
-                          padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
-                          itemCount: lounges.length + 1,
-                          separatorBuilder: (context, index) =>
-                              SizedBox(height: 12.h),
-                          itemBuilder: (context, index) {
-                            if (index == lounges.length) {
-                              return const SafeBottomSpacer();
-                            }
-                            return SearchLoungeCard(lounge: lounges[index]);
-                          },
-                        ),
-                      ),
-                    ],
-                  );
-                },
+              child: _SearchResults(
+                filter: _applyFilters,
+                hasActiveFilters: _hasActiveFilters,
+                sortFilterIndex: _sortFilterIndex,
+                onClearFilters: _resetAllFilters,
+                onRetry: _runSearch,
               ),
             ),
           ],
@@ -169,107 +161,614 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  Widget _buildAppBar(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+  void _onBack() {
+    if (context.canPop()) {
+      context.pop();
+    } else if (Navigator.canPop(context)) {
+      Navigator.pop(context);
+    }
+  }
+
+  static List<String> _uniqueCities(List<LoungeModel> lounges) {
+    final values = <String>{};
+    for (final lounge in lounges) {
+      final city = lounge.city?.trim() ?? '';
+      if (city.isNotEmpty) values.add(city);
+    }
+    return values.toList()..sort();
+  }
+
+  static List<String> _uniqueActivities(List<LoungeModel> lounges) {
+    final values = <String>{};
+    for (final lounge in lounges) {
+      for (final key in lounge.categoryIcons) {
+        final clean = key.trim();
+        if (clean.isNotEmpty) values.add(clean);
+      }
+    }
+    return values.toList()..sort();
+  }
+}
+
+class _SearchTopBar extends StatelessWidget {
+  final int resetToken;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onBack;
+  final VoidCallback onFilterTap;
+
+  const _SearchTopBar({
+    required this.resetToken,
+    required this.onChanged,
+    required this.onBack,
+    required this.onFilterTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(12.w, 8.h, 16.w, 6.h),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s16,
+        0,
+      ),
       child: Row(
         children: [
-          const BackButtonWidget(),
-          SizedBox(width: 6.w),
+          _SearchBackButton(onTap: onBack),
+          const SizedBox(width: AppSpacingTokens.s8),
           Expanded(
-            child: ValueListenableBuilder<TextEditingValue>(
-              valueListenable: _searchController,
-              builder: (context, value, child) {
-                return AppTextField(
-                  controller: _searchController,
-                  hint: AppStrings.searchLoungesHint.tr(),
-                  borderRadius: 999,
-                  onChanged: _onSearchChanged,
-                  prefixIcon: Icons.search_rounded,
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 14.w,
-                    vertical: 10.h,
-                  ),
-                  suffixIcon: value.text.isNotEmpty
-                      ? IconButton(
-                          icon: Icon(
-                            Icons.clear,
-                            color: colors.inkSecondary,
-                            size: 18.sp,
-                          ),
-                          onPressed: () {
-                            _searchController.clear();
-                            _onSearchChanged('');
-                          },
-                        )
-                      : null,
-                );
-              },
+            child: HomeSearchBar(
+              key: ValueKey('search-field-$resetToken'),
+              onChanged: onChanged,
+              hint: AppStrings.searchLoungesHint.tr(),
             ),
           ),
-          if (_hasActiveFilters) ...[
-            SizedBox(width: 4.w),
-            IconButton(
-              onPressed: _resetAllFilters,
-              tooltip: AppStrings.clearSearchFilters.tr(),
-              icon: const Icon(Icons.filter_alt_off_outlined),
-              color: colors.isDark ? colors.secondaryAccent : colors.accent,
-            ),
-          ],
+          const SizedBox(width: AppSpacingTokens.s8),
+          _FilterButton(onTap: onFilterTap),
         ],
       ),
     );
   }
+}
 
-  Widget _buildCategories() {
-    final filters = [
-      {'label': AppStrings.all.tr(), 'isAll': true},
-      {'label': AppStrings.openNow.tr(), 'isOpenNow': true},
-      {'label': AppStrings.highestRated.tr(), 'sortIndex': 1},
-      {'label': AppStrings.nearest.tr(), 'sortIndex': 2},
-    ];
+class _SearchBackButton extends StatelessWidget {
+  static const double _visualSize = 38;
 
-    return SizedBox(
-      height: 38.h,
-      child: ListView.separated(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        scrollDirection: Axis.horizontal,
-        itemCount: filters.length,
-        separatorBuilder: (context, index) => SizedBox(width: 8.w),
-        itemBuilder: (context, index) {
-          final filter = filters[index];
-          final String label = filter['label'] as String;
+  final VoidCallback onTap;
 
-          bool isSelected = false;
-          if (filter['isAll'] == true) {
-            isSelected = !_isOpenNowFilter && _sortFilterIndex == 0;
-          } else if (filter['isOpenNow'] == true) {
-            isSelected = _isOpenNowFilter;
-          } else if (filter['sortIndex'] != null) {
-            isSelected = _sortFilterIndex == filter['sortIndex'];
-          }
+  const _SearchBackButton({required this.onTap});
 
-          return PlaySpotFilterPill(
-            label: label,
-            selected: isSelected,
-            onTap: () {
-              setState(() {
-                if (filter['isAll'] == true) {
-                  _isOpenNowFilter = false;
-                  _sortFilterIndex = 0;
-                } else if (filter['isOpenNow'] == true) {
-                  _isOpenNowFilter = !_isOpenNowFilter;
-                } else if (filter['sortIndex'] != null) {
-                  final sortIdx = filter['sortIndex'] as int;
-                  _sortFilterIndex = _sortFilterIndex == sortIdx ? 0 : sortIdx;
-                }
-              });
-              _runSearch();
-            },
-          );
-        },
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Semantics(
+      button: true,
+      label: MaterialLocalizations.of(context).backButtonTooltip,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
+          child: SizedBox(
+            width: AppComponentTokens.minHitTarget,
+            height: AppComponentTokens.minHitTarget,
+            child: Center(
+              child: Container(
+                width: _visualSize,
+                height: _visualSize,
+                decoration: BoxDecoration(
+                  color: tokens.surface,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: tokens.border),
+                ),
+                child: Icon(
+                  Icons.arrow_back_rounded,
+                  size: 18,
+                  color: tokens.ink,
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
+}
+
+class _FilterButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _FilterButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Semantics(
+      button: true,
+      label: AppStrings.searchFilters.tr(),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          child: SizedBox(
+            width: AppComponentTokens.minHitTarget,
+            height: AppComponentTokens.minHitTarget,
+            child: Center(
+              child: Container(
+                width: AppComponentTokens.searchHeight,
+                height: AppComponentTokens.searchHeight,
+                decoration: BoxDecoration(
+                  color: tokens.accent,
+                  borderRadius: AppRadiusTokens.controlBorderRadius,
+                ),
+                child: Icon(
+                  Icons.tune_rounded,
+                  size: 20,
+                  color: tokens.onAccent,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickFiltersRow extends StatelessWidget {
+  final bool openNow;
+  final int sortFilterIndex;
+  final bool hasActiveFilters;
+  final VoidCallback onOpenNowTap;
+  final ValueChanged<int> onSortTap;
+  final VoidCallback onClear;
+
+  const _QuickFiltersRow({
+    required this.openNow,
+    required this.sortFilterIndex,
+    required this.hasActiveFilters,
+    required this.onOpenNowTap,
+    required this.onSortTap,
+    required this.onClear,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: AppSpacingTokens.s12),
+      child: SizedBox(
+        height: AppComponentTokens.minHitTarget,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
+          children: [
+            if (hasActiveFilters) ...[
+              _ClearFiltersButton(onTap: onClear),
+              const SizedBox(width: AppSpacingTokens.s8),
+            ],
+            PlaySpotFilterPill(
+              label: AppStrings.all.tr(),
+              selected: !openNow && sortFilterIndex == 0,
+              onTap: onClear,
+            ),
+            const SizedBox(width: AppSpacingTokens.s8),
+            PlaySpotFilterPill(
+              label: AppStrings.openNow.tr(),
+              selected: openNow,
+              onTap: onOpenNowTap,
+            ),
+            const SizedBox(width: AppSpacingTokens.s8),
+            PlaySpotFilterPill(
+              label: AppStrings.highestRated.tr(),
+              selected: sortFilterIndex == 1,
+              onTap: () => onSortTap(1),
+            ),
+            const SizedBox(width: AppSpacingTokens.s8),
+            PlaySpotFilterPill(
+              label: AppStrings.nearest.tr(),
+              selected: sortFilterIndex == 2,
+              onTap: () => onSortTap(2),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ClearFiltersButton extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _ClearFiltersButton({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Tooltip(
+      message: AppStrings.clearSearchFilters.tr(),
+      child: Semantics(
+        button: true,
+        label: AppStrings.clearSearchFilters.tr(),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            customBorder: const CircleBorder(),
+            child: SizedBox(
+              width: AppComponentTokens.minHitTarget,
+              height: AppComponentTokens.minHitTarget,
+              child: Center(
+                child: Container(
+                  width: AppComponentTokens.iconButtonLarge,
+                  height: AppComponentTokens.iconButtonLarge,
+                  decoration: BoxDecoration(
+                    color: tokens.surface,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: tokens.borderControl),
+                  ),
+                  child: Icon(
+                    Icons.filter_alt_off_rounded,
+                    size: 18,
+                    color: tokens.accent,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SearchResults extends StatelessWidget {
+  final List<LoungeModel> Function(List<LoungeModel> lounges) filter;
+  final bool hasActiveFilters;
+  final int sortFilterIndex;
+  final VoidCallback onClearFilters;
+  final VoidCallback onRetry;
+
+  const _SearchResults({
+    required this.filter,
+    required this.hasActiveFilters,
+    required this.sortFilterIndex,
+    required this.onClearFilters,
+    required this.onRetry,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<SearchCubit, SearchState>(
+      buildWhen: (previous, current) =>
+          previous.status != current.status ||
+          previous.lounges != current.lounges,
+      builder: (context, state) {
+        if (state.status == SearchStatus.loading && state.lounges.isEmpty) {
+          return const Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(
+              AppSpacingTokens.s16,
+              AppSpacingTokens.s16,
+              AppSpacingTokens.s16,
+              0,
+            ),
+            child: KazmoSkeleton(variant: KazmoSkeletonVariant.list, rows: 4),
+          );
+        }
+        if (state.status == SearchStatus.failure) {
+          return KazmoErrorState(
+            title: AppStrings.somethingWentWrong,
+            onRetry: onRetry,
+          );
+        }
+
+        final lounges = filter(state.lounges);
+        if (lounges.isEmpty) {
+          return KazmoEmptyState(
+            title: hasActiveFilters
+                ? AppStrings.noResults.tr()
+                : AppStrings.noLoungesFound.tr(),
+            icon: Icons.search_off_rounded,
+            actionLabel: hasActiveFilters
+                ? AppStrings.clearTournamentFilters.tr()
+                : null,
+            onAction: hasActiveFilters ? onClearFilters : null,
+          );
+        }
+
+        return Column(
+          children: [
+            _ResultsHeader(
+              count: lounges.length,
+              sortFilterIndex: sortFilterIndex,
+            ),
+            Expanded(
+              child: ListView.separated(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  AppSpacingTokens.s16,
+                  0,
+                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s24,
+                ),
+                itemCount: lounges.length,
+                separatorBuilder: (context, index) =>
+                    const SizedBox(height: AppSpacingTokens.s12),
+                itemBuilder: (context, index) =>
+                    SearchLoungeCard(lounge: lounges[index]),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ResultsHeader extends StatelessWidget {
+  final int count;
+  final int sortFilterIndex;
+
+  const _ResultsHeader({required this.count, required this.sortFilterIndex});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final sortLabel = sortFilterIndex == 1
+        ? AppStrings.highestRated.tr()
+        : AppStrings.nearest.tr();
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s12,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: AppText(
+              text: AppStrings.loungesFoundCount.tr(args: ['$count']),
+              variant: AppTextVariant.bodyStrong,
+              fontWeight: FontWeight.w600,
+              color: tokens.ink,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: AppSpacingTokens.s8),
+          AppText(
+            text: AppStrings.sortedByLabel.tr(args: [sortLabel]),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
+            maxLines: 1,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Immutable presentation filter values for the search results list.
+@immutable
+class _SearchFilterSelection {
+  final bool openNow;
+  final String? city;
+  final String? activity;
+  final double? maxDistanceKm;
+
+  const _SearchFilterSelection({
+    this.openNow = false,
+    this.city,
+    this.activity,
+    this.maxDistanceKm,
+  });
+
+  bool get isActive =>
+      openNow || city != null || activity != null || maxDistanceKm != null;
+
+  _SearchFilterSelection copyWith({bool? openNow}) {
+    return _SearchFilterSelection(
+      openNow: openNow ?? this.openNow,
+      city: city,
+      activity: activity,
+      maxDistanceKm: maxDistanceKm,
+    );
+  }
+}
+
+class _SearchFilterSheet extends StatefulWidget {
+  static const List<double> _distanceOptions = [5, 10, 25];
+
+  final _SearchFilterSelection initial;
+  final List<String> cities;
+  final List<String> activities;
+
+  const _SearchFilterSheet({
+    required this.initial,
+    required this.cities,
+    required this.activities,
+  });
+
+  @override
+  State<_SearchFilterSheet> createState() => _SearchFilterSheetState();
+}
+
+class _SearchFilterSheetState extends State<_SearchFilterSheet> {
+  late String? _city = widget.initial.city;
+  late String? _activity = widget.initial.activity;
+  late double? _maxDistanceKm = widget.initial.maxDistanceKm;
+  late bool _openNow = widget.initial.openNow;
+
+  int get _distanceIndex {
+    final value = _maxDistanceKm;
+    if (value == null) return 0;
+    return _SearchFilterSheet._distanceOptions.indexOf(value) + 1;
+  }
+
+  void _selectDistance(int index) {
+    setState(() {
+      _maxDistanceKm = index == 0
+          ? null
+          : _SearchFilterSheet._distanceOptions[index - 1];
+    });
+  }
+
+  void _apply() {
+    Navigator.of(context).pop(
+      _SearchFilterSelection(
+        openNow: _openNow,
+        city: _city,
+        activity: _activity,
+        maxDistanceKm: _maxDistanceKm,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return KazmoSheet(
+      title: AppStrings.searchFilters.tr(),
+      actions: AppButton(
+        variant: AppButtonVariant.primary,
+        block: true,
+        content: ButtonContent(label: AppStrings.done.tr()),
+        behavior: ButtonBehavior.tap(onTap: _apply),
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (widget.cities.isNotEmpty)
+              _SheetSection(
+                title: AppStrings.filterByCity.tr(),
+                child: _SheetChips(
+                  options: [
+                    for (final city in widget.cities)
+                      _ChipOption(value: city, label: city),
+                  ],
+                  selectedValue: _city,
+                  allLabel: AppStrings.all.tr(),
+                  onSelected: (value) => setState(() => _city = value),
+                ),
+              ),
+            if (widget.activities.isNotEmpty)
+              _SheetSection(
+                title: AppStrings.filterByActivity.tr(),
+                child: _SheetChips(
+                  options: [
+                    for (final activity in widget.activities)
+                      _ChipOption(
+                        value: activity,
+                        label: _activityLabel(activity),
+                      ),
+                  ],
+                  selectedValue: _activity,
+                  allLabel: AppStrings.all.tr(),
+                  onSelected: (value) => setState(() => _activity = value),
+                ),
+              ),
+            _SheetSection(
+              title: AppStrings.visibilityScopeRadius.tr(),
+              child: KazmoSegmentedControl(
+                labels: [
+                  AppStrings.all.tr(),
+                  for (final option in _SearchFilterSheet._distanceOptions)
+                    '${option.toInt()} ${AppStrings.km.tr()}',
+                ],
+                selectedIndex: _distanceIndex,
+                onChanged: _selectDistance,
+              ),
+            ),
+            const SizedBox(height: AppSpacingTokens.s8),
+            KazmoToggle(
+              kind: KazmoToggleKind.switchToggle,
+              value: _openNow,
+              label: AppStrings.openNow.tr(),
+              onChanged: (value) => setState(() => _openNow = value),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _activityLabel(String value) {
+    final clean = value.replaceAll(RegExp(r'[_-]+'), ' ').trim();
+    if (clean.isEmpty) return value;
+    return clean[0].toUpperCase() + clean.substring(1);
+  }
+}
+
+class _SheetSection extends StatelessWidget {
+  final String title;
+  final Widget child;
+
+  const _SheetSection({required this.title, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: AppSpacingTokens.s12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppText(
+            text: title,
+            variant: AppTextVariant.label,
+            fontWeight: FontWeight.w600,
+            color: tokens.ink2,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: AppSpacingTokens.s8),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class _SheetChips extends StatelessWidget {
+  final List<_ChipOption> options;
+  final String? selectedValue;
+  final String allLabel;
+  final ValueChanged<String?> onSelected;
+
+  const _SheetChips({
+    required this.options,
+    required this.selectedValue,
+    required this.allLabel,
+    required this.onSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: AppSpacingTokens.s8,
+      runSpacing: AppSpacingTokens.s8,
+      children: [
+        PlaySpotFilterPill(
+          label: allLabel,
+          selected: selectedValue == null,
+          onTap: () => onSelected(null),
+        ),
+        for (final option in options)
+          PlaySpotFilterPill(
+            label: option.label,
+            selected: selectedValue == option.value,
+            onTap: () => onSelected(option.value),
+          ),
+      ],
+    );
+  }
+}
+
+@immutable
+class _ChipOption {
+  final String value;
+  final String label;
+
+  const _ChipOption({required this.value, required this.label});
 }
