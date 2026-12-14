@@ -92,6 +92,15 @@ class _BackButton extends StatefulWidget {
 class _BackButtonState extends State<_BackButton> {
   bool _focused = false;
 
+  void _handleBack(BuildContext context) {
+    final custom = widget.onTap;
+    if (custom != null) {
+      custom();
+      return;
+    }
+    Navigator.of(context).maybePop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
@@ -101,7 +110,7 @@ class _BackButtonState extends State<_BackButton> {
         button: true,
         label: MaterialLocalizations.of(context).backButtonTooltip,
         child: InkResponse(
-          onTap: widget.onTap,
+          onTap: () => _handleBack(context),
           radius: AppComponentTokens.minHitTarget / 2,
           child: SizedBox(
             width: AppComponentTokens.minHitTarget,
