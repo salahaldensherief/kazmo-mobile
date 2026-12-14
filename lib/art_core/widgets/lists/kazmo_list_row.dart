@@ -73,7 +73,7 @@ class KazmoListRow extends StatelessWidget {
                   color: tokens.ink,
                 ),
                 if (subtitle != null) ...[
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacingTokens.s4),
                   AppText(
                     text: subtitle ?? '',
                     variant: AppTextVariant.caption,

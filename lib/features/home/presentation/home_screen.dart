@@ -26,7 +26,6 @@ import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
 import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/text_field/home_search_bar.dart';
-import 'package:playspot/art_core/widgets/time/app_clock.dart';
 import 'package:playspot/core/cache/preference_manager.dart';
 import 'package:playspot/core/di.dart';
 import 'package:playspot/core/services/location_service.dart';
@@ -49,9 +48,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return TickerMode(
       enabled: isActive,
-      child: AppClock(
-        child: _HomeView(isActive: isActive, onProfileTap: onProfileTap),
-      ),
+      child: _HomeView(isActive: isActive, onProfileTap: onProfileTap),
     );
   }
 }
@@ -744,7 +741,7 @@ class _CityPills extends StatelessWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacingTokens.s16,
-        AppSpacingTokens.s12,
+        AppSpacingTokens.s8,
         AppSpacingTokens.s16,
         0,
       ),
@@ -796,7 +793,7 @@ class _SectionHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacingTokens.s16,
-        AppSpacingTokens.s16,
+        AppSpacingTokens.s20,
         AppSpacingTokens.s16,
         AppSpacingTokens.s12,
       ),
@@ -834,7 +831,7 @@ class _CategoryGrid extends StatelessWidget {
           crossAxisCount: 2,
           crossAxisSpacing: AppSpacingTokens.s12,
           mainAxisSpacing: AppSpacingTokens.s12,
-          mainAxisExtent: 78,
+          mainAxisExtent: 86,
         ),
         delegate: SliverChildBuilderDelegate((context, index) {
           final category = categories[index];
@@ -872,7 +869,7 @@ class _SortControl extends StatelessWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacingTokens.s16,
-        AppSpacingTokens.s8,
+        0,
         AppSpacingTokens.s16,
         0,
       ),
@@ -911,7 +908,7 @@ class _LoungeGrid extends StatelessWidget {
           crossAxisCount: 2,
           crossAxisSpacing: AppSpacingTokens.s12,
           mainAxisSpacing: AppSpacingTokens.s12,
-          mainAxisExtent: 204,
+          mainAxisExtent: 232,
         ),
         delegate: SliverChildBuilderDelegate((context, index) {
           final lounge = lounges[index];

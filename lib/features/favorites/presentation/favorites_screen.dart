@@ -125,7 +125,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         crossAxisCount: columns,
                         crossAxisSpacing: AppSpacingTokens.s12,
                         mainAxisSpacing: AppSpacingTokens.s12,
-                        mainAxisExtent: columns == 1 ? 250 : 210,
+                        mainAxisExtent: columns == 1 ? 250 : 232,
                       ),
                       itemCount: state.favoriteLounges.length,
                       itemBuilder: (context, index) {
@@ -165,12 +165,12 @@ class _FavoritesLoadingGrid extends StatelessWidget {
         crossAxisCount: 2,
         crossAxisSpacing: AppSpacingTokens.s12,
         mainAxisSpacing: AppSpacingTokens.s12,
-        mainAxisExtent: 206,
+        mainAxisExtent: 232,
       ),
       itemCount: 4,
       itemBuilder: (_, _) => const BaseShimmer(
         width: double.infinity,
-        height: 206,
+        height: 232,
         borderRadius: AppRadiusTokens.card,
       ),
     );

@@ -29,7 +29,7 @@ class KazmoAppBar extends StatelessWidget {
       constraints: const BoxConstraints(
         minHeight: AppComponentTokens.appBarHeight,
       ),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s12),
       child: Row(
         children: [
           SizedBox(
@@ -49,7 +49,8 @@ class KazmoAppBar extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                if (subline != null)
+                if (subline != null) ...[
+                  const SizedBox(height: 2),
                   AppText(
                     text: subline ?? '',
                     variant: AppTextVariant.overline,
@@ -59,6 +60,7 @@ class KazmoAppBar extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
+                ],
               ],
             ),
           ),

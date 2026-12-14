@@ -42,7 +42,7 @@ class LoungeDetailsHero extends StatelessWidget {
     final topInset = MediaQuery.paddingOf(context).top;
 
     return SizedBox(
-      height: height,
+      height: height + topInset,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -205,6 +205,8 @@ class _HeroPhoto extends StatelessWidget {
         : CachedNetworkImage(
             imageUrl: url,
             fit: BoxFit.cover,
+            memCacheWidth: 960,
+            fadeInDuration: const Duration(milliseconds: 120),
             placeholder: (context, value) => _fallback(tokens),
             errorWidget: (context, value, error) => _fallback(tokens),
           );

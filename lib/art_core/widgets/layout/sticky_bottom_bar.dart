@@ -105,8 +105,8 @@ class KazmoFooterBar extends StatelessWidget {
               if (action != null)
                 ConstrainedBox(
                   constraints: const BoxConstraints(
-                    minWidth: 150,
-                    maxWidth: 170,
+                    minWidth: 140,
+                    maxWidth: 200,
                   ),
                   child: action,
                 ),

@@ -545,19 +545,18 @@ class _AppTextState extends State<AppText> {
       );
     }
 
-    return InkWell(
-      onTap: widget.onTap,
-      child: Text(
-        displayText,
-        style: textStyle,
-        maxLines: widget.maxLines,
-        overflow: widget.maxLines != null
-            ? (widget.overflow ?? TextOverflow.ellipsis)
-            : widget.overflow,
-        textAlign: widget.textAlign ?? TextAlign.start,
-        textDirection: widget.textDirection,
-      ),
+    final textWidget = Text(
+      displayText,
+      style: textStyle,
+      maxLines: widget.maxLines,
+      overflow: widget.maxLines != null
+          ? (widget.overflow ?? TextOverflow.ellipsis)
+          : widget.overflow,
+      textAlign: widget.textAlign ?? TextAlign.start,
+      textDirection: widget.textDirection,
     );
+    if (widget.onTap == null) return textWidget;
+    return InkWell(onTap: widget.onTap, child: textWidget);
   }
 
   TextDirection _getTextDirection() {

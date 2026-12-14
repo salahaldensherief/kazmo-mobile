@@ -60,15 +60,15 @@ class KazmoLoungeCard extends StatelessWidget {
         ? AppStrings.priceOnRequest.tr()
         : '${AppStrings.from.tr()} ${price.toInt()} ${AppStrings.egp.tr()}';
 
-    return PlaySpotSurfaceCard(
-      tone: PlaySpotCardTone.flush,
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: SizedBox(
+    return RepaintBoundary(
+      child: PlaySpotSurfaceCard(
+        tone: PlaySpotCardTone.flush,
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
               height: 115,
               child: Stack(
                 fit: StackFit.expand,
@@ -84,64 +84,64 @@ class KazmoLoungeCard extends StatelessWidget {
                           Colors.transparent,
                           Colors.black.withValues(alpha: 0.45),
                         ],
-                        stops: [0.0, 0.55, 1.0],
+                        stops: const [0.0, 0.55, 1.0],
                       ),
                     ),
                   ),
                   PositionedDirectional(
-                    top: 7,
-                    start: 7,
+                    top: 8,
+                    start: 8,
                     child: _OpenPill(label: statusLabel),
                   ),
                   if (favoriteButton != null)
                     PositionedDirectional(
-                      top: 7,
-                      end: 7,
+                      top: 4,
+                      end: 4,
                       child: favoriteButton ?? const SizedBox.shrink(),
                     ),
                 ],
               ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: compact ? AppSpacingTokens.s8 : AppSpacingTokens.s12,
-              horizontal: AppSpacingTokens.s12,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: name,
-                  variant: AppTextVariant.subheading,
-                  fontWeight: FontWeight.w600,
-                  color: tokens.ink,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: AppSpacingTokens.s4),
-                _MetaRow(
-                  rating: rating,
-                  location: location,
-                  distance: distance,
-                ),
-                const SizedBox(height: AppSpacingTokens.s8),
-                _PricePill(label: priceLabel),
-                if (discountNote != null) ...[
-                  const SizedBox(height: AppSpacingTokens.s4),
+            Padding(
+              padding: EdgeInsets.symmetric(
+                vertical: compact ? AppSpacingTokens.s12 : AppSpacingTokens.s12,
+                horizontal: AppSpacingTokens.s12,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   AppText(
-                    text: discountNote ?? '',
-                    variant: AppTextVariant.overline,
+                    text: name,
+                    variant: AppTextVariant.subheading,
                     fontWeight: FontWeight.w600,
-                    color: tokens.ink2,
+                    color: tokens.ink,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  const SizedBox(height: AppSpacingTokens.s4),
+                  _MetaRow(
+                    rating: rating,
+                    location: location,
+                    distance: distance,
+                  ),
+                  const SizedBox(height: AppSpacingTokens.s8),
+                  _PricePill(label: priceLabel),
+                  if (discountNote != null) ...[
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    AppText(
+                      text: discountNote ?? '',
+                      variant: AppTextVariant.overline,
+                      fontWeight: FontWeight.w600,
+                      color: tokens.ink2,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -214,6 +214,8 @@ class _LoungeImage extends StatelessWidget {
         : CachedNetworkImage(
             imageUrl: url,
             fit: BoxFit.cover,
+            memCacheWidth: 420,
+            fadeInDuration: const Duration(milliseconds: 120),
             placeholder: (context, url) => ColoredBox(color: fallbackColor),
             errorWidget: (context, url, error) => _fallback(context),
           );

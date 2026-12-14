@@ -146,6 +146,8 @@ class _RoomThumb extends StatelessWidget {
             : CachedNetworkImage(
                 imageUrl: url,
                 fit: BoxFit.cover,
+                memCacheWidth: 240,
+                fadeInDuration: const Duration(milliseconds: 120),
                 placeholder: (context, value) => _fallback(tokens),
                 errorWidget: (context, value, error) => _fallback(tokens),
               ),

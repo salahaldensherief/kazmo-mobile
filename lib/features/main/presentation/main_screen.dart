@@ -42,6 +42,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   late int _selectedIndex;
+  late final Set<int> _visitedTabs;
   int? _previousPointsBalance;
 
   final Map<int, DateTime> _lastRefreshTime = {};
@@ -56,6 +57,7 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _selectedIndex = widget.initialIndex;
+    _visitedTabs = {widget.initialIndex};
     _previousPointsBalance = context.read<ProfileCubit>().state.pointsBalance;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -120,7 +122,10 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
         }
 
         if (_selectedIndex != index) {
-          setState(() => _selectedIndex = index);
+          setState(() {
+            _selectedIndex = index;
+            _visitedTabs.add(index);
+          });
         }
         return;
       }
@@ -135,7 +140,10 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
     }
 
     if (_selectedIndex != index) {
-      setState(() => _selectedIndex = index);
+      setState(() {
+        _selectedIndex = index;
+        _visitedTabs.add(index);
+      });
     }
   }
 
@@ -175,12 +183,18 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     context.watch<LocaleCubit>();
     final screens = [
-      HomeScreen(
-        isActive: _selectedIndex == 0,
-        onProfileTap: () => _onItemTapped(2),
-      ),
-      const MyBookingsScreen(isTab: true),
-      const ProfileScreen(),
+      _visitedTabs.contains(0)
+          ? HomeScreen(
+              isActive: _selectedIndex == 0,
+              onProfileTap: () => _onItemTapped(2),
+            )
+          : const SizedBox.shrink(),
+      _visitedTabs.contains(1)
+          ? const MyBookingsScreen(isTab: true)
+          : const SizedBox.shrink(),
+      _visitedTabs.contains(2)
+          ? const ProfileScreen()
+          : const SizedBox.shrink(),
     ];
     final navigationItems = <(IconData, String)>[
       (Icons.home_rounded, AppStrings.home.tr()),

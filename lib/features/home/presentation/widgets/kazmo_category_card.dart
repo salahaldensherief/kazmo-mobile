@@ -111,6 +111,8 @@ class _CategoryPhoto extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: url,
       fit: BoxFit.cover,
+      memCacheWidth: 420,
+      fadeInDuration: const Duration(milliseconds: 120),
       placeholder: (context, value) => _fallback(),
       errorWidget: (context, value, error) => _fallback(),
     );

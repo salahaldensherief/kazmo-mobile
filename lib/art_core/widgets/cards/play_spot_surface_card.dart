@@ -4,7 +4,6 @@ import '../../theme/app_color_tokens.dart';
 import '../../theme/app_elevation_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
-import '../animations/play_spot_pressable.dart';
 
 enum PlaySpotCardTone { padded, tight, flush, dark, subtle }
 
@@ -64,30 +63,51 @@ class PlaySpotSurfaceCard extends StatelessWidget {
         : borderColor ?? (isDark ? Colors.transparent : tokens.border);
     final effectiveBorderWidth = selected ? 2.0 : (isDark ? 0.0 : borderWidth);
 
-    final content = Container(
-      key: const ValueKey('kazmo-card-surface'),
-      margin: margin,
-      padding: _resolvedPadding,
-      clipBehavior: tone == PlaySpotCardTone.flush ? Clip.antiAlias : Clip.none,
-      decoration: BoxDecoration(
-        color: backgroundColor ?? toneColor,
-        borderRadius: radius,
-        border: effectiveBorderWidth == 0
-            ? null
-            : Border.all(
-                color: effectiveBorderColor,
-                width: effectiveBorderWidth,
-              ),
-        boxShadow: AppElevationTokens.shadowCard,
-      ),
-      child: child,
-    );
+    final surfaceColor = backgroundColor ?? toneColor;
+    final boxBorder = effectiveBorderWidth == 0
+        ? null
+        : Border.all(color: effectiveBorderColor, width: effectiveBorderWidth);
 
-    if (onTap == null) return content;
-    return PlaySpotPressable(
+    if (onTap == null) {
+      return Container(
+        key: const ValueKey('kazmo-card-surface'),
+        margin: margin,
+        padding: _resolvedPadding,
+        clipBehavior: tone == PlaySpotCardTone.flush
+            ? Clip.antiAlias
+            : Clip.none,
+        decoration: BoxDecoration(
+          color: surfaceColor,
+          borderRadius: radius,
+          border: boxBorder,
+          boxShadow: AppElevationTokens.shadowCard,
+        ),
+        child: child,
+      );
+    }
+
+    return Padding(
+      padding: margin ?? EdgeInsets.zero,
       child: Material(
-        color: Colors.transparent,
-        child: InkWell(onTap: onTap, borderRadius: radius, child: content),
+        color: surfaceColor,
+        borderRadius: radius,
+        clipBehavior: tone == PlaySpotCardTone.flush
+            ? Clip.antiAlias
+            : Clip.none,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: Container(
+            key: const ValueKey('kazmo-card-surface'),
+            padding: _resolvedPadding,
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              border: boxBorder,
+              boxShadow: AppElevationTokens.shadowCard,
+            ),
+            child: child,
+          ),
+        ),
       ),
     );
   }

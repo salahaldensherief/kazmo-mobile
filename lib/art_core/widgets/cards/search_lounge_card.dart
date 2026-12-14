@@ -56,112 +56,114 @@ class KazmoSearchLoungeCard extends StatelessWidget {
       if (distanceText != null && distanceText.isNotEmpty) distanceText,
     ].join(' \u00B7 ');
 
-    return PlaySpotSurfaceCard(
-      tone: PlaySpotCardTone.tight,
-      onTap: onTap,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _Thumb(imageUrl: imageUrl, heroTag: heroTag),
-          const SizedBox(width: AppSpacingTokens.s12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: AppText(
-                        text: name,
-                        variant: AppTextVariant.subheading,
-                        fontWeight: FontWeight.w600,
-                        color: tokens.ink,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacingTokens.s8),
-                    PlaySpotStatusPill(
-                      label: status,
-                      tone: isOpen
-                          ? PlaySpotStatusTone.success
-                          : PlaySpotStatusTone.neutral,
-                    ),
-                  ],
-                ),
-                if (meta.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacingTokens.s4),
+    return RepaintBoundary(
+      child: PlaySpotSurfaceCard(
+        tone: PlaySpotCardTone.tight,
+        onTap: onTap,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _Thumb(imageUrl: imageUrl, heroTag: heroTag),
+            const SizedBox(width: AppSpacingTokens.s12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Row(
                     children: [
-                      if (rating > 0) ...[
-                        Icon(
-                          Icons.star_rounded,
-                          size: 12,
-                          color: tokens.warning,
-                        ),
-                        const SizedBox(width: 2),
-                      ],
                       Expanded(
                         child: AppText(
-                          text: meta,
-                          variant: AppTextVariant.caption,
-                          color: tokens.ink2,
+                          text: name,
+                          variant: AppTextVariant.subheading,
+                          fontWeight: FontWeight.w600,
+                          color: tokens.ink,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                    ],
-                  ),
-                ],
-                if (activityIcons.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacingTokens.s8),
-                  Row(
-                    children: [
-                      for (final icon in activityIcons.take(4)) ...[
-                        Icon(icon, size: 14, color: tokens.ink2),
-                        const SizedBox(width: AppSpacingTokens.s4),
-                      ],
-                      const Spacer(),
-                    ],
-                  ),
-                ],
-                const SizedBox(height: AppSpacingTokens.s8),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Flexible(
-                      child: PriceWidget(
-                        amountText: priceText,
-                        originalAmountText: originalPriceText,
-                        variant: originalPriceText == null
-                            ? KazmoMoneyVariant.amount
-                            : KazmoMoneyVariant.discountPair,
-                        color: tokens.accent,
-                        showCurrency: false,
+                      const SizedBox(width: AppSpacingTokens.s8),
+                      PlaySpotStatusPill(
+                        label: status,
+                        tone: isOpen
+                            ? PlaySpotStatusTone.success
+                            : PlaySpotStatusTone.neutral,
                       ),
-                    ),
-                    const SizedBox(width: AppSpacingTokens.s4),
-                    AppText(
-                      text: '/${AppStrings.hourUnit.tr()}',
-                      variant: AppTextVariant.caption,
-                      color: tokens.inkMuted,
+                    ],
+                  ),
+                  if (meta.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    Row(
+                      children: [
+                        if (rating > 0) ...[
+                          Icon(
+                            Icons.star_rounded,
+                            size: 12,
+                            color: tokens.warning,
+                          ),
+                          const SizedBox(width: 2),
+                        ],
+                        Expanded(
+                          child: AppText(
+                            text: meta,
+                            variant: AppTextVariant.caption,
+                            color: tokens.ink2,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
-                ),
-                if (discountNote != null) ...[
-                  const SizedBox(height: AppSpacingTokens.s4),
-                  AppText(
-                    text: discountNote ?? '',
-                    variant: AppTextVariant.overline,
-                    color: tokens.ink2,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  if (activityIcons.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacingTokens.s8),
+                    Row(
+                      children: [
+                        for (final icon in activityIcons.take(4)) ...[
+                          Icon(icon, size: 14, color: tokens.ink2),
+                          const SizedBox(width: AppSpacingTokens.s4),
+                        ],
+                        const Spacer(),
+                      ],
+                    ),
+                  ],
+                  const SizedBox(height: AppSpacingTokens.s8),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Flexible(
+                        child: PriceWidget(
+                          amountText: priceText,
+                          originalAmountText: originalPriceText,
+                          variant: originalPriceText == null
+                              ? KazmoMoneyVariant.amount
+                              : KazmoMoneyVariant.discountPair,
+                          color: tokens.accent,
+                          showCurrency: false,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacingTokens.s4),
+                      AppText(
+                        text: '/${AppStrings.hourUnit.tr()}',
+                        variant: AppTextVariant.caption,
+                        color: tokens.inkMuted,
+                      ),
+                    ],
                   ),
+                  if (discountNote != null) ...[
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    AppText(
+                      text: discountNote ?? '',
+                      variant: AppTextVariant.overline,
+                      color: tokens.ink2,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -184,7 +186,7 @@ class SearchLoungeCard extends StatelessWidget {
     final area = city.isNotEmpty ? city : (lounge.location?.trim() ?? '');
     final heroTag = 'lounge_${lounge.id}_search';
     final discountNote = hasDiscount
-        ? '${AppStrings.saveAmount.tr(args: ['${lounge.discountPercentage}%'])} Ã‚Â· '
+        ? '${AppStrings.saveAmount.tr(args: ['${lounge.discountPercentage}%'])} \u00B7 '
               '${AppStrings.from.tr()} ${lounge.pricePerHour.toInt()} ${AppStrings.egp.tr()}'
         : null;
 
@@ -255,6 +257,8 @@ class _Thumb extends StatelessWidget {
             : CachedNetworkImage(
                 imageUrl: url,
                 fit: BoxFit.cover,
+                memCacheWidth: 280,
+                fadeInDuration: const Duration(milliseconds: 120),
                 placeholder: (context, url) =>
                     ColoredBox(color: tokens.surfaceSubtle),
                 errorWidget: (context, url, error) => ColoredBox(
