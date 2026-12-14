@@ -1,9 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/theme_mode_controller.dart';
+import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
+import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/controls/kazmo_segmented_control.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 /// Explicit, persisted appearance control. The selected theme is applied by the
@@ -11,138 +15,68 @@ import 'package:playspot/art_core/widgets/text/app_text.dart';
 class ThemeModeSelector extends StatelessWidget {
   const ThemeModeSelector({super.key});
 
+  static const _modes = [ThemeMode.light, ThemeMode.dark, ThemeMode.system];
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: ThemeModeController.instance,
       builder: (context, _) {
-        final colors = PlaySpotColors.of(context);
+        final tokens = AppColorTokens.of(context);
         final mode = ThemeModeController.instance.mode;
-        return Container(
-          padding: EdgeInsets.all(15.w),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(18.r),
-            border: Border.all(color: colors.border),
-            boxShadow: colors.cardShadow,
-          ),
+        final selectedIndex = _modes.indexOf(mode);
+        final activeLabel = switch (mode) {
+          ThemeMode.light => AppStrings.themeLight.tr(),
+          ThemeMode.dark => AppStrings.themeDark.tr(),
+          ThemeMode.system => AppStrings.themeSystem.tr(),
+        };
+
+        return PlaySpotSurfaceCard(
+          tone: PlaySpotCardTone.flush,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.contrast_rounded,
-                    size: 18.sp,
-                    color: colors.accent,
-                  ),
-                  SizedBox(width: 8.w),
-                  Expanded(
-                    child: AppText(
-                      text: AppStrings.appearance.tr(),
-                      fontSize: 13.5.sp,
-                      fontWeight: FontWeight.w700,
-                      color: colors.ink,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  SizedBox(width: 8.w),
-                  AppText(
-                    text: switch (mode) {
-                      ThemeMode.system => AppStrings.themeSystem.tr(),
-                      ThemeMode.light => AppStrings.themeLight.tr(),
-                      ThemeMode.dark => AppStrings.themeDark.tr(),
-                    },
-                    fontSize: 11.5.sp,
-                    color: colors.inkSecondary,
-                  ),
-                ],
-              ),
-              SizedBox(height: 12.h),
-              Container(
-                padding: EdgeInsets.all(4.w),
-                decoration: BoxDecoration(
-                  color: colors.surfaceSubtle,
-                  borderRadius: BorderRadius.circular(999),
-                ),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacingTokens.s16),
                 child: Row(
                   children: [
-                    for (final option in [
-                      (
-                        mode: ThemeMode.system,
-                        label: AppStrings.themeSystem.tr(),
-                        icon: Icons.brightness_auto_outlined,
+                    Icon(
+                      Icons.contrast_rounded,
+                      size: 18,
+                      color: tokens.accent,
+                    ),
+                    const SizedBox(width: AppSpacingTokens.s8),
+                    Expanded(
+                      child: AppText(
+                        text: AppStrings.appearance.tr(),
+                        variant: AppTextVariant.subheading,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.ink,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      (
-                        mode: ThemeMode.light,
-                        label: AppStrings.themeLight.tr(),
-                        icon: Icons.light_mode_outlined,
-                      ),
-                      (
-                        mode: ThemeMode.dark,
-                        label: AppStrings.themeDark.tr(),
-                        icon: Icons.dark_mode_outlined,
-                      ),
-                    ])
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () =>
-                              ThemeModeController.instance.setMode(option.mode),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 180),
-                            constraints: const BoxConstraints(minHeight: 40),
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 8.w,
-                              vertical: 8.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: mode == option.mode
-                                  ? (colors.isDark
-                                        ? colors.accent
-                                        : colors.surface)
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(999),
-                              boxShadow: mode == option.mode && !colors.isDark
-                                  ? colors.cardShadow
-                                  : const [],
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  option.icon,
-                                  size: 14.sp,
-                                  color: mode == option.mode
-                                      ? (colors.isDark
-                                            ? colors.onAccent
-                                            : colors.ink)
-                                      : colors.inkSecondary,
-                                ),
-                                SizedBox(width: 4.w),
-                                Flexible(
-                                  child: AppText(
-                                    text: option.label,
-                                    fontSize: 11.5.sp,
-                                    fontWeight: mode == option.mode
-                                        ? FontWeight.w700
-                                        : FontWeight.w600,
-                                    color: mode == option.mode
-                                        ? (colors.isDark
-                                              ? colors.onAccent
-                                              : colors.ink)
-                                        : colors.inkSecondary,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
+                    ),
+                    const SizedBox(width: AppSpacingTokens.s8),
+                    PlaySpotStatusPill(
+                      label: activeLabel,
+                      tone: PlaySpotStatusTone.accent,
+                    ),
                   ],
+                ),
+              ),
+              Divider(height: 1, color: tokens.border),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacingTokens.s12),
+                child: KazmoSegmentedControl(
+                  labels: [
+                    AppStrings.themeLight.tr(),
+                    AppStrings.themeDark.tr(),
+                    AppStrings.themeSystem.tr(),
+                  ],
+                  selectedIndex: selectedIndex >= 0 ? selectedIndex : 2,
+                  onChanged: (index) =>
+                      ThemeModeController.instance.setMode(_modes[index]),
                 ),
               ),
             ],
