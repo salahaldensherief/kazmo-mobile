@@ -641,7 +641,13 @@ class _SearchRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Expanded(child: HomeSearchBar(readOnly: true, onTap: onSearchTap)),
+          Expanded(
+            child: HomeSearchBar(
+              readOnly: true,
+              onTap: onSearchTap,
+              onFilterTap: onSearchTap,
+            ),
+          ),
           const SizedBox(width: AppSpacingTokens.s8),
           const _NotificationButton(size: _notificationButtonSize),
         ],

@@ -32,7 +32,7 @@ class HomeSearchBar extends StatelessWidget {
     final tokens = AppColorTokens.of(context);
     final ownController = controller;
     final field = Container(
-      height: 44,
+      height: 48,
       decoration: BoxDecoration(
         color: tokens.surface,
         borderRadius: AppRadiusTokens.pillBorderRadius,

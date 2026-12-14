@@ -139,6 +139,7 @@ class MaintenanceScreen extends StatelessWidget {
                 ],
                 const Spacer(),
                 AppButton(
+                  variant: AppButtonVariant.primary,
                   block: true,
                   content: ButtonContent(
                     label: AppStrings.contactSupport.tr(),

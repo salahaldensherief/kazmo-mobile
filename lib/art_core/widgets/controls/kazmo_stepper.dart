@@ -93,7 +93,9 @@ class _StepButton extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: filled ? tokens.accent : Colors.transparent,
+                color: filled
+                    ? (enabled ? tokens.accent : tokens.surfaceSubtle)
+                    : Colors.transparent,
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: enabled ? tokens.accent : tokens.border,
@@ -104,7 +106,7 @@ class _StepButton extends StatelessWidget {
                 icon,
                 size: 16,
                 color: filled
-                    ? tokens.onAccent
+                    ? (enabled ? tokens.onAccent : tokens.inkMuted)
                     : (enabled ? tokens.accent : tokens.inkMuted),
               ),
             ),

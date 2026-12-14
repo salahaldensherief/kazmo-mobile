@@ -43,13 +43,15 @@ class AppButton extends StatefulWidget {
     ButtonConfig? buttonConfig,
     this.behavior = const TapBehavior(isEnabled: false),
     this.content = const ButtonContent(label: 'Button'),
-    this.variant,
+    AppButtonVariant? variant,
     this.size = AppButtonSize.regular,
     this.block = false,
     this.semanticLabel,
     this.loading,
     this.focusNode,
-  }) : buttonConfig = buttonConfig ?? ButtonConfig(),
+  }) : variant =
+           variant ?? (buttonConfig == null ? AppButtonVariant.primary : null),
+       buttonConfig = buttonConfig ?? ButtonConfig(),
        assert(
          variant != AppButtonVariant.iconOnly || semanticLabel != null,
          'iconOnly buttons require a semanticLabel',

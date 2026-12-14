@@ -138,6 +138,7 @@ class _BannedAccountScreenState extends State<BannedAccountScreen> {
                 ],
                 const SizedBox(height: AppSpacingTokens.s32),
                 AppButton(
+                  variant: AppButtonVariant.primary,
                   block: true,
                   loading: _isLoadingSupport,
                   content: ButtonContent(

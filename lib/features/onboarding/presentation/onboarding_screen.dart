@@ -271,11 +271,13 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                       ),
                       const SizedBox(height: AppSpacingTokens.s16),
                       AppButton(
+                        variant: AppButtonVariant.primary,
                         block: true,
                         content: ButtonContent(
                           label: isLast
                               ? AppStrings.getStarted.tr()
                               : AppStrings.next.tr(),
+                          trailingIcon: const Icon(Icons.arrow_forward_rounded),
                         ),
                         behavior: ButtonBehavior.tap(
                           onTap: () {

@@ -10,6 +10,7 @@ import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
+import 'package:playspot/art_core/widgets/buttons/language_toggle_widget.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
@@ -90,9 +91,14 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
         backgroundColor: tokens.canvas,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacingTokens.s16),
+            padding: const EdgeInsets.all(AppSpacingTokens.s24),
             child: Column(
               children: [
+                const Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: LanguageToggleWidget(isCompact: true),
+                ),
+                const SizedBox(height: AppSpacingTokens.s16),
                 const LogoWidget(
                   showWordmark: false,
                   size: KazmoLogoSize.regular,
@@ -155,9 +161,13 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                   selector: (state) => state.status.isLoading,
                   builder: (context, loading) {
                     return AppButton(
+                      variant: AppButtonVariant.primary,
                       block: true,
                       loading: loading,
-                      content: ButtonContent(label: AppStrings.verifyOTP.tr()),
+                      content: ButtonContent(
+                        label: AppStrings.verifyOTP.tr(),
+                        trailingIcon: const Icon(Icons.arrow_forward_rounded),
+                      ),
                       behavior: ButtonBehavior.tap(
                         onTap: () {
                           final otp = _otpController.text.trim();
@@ -177,11 +187,23 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                 const SizedBox(height: AppSpacingTokens.s24),
                 PlaySpotSurfaceCard(
                   tone: PlaySpotCardTone.subtle,
-                  child: AppText(
-                    text: AppStrings.otpVerificationSubtitle.tr(),
-                    variant: AppTextVariant.caption,
-                    color: tokens.ink2,
-                    textAlign: TextAlign.center,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.info_outline_rounded,
+                        size: 18,
+                        color: tokens.ink2,
+                      ),
+                      const SizedBox(width: AppSpacingTokens.s12),
+                      Expanded(
+                        child: AppText(
+                          text: AppStrings.otpVerificationSubtitle.tr(),
+                          variant: AppTextVariant.caption,
+                          color: tokens.ink2,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: AppSpacingTokens.s24),

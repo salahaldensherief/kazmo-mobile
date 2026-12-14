@@ -218,6 +218,7 @@ class _SplashScreenState extends State<SplashScreen>
                           AppText(
                             text: AppStrings.splashTagline.tr(),
                             variant: AppTextVariant.overline,
+                            letterSpacing: 3.1,
                             color: tokens.ink2,
                             textAlign: TextAlign.center,
                           ),

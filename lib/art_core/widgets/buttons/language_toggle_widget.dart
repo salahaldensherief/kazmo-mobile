@@ -14,8 +14,11 @@ class LanguageToggleWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localeCubit = context.read<LocaleCubit?>();
+    if (localeCubit == null) return const SizedBox.shrink();
     final tokens = AppColorTokens.of(context);
     return BlocBuilder<LocaleCubit, Locale>(
+      bloc: localeCubit,
       buildWhen: (prev, curr) => prev.languageCode != curr.languageCode,
       builder: (context, currentLocale) {
         final isArabic = currentLocale.languageCode == 'ar';

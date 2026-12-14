@@ -8,6 +8,7 @@ import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/avatar_picker/avatar_picker_widget.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
+import 'package:playspot/art_core/widgets/buttons/language_toggle_widget.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
@@ -72,11 +73,16 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           backgroundColor: tokens.canvas,
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacingTokens.s16),
+              padding: const EdgeInsets.all(AppSpacingTokens.s24),
               child: Form(
                 key: cubit.formKey,
                 child: Column(
                   children: [
+                    const Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: LanguageToggleWidget(isCompact: true),
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s16),
                     const LogoWidget(
                       showWordmark: false,
                       size: KazmoLogoSize.regular,
@@ -111,16 +117,21 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                             controller: cubit.phoneController,
                             label: AppStrings.phone.tr(),
                             isRequired: true,
+                            prefixIcon: Icons.phone_outlined,
                             textInputType: TextInputType.phone,
                             hint: AppStrings.pleaseEnterPhoneNum.tr(),
                             validator: AppValidators.validatePhone,
                           ),
                           const SizedBox(height: AppSpacingTokens.s16),
                           AppButton(
+                            variant: AppButtonVariant.primary,
                             block: true,
                             loading: isLoading,
                             content: ButtonContent(
                               label: AppStrings.continueText.tr(),
+                              trailingIcon: const Icon(
+                                Icons.arrow_forward_rounded,
+                              ),
                             ),
                             behavior: ButtonBehavior.tap(
                               isEnabled: !isLoading,

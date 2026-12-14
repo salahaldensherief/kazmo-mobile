@@ -30,29 +30,31 @@ class _KazmoSegmentedControlState extends State<KazmoSegmentedControl> {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      padding: const EdgeInsets.all(AppSpacingTokens.s4),
-      decoration: BoxDecoration(
-        color: tokens.surfaceSubtle,
-        borderRadius: AppRadiusTokens.pillBorderRadius,
-      ),
-      child: Row(
-        children: [
-          for (var index = 0; index < widget.labels.length; index++) ...[
-            if (index > 0) const SizedBox(width: AppSpacingTokens.s4),
-            Expanded(
-              child: FocusableActionDetector(
-                enabled: widget.onChanged != null,
-                onShowFocusHighlight: (value) =>
-                    setState(() => _focusedIndex = value ? index : null),
-                child: GestureDetector(
-                  onTap: widget.onChanged == null
-                      ? null
-                      : () => widget.onChanged?.call(index),
-                  behavior: HitTestBehavior.opaque,
-                  child: SizedBox(
-                    height: 48,
-                    child: Center(
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: Center(
+        heightFactor: 1,
+        child: Container(
+          height: 40,
+          padding: const EdgeInsets.all(AppSpacingTokens.s4),
+          decoration: BoxDecoration(
+            color: tokens.surfaceSubtle,
+            borderRadius: AppRadiusTokens.pillBorderRadius,
+          ),
+          child: Row(
+            children: [
+              for (var index = 0; index < widget.labels.length; index++) ...[
+                if (index > 0) const SizedBox(width: AppSpacingTokens.s4),
+                Expanded(
+                  child: FocusableActionDetector(
+                    enabled: widget.onChanged != null,
+                    onShowFocusHighlight: (value) =>
+                        setState(() => _focusedIndex = value ? index : null),
+                    child: GestureDetector(
+                      onTap: widget.onChanged == null
+                          ? null
+                          : () => widget.onChanged?.call(index),
+                      behavior: HitTestBehavior.opaque,
                       child: AnimatedContainer(
                         key: ValueKey('segment-$index'),
                         duration: AppMotionTokens.resolveDuration(
@@ -87,10 +89,10 @@ class _KazmoSegmentedControlState extends State<KazmoSegmentedControl> {
                     ),
                   ),
                 ),
-              ),
-            ),
-          ],
-        ],
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }

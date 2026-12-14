@@ -185,41 +185,51 @@ class _LogoWidgetState extends State<LogoWidget>
         ? 13.0
         : 9.0;
 
-    return SizedBox(
-      width: markSize,
-      height: markSize,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
-            width: markSize,
-            height: markSize,
-            decoration: BoxDecoration(
-              color: const Color(0xFF0B0B10),
-              borderRadius: BorderRadius.circular(radius),
-            ),
-            alignment: Alignment.center,
-            child: AppText(
-              text: 'K',
-              fontFamily: AppTypographyTokens.wordmarkFontFamily,
-              fontSize: kSize,
-              fontWeight: AppTypographyTokens.wordmarkWeight,
-              color: Colors.white,
-            ),
-          ),
-          PositionedDirectional(
-            top: dotInset,
-            end: dotInset,
-            child: Container(
-              width: dotSize,
-              height: dotSize,
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: SizedBox(
+        width: markSize,
+        height: markSize,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              width: markSize,
+              height: markSize,
               decoration: BoxDecoration(
-                color: tokens.accent,
-                shape: BoxShape.circle,
+                color: const Color(0xFF0B0B10),
+                borderRadius: BorderRadius.circular(radius),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x2E000000),
+                    blurRadius: 20,
+                    offset: Offset(0, 8),
+                  ),
+                ],
+              ),
+              alignment: Alignment.center,
+              child: AppText(
+                text: 'K',
+                fontFamily: AppTypographyTokens.wordmarkFontFamily,
+                fontSize: kSize,
+                fontWeight: AppTypographyTokens.wordmarkWeight,
+                color: Colors.white,
               ),
             ),
-          ),
-        ],
+            Positioned(
+              top: dotInset,
+              right: dotInset,
+              child: Container(
+                width: dotSize,
+                height: dotSize,
+                decoration: BoxDecoration(
+                  color: tokens.accent,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
