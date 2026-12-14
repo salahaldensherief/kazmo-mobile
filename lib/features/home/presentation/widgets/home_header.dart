@@ -436,7 +436,7 @@ class HomeHeader extends StatelessWidget {
     return GestureDetector(
       onTap: () => onCitySelected(cityValue),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
+        duration: const Duration(milliseconds: 160),
         padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
         decoration: BoxDecoration(
           color: isSelected ? colors.accent : colors.surface,

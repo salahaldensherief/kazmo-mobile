@@ -118,7 +118,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
           if (cardContext != null) {
             Scrollable.ensureVisible(
               cardContext,
-              duration: const Duration(milliseconds: 400),
+              duration: const Duration(milliseconds: 200),
               curve: Curves.easeOutCubic,
               alignment: 0.25,
             );

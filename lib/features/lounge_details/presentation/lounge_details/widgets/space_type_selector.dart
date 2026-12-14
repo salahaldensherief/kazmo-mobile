@@ -126,7 +126,7 @@ class SpaceTypeSelector extends StatelessWidget {
                 onTap: () =>
                     context.read<LoungeDetailsCubit>().setSpaceType(key),
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
+                  duration: const Duration(milliseconds: 160),
                   margin: EdgeInsetsDirectional.only(end: 8.w),
                   padding: EdgeInsets.symmetric(horizontal: 14.w),
                   decoration: BoxDecoration(

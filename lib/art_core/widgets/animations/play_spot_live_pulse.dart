@@ -23,7 +23,7 @@ class _PlaySpotLivePulseState extends State<PlaySpotLivePulse>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
-    )..repeat();
+    );
     _ringScale = Tween<double>(
       begin: 1.0,
       end: 2.2,
@@ -32,6 +32,17 @@ class _PlaySpotLivePulseState extends State<PlaySpotLivePulse>
       begin: 0.55,
       end: 0.0,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.stop();
+      _controller.reset();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
   }
 
   @override

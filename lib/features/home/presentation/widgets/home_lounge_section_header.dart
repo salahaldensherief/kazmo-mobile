@@ -102,7 +102,7 @@ class _LayoutIconItem extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(999),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
+        duration: const Duration(milliseconds: 160),
         padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 9.w),
         decoration: BoxDecoration(
           color: isSelected ? colors.accent : Colors.transparent,
@@ -189,7 +189,7 @@ class _SortItem extends StatelessWidget {
       child: Opacity(
         opacity: enabled ? 1.0 : 0.55,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 220),
+          duration: const Duration(milliseconds: 160),
           padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 11.w),
           decoration: BoxDecoration(
             color: isSelected ? colors.accent : Colors.transparent,

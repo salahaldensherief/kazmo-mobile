@@ -33,21 +33,30 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
       begin: 0.85,
       end: 1.25,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+  }
 
-    if (widget.isOpen) {
-      _controller.repeat(reverse: true);
-    }
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncAnimation();
   }
 
   @override
   void didUpdateWidget(LoungeStatusBadge oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.isOpen != oldWidget.isOpen) {
-      if (widget.isOpen) {
-        _controller.repeat(reverse: true);
-      } else {
-        _controller.stop();
-      }
+      _syncAnimation();
+    }
+  }
+
+  void _syncAnimation() {
+    final shouldAnimate =
+        widget.isOpen && !MediaQuery.disableAnimationsOf(context);
+    if (shouldAnimate) {
+      if (!_controller.isAnimating) _controller.repeat(reverse: true);
+    } else {
+      _controller.stop();
+      _controller.reset();
     }
   }
 

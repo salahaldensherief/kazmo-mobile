@@ -58,7 +58,7 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
+        duration: const Duration(milliseconds: 200),
         curve: Curves.easeInOut,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(18.r),
@@ -85,7 +85,7 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
                   color: colors.ink,
                 ),
                 trailing: AnimatedRotation(
-                  duration: const Duration(milliseconds: 300),
+                  duration: const Duration(milliseconds: 200),
                   turns: isExpanded ? 0.5 : 0,
                   child: Icon(
                     Icons.keyboard_arrow_down,
@@ -94,7 +94,7 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
                 ),
               ),
               AnimatedSize(
-                duration: const Duration(milliseconds: 300),
+                duration: const Duration(milliseconds: 200),
                 curve: Curves.easeInOut,
                 child: isExpanded
                     ? Padding(
