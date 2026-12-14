@@ -1,22 +1,27 @@
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/back_button_widget.dart';
-import 'package:playspot/art_core/widgets/layout/safe_bottom_spacer.dart';
-import 'package:playspot/art_core/widgets/avatar_picker/avatar_picker_widget.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/avatar/kazmo_avatar.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/layout/app_dialog.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
+import 'package:playspot/art_core/widgets/layout/app_dialog.dart';
+import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
 import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:playspot/art_core/widgets/text/app_text.dart';
+
 import 'edit_profile_cubit.dart';
 import 'edit_profile_state.dart';
 import 'widgets/edit_profile_form.dart';
@@ -37,7 +42,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.didChangeDependencies();
     if (!_isInitialized) {
       _isInitialized = true;
-      final isArabic = context.locale.languageCode == 'ar';
+      final isArabic =
+          Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
       context.read<EditProfileCubit>().init(isArabic: isArabic);
     }
   }
@@ -68,64 +74,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return PopScope(
-      canPop: _allowPop,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        _handleBackAttempt();
-      },
-      child: BlocListener<EditProfileCubit, EditProfileState>(
-        listenWhen: (previous, current) => previous.status != current.status,
-        listener: _handleStateChange,
-        child: Scaffold(
-          backgroundColor: PlaySpotColors.of(context).canvas,
-          appBar: AppBar(
-            backgroundColor: PlaySpotColors.of(context).canvas,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            centerTitle: true,
-            title: AppText(
-              text: AppStrings.editProfile.tr(),
-              style: TextStyle(
-                color: PlaySpotColors.of(context).ink,
-                fontSize: 18.sp,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            leading: BackButtonWidget(onPressed: _handleBackAttempt),
-          ),
-          body: SafeArea(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.all(16.w),
-              child: Column(
-                children: [
-                  const _AvatarSection(),
-                  16.verticalSpace,
-                  PlaySpotSurfaceCard(
-                    padding: EdgeInsets.all(15.w),
-                    borderRadius: 18,
-                    child: Column(
-                      children: [
-                        _FormSection(),
-                        16.verticalSpace,
-                        const _SaveButton(),
-                      ],
-                    ),
-                  ),
-                  14.verticalSpace,
-                  const _DeleteAccountButton(),
-                  const SafeBottomSpacer(),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   void _handleStateChange(BuildContext context, EditProfileState state) {
     if (state.status == EditProfileStatus.locationUpdated) {
       GameHudToast.show(
@@ -139,18 +87,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         AppStrings.profileUpdatedSuccessfully.tr(),
         type: ToastType.success,
       );
-      if (context.mounted) {
-        Navigator.pop(context, true);
-      }
+      if (context.mounted) Navigator.pop(context, true);
     } else if (state.status == EditProfileStatus.accountDeleted) {
       GameHudToast.show(
         null,
         AppStrings.accountDeletedSuccessfully.tr(),
         type: ToastType.success,
       );
-      if (context.mounted) {
-        context.goNamed(RouterKeys.signIn);
-      }
+      if (context.mounted) context.goNamed(RouterKeys.signIn);
     } else if (state.status == EditProfileStatus.error) {
       GameHudToast.show(
         context,
@@ -159,6 +103,61 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       );
     }
   }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return PopScope(
+      canPop: _allowPop,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _handleBackAttempt();
+      },
+      child: BlocListener<EditProfileCubit, EditProfileState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: _handleStateChange,
+        child: Scaffold(
+          backgroundColor: tokens.canvas,
+          body: SafeArea(
+            child: Column(
+              children: [
+                KazmoAppBar(
+                  title: AppStrings.editProfile.tr(),
+                  onBack: _handleBackAttempt,
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(AppSpacingTokens.s16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const _AvatarSection(),
+                        const SizedBox(height: AppSpacingTokens.s16),
+                        PlaySpotSurfaceCard(
+                          padding: const EdgeInsets.all(AppSpacingTokens.s16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              EditProfileForm(
+                                cubit: context.read<EditProfileCubit>(),
+                              ),
+                              const SizedBox(height: AppSpacingTokens.s16),
+                              const _SaveButton(),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s16),
+                        const _DeleteAccountCard(),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _AvatarSection extends StatelessWidget {
@@ -166,6 +165,7 @@ class _AvatarSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return BlocBuilder<EditProfileCubit, EditProfileState>(
       buildWhen: (previous, current) =>
           previous.user?.avatarUrl != current.user?.avatarUrl ||
@@ -182,24 +182,48 @@ class _AvatarSection extends StatelessWidget {
             .toList();
         final initials = parts.isNotEmpty
             ? parts.map((e) => e[0]).join().toUpperCase()
+            : 'K';
+        final pickedPath = state.avatarFile?.path;
+        final imageProvider = pickedPath != null && pickedPath.isNotEmpty
+            ? FileImage(File(pickedPath))
             : null;
-        return AvatarPickerWidget(
-          avatarFile: state.avatarFile,
-          imageUrl: state.user?.avatarUrl,
-          onTap: cubit.pickAvatar,
-          radius: 38,
-          initials: initials,
-          showChangePhotoPill: true,
+
+        return Column(
+          children: [
+            GestureDetector(
+              onTap: cubit.pickAvatar,
+              child: KazmoAvatar(
+                size: AppComponentTokens.mobileAvatarXl,
+                tone: KazmoAvatarTone.purple,
+                initials: initials,
+                imageUrl: imageProvider == null ? state.user?.avatarUrl : null,
+                imageProvider: imageProvider,
+                badge: Container(
+                  width: 26,
+                  height: 26,
+                  decoration: BoxDecoration(
+                    color: tokens.accent,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: tokens.surface, width: 2),
+                  ),
+                  child: Icon(
+                    Icons.camera_alt_rounded,
+                    size: 13,
+                    color: tokens.onAccent,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacingTokens.s8),
+            PlaySpotFilterPill(
+              label: AppStrings.changePhoto.tr(),
+              variant: PlaySpotFilterPillVariant.accentSoft,
+              onTap: cubit.pickAvatar,
+            ),
+          ],
         );
       },
     );
-  }
-}
-
-class _FormSection extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return EditProfileForm(cubit: context.read<EditProfileCubit>());
   }
 }
 
@@ -210,61 +234,63 @@ class _SaveButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocSelector<EditProfileCubit, EditProfileState, bool>(
       selector: (state) => state.status == EditProfileStatus.loading,
-      builder: (context, isLoading) {
-        final cubit = context.read<EditProfileCubit>();
-        final colors = PlaySpotColors.of(context);
-        return AppButton(
-          buttonConfig: ButtonConfig.gradient(
-            gradient: colors.primaryGradient,
-            glowColor: colors.accent,
-            borderRadius: 999,
-            width: double.infinity,
-            height: 52.h,
-            textStyle: TextStyle(
-              color: colors.onAccent,
-              fontSize: 15.sp,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          behavior: TapBehavior(
-            isLoading: isLoading,
-            onTap: cubit.updateProfile,
-          ),
-          content: ButtonContent(label: AppStrings.saveChanges.tr()),
-        );
-      },
+      builder: (context, isLoading) => AppButton(
+        variant: AppButtonVariant.primary,
+        block: true,
+        loading: isLoading,
+        content: ButtonContent(label: AppStrings.saveChanges.tr()),
+        behavior: ButtonBehavior.tap(
+          isEnabled: !isLoading,
+          onTap: context.read<EditProfileCubit>().updateProfile,
+        ),
+      ),
     );
   }
 }
 
-class _DeleteAccountButton extends StatelessWidget {
-  const _DeleteAccountButton();
+class _DeleteAccountCard extends StatelessWidget {
+  const _DeleteAccountCard();
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    return AppButton(
-      content: ButtonContent(label: AppStrings.deleteAccount.tr()),
-      behavior: ButtonBehavior.tap(
-        onTap: () => _showDeleteConfirmation(context),
+    final tokens = AppColorTokens.of(context);
+    return Container(
+      padding: const EdgeInsets.all(AppSpacingTokens.s16),
+      decoration: BoxDecoration(
+        color: tokens.dangerSoft,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: tokens.danger.withValues(alpha: 0.28)),
       ),
-      buttonConfig: ButtonConfig(
-        height: 48.h,
-        width: double.infinity,
-        backgroundColor: colors.dangerSoft,
-        borderColor: colors.danger.withValues(alpha: 0.25),
-        borderRadius: 999,
-        textStyle: TextStyle(
-          color: colors.danger,
-          fontSize: 13.5.sp,
-          fontWeight: FontWeight.w700,
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppText(
+            text: AppStrings.deleteAccount.tr(),
+            variant: AppTextVariant.bodyStrong,
+            fontWeight: FontWeight.w700,
+            color: tokens.danger,
+          ),
+          const SizedBox(height: AppSpacingTokens.s4),
+          AppText(
+            text: AppStrings.deleteAccountConfirmation.tr(),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
+          ),
+          const SizedBox(height: AppSpacingTokens.s12),
+          AppButton(
+            variant: AppButtonVariant.dangerOutline,
+            block: true,
+            content: ButtonContent(label: AppStrings.deleteAccount.tr()),
+            behavior: ButtonBehavior.tap(
+              onTap: () => _showDeleteConfirmation(context),
+            ),
+          ),
+        ],
       ),
     );
   }
 
   void _showDeleteConfirmation(BuildContext context) {
-    final cubit = context.read<EditProfileCubit>();
     AppDialog.show(
       context,
       type: AppDialogType.confirm,
@@ -272,9 +298,7 @@ class _DeleteAccountButton extends StatelessWidget {
       description: AppStrings.deleteAccountConfirmation,
       confirmText: AppStrings.deleteAccount,
       cancelText: AppStrings.cancel,
-      onConfirm: () {
-        cubit.deleteAccount();
-      },
+      onConfirm: () => context.read<EditProfileCubit>().deleteAccount(),
     );
   }
 }
