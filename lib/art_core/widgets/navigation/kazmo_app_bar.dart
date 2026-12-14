@@ -62,10 +62,13 @@ class KazmoAppBar extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(
-            width: AppComponentTokens.minHitTarget,
+          ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: AppComponentTokens.minHitTarget,
+            ),
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
+              widthFactor: 1.0,
               child: end ?? const SizedBox.shrink(),
             ),
           ),
