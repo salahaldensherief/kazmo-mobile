@@ -62,11 +62,12 @@ class LoungeDetailsContent extends StatelessWidget {
         final isArabic = context.locale.languageCode == 'ar';
         final amenities = _amenities(state, isArabic);
         final status = state.operatingStatus?.status;
+        final hasOffer =
+            lounge.isDiscountActive && lounge.discountPercentage > 0;
         final hasNotices =
             status == 'closed' ||
             status == 'technical_issue' ||
-            status == 'unavailable' ||
-            (lounge.isDiscountActive && lounge.discountPercentage > 0);
+            status == 'unavailable';
         final sections = <Widget>[
           if (hasNotices)
             LoungeNoticeBanners(
@@ -100,9 +101,9 @@ class LoungeDetailsContent extends StatelessWidget {
                     child: LoungeDetailsHero(lounge: lounge, heroTag: heroTag),
                   ),
                   SliverPadding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
+                    padding: EdgeInsetsDirectional.fromSTEB(
                       AppSpacingTokens.s16,
-                      AppSpacingTokens.s16,
+                      hasOffer ? 0 : AppSpacingTokens.s16,
                       AppSpacingTokens.s16,
                       0,
                     ),

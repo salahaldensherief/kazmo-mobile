@@ -128,7 +128,7 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     surface: Color(0xFFFFFFFF),
     surfaceSubtle: Color(0xFFF1F3F6),
     surfaceRaised: Color(0xFFFBFCFE),
-    border: Color(0xFFC0C9D6),
+    border: Color(0xFFDCE2EC),
     borderStrong: Color(0xFFC0C9D6),
     borderControl: Color(0xFF868F9D),
     ink: Color(0xFF111827),

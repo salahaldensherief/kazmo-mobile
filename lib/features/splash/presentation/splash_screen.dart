@@ -195,36 +195,51 @@ class _SplashScreenState extends State<SplashScreen>
               child: Column(
                 children: [
                   const Spacer(),
-                  FadeTransition(
-                    opacity: _fadeAnim,
-                    child: ScaleTransition(
-                      scale: _scaleAnim,
-                      child: Column(
-                        children: [
-                          const LogoWidget(
-                            size: KazmoLogoSize.large,
-                            showWordmark: false,
+                  AnimatedBuilder(
+                    animation: _controller,
+                    builder: (context, _) {
+                      final reduceMotion = MediaQuery.disableAnimationsOf(
+                        context,
+                      );
+                      final progress = reduceMotion ? 1.0 : _controller.value;
+                      return FadeTransition(
+                        opacity: reduceMotion
+                            ? const AlwaysStoppedAnimation(1.0)
+                            : _fadeAnim,
+                        child: ScaleTransition(
+                          scale: reduceMotion
+                              ? const AlwaysStoppedAnimation(1.0)
+                              : _scaleAnim,
+                          child: Column(
+                            children: [
+                              LogoWidget(
+                                size: KazmoLogoSize.large,
+                                showWordmark: false,
+                                revealProgress: progress,
+                              ),
+                              const SizedBox(height: AppSpacingTokens.s16),
+                              AppText(
+                                text: 'KAZMO',
+                                fontFamily: AppTypographyTokens.uiFontFamily,
+                                fontSize: 32,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1.9,
+                                height: 1.05,
+                                color: tokens.ink,
+                              ),
+                              const SizedBox(height: AppSpacingTokens.s8),
+                              AppText(
+                                text: AppStrings.splashTagline.tr(),
+                                variant: AppTextVariant.overline,
+                                letterSpacing: 3.1,
+                                color: tokens.ink2,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: AppSpacingTokens.s16),
-                          AppText(
-                            text: 'KAZMO',
-                            fontFamily: AppTypographyTokens.wordmarkFontFamily,
-                            fontSize: 30,
-                            fontWeight: FontWeight.w700,
-                            height: 1,
-                            color: tokens.ink,
-                          ),
-                          const SizedBox(height: AppSpacingTokens.s8),
-                          AppText(
-                            text: AppStrings.splashTagline.tr(),
-                            variant: AppTextVariant.overline,
-                            letterSpacing: 3.1,
-                            color: tokens.ink2,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
+                        ),
+                      );
+                    },
                   ),
                   const SizedBox(height: AppSpacingTokens.s32),
                   Row(
@@ -272,11 +287,11 @@ class _SplashDot extends StatelessWidget {
     return Opacity(
       opacity: opacity,
       child: Container(
-        width: 5,
-        height: 5,
+        width: 6,
+        height: 6,
         decoration: BoxDecoration(
           color: AppColorTokens.of(context).accent,
-          shape: BoxShape.circle,
+          borderRadius: BorderRadius.circular(2),
         ),
       ),
     );

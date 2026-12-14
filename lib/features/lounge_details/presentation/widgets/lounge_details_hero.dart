@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/utils/extensions/date_time_extensions.dart';
 import 'package:playspot/art_core/widgets/navigation/kazmo_hero_overlay_button.dart';
@@ -40,9 +41,11 @@ class LoungeDetailsHero extends StatelessWidget {
     final hasHours = opens.isNotEmpty && closes.isNotEmpty;
     final location = (lounge.location ?? lounge.city ?? '').trim();
     final topInset = MediaQuery.paddingOf(context).top;
+    final hasOffer = lounge.isDiscountActive && lounge.discountPercentage > 0;
+    final heroHeight = height + topInset + (hasOffer ? 28.0 : 0.0);
 
-    return SizedBox(
-      height: height + topInset,
+    final heroPhotoStack = SizedBox(
+      height: heroHeight,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -80,7 +83,7 @@ class LoungeDetailsHero extends StatelessWidget {
           PositionedDirectional(
             start: AppSpacingTokens.s16,
             end: AppSpacingTokens.s16,
-            bottom: AppSpacingTokens.s16,
+            bottom: hasOffer ? 42 : AppSpacingTokens.s16,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,6 +147,125 @@ class LoungeDetailsHero extends StatelessWidget {
                       ),
                     ],
                   ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (!hasOffer) return heroPhotoStack;
+
+    final isArabic = localeCode == 'ar';
+    final discountTitle = lounge.getDiscountTitle(isArabic)?.trim();
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        heroPhotoStack,
+        Transform.translate(
+          offset: const Offset(0, -26),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacingTokens.s16,
+            ),
+            child: _HeroOfferDock(
+              percentage: lounge.discountPercentage,
+              title: (discountTitle != null && discountTitle.isNotEmpty)
+                  ? discountTitle
+                  : AppStrings.activeOffer.tr(),
+              subtitle: AppStrings.getDiscountNow.tr(
+                args: ['${lounge.discountPercentage}'],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _HeroOfferDock extends StatelessWidget {
+  final int percentage;
+  final String title;
+  final String subtitle;
+
+  const _HeroOfferDock({
+    required this.percentage,
+    required this.title,
+    required this.subtitle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s12,
+        vertical: AppSpacingTokens.s12,
+      ),
+      decoration: BoxDecoration(
+        color: tokens.surface,
+        borderRadius: AppRadiusTokens.cardBorderRadius,
+        border: Border.all(color: isDark ? tokens.accentBorder : tokens.border),
+        boxShadow: [
+          BoxShadow(
+            color: isDark
+                ? Colors.black.withValues(alpha: 0.45)
+                : const Color(0xFF111827).withValues(alpha: 0.10),
+            blurRadius: 26,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: tokens.accent,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.auto_awesome_rounded,
+                  size: 13,
+                  color: tokens.onAccent,
+                ),
+                const SizedBox(width: AppSpacingTokens.s4),
+                AppText(
+                  text: '-$percentage%',
+                  variant: AppTextVariant.caption,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.onAccent,
+                  textDirection: TextDirection.ltr,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacingTokens.s12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: title,
+                  variant: AppTextVariant.label,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 2),
+                AppText(
+                  text: subtitle,
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),

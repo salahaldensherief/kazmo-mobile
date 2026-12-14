@@ -2,14 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_motion_tokens.dart';
-import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
 import '../text/app_text.dart';
 
 enum KazmoLogoSize { small, regular, large }
 
-/// KAZMO K mark and wordmark. Orbitron is used only for the brand text.
+/// Geometric KAZMO K prism mark + clean sans wordmark.
+///
+/// Horizontal lockup renders `[K mark] AZMO` (no duplicate K) in fixed LTR
+/// order; vertical and `textOnly` render `KAZMO`.
 class LogoWidget extends StatefulWidget {
   final double? width;
   final double? height;
@@ -22,6 +24,7 @@ class LogoWidget extends StatefulWidget {
   final bool vertical;
   final bool textOnly;
   final KazmoLogoSize size;
+  final double revealProgress;
 
   const LogoWidget({
     super.key,
@@ -36,6 +39,7 @@ class LogoWidget extends StatefulWidget {
     this.vertical = false,
     this.textOnly = false,
     this.size = KazmoLogoSize.regular,
+    this.revealProgress = 1.0,
   });
 
   @override
@@ -96,6 +100,7 @@ class _LogoWidgetState extends State<LogoWidget>
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final ink = widget.textColor ?? widget.color ?? tokens.ink;
 
     if (widget.textOnly) {
@@ -104,22 +109,19 @@ class _LogoWidgetState extends State<LogoWidget>
         ink: ink,
         fontSize:
             widget.fontSize ??
-            (widget.size == KazmoLogoSize.large
-                ? AppTypographyTokens.wordmarkLargeSize
-                : AppTypographyTokens.wordmarkSize),
+            (widget.size == KazmoLogoSize.large ? 32.0 : 24.0),
       );
     }
 
-    final mark = _mark(tokens);
+    final mark = _mark(tokens, isDark);
     if (!widget.showWordmark) return _wrapPulse(mark);
 
-    final wordmark = _wordmark(
-      text: 'AZMO',
-      ink: ink,
-      fontSize: widget.fontSize ?? AppTypographyTokens.wordmarkSize,
-    );
-
     if (widget.vertical) {
+      final wordmark = _wordmark(
+        text: 'KAZMO',
+        ink: ink,
+        fontSize: widget.fontSize ?? 32.0,
+      );
       return _wrapPulse(
         Column(
           mainAxisSize: MainAxisSize.min,
@@ -132,16 +134,23 @@ class _LogoWidgetState extends State<LogoWidget>
       );
     }
 
+    final wordmark = _wordmark(
+      text: 'AZMO',
+      ink: ink,
+      fontSize:
+          widget.fontSize ?? (widget.size == KazmoLogoSize.large ? 30.0 : 23.0),
+    );
+
     return _wrapPulse(
       Directionality(
         textDirection: TextDirection.ltr,
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             mark,
-            const SizedBox(width: AppSpacingTokens.s8),
-            wordmark,
+            const SizedBox(width: 2),
+            Transform.translate(offset: const Offset(0, 1), child: wordmark),
           ],
         ),
       ),
@@ -158,77 +167,30 @@ class _LogoWidgetState extends State<LogoWidget>
     );
   }
 
-  Widget _mark(AppColorTokens tokens) {
+  Widget _mark(AppColorTokens tokens, bool isDark) {
     final markSize =
         widget.width ??
         switch (widget.size) {
-          KazmoLogoSize.small => 34.0,
+          KazmoLogoSize.small => 32.0,
           KazmoLogoSize.regular => 44.0,
-          KazmoLogoSize.large => 64.0,
+          KazmoLogoSize.large => 68.0,
         };
-    final radius = widget.size == KazmoLogoSize.large
-        ? AppRadiusTokens.dialog
-        : AppRadiusTokens.control;
-    final kSize = widget.size == KazmoLogoSize.small
-        ? 18.0
-        : widget.size == KazmoLogoSize.large
-        ? 34.0
-        : 24.0;
-    final dotSize = widget.size == KazmoLogoSize.small
-        ? 6.0
-        : widget.size == KazmoLogoSize.large
-        ? 11.0
-        : 8.0;
-    final dotInset = widget.size == KazmoLogoSize.small
-        ? 7.0
-        : widget.size == KazmoLogoSize.large
-        ? 13.0
-        : 9.0;
+    final kColor =
+        widget.iconColor ??
+        (isDark ? const Color(0xFFF8FAFC) : const Color(0xFF11121A));
 
     return Directionality(
       textDirection: TextDirection.ltr,
       child: SizedBox(
+        key: const ValueKey('kazmo-logo-mark'),
         width: markSize,
         height: markSize,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              width: markSize,
-              height: markSize,
-              decoration: BoxDecoration(
-                color: const Color(0xFF0B0B10),
-                borderRadius: BorderRadius.circular(radius),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x2E000000),
-                    blurRadius: 20,
-                    offset: Offset(0, 8),
-                  ),
-                ],
-              ),
-              alignment: Alignment.center,
-              child: AppText(
-                text: 'K',
-                fontFamily: AppTypographyTokens.wordmarkFontFamily,
-                fontSize: kSize,
-                fontWeight: AppTypographyTokens.wordmarkWeight,
-                color: Colors.white,
-              ),
-            ),
-            Positioned(
-              top: dotInset,
-              right: dotInset,
-              child: Container(
-                width: dotSize,
-                height: dotSize,
-                decoration: BoxDecoration(
-                  color: tokens.accent,
-                  shape: BoxShape.circle,
-                ),
-              ),
-            ),
-          ],
+        child: CustomPaint(
+          painter: _KazmoMarkPainter(
+            kColor: kColor,
+            squareColor: tokens.accent,
+            revealProgress: widget.revealProgress.clamp(0.0, 1.0),
+          ),
         ),
       ),
     );
@@ -243,12 +205,75 @@ class _LogoWidgetState extends State<LogoWidget>
       textDirection: TextDirection.ltr,
       child: AppText(
         text: text,
-        fontFamily: AppTypographyTokens.wordmarkFontFamily,
+        fontFamily: AppTypographyTokens.uiFontFamily,
         fontSize: fontSize,
-        height: 1.0,
-        fontWeight: AppTypographyTokens.wordmarkWeight,
+        height: 1.05,
+        letterSpacing: fontSize * 0.05,
+        fontWeight: FontWeight.w700,
         color: ink,
       ),
     );
   }
+}
+
+class _KazmoMarkPainter extends CustomPainter {
+  final Color kColor;
+  final Color squareColor;
+  final double revealProgress;
+
+  const _KazmoMarkPainter({
+    required this.kColor,
+    required this.squareColor,
+    required this.revealProgress,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final sx = size.width / 64.0;
+    final sy = size.height / 64.0;
+    canvas.save();
+    canvas.scale(sx, sy);
+
+    // Phase 1 (0..0.4): accent cursor square settles from center to (41, 6)
+    final squareT = (revealProgress / 0.45).clamp(0.0, 1.0);
+    final sqX = 25.5 + (41.0 - 25.5) * squareT;
+    final sqY = 25.5 + (6.0 - 25.5) * squareT;
+    final sqPaint = Paint()..color = squareColor;
+    canvas.drawRect(Rect.fromLTWH(sqX, sqY, 13, 13), sqPaint);
+
+    // Phase 2 (0.25..1.0): geometric split-prism K wipes in cleanly
+    final kT = ((revealProgress - 0.2) / 0.8).clamp(0.0, 1.0);
+    if (kT > 0) {
+      canvas.save();
+      canvas.clipRect(Rect.fromLTWH(12, 12, 31 * kT, 42));
+      final path = Path()
+        ..fillType = PathFillType.evenOdd
+        ..moveTo(12, 12)
+        ..lineTo(23, 12)
+        ..lineTo(23, 23.5)
+        ..lineTo(30, 12)
+        ..lineTo(43, 12)
+        ..lineTo(35, 33)
+        ..lineTo(43, 54)
+        ..lineTo(30, 54)
+        ..lineTo(23, 42.5)
+        ..lineTo(23, 54)
+        ..lineTo(12, 54)
+        ..close()
+        ..moveTo(23, 26.5)
+        ..lineTo(35, 33)
+        ..lineTo(23, 39.5)
+        ..close();
+      canvas.drawPath(path, Paint()..color = kColor);
+      canvas.restore();
+    }
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _KazmoMarkPainter oldDelegate) =>
+      oldDelegate.kColor != kColor ||
+      oldDelegate.squareColor != squareColor ||
+      oldDelegate.revealProgress != revealProgress;
 }

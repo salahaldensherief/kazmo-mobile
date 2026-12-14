@@ -87,7 +87,7 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
     surface: Color(0xFFFFFFFF),
     surfaceRaised: Color(0xFFFBFCFE),
     surfaceSunken: Color(0xFFF1F3F6),
-    border: Color(0xFFC0C9D6),
+    border: Color(0xFFDCE2EC),
     borderStrong: Color(0xFFC0C9D6),
     ink: Color(0xFF111827),
     inkSecondary: Color(0xFF5B6472),

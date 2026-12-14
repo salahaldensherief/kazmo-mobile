@@ -355,12 +355,12 @@ void main() {
     await tester.pumpWidget(
       _app(const LogoWidget(), direction: TextDirection.rtl),
     );
-    final k = find.text('K');
+    final k = find.byKey(const ValueKey('kazmo-logo-mark'));
     final azmo = find.text('AZMO');
     expect(k, findsOneWidget);
     expect(azmo, findsOneWidget);
     expect(tester.getTopLeft(k).dx, lessThan(tester.getTopLeft(azmo).dx));
-    expect(tester.widget<Text>(azmo).style?.fontFamily, 'Orbitron');
+    expect(tester.widget<Text>(azmo).style?.fontFamily, 'Tajawal');
   });
 
   testWidgets('avatar supports all five sizes and photo fallback', (
