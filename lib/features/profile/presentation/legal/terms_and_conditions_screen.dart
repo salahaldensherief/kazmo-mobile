@@ -1,16 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/back_button_widget.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/layout/app_loader.dart';
+import 'package:playspot/art_core/widgets/controls/kazmo_segmented_control.dart';
 import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
 import 'package:playspot/art_core/widgets/layout/safe_bottom_spacer.dart';
+import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
+import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/text/font_manager.dart';
 import 'package:playspot/core/di.dart';
 import 'package:playspot/features/profile/data/datasources/remote/support_remote_data_source.dart';
 
@@ -22,9 +24,8 @@ class TermsAndConditionsScreen extends StatefulWidget {
       _TermsAndConditionsScreenState();
 }
 
-class _TermsAndConditionsScreenState extends State<TermsAndConditionsScreen>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+class _TermsAndConditionsScreenState extends State<TermsAndConditionsScreen> {
+  int _selectedTab = 0;
 
   List<Map<String, String>> _remoteTerms = [];
   List<Map<String, String>> _remotePrivacy = [];
@@ -35,15 +36,9 @@ class _TermsAndConditionsScreenState extends State<TermsAndConditionsScreen>
   int _policyRequest = 0;
 
   @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 3, vsync: this);
-  }
-
-  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final language = context.locale.languageCode;
+    final language = Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
     if (_policyLanguage != language) {
       _policyLanguage = language;
       _loadPolicies();
@@ -60,7 +55,7 @@ class _TermsAndConditionsScreenState extends State<TermsAndConditionsScreen>
       _remoteRefund = [];
     });
     try {
-      final lang = context.locale.languageCode;
+      final lang = Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
       final policies = await sl<SupportRemoteDataSource>().getPolicies(lang);
       if (!mounted || request != _policyRequest) return;
       if (policies.isNotEmpty) {
@@ -74,7 +69,7 @@ class _TermsAndConditionsScreenState extends State<TermsAndConditionsScreen>
               policy['content_en'] ??
               policy['content'];
 
-          final List<Map<String, String>> parsedItems = [];
+          final parsedItems = <Map<String, String>>[];
           if (content is String && content.trim().isNotEmpty) {
             parsedItems.add({
               't': policy['title']?.toString() ?? '',
@@ -118,141 +113,130 @@ class _TermsAndConditionsScreenState extends State<TermsAndConditionsScreen>
   }
 
   @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final (items, icon) = switch (_selectedTab) {
+      0 => (_remoteTerms, TablerIcons.file_text),
+      1 => (_remotePrivacy, TablerIcons.shield_check),
+      _ => (_remoteRefund, TablerIcons.rotate_clockwise),
+    };
+
+    return Scaffold(
+      backgroundColor: tokens.canvas,
+      body: SafeArea(
+        child: Column(
+          children: [
+            KazmoAppBar(title: AppStrings.termsOfService.tr()),
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacingTokens.s16,
+                AppSpacingTokens.s8,
+                AppSpacingTokens.s16,
+                AppSpacingTokens.s12,
+              ),
+              child: KazmoSegmentedControl(
+                labels: [
+                  AppStrings.termsTab.tr(),
+                  AppStrings.privacyTab.tr(),
+                  AppStrings.refundTab.tr(),
+                ],
+                selectedIndex: _selectedTab,
+                onChanged: (index) => setState(() => _selectedTab = index),
+              ),
+            ),
+            Expanded(
+              child: _policiesLoading
+                  ? const SingleChildScrollView(
+                      padding: EdgeInsets.all(AppSpacingTokens.s16),
+                      child: KazmoSkeleton(
+                        variant: KazmoSkeletonVariant.list,
+                        rows: 3,
+                      ),
+                    )
+                  : _policiesFailed
+                  ? Padding(
+                      padding: const EdgeInsets.all(AppSpacingTokens.s16),
+                      child: AppStateView.error(
+                        title: AppStrings.supportDataLoadFailed,
+                        onRetry: _loadPolicies,
+                      ),
+                    )
+                  : _PolicyDocumentList(items: items, icon: icon),
+            ),
+          ],
+        ),
+      ),
+    );
   }
+}
+
+class _PolicyDocumentList extends StatelessWidget {
+  final List<Map<String, String>> items;
+  final IconData icon;
+
+  const _PolicyDocumentList({required this.items, required this.icon});
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    return Scaffold(
-      backgroundColor: colors.canvas,
-      appBar: AppBar(
-        backgroundColor: colors.canvas,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: true,
-        leading: const BackButtonWidget(),
-        title: AppText(
-          text: AppStrings.termsOfService.tr(),
-          fontSize: 18.sp,
-          fontWeight: FontWeight.w800,
-          color: colors.ink,
-        ),
-        bottom: PreferredSize(
-          preferredSize: Size.fromHeight(58.h),
-          child: Container(
-            margin: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 8.h),
-            padding: EdgeInsets.all(4.w),
-            decoration: BoxDecoration(
-              color: colors.surfaceSubtle,
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: TabBar(
-              controller: _tabController,
-              splashBorderRadius: BorderRadius.circular(999),
-              indicator: BoxDecoration(
-                borderRadius: BorderRadius.circular(999),
-                color: colors.isDark ? colors.accent : colors.surface,
-                boxShadow: colors.isDark ? const [] : colors.cardShadow,
-              ),
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerColor: Colors.transparent,
-              labelColor: colors.isDark ? colors.onAccent : colors.ink,
-              unselectedLabelColor: colors.inkSecondary,
-              labelStyle: TextStyle(
-                fontSize: 12.5.sp,
-                fontWeight: FontWeight.w700,
-                fontFamily: FontsManager.getFontFamily(context),
-              ),
-              unselectedLabelStyle: TextStyle(
-                fontSize: 12.5.sp,
-                fontWeight: FontWeight.w600,
-                fontFamily: FontsManager.getFontFamily(context),
-              ),
-              tabs: [
-                Tab(height: 34.h, text: AppStrings.termsTab.tr()),
-                Tab(height: 34.h, text: AppStrings.privacyTab.tr()),
-                Tab(height: 34.h, text: AppStrings.refundTab.tr()),
-              ],
-            ),
-          ),
-        ),
-      ),
-      body: _policiesLoading
-          ? Center(child: AppLoader(size: 32, color: colors.accent))
-          : _policiesFailed
-          ? AppStateView.error(
-              title: AppStrings.supportDataLoadFailed,
-              onRetry: _loadPolicies,
-            )
-          : TabBarView(
-              controller: _tabController,
-              children: [
-                _buildPolicyList(_remoteTerms, TablerIcons.file_text),
-                _buildPolicyList(_remotePrivacy, TablerIcons.shield_check),
-                _buildPolicyList(_remoteRefund, TablerIcons.rotate_clockwise),
-              ],
-            ),
-    );
-  }
-
-  Widget _buildPolicyList(List<Map<String, String>> items, IconData icon) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
     if (items.isEmpty) {
-      return AppStateView.empty(title: AppStrings.policyContentUnavailable);
+      return Padding(
+        padding: const EdgeInsets.all(AppSpacingTokens.s16),
+        child: AppStateView.empty(
+          title: AppStrings.policyContentUnavailable,
+          icon: icon,
+        ),
+      );
     }
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(16.w),
-      child: Column(
-        children: [
-          ...items.map((item) {
-            return Padding(
-              padding: EdgeInsets.only(bottom: 12.h),
-              child: PlaySpotSurfaceCard(
-                borderRadius: 18,
-                padding: EdgeInsets.all(15.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 34.w,
-                          height: 34.w,
-                          decoration: BoxDecoration(
-                            color: colors.accentSoft,
-                            borderRadius: BorderRadius.circular(9.r),
-                          ),
-                          child: Icon(icon, color: colors.accent, size: 18.sp),
-                        ),
-                        SizedBox(width: 12.w),
-                        Expanded(
-                          child: AppText(
-                            text: item['t'] ?? '',
-                            fontSize: 15.sp,
-                            fontWeight: FontWeight.bold,
-                            color: colors.ink,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 12.h),
-                    AppText(
-                      text: item['c'] ?? '',
-                      fontSize: 13.5.sp,
-                      color: colors.inkSecondary,
-                      height: 1.5,
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }),
-          const SafeBottomSpacer(),
-        ],
+
+    return ListView.separated(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s4,
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s16,
       ),
+      itemCount: items.length + 1,
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacingTokens.s12),
+      itemBuilder: (context, index) {
+        if (index == items.length) return const SafeBottomSpacer();
+        final item = items[index];
+        return PlaySpotSurfaceCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: tokens.accentSoft,
+                      borderRadius: AppRadiusTokens.controlBorderRadius,
+                    ),
+                    child: Icon(icon, color: tokens.accent, size: 18),
+                  ),
+                  const SizedBox(width: AppSpacingTokens.s12),
+                  Expanded(
+                    child: AppText(
+                      text: item['t'] ?? '',
+                      variant: AppTextVariant.subheading,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.ink,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacingTokens.s12),
+              AppText(
+                text: item['c'] ?? '',
+                variant: AppTextVariant.body,
+                color: tokens.ink2,
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

@@ -1,9 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
+
 import '../../data/models/notification_model.dart';
 
 class NotificationItem extends StatelessWidget {
@@ -18,102 +22,91 @@ class NotificationItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    final lang = context.locale.languageCode;
+    final tokens = AppColorTokens.of(context);
+    final lang = Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
     final displayTitle = notification.getTitle(lang);
     final displayBody = notification.getBody(lang);
     final isUnread = !notification.isRead;
-    final (IconData iconData, Color iconColor) = _resolveIconAndColor(colors);
+    final (iconData, iconColor) = _resolveIconAndColor(tokens);
     final relativeTime = _formatRelativeTime(notification.createdAt, lang);
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 10.h),
-      child: Material(
-        color: isUnread
-            ? colors.accentSoft.withValues(alpha: colors.isDark ? 0.35 : 0.45)
-            : colors.surface,
-        borderRadius: BorderRadius.circular(18.r),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Container(
-            padding: EdgeInsets.all(14.w),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(18.r),
-              border: Border.all(
-                color: isUnread
-                    ? colors.accent.withValues(
-                        alpha: colors.isDark ? 0.45 : 0.3,
-                      )
-                    : colors.border,
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s8),
+      child: PlaySpotSurfaceCard(
+        onTap: onTap,
+        borderColor: isUnread ? tokens.accentBorder : null,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: isUnread ? tokens.accentSoft : tokens.surfaceSubtle,
+                borderRadius: AppRadiusTokens.controlBorderRadius,
               ),
-              boxShadow: colors.cardShadow,
+              child: Icon(
+                iconData,
+                color: isUnread ? tokens.accent : iconColor,
+                size: 18,
+              ),
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 40.w,
-                  height: 40.w,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: isUnread
-                        ? colors.accent
-                        : iconColor.withValues(
-                            alpha: colors.isDark ? 0.16 : 0.11,
-                          ),
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Icon(
-                    iconData,
-                    color: isUnread ? colors.onAccent : iconColor,
-                    size: 19.sp,
-                  ),
-                ),
-                SizedBox(width: 12.w),
-                Expanded(
-                  child: Column(
+            const SizedBox(width: AppSpacingTokens.s12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: AppText(
-                              text: displayTitle,
-                              fontSize: 13.5.sp,
-                              fontWeight: isUnread
-                                  ? FontWeight.w800
-                                  : FontWeight.w700,
-                              color: colors.ink,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          SizedBox(width: 8.w),
-                          AppText(
-                            text: relativeTime,
-                            fontSize: 10.5.sp,
-                            fontWeight: FontWeight.w600,
-                            color: colors.inkMuted,
-                          ),
-                        ],
+                      Expanded(
+                        child: AppText(
+                          text: displayTitle,
+                          variant: isUnread
+                              ? AppTextVariant.bodyStrong
+                              : AppTextVariant.body,
+                          color: tokens.ink,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      SizedBox(height: 4.h),
+                      const SizedBox(width: AppSpacingTokens.s8),
                       AppText(
-                        text: displayBody,
-                        fontSize: 12.sp,
-                        color: colors.inkSecondary,
-                        height: 1.4,
-                        maxLines: 4,
-                        overflow: TextOverflow.ellipsis,
+                        text: relativeTime,
+                        variant: AppTextVariant.overline,
+                        color: tokens.inkMuted,
                       ),
                     ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: AppSpacingTokens.s4),
+                  AppText(
+                    text: displayBody,
+                    variant: AppTextVariant.caption,
+                    color: tokens.ink2,
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
-          ),
+            if (isUnread) ...[
+              const SizedBox(width: AppSpacingTokens.s8),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  top: AppSpacingTokens.s4,
+                ),
+                child: Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: tokens.accent,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );
@@ -134,32 +127,24 @@ class NotificationItem extends StatelessWidget {
     return DateFormat('dd MMM', lang).format(createdAt);
   }
 
-  (IconData, Color) _resolveIconAndColor(PlaySpotColors colors) {
-    final activeAccent = colors.isDark ? colors.secondaryAccent : colors.accent;
-    switch (notification.type) {
-      case NotificationType.booking:
-        if (notification.status == 'pending') {
-          return (TablerIcons.calendar_time, colors.warning);
-        } else if (notification.status == 'upcoming') {
-          return (Icons.event_available_rounded, colors.success);
-        } else if (notification.status == 'cancelled') {
-          return (TablerIcons.calendar_x, colors.danger);
-        }
-        return (Icons.calendar_today_rounded, activeAccent);
-      case NotificationType.offer:
-        return (Icons.local_offer_rounded, activeAccent);
-      case NotificationType.loyalty:
-        return (Icons.stars_rounded, colors.gold);
-      case NotificationType.tournament:
-        return (Icons.emoji_events_rounded, colors.gold);
-      case NotificationType.canteen:
-        return (Icons.local_cafe_rounded, activeAccent);
-      case NotificationType.staff:
-        return (TablerIcons.user_check, colors.success);
-      case NotificationType.system:
-        return (TablerIcons.info_circle, colors.inkSecondary);
-      case NotificationType.kyc:
-        return (Icons.verified_user_rounded, activeAccent);
-    }
+  (IconData, Color) _resolveIconAndColor(AppColorTokens tokens) {
+    return switch (notification.type) {
+      NotificationType.booking => switch (notification.status) {
+        'pending' => (TablerIcons.calendar_time, tokens.warning),
+        'upcoming' => (Icons.event_available_rounded, tokens.success),
+        'cancelled' => (TablerIcons.calendar_x, tokens.danger),
+        _ => (Icons.calendar_today_rounded, tokens.accent),
+      },
+      NotificationType.offer => (Icons.local_offer_rounded, tokens.accent),
+      NotificationType.loyalty => (Icons.stars_rounded, tokens.warning),
+      NotificationType.tournament => (
+        Icons.emoji_events_rounded,
+        tokens.warning,
+      ),
+      NotificationType.canteen => (Icons.local_cafe_rounded, tokens.accent),
+      NotificationType.staff => (TablerIcons.user_check, tokens.success),
+      NotificationType.system => (TablerIcons.info_circle, tokens.ink2),
+      NotificationType.kyc => (Icons.verified_user_rounded, tokens.accent),
+    };
   }
 }
