@@ -67,7 +67,7 @@ class CanteenCategoryBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         onTap: () => onSelectCategory(id),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
+          duration: const Duration(milliseconds: 160),
           constraints: const BoxConstraints(minHeight: 48),
           padding: EdgeInsetsDirectional.symmetric(
             horizontal: 14.w,

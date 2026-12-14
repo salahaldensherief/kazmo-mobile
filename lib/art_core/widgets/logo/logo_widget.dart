@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:playspot/art_core/assets_manager.dart';
-import '../../theme/play_spot_theme.dart';
 
-/// PlaySpot F2 Architectural Brand Identity (`P` + Negative-Space Play + Indigo Pixel).
-///
-/// Renders as an infinite-resolution pure 2D flat vector SVG mark paired with
-/// clean architectural wordmark typography, automatically adapting between
-/// Light Mode (`#11121A` + `#4F46E5`) and Midnight Obsidian Dark Mode
-/// (`#F5F6FA` + `#818CF8`).
+import '../../theme/app_color_tokens.dart';
+import '../../theme/app_motion_tokens.dart';
+import '../../theme/app_radius_tokens.dart';
+import '../../theme/app_spacing_tokens.dart';
+import '../../theme/app_typography_tokens.dart';
+import '../text/app_text.dart';
+
+enum KazmoLogoSize { small, regular, large }
+
+/// KAZMO K mark and wordmark. Orbitron is used only for the brand text.
 class LogoWidget extends StatefulWidget {
   final double? width;
   final double? height;
@@ -20,6 +20,8 @@ class LogoWidget extends StatefulWidget {
   final bool animate;
   final bool showWordmark;
   final bool vertical;
+  final bool textOnly;
+  final KazmoLogoSize size;
 
   const LogoWidget({
     super.key,
@@ -32,6 +34,8 @@ class LogoWidget extends StatefulWidget {
     this.animate = false,
     this.showWordmark = true,
     this.vertical = false,
+    this.textOnly = false,
+    this.size = KazmoLogoSize.regular,
   });
 
   @override
@@ -48,22 +52,36 @@ class _LogoWidgetState extends State<LogoWidget>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2200),
+      duration: AppMotionTokens.emphasized,
     );
-    _pulse = Tween<double>(begin: 1.0, end: 1.03).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOutSine),
+    _pulse = Tween<double>(begin: 1.0, end: 1.02).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: AppMotionTokens.standardCurve,
+      ),
     );
-    if (widget.animate) {
-      _controller.repeat(reverse: true);
-    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncAnimation();
   }
 
   @override
   void didUpdateWidget(LogoWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.animate && !oldWidget.animate) {
-      _controller.repeat(reverse: true);
-    } else if (!widget.animate && oldWidget.animate) {
+    if (widget.animate != oldWidget.animate) {
+      _syncAnimation();
+    }
+  }
+
+  void _syncAnimation() {
+    final shouldAnimate =
+        widget.animate && !MediaQuery.disableAnimationsOf(context);
+    if (shouldAnimate) {
+      if (!_controller.isAnimating) _controller.repeat(reverse: true);
+    } else {
       _controller.stop();
       _controller.reset();
     }
@@ -75,56 +93,42 @@ class _LogoWidgetState extends State<LogoWidget>
     super.dispose();
   }
 
-  bool _useDarkMark(PlaySpotColors colors) {
-    final override = widget.textColor ?? widget.color;
-    if (override != null) {
-      return override.computeLuminance() > 0.5;
-    }
-    return colors.isDark;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    final useDarkMark = _useDarkMark(colors);
-    final primaryInk =
-        widget.textColor ??
-        widget.color ??
-        (useDarkMark ? const Color(0xFFF5F6FA) : colors.ink);
+    final tokens = AppColorTokens.of(context);
+    final ink = widget.textColor ?? widget.color ?? tokens.ink;
 
-    // Standalone App Icon Squircle (Auth / Compact Emblem)
-    if (!widget.showWordmark) {
-      final badgeSize = widget.width ?? 60.w;
-      return _wrapPulse(_buildAppIconSquircle(badgeSize, colors));
+    if (widget.textOnly) {
+      return _wordmark(
+        text: 'KAZMO',
+        ink: ink,
+        fontSize:
+            widget.fontSize ??
+            (widget.size == KazmoLogoSize.large
+                ? AppTypographyTokens.wordmarkLargeSize
+                : AppTypographyTokens.wordmarkSize),
+      );
     }
 
-    final effectiveFontSize = widget.fontSize ?? 22.sp;
-    final markSize = effectiveFontSize * 1.45;
-    final markAsset = useDarkMark
-        ? AssetsManager.logoMarkF2Dark
-        : AssetsManager.logoMarkF2Light;
+    final mark = _mark(tokens);
+    if (!widget.showWordmark) return _wrapPulse(mark);
 
-    final wordmarkText = Text(
-      'PlaySpot',
-      style: TextStyle(
-        fontFamily: 'Orbitron',
-        fontSize: effectiveFontSize,
-        fontWeight: FontWeight.w800,
-        color: primaryInk,
-        letterSpacing: -0.5,
-        height: 1.0,
-      ),
+    final wordmark = _wordmark(
+      text: 'AZMO',
+      ink: ink,
+      fontSize: widget.fontSize ?? AppTypographyTokens.wordmarkSize,
     );
 
     if (widget.vertical) {
-      final iconSize = widget.width ?? 84.w;
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _wrapPulse(_buildAppIconSquircle(iconSize, colors)),
-          SizedBox(height: 16.h),
-          wordmarkText,
-        ],
+      return _wrapPulse(
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            mark,
+            const SizedBox(height: AppSpacingTokens.s16),
+            wordmark,
+          ],
+        ),
       );
     }
 
@@ -133,16 +137,11 @@ class _LogoWidgetState extends State<LogoWidget>
         textDirection: TextDirection.ltr,
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            SvgPicture.asset(
-              markAsset,
-              width: markSize,
-              height: markSize,
-              fit: BoxFit.contain,
-            ),
-            SizedBox(width: (effectiveFontSize * 0.28).clamp(5.0, 10.0)),
-            wordmarkText,
+            mark,
+            const SizedBox(width: AppSpacingTokens.s8),
+            wordmark,
           ],
         ),
       ),
@@ -159,36 +158,86 @@ class _LogoWidgetState extends State<LogoWidget>
     );
   }
 
-  Widget _buildAppIconSquircle(double size, PlaySpotColors colors) {
-    final radius = size * 0.26;
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: const Color(0xFF0D0E14),
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(
-          color: colors.isDark
-              ? const Color(0xFF2E3247)
-              : const Color(0xFF1F2233),
-          width: 1.2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(
-              0xFF0D0E14,
-            ).withValues(alpha: colors.isDark ? 0.45 : 0.18),
-            blurRadius: size * 0.26,
-            offset: Offset(0, size * 0.10),
+  Widget _mark(AppColorTokens tokens) {
+    final markSize =
+        widget.width ??
+        switch (widget.size) {
+          KazmoLogoSize.small => 34.0,
+          KazmoLogoSize.regular => 44.0,
+          KazmoLogoSize.large => 64.0,
+        };
+    final radius = widget.size == KazmoLogoSize.large
+        ? AppRadiusTokens.dialog
+        : AppRadiusTokens.control;
+    final kSize = widget.size == KazmoLogoSize.small
+        ? 18.0
+        : widget.size == KazmoLogoSize.large
+        ? 34.0
+        : 24.0;
+    final dotSize = widget.size == KazmoLogoSize.small
+        ? 6.0
+        : widget.size == KazmoLogoSize.large
+        ? 11.0
+        : 8.0;
+    final dotInset = widget.size == KazmoLogoSize.small
+        ? 7.0
+        : widget.size == KazmoLogoSize.large
+        ? 13.0
+        : 9.0;
+
+    return SizedBox(
+      width: markSize,
+      height: markSize,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            width: markSize,
+            height: markSize,
+            decoration: BoxDecoration(
+              color: const Color(0xFF0B0B10),
+              borderRadius: BorderRadius.circular(radius),
+            ),
+            alignment: Alignment.center,
+            child: AppText(
+              text: 'K',
+              fontFamily: AppTypographyTokens.wordmarkFontFamily,
+              fontSize: kSize,
+              fontWeight: AppTypographyTokens.wordmarkWeight,
+              color: Colors.white,
+            ),
+          ),
+          PositionedDirectional(
+            top: dotInset,
+            end: dotInset,
+            child: Container(
+              width: dotSize,
+              height: dotSize,
+              decoration: BoxDecoration(
+                color: tokens.accent,
+                shape: BoxShape.circle,
+              ),
+            ),
           ),
         ],
       ),
-      alignment: Alignment.center,
-      child: SvgPicture.asset(
-        AssetsManager.logoMarkF2Dark,
-        width: size * 0.62,
-        height: size * 0.62,
-        fit: BoxFit.contain,
+    );
+  }
+
+  Widget _wordmark({
+    required String text,
+    required Color ink,
+    required double fontSize,
+  }) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: AppText(
+        text: text,
+        fontFamily: AppTypographyTokens.wordmarkFontFamily,
+        fontSize: fontSize,
+        height: 1.0,
+        fontWeight: AppTypographyTokens.wordmarkWeight,
+        color: ink,
       ),
     );
   }

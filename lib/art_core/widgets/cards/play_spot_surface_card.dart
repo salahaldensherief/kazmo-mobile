@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
+import '../../theme/app_elevation_tokens.dart';
+import '../../theme/app_radius_tokens.dart';
+import '../../theme/app_spacing_tokens.dart';
 import '../animations/play_spot_pressable.dart';
 
-/// Standard PlaySpot elevated surface card.
-///
-/// Adapts automatically to Light Mode (crisp white surface, hairline border,
-/// soft shadow) and Obsidian Dark Mode (elevated slate surface, subtle border).
+enum PlaySpotCardTone { padded, tight, flush, dark, subtle }
+
+/// Flat bordered KAZMO surface. Cards never cast a shadow.
 class PlaySpotSurfaceCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry? padding;
@@ -18,50 +19,76 @@ class PlaySpotSurfaceCard extends StatelessWidget {
   final double borderWidth;
   final VoidCallback? onTap;
   final bool elevated;
+  final PlaySpotCardTone tone;
+  final bool selected;
 
   const PlaySpotSurfaceCard({
     super.key,
     required this.child,
     this.padding,
     this.margin,
-    this.borderRadius = 18,
+    this.borderRadius = AppRadiusTokens.card,
     this.backgroundColor,
     this.borderColor,
     this.borderWidth = 1,
     this.onTap,
-    this.elevated = true,
+    this.elevated = false,
+    this.tone = PlaySpotCardTone.padded,
+    this.selected = false,
   });
+
+  EdgeInsetsGeometry get _resolvedPadding {
+    final customPadding = padding;
+    if (customPadding != null) return customPadding;
+    return switch (tone) {
+      PlaySpotCardTone.padded ||
+      PlaySpotCardTone.dark ||
+      PlaySpotCardTone.subtle => const EdgeInsets.all(AppSpacingTokens.s16),
+      PlaySpotCardTone.tight => const EdgeInsets.all(AppSpacingTokens.s12),
+      PlaySpotCardTone.flush => EdgeInsets.zero,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
-    final radius = BorderRadius.circular(borderRadius.r);
-    final decoration = BoxDecoration(
-      color: backgroundColor ?? colors.surface,
-      borderRadius: radius,
-      border: Border.all(
-        color: borderColor ?? colors.border,
-        width: borderWidth,
-      ),
-      boxShadow: elevated ? colors.cardShadow : const [],
-    );
+    final tokens = AppColorTokens.of(context);
+    final radius = BorderRadius.circular(borderRadius);
+    final isDark = tone == PlaySpotCardTone.dark;
+    final toneColor = isDark
+        ? tokens.live
+        : tone == PlaySpotCardTone.subtle
+        ? tokens.surfaceSubtle
+        : tokens.surface;
+    final effectiveBorderColor = selected
+        ? tokens.accent
+        : borderColor ?? (isDark ? Colors.transparent : tokens.border);
+    final effectiveBorderWidth = selected ? 2.0 : (isDark ? 0.0 : borderWidth);
 
-    Widget content = Container(
+    final content = Container(
+      key: const ValueKey('kazmo-card-surface'),
       margin: margin,
-      padding: padding,
-      decoration: decoration,
+      padding: _resolvedPadding,
+      clipBehavior: tone == PlaySpotCardTone.flush ? Clip.antiAlias : Clip.none,
+      decoration: BoxDecoration(
+        color: backgroundColor ?? toneColor,
+        borderRadius: radius,
+        border: effectiveBorderWidth == 0
+            ? null
+            : Border.all(
+                color: effectiveBorderColor,
+                width: effectiveBorderWidth,
+              ),
+        boxShadow: AppElevationTokens.shadowCard,
+      ),
       child: child,
     );
 
-    if (onTap != null) {
-      content = PlaySpotPressable(
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(onTap: onTap, borderRadius: radius, child: content),
-        ),
-      );
-    }
-
-    return content;
+    if (onTap == null) return content;
+    return PlaySpotPressable(
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(onTap: onTap, borderRadius: radius, child: content),
+      ),
+    );
   }
 }

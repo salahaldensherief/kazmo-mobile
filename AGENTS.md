@@ -62,14 +62,22 @@ This is the single source of agent guidance for the Flutter mobile repository. U
 - Keep public models, RPC payloads, database behavior, routes, and cache semantics stable unless the task requires a coordinated change. Verify route names and parameters before adding navigation.
 - Make focused changes. Check for an existing implementation before creating a new helper, model, file, or dependency.
 
-## Architecture and reusable code
+## Architecture, SOLID, OOP & reusable code (Team-Lead bar)
 
-- Widgets present data and capture input; Cubits manage state and orchestration; domain services or use cases hold business rules; repositories expose domain facing contracts; data sources handle I/O and parsing. Map backend DTOs at the data boundary.
-- Keep dependencies pointing inward where the feature already uses `presentation / domain / data`. Register implementations through the existing GetIt modules and remove dead registrations.
-- Prefer small cohesive functions, guard clauses, immutable state, descriptive names, and explicit result/error types. A class should have one clear reason to change. Split code when independent responsibilities or complex control flow warrant it; do not split it to satisfy a file or line count.
-- Reuse a component or helper when it represents the same behavior or invariant. Do not create abstractions for a single simple case, duplicate implementations, giant interfaces, or placeholder methods. Use strategies only for real interchangeable rules.
-- Preserve repository contracts for errors, nullability, ownership, and side effects. Avoid `Either<String, T>` when a `Failure` type exists. Do not leak raw Supabase errors through domain APIs.
-- Use `snake_case.dart`, Dart `PascalCase` types and `camelCase` members. Declare directly imported packages in `pubspec.yaml` with the project's version convention.
+Write code as a senior Flutter Tech Lead: clean, minimal, modular, and impossible to misread.
+
+- **Clean Architecture boundaries:** Widgets present data and capture input; Cubits manage state and orchestration; domain services/use cases hold single business rules; repositories expose domain-facing contracts and caching; data sources handle I/O and DTO↔Entity mapping. Keep dependencies pointing strictly inward (`presentation → domain ← data`). Register implementations through the existing feature GetIt modules and remove dead registrations.
+- **SOLID principles (pragmatic, zero over-engineering):**
+  - **SRP (Single Responsibility):** One public class per file, one clear reason to change. Screens compose layout only — never put formatting math, business branching, or side effects inside `build()`.
+  - **OCP & LSP:** Extend widget/domain variants via typed `enum` / `sealed` types, named constructors, or composition rather than sprawling `if/else` chains or inheritance hierarchies that violate parent contracts.
+  - **ISP & DIP:** Depend on abstract interfaces and narrow callbacks (`VoidCallback`, `ValueChanged<T>`). Reusable `lib/art_core/` widgets MUST remain 100% domain-agnostic (never import feature Cubits, models, or repositories).
+- **OOP & Flutter idioms:**
+  - Prefer composition over inheritance, `@immutable` value objects/states with `Equatable` + `copyWith`, and exhaustive Dart 3 `switch` expressions on enums/sealed types.
+  - Extract repeated or complex UI subtrees into focused `const` private `StatelessWidget` classes (`_SectionCard`) instead of giant `_buildX()` helper methods so Flutter can short-circuit rebuilds cleanly.
+  - **Zero Force-Unwrapping (`!` ban):** Never use the null-assertion operator (`value!`) in production `lib/` code. Use local variable promotion (`final x = value; if (x != null) ...`) or explicit `??` fallbacks. (Boolean negation `!flag` is unrestricted.)
+  - **Lifecycle hygiene:** Every `FocusNode`, `TextEditingController`, `ScrollController`, `AnimationController`, `Timer`, and `StreamSubscription` owned by a widget/Cubit MUST be safely updated in `didUpdateWidget` (never declare swappable nodes `late final`; never dispose caller-owned nodes/controllers) and disposed in `dispose()`/`close()`.
+- **Design patterns (apply where natural, never ceremonially):** Repository + Cache-First Strategy, Factory / Named Constructors for variants (`KazmoAlert.warning(...)`), Adapter/Mapper at the DTO↔Entity boundary, Observer via targeted `BlocBuilder`/`BlocSelector` with explicit `buildWhen`/`listenWhen`.
+- **Naming & contracts:** Reuse an existing component/helper when it represents the same behavior or invariant. Do not create abstractions for a single simple case, duplicate implementations, giant interfaces, or placeholder methods. Preserve repository contracts for errors, nullability, ownership, and side effects; avoid `Either<String, T>` when a `Failure` type exists, and never leak raw Supabase errors through domain APIs. Use `snake_case.dart`, Dart `PascalCase` types, and `camelCase` members. Declare directly imported packages in `pubspec.yaml`.
 
 ## Server authority and security
 
@@ -79,15 +87,18 @@ This is the single source of agent guidance for the Flutter mobile repository. U
 - Verify columns and indexes before queries. Paginate growing lists. Use caching for heavy reads where it helps, invalidate after writes, and prevent older cache results from replacing newer realtime state. Keep auth scoped caches separate and clear them on logout.
 - Treat production data as live. Test destructive and concurrency cases in staging or isolated fixtures; apply only reviewed new migrations, never replay old migrations on production.
 
-## Mobile UI and localization
+## Mobile UI, KAZMO Design System v2 & localization
 
-- Use `AppText` for displayed text outside the `AppText` implementation, except fixed brand artwork such as the PlaySpot splash wordmark and tagline when its original font must be preserved. Put static user facing copy in `AppStrings` and both Arabic and English translation files. Backend supplied names and user content remain data, not translation keys.
-- Preserve the splash wordmark's explicit Orbitron typography across locales. Check the rendered text style when changing `LogoWidget` or replacing splash `Text` widgets; `AppText` applies locale typography and can override a `TextStyle` family.
-- Keep RTL/LTR behavior correct with directional layout properties. Respect safe areas, keyboard insets, accessible touch targets, text scaling, and phone/tablet layouts where relevant.
-- Use the existing theme colors and reusable controls when they fit. Extract repeated UI with the same behavior; avoid near duplicate styling and unnecessary wrappers. Keep the UI coherent with the current product design.
-- Bind every form field. Handle loading, empty, error, retry, cancellation, and repeated taps visibly. Never show a success message for a failed mutation.
-- Keep `BlocBuilder`/`BlocListener` rebuilds and effects scoped to the state they need. Do not fetch in `build()`. Dispose controllers, listeners, timers, and streams; ignore stale async responses. Repository/data source owns Supabase channels, and Cubit owns its stream subscriptions.
-- Do not log tokens, PII, auth sessions, or secret values. Remove temporary debug code and commented out dead paths.
+These rules govern all UI work on `ui/build` and supersede older pre-KAZMO styling habits.
+
+- **Brand & typography:** Product name is **KAZMO**. Use `Tajawal` for **both** Arabic and English UI text via `AppText` (never raw `Text(...)` outside `AppText` itself). Arabic keeps the exact same font size and weight as English, adds `+2 px` line-height, and uses `0` tracking (`text-transform: none` on overlines) — no `×1.12` scaling or `400→500` weight bump. `Orbitron` is strictly for the `KAZMO` wordmark (`LogoWidget`), with `K` always to the left of `AZMO` (`TextDirection.ltr`) in both locales.
+- **Tokens only (unscaled logical px):** Every color, typography role, radius (`4, 12, 16, 20, 24, 999`), spacing (`4, 8, 12, 16, 20, 24, 32, 48`), component dimension, elevation (`shadowCard: none`, `shadowNav: none`, `shadowBar`, `shadowDialog`, `focusRing`), and motion (`<= 200 ms` transitions; `1.4 s` shimmer gated by `AppMotionTokens.shouldAnimateShimmer`) MUST come from `lib/art_core/theme/app_*_tokens.dart`. Do NOT use ScreenUtil (`.h`, `.w`, `.r`, `.sp`) on new/updated KAZMO tokens or widgets. The 6 `hero-*` tokens are **frozen** until approved hero artboards exist. Zero raw hex literals (except documented brand constants `#0B0B10`, `#1877F2`, `#E60000`) and zero `BorderRadius.circular(<literal>)`.
+- **Single Component Architecture:** Always use the standardized `lib/art_core/widgets/` primitives (`AppButton`, `AppTextField`, `PlaySpotSurfaceCard`, `PlaySpotStatusPill`, `PlaySpotFilterPill`, `PriceWidget`, `LogoWidget`, `KazmoAvatar`, `KazmoAppBar`, `KazmoBottomNavigation`, `StickyBottomBar`, `KazmoSegmentedControl`, `KazmoTabs`, `KazmoToggle`, `KazmoStepper`, `KazmoListRow`, `KazmoSummaryRow`, `KazmoTimeline`, `KazmoAlert`, `KazmoCountdownBanner`, `KazmoProgressBar`, `HomeSearchBar`, `AppDialog`, `AppBottomSheet`, `GameHudToast`, `AppStateView`, `PaymentReceiptPickerCard` / `KazmoUploadBox`, `LoungeCard`, `SearchLoungeCard`, `KazmoTierCard`, `KazmoStatTile`, `KazmoSkeleton`). Direct usage of raw `ElevatedButton`, `OutlinedButton`, `TextButton`, or duplicate local widgets is prohibited.
+- **Operational honesty in UI:** Numerals/prices/codes MUST render as Western tabular digits inside `Directionality(textDirection: TextDirection.ltr, ...)`. Never recalculate totals in widgets; always show both struck original and discounted figures; hide the tax row when `tax == 0`; show unavailable booking durations as disabled with reason (never hidden); keep booking status and payment status separate; never display a QR or booking code before lounge confirmation; root tabs have no back button.
+- **Localization & RTL/LTR safety:** Put all user-facing copy in `AppStrings` and `assets/translations/{ar,en}.json` (Egyptian colloquial Arabic for user-facing copy, MSA only for legal strings; error pattern `مش قادرين نجيب X`). Backend-supplied names remain data. Always use directional properties (`EdgeInsetsDirectional`, `AlignmentDirectional`, `PositionedDirectional`).
+- **Accessibility & responsiveness:** Every tappable control MUST have a minimum `48×48` logical px hit target even when visual chrome is smaller, a visible `focusRing` on keyboard focus, and `Semantics` labels on icon-only controls. Respect `SafeArea`, keyboard insets, `MediaQuery.disableAnimationsOf(context)`, and phone/tablet layouts.
+- **State & rebuild discipline:** Bind every form field. Handle loading (shaped skeleton), empty, error, retry, offline, cancellation, and repeated taps visibly. Never show a success message for a failed mutation, and never auto-retry in `BlocListener`. Scope `BlocBuilder`/`BlocSelector` to leaf widgets with explicit `buildWhen`/`listenWhen`; never wrap a `Scaffold` in a `BlocBuilder`; never fetch in `build()`. Repository/data source owns Supabase Realtime channels; Cubit owns its stream subscriptions.
+- **Cleanliness:** Do not log tokens, PII, auth sessions, or secret values. Remove temporary debug code and commented-out dead paths.
 
 ## Verification
 

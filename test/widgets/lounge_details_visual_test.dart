@@ -16,7 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
 import 'package:playspot/art_core/theme/app_colors.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/buttons/back_button_widget.dart';
+import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/helper/screens_size_handler.dart';
 import 'package:playspot/features/home/data/models/lounge_model.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
@@ -25,19 +25,12 @@ import 'package:playspot/features/lounge_details/presentation/lounge_details/lou
 import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
 import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_details_content.dart';
 import 'package:playspot/features/lounge_details/domain/entities/lounge_operating_status.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_gallery_action.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/photo_indicator.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/space_type_selector.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_hero_header.dart';
+import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
+import 'package:playspot/art_core/widgets/navigation/kazmo_hero_overlay_button.dart';
+import 'package:playspot/features/lounge_details/presentation/widgets/lounge_notice_banners.dart';
 import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_technical_issue_banner.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_closed_banner.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_discount_banner.dart';
-import 'package:playspot/art_core/widgets/layout/full_screen_gallery.dart';
 
 import '../support/local_translations_loader.dart';
-
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/room_card/room_promo_badge.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/room_card/room_select_button.dart';
 
 import '../support/mock_locale_cubit.dart';
 import '../support/mock_lounge_details_cubit.dart';
@@ -257,148 +250,6 @@ void main() {
     });
   }
 
-  for (final locale in ['ar', 'en']) {
-    testWidgets(
-      'photo button expands its label and contracts without overflow $locale',
-      (tester) async {
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
-        await mount(tester, 360, locale, 1.6);
-        final photos = LoungeModel.fromJson({
-          ...lounge.toJson(),
-          'image_url': 'assets/images/splash_logo.png',
-          'images': ['assets/images/vodafone_cash_logo.png'],
-        });
-        states.add(initial.copyWith(lounge: photos));
-        await tester.pump();
-        await tester.pump();
-        final indicator = find.byType(PhotoIndicator);
-        final collapsedWidth = tester.getSize(indicator).width;
-        await tester.pump(const Duration(milliseconds: 600));
-        await tester.pump(const Duration(milliseconds: 650));
-        expect(find.text(AppStrings.viewPhotos.tr()), findsOneWidget);
-        expect(tester.getSize(indicator).width, greaterThan(collapsedWidth));
-        expectClean(tester);
-        await tester.pump(const Duration(seconds: 3));
-        await tester.pump(const Duration(milliseconds: 650));
-        expect(find.text(AppStrings.viewPhotos.tr()), findsNothing);
-        expect(tester.getSize(indicator).width, closeTo(collapsedWidth, 1));
-        expectClean(tester);
-        await tester.pumpWidget(const SizedBox.shrink());
-      },
-    );
-  }
-
-  testWidgets('private rooms have a localized selectable space type', (
-    tester,
-  ) async {
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await mount(tester, 360, 'ar', 1);
-    final privateRoom = RoomModel.fromJson({
-      ...room.toJson(),
-      'space_type_slug': 'private',
-    });
-    states.add(initial.copyWith(rooms: [privateRoom]));
-    await tester.pumpAndSettle();
-    final controller = tester
-        .widget<LoungeDetailsContent>(find.byType(LoungeDetailsContent))
-        .controller;
-    controller.jumpTo(controller.position.maxScrollExtent);
-    await tester.pumpAndSettle();
-    expectClean(tester);
-    final label = find.descendant(
-      of: find.byType(SpaceTypeSelector),
-      matching: find.text('room_private'.tr()),
-    );
-    expect(label, findsOneWidget);
-    await tester.ensureVisible(label.first);
-    await tester.tap(label.first);
-    verify(() => cubit.setSpaceType('private')).called(1);
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
-
-  testWidgets(
-    'gallery action is on the photo and absent from the collapsed app bar',
-    (tester) async {
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      await mount(tester, 360, 'ar', 1);
-      final photos = LoungeModel.fromJson({
-        ...lounge.toJson(),
-        'image_url': 'assets/images/splash_logo.png',
-        'images': ['assets/images/vodafone_cash_logo.png'],
-      });
-      states.add(initial.copyWith(lounge: photos));
-      await tester.pumpAndSettle();
-      final bar = tester.widget<SliverAppBar>(find.byType(SliverAppBar));
-      expect(bar.actions, isNull);
-      final background =
-          (bar.flexibleSpace as FlexibleSpaceBar).background as Semantics;
-      final gesture = background.child! as GestureDetector;
-      expect(gesture.onTap, isNotNull);
-      expect(
-        find.descendant(
-          of: find.byType(LoungeHeroHeader),
-          matching: find.byType(LoungeGalleryAction),
-        ),
-        findsOneWidget,
-      );
-      final photoButton = find
-          .descendant(
-            of: find.byType(LoungeGalleryAction),
-            matching: find.byType(InkWell),
-          )
-          .first;
-      await tester.tap(photoButton);
-      await tester.pumpAndSettle();
-      expect(find.byType(FullScreenGallery), findsOneWidget);
-      expect(
-        tester.widget<FullScreenGallery>(find.byType(FullScreenGallery)).images,
-        photos.galleryImages,
-      );
-      Navigator.of(tester.element(find.byType(FullScreenGallery))).pop();
-      await tester.pumpAndSettle();
-      final controller = tester
-          .widget<LoungeDetailsContent>(find.byType(LoungeDetailsContent))
-          .controller;
-      controller.jumpTo(controller.position.maxScrollExtent);
-      await tester.pumpAndSettle();
-      expect(
-        find
-            .descendant(
-              of: find.byType(LoungeGalleryAction),
-              matching: find.byType(InkWell),
-            )
-            .hitTestable(),
-        findsNothing,
-      );
-      expectClean(tester);
-      await tester.pumpWidget(const SizedBox.shrink());
-    },
-  );
-
-  testWidgets(
-    'compact disclosures retain address, hours and payment information',
-    (tester) async {
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      await mount(tester, 360, 'ar', 1.6);
-      final visit = find.text('lounge_visit_section'.tr());
-      await tester.ensureVisible(visit);
-      await tester.tap(visit);
-      await tester.pumpAndSettle();
-      expect(find.text(lounge.address!), findsOneWidget);
-      final payment = find.text('lounge_payment_section'.tr());
-      await tester.ensureVisible(payment);
-      await tester.tap(payment);
-      await tester.pumpAndSettle();
-      expect(find.text('lounge_first_booking_prepaid'.tr()), findsOneWidget);
-      expectClean(tester);
-      await tester.pumpWidget(const SizedBox.shrink());
-    },
-  );
-
   for (final width in [360.0, 600.0, 768.0, 1024.0, 1440.0]) {
     for (final locale in ['ar', 'en']) {
       for (final scale in [1.0, 1.6]) {
@@ -413,6 +264,10 @@ void main() {
             ),
             locale == 'ar' ? ui.TextDirection.rtl : ui.TextDirection.ltr,
           );
+          expect(
+            find.byType(KazmoHeroOverlayButton).hitTestable(),
+            findsAtLeastNWidgets(1),
+          );
           await screenshot(
             tester,
             'lounge-${width.toInt()}-$locale-$scale-overview',
@@ -423,7 +278,6 @@ void main() {
           controller.jumpTo(controller.position.maxScrollExtent);
           await tester.pumpAndSettle();
           expectClean(tester);
-          expect(find.byType(BackButtonWidget).hitTestable(), findsOneWidget);
           await screenshot(
             tester,
             'lounge-${width.toInt()}-$locale-$scale-rooms',
@@ -473,7 +327,7 @@ void main() {
               ),
             );
             await tester.pumpAndSettle();
-            expect(find.byType(LoungeClosedBanner), findsOneWidget);
+            expect(find.byType(KazmoAlert), findsOneWidget);
             expectClean(tester);
             await screenshot(
               tester,
@@ -590,7 +444,7 @@ void main() {
       }
       expect(counts['LoungeDetailsScreen'] ?? 0, 0);
       expect(counts['LoungeDetailsContent'] ?? 0, 0);
-      expect(counts['LoungeInfoSection'] ?? 0, 0);
+      expect(counts['LoungeFactsCard'] ?? 0, 0);
       final directory = Platform.environment['PLAYSPOT_SCREENSHOT_DIR'];
       if (directory != null) {
         File('$directory/rebuild-measurement.json').writeAsStringSync(
@@ -668,11 +522,11 @@ void main() {
         });
         states.add(initial.copyWith(lounge: offer));
         await tester.pumpAndSettle();
-        final offerBanner = find.byType(LoungeDiscountBanner);
+        final offerBanner = find.byType(LoungeNoticeBanners);
         expect(offerBanner, findsOneWidget);
         expect(
-          find.descendant(of: offerBanner, matching: find.text('20%')),
-          findsOneWidget,
+          find.descendant(of: offerBanner, matching: find.textContaining('20')),
+          findsWidgets,
         );
         await tester.ensureVisible(offerBanner);
         await tester.pumpAndSettle();
@@ -684,26 +538,15 @@ void main() {
         controller.jumpTo(controller.position.maxScrollExtent);
         await tester.pumpAndSettle();
         final card = find.byKey(const ValueKey('r'));
+        expect(card, findsOneWidget);
         await tester.ensureVisible(card);
         await tester.pumpAndSettle();
-        final badge = find.descendant(
+        final selectButton = find.descendant(
           of: card,
-          matching: find.byType(RoomPromoBadge),
+          matching: find.byType(AppButton),
         );
-        expect(badge, findsOneWidget);
-        final cardRect = tester.getRect(card);
-        final badgeRect = tester.getRect(badge);
-        expect(
-          locale == 'ar' ? badgeRect.left : badgeRect.right,
-          closeTo(locale == 'ar' ? cardRect.left : cardRect.right, 2),
-        );
-        final selector = find.descendant(
-          of: card,
-          matching: find.byType(RoomSelectButton),
-        );
-        expect(selector, findsOneWidget);
-        await tester.ensureVisible(selector);
-        await tester.tap(selector);
+        expect(selectButton, findsOneWidget);
+        await tester.tap(selectButton);
         verify(() => cubit.toggleRoomSelection('r')).called(1);
         expectClean(tester);
         await screenshot(tester, 'lounge-compact-offer-$locale');

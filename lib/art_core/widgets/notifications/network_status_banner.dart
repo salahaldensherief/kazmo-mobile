@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:playspot/art_core/app_strings.dart';
+import 'package:playspot/art_core/theme/app_motion_tokens.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/core/services/network_connectivity_service.dart';
@@ -80,7 +81,10 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                 color: Colors.transparent,
                 elevation: 6,
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
+                  duration: AppMotionTokens.resolveDuration(
+                    context,
+                    AppMotionTokens.standard,
+                  ),
                   padding: EdgeInsets.only(
                     top: MediaQuery.of(context).padding.top + 6.h,
                     bottom: 8.h,

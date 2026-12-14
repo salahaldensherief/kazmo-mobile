@@ -1,26 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 
 import '../../extension/global_extensions.dart';
+import '../../theme/app_typography_tokens.dart';
 import '../../theme/play_spot_theme.dart';
 import 'font_manager.dart';
 
-/// Seven-step typographic scale for [AppText] named constructors.
+/// KAZMO typographic roles shared by Arabic and English.
 enum AppTextVariant {
-  caption(11, FontWeight.w400, 1.35),
-  label(12, FontWeight.w500, 1.35),
-  body(14, FontWeight.w400, 1.4),
-  bodyStrong(14, FontWeight.w600, 1.4),
-  subheading(16, FontWeight.w600, 1.35),
-  heading(20, FontWeight.w700, 1.25),
-  display(28, FontWeight.w700, 1.2);
+  caption(12, FontWeight.w400, 18),
+  label(13, FontWeight.w600, 16),
+  body(14, FontWeight.w400, 20),
+  bodyStrong(14, FontWeight.w600, 20),
+  subheading(16, FontWeight.w600, 22),
+  heading(20, FontWeight.w700, 28),
+  display(28, FontWeight.w700, 36),
+  price(18, FontWeight.w700, 24),
+  overline(11, FontWeight.w600, 14),
+  timer(28, FontWeight.w700, 36);
 
   final double fontSize;
   final FontWeight fontWeight;
-  final double height;
+  final double lineHeightPx;
 
-  const AppTextVariant(this.fontSize, this.fontWeight, this.height);
+  const AppTextVariant(this.fontSize, this.fontWeight, this.lineHeightPx);
+
+  double get height => lineHeightPx / fontSize;
 }
 
 class AppText extends StatefulWidget {
@@ -96,7 +101,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.caption,
-       fontSize = 11;
+       fontSize = 12;
 
   const AppText.label({
     super.key,
@@ -121,7 +126,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.label,
-       fontSize = 12;
+       fontSize = 13;
 
   const AppText.body({
     super.key,
@@ -248,6 +253,81 @@ class AppText extends StatefulWidget {
   }) : variant = AppTextVariant.display,
        fontSize = 28;
 
+  const AppText.price({
+    super.key,
+    required this.text,
+    this.onTap,
+    this.height,
+    this.color,
+    this.fontWeight,
+    this.maxLines,
+    this.textAlign,
+    this.textDecoration,
+    this.fontFamily,
+    this.overflow,
+    this.textSizeFactor,
+    this.textSizePercentage,
+    this.style,
+    this.shadows = const [],
+    this.showAllTextOnTap = false,
+    this.textDirection,
+    this.showMoreText,
+    this.showLessText,
+    this.showMoreStyle,
+    this.letterSpacing,
+  }) : variant = AppTextVariant.price,
+       fontSize = 18;
+
+  const AppText.overline({
+    super.key,
+    required this.text,
+    this.onTap,
+    this.height,
+    this.color,
+    this.fontWeight,
+    this.maxLines,
+    this.textAlign,
+    this.textDecoration,
+    this.fontFamily,
+    this.overflow,
+    this.textSizeFactor,
+    this.textSizePercentage,
+    this.style,
+    this.shadows = const [],
+    this.showAllTextOnTap = false,
+    this.textDirection,
+    this.showMoreText,
+    this.showLessText,
+    this.showMoreStyle,
+    this.letterSpacing,
+  }) : variant = AppTextVariant.overline,
+       fontSize = 11;
+
+  const AppText.timer({
+    super.key,
+    required this.text,
+    this.onTap,
+    this.height,
+    this.color,
+    this.fontWeight,
+    this.maxLines,
+    this.textAlign,
+    this.textDecoration,
+    this.fontFamily,
+    this.overflow,
+    this.textSizeFactor,
+    this.textSizePercentage,
+    this.style,
+    this.shadows = const [],
+    this.showAllTextOnTap = false,
+    this.textDirection,
+    this.showMoreText,
+    this.showLessText,
+    this.showMoreStyle,
+    this.letterSpacing,
+  }) : variant = AppTextVariant.timer,
+       fontSize = 28;
+
   /// Resolves the effective [TextStyle] for [context] via [FontsManager].
   static TextStyle getStyle({
     required BuildContext context,
@@ -293,18 +373,102 @@ class _AppTextState extends State<AppText> {
 
   TextStyle _getTextStyle() {
     final activeVariant = widget.variant;
+    if (activeVariant != null) {
+      return _variantStyle(activeVariant);
+    }
     return AppText.getStyle(
       context: context,
-      fontSize: activeVariant?.fontSize ?? widget.fontSize,
+      fontSize: widget.fontSize,
       color: widget.color,
-      fontWeight: widget.fontWeight ?? activeVariant?.fontWeight,
-      height: widget.height ?? activeVariant?.height,
+      fontWeight: widget.fontWeight,
+      height: widget.height,
       fontFamily: widget.fontFamily,
       letterSpacing: widget.letterSpacing,
       textDecoration: widget.textDecoration,
       shadows: widget.shadows,
       baseStyle: widget.style,
     );
+  }
+
+  TextStyle _variantStyle(AppTextVariant variant) {
+    final isArabic =
+        Directionality.of(context).name == 'rtl' ||
+        FontsManager.isArabic(context);
+    final colors = PlaySpotColors.of(context);
+    var style = switch (variant) {
+      AppTextVariant.caption => AppTypographyTokens.caption(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.label => AppTypographyTokens.label(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.body => AppTypographyTokens.body(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.bodyStrong => AppTypographyTokens.bodyStrong(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.subheading => AppTypographyTokens.title(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.heading => AppTypographyTokens.heading(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.display => AppTypographyTokens.display(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.price => AppTypographyTokens.price(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.overline => AppTypographyTokens.overline(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.timer => AppTypographyTokens.timerDisplay(
+        isArabic: isArabic,
+        color: colors.ink,
+      ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+    };
+
+    if (widget.color != null) style = style.copyWith(color: widget.color);
+    if (widget.fontFamily != null) {
+      style = style.copyWith(fontFamily: widget.fontFamily);
+    }
+    if (widget.fontSize != null && widget.fontSize != variant.fontSize) {
+      style = style.copyWith(
+        fontSize: widget.fontSize,
+        height: widget.height ?? variant.height,
+      );
+    } else if (widget.height != null) {
+      style = style.copyWith(height: widget.height);
+    }
+    if (widget.fontWeight != null) {
+      style = style.copyWith(fontWeight: widget.fontWeight);
+    }
+    if (widget.letterSpacing != null) {
+      style = style.copyWith(letterSpacing: widget.letterSpacing);
+    }
+    if (widget.textDecoration != null) {
+      style = style.copyWith(
+        decoration: widget.textDecoration,
+        decorationColor: widget.color ?? colors.ink,
+      );
+    }
+    if (widget.shadows.isNotEmpty) {
+      style = style.copyWith(shadows: widget.shadows);
+    }
+    if (widget.style != null) {
+      style = style.merge(widget.style);
+    }
+    return style;
   }
 
   bool _isTextOverflowing(
@@ -356,7 +520,7 @@ class _AppTextState extends State<AppText> {
               ),
 
               if (isOverflowing) ...[
-                SizedBox(height: 2.h),
+                const SizedBox(height: 2),
                 GestureDetector(
                   onTap: _handleTap,
                   child: Text(
@@ -410,7 +574,7 @@ class _AppTextState extends State<AppText> {
     int arabicCount = 0;
 
     for (final rune in widget.text.runes) {
-      // تجاهل المسافات والأرقام والرموز
+      // ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚ÂªÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â³ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚ÂÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Âª ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â£ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â²
       if ((rune >= 0x0041 && rune <= 0x005A) || // A-Z
           (rune >= 0x0061 && rune <= 0x007A) || // a-z
           (rune >= 0x0600 && rune <= 0x06FF) || // Arabic
@@ -420,19 +584,19 @@ class _AppTextState extends State<AppText> {
 
         checkedLetters++;
 
-        // لو الحرف عربي
+        // ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â  ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â­ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¦Ã‚
         if ((rune >= 0x0600 && rune <= 0x06FF) ||
             (rune >= 0xFB50 && rune <= 0xFDFF) ||
             (rune >= 0xFE70 && rune <= 0xFEFF)) {
           arabicCount++;
         }
 
-        // وقف بعد 3 حروف
+        // ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¯ 3 ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â­ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚Â
         if (checkedLetters == 3) break;
       }
     }
 
-    // لو حرف واحد على الأقل عربي من أول 3
+    // ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â  ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â­ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€šÃ‚Â ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â­ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¯ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â° ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â§ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¹ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â±ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¦Ã‚Â  ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â  ÃƒÆ’Ã‹Å“Ãƒâ€šÃ‚Â£ÃƒÆ’Ã¢â€žÂ¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÆ’Ã¢â€žÂ¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾ 3
     return arabicCount > 0 ? TextDirection.rtl : TextDirection.ltr;
   }
 }

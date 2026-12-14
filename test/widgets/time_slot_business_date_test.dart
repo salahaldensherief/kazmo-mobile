@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:playspot/features/booking/domain/services/operational_slot_clock.dart';
 import 'package:playspot/features/booking/presentation/booking_cubit.dart';
 import 'package:playspot/features/booking/presentation/booking_state.dart';
 import 'package:playspot/features/booking/presentation/widgets/time_slot_grid.dart';
@@ -13,7 +14,7 @@ void main() {
   testWidgets(
     'closing minutes retain valid late slots without overrunning closing',
     (tester) async {
-      final now = DateTime.now();
+      final now = const OperationalSlotClock().nowInVenue();
       final date = DateTime(now.year, now.month, now.day + 1);
       final cubit = MockBookingCubit();
       when(() => cubit.state).thenReturn(
@@ -63,7 +64,7 @@ void main() {
     testWidgets(
       'midnight stays on the selected business date: tomorrow=$tomorrow',
       (tester) async {
-        final now = DateTime.now();
+        final now = const OperationalSlotClock().nowInVenue();
         final date = DateTime(
           now.year,
           now.month,

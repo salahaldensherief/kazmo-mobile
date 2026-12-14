@@ -1,21 +1,22 @@
 import 'dart:async';
+import 'dart:ui' as ui;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/layout/safe_bottom_spacer.dart';
-import 'package:playspot/art_core/widgets/otp/app_otp_field.dart';
+import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
 import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import '../widgets/auth_app_bar.dart';
+import 'package:playspot/art_core/widgets/otp/app_otp_field.dart';
+import 'package:playspot/art_core/widgets/text/app_text.dart';
 import '../sign_up/signup_cubit.dart';
 import '../sign_up/signup_state.dart';
 
@@ -63,7 +64,9 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
+    final tokens = AppColorTokens.of(context);
     final cubit = context.read<SignupCubit>();
+    final email = cubit.emailController.text.trim();
     return BlocListener<SignupCubit, SignupState>(
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
@@ -84,71 +87,57 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: PlaySpotColors.of(context).canvas,
+        backgroundColor: tokens.canvas,
         body: SafeArea(
           child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacingTokens.s16),
             child: Column(
               children: [
-                AuthAppBar(
-                  title: AppStrings.verifyOTP.tr(),
-                  subTitle: AppStrings.otpVerificationSubtitle.tr(),
+                const LogoWidget(
+                  showWordmark: false,
+                  size: KazmoLogoSize.regular,
                 ),
-                SizedBox(
-                  height: (MediaQuery.sizeOf(context).height * 0.08).clamp(
-                    24.0,
-                    80.0,
+                const SizedBox(height: AppSpacingTokens.s12),
+                AppText(
+                  text: AppStrings.verifyOTP.tr(),
+                  variant: AppTextVariant.heading,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacingTokens.s4),
+                AppText(
+                  text: AppStrings.otpVerificationSubtitle.tr(),
+                  variant: AppTextVariant.body,
+                  color: tokens.ink2,
+                  textAlign: TextAlign.center,
+                ),
+                if (email.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacingTokens.s8),
+                  Directionality(
+                    textDirection: ui.TextDirection.ltr,
+                    child: AppText(
+                      text: email,
+                      variant: AppTextVariant.caption,
+                      color: tokens.ink2,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
+                ],
+                const SizedBox(height: AppSpacingTokens.s32),
+                AppOtpField(
+                  controller: _otpController,
+                  length: 6,
+                  onCompleted: cubit.verifySignupOTP,
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: AppOtpField(
-                    controller: _otpController,
-                    length: 6,
-                    onCompleted: (otp) {
-                      cubit.verifySignupOTP(otp);
-                    },
-                  ),
-                ),
-                40.verticalSpace,
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: BlocBuilder<SignupCubit, SignupState>(
-                    buildWhen: (previous, current) =>
-                        previous.status != current.status,
-                    builder: (context, state) {
-                      final colors = PlaySpotColors.of(context);
-                      return AppButton(
-                        buttonConfig: ButtonConfig.gradient(
-                          gradient: colors.primaryGradient,
-                          glowColor: colors.accent,
-                          borderRadius: 999,
-                          width: double.infinity,
-                          height: 48.h,
-                        ),
-                        content: ButtonContent(
-                          label: AppStrings.verifyOTP.tr(),
-                        ),
-                        behavior: TapBehavior(
-                          isLoading: state.status.isLoading,
-                          onTap: () {
-                            if (_otpController.text.trim().isNotEmpty) {
-                              cubit.verifySignupOTP(_otpController.text.trim());
-                            }
-                          },
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                20.verticalSpace,
+                const SizedBox(height: AppSpacingTokens.s16),
                 AppText(
                   text: _cooldownSeconds > 0
                       ? '${AppStrings.resendOTP.tr()} (${_cooldownSeconds}s)'
                       : AppStrings.resendOTP.tr(),
-                  color: _cooldownSeconds > 0
-                      ? PlaySpotColors.of(context).inkSecondary
-                      : PlaySpotColors.of(context).accent,
-                  fontWeight: FontWeight.w700,
+                  variant: AppTextVariant.label,
+                  fontWeight: FontWeight.w600,
+                  color: _cooldownSeconds > 0 ? tokens.ink2 : tokens.accent,
                   onTap: _cooldownSeconds > 0
                       ? null
                       : () {
@@ -161,7 +150,41 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                           );
                         },
                 ),
-                const SafeBottomSpacer(),
+                const SizedBox(height: AppSpacingTokens.s24),
+                BlocSelector<SignupCubit, SignupState, bool>(
+                  selector: (state) => state.status.isLoading,
+                  builder: (context, loading) {
+                    return AppButton(
+                      block: true,
+                      loading: loading,
+                      content: ButtonContent(label: AppStrings.verifyOTP.tr()),
+                      behavior: ButtonBehavior.tap(
+                        onTap: () {
+                          final otp = _otpController.text.trim();
+                          if (otp.isNotEmpty) cubit.verifySignupOTP(otp);
+                        },
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: AppSpacingTokens.s16),
+                AppText(
+                  text: AppStrings.backButtonLabel.tr(),
+                  variant: AppTextVariant.label,
+                  color: tokens.accent,
+                  onTap: () => context.goNamed(RouterKeys.signUp),
+                ),
+                const SizedBox(height: AppSpacingTokens.s24),
+                PlaySpotSurfaceCard(
+                  tone: PlaySpotCardTone.subtle,
+                  child: AppText(
+                    text: AppStrings.otpVerificationSubtitle.tr(),
+                    variant: AppTextVariant.caption,
+                    color: tokens.ink2,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                const SizedBox(height: AppSpacingTokens.s24),
               ],
             ),
           ),

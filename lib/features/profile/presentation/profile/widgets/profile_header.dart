@@ -1,16 +1,22 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'dart:ui' as ui;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/layout/app_loader.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/avatar/kazmo_avatar.dart';
+import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
+
 import '../profile_cubit.dart';
+import '../profile_reward_labels.dart';
 import '../profile_state.dart';
 
 class ProfileHeader extends StatelessWidget {
@@ -18,13 +24,16 @@ class ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return BlocBuilder<ProfileCubit, ProfileState>(
-      buildWhen: (previous, current) => previous.user != current.user,
+      buildWhen: (previous, current) =>
+          previous.user != current.user ||
+          previous.loyaltyStatus != current.loyaltyStatus,
       builder: (context, state) {
         final user = state.user;
-        final profileImageUrl = user?.avatarUrl;
         final name = user?.name ?? AppStrings.guestUser.tr();
-        final phone = user?.phone ?? "";
+        final phone = user?.phone ?? '';
+        final tier = state.loyaltyStatus?.currentLevel ?? '';
         final parts = name
             .trim()
             .split(RegExp(r'\s+'))
@@ -33,77 +42,53 @@ class ProfileHeader extends StatelessWidget {
             .toList();
         final initials = parts.isNotEmpty
             ? parts.map((e) => e[0]).join().toUpperCase()
-            : "U";
-
-        final colors = PlaySpotColors.of(context);
+            : 'K';
 
         return Row(
           children: [
-            Container(
-              width: 80.w,
-              height: 80.w,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: colors.primaryGradient,
-              ),
-              alignment: Alignment.center,
-              child:
-                  profileImageUrl != null && profileImageUrl.trim().isNotEmpty
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(40.w),
-                      child: CachedNetworkImage(
-                        imageUrl: profileImageUrl.trim(),
-                        width: double.infinity,
-                        height: double.infinity,
-                        fit: BoxFit.cover,
-                        memCacheWidth: 160,
-                        memCacheHeight: 160,
-                        placeholder: (context, url) => const AppLoader(
-                          size: 22,
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                        errorWidget: (context, url, error) => AppText(
-                          text: initials,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    )
-                  : AppText(
-                      text: initials,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 24.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+            KazmoAvatar(
+              size: AppComponentTokens.mobileAvatarLg,
+              tone: KazmoAvatarTone.purple,
+              initials: initials,
+              imageUrl: user?.avatarUrl,
             ),
-            SizedBox(width: 16.w),
+            const SizedBox(width: AppSpacingTokens.s12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppText(
                     text: name,
-                    fontSize: 22.sp,
-                    fontWeight: FontWeight.bold,
-                    color: colors.ink,
-                    textAlign: TextAlign.start,
+                    variant: AppTextVariant.heading,
+                    fontWeight: FontWeight.w700,
+                    color: tokens.ink,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: 4.h),
-                  AppText(
-                    text: phone,
-                    fontSize: 14.sp,
-                    color: colors.inkSecondary,
-                    textAlign: TextAlign.start,
-                  ),
+                  if (phone.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Directionality(
+                      textDirection: ui.TextDirection.ltr,
+                      child: AppText(
+                        text: phone,
+                        variant: AppTextVariant.caption,
+                        color: tokens.ink2,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                  if (tier.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    PlaySpotStatusPill(
+                      label: ProfileRewardLabels.level(tier),
+                      tone: PlaySpotStatusTone.accent,
+                    ),
+                  ],
                 ],
               ),
             ),
+            const SizedBox(width: AppSpacingTokens.s8),
             InkWell(
               onTap: () async {
                 final result = await context.pushNamed(RouterKeys.editProfile);
@@ -111,23 +96,25 @@ class ProfileHeader extends StatelessWidget {
                   context.read<ProfileCubit>().getUserData();
                 }
               },
-              borderRadius: BorderRadius.circular(999),
+              customBorder: const CircleBorder(),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                constraints: const BoxConstraints(
+                  minWidth: AppComponentTokens.minHitTarget,
+                  minHeight: AppComponentTokens.minHitTarget,
+                ),
                 child: Center(
                   child: Container(
-                    width: 38.w,
-                    height: 38.w,
+                    width: AppComponentTokens.iconButtonLarge,
+                    height: AppComponentTokens.iconButtonLarge,
                     decoration: BoxDecoration(
-                      color: colors.surface,
+                      color: tokens.surface,
                       shape: BoxShape.circle,
-                      border: Border.all(color: colors.border),
-                      boxShadow: colors.cardShadow,
+                      border: Border.all(color: tokens.border),
                     ),
                     child: Icon(
                       TablerIcons.pencil,
-                      color: colors.inkSecondary,
-                      size: 18.sp,
+                      color: tokens.ink2,
+                      size: 18,
                     ),
                   ),
                 ),

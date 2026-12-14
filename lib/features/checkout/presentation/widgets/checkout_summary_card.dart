@@ -1,15 +1,25 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
+import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/lists/kazmo_summary_row.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/cards/order_summary_card.dart';
-import 'package:playspot/art_core/utils/extensions/date_time_extensions.dart';
+import 'package:playspot/art_core/widgets/text/price_widget.dart';
 import 'package:playspot/features/booking/data/models/booking_params.dart';
+import 'package:playspot/features/booking/presentation/widgets/booking_date_time_format.dart';
+
 import '../checkout_cubit.dart';
 import '../checkout_state.dart';
+import 'checkout_labels.dart';
 
+/// Checkout summary: lounge/room identity, four neutral fact pills and the
+/// server-supplied price breakdown. Every figure comes from `serverQuote` or the
+/// params handed over by the booking screen; nothing is recalculated here.
 class CheckoutSummaryCard extends StatelessWidget {
   final CheckoutParams params;
 
@@ -22,16 +32,21 @@ class CheckoutSummaryCard extends StatelessWidget {
           previous.discountAmount != current.discountAmount ||
           previous.serverQuote != current.serverQuote,
       builder: (context, state) {
-        final colors = PlaySpotColors.of(context);
-        final accentValueColor = colors.isDark
-            ? colors.secondaryAccent
-            : colors.accent;
-        final isArabic = context.locale.languageCode == 'ar';
+        final tokens = AppColorTokens.of(context);
         final quote = state.serverQuote;
         if (params.roomActivityIds.isNotEmpty && quote == null) {
-          return AppText(text: AppStrings.activityPriceAtCheckout.tr());
+          return PlaySpotSurfaceCard(
+            child: AppText(
+              text: AppStrings.activityPriceAtCheckout.tr(),
+              variant: AppTextVariant.body,
+              color: tokens.ink2,
+            ),
+          );
         }
-        final roomOriginalSubtotal =
+
+        final isArabic =
+            Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
+        final baseAmount =
             (quote?['original_rooms_total'] as num?)?.toDouble() ??
             params.originalRoomSubtotal;
         final roomDiscount =
@@ -40,166 +55,160 @@ class CheckoutSummaryCard extends StatelessWidget {
         final voucherDiscount =
             (quote?['voucher_discount'] as num?)?.toDouble() ??
             state.discountAmount;
-        final finalPrice =
+        final tax = _suppliedTax(quote);
+        final total =
             (quote?['final_total'] as num?)?.toDouble() ??
             params.calculateFinalPrice(voucherDiscount);
 
-        // Build session details rows
-        final List<Map<String, dynamic>> sessionRows = [
-          {
-            'label': AppStrings.selectDate.tr(),
-            'value': params.date.toAppDateString(
-              locale: context.locale.languageCode,
-            ),
-          },
-          {
-            'label': AppStrings.startTime.tr(),
-            'value': params.startTime.toAppTimeString(
-              locale: context.locale.languageCode,
-            ),
-          },
-          {'label': AppStrings.duration.tr(), 'value': _formatDuration()},
-        ];
-
-        if (params.rooms.length > 1) {
-          sessionRows.add({
-            'label': AppStrings.selectedRooms.tr(),
-            'value': params.rooms.map((r) => r.getName(isArabic)).join(' + '),
-            'color': accentValueColor,
-          });
-        }
-
-        if (params.playMode != null) {
-          sessionRows.add({
-            'label': AppStrings.playMode.tr(),
-            'value': params.playMode == 'single'
-                ? AppStrings.singlePlay.tr()
-                : AppStrings.multiPlay.tr(),
-            'color': accentValueColor,
-          });
-        }
-
-        final extraControllers = params.extraControllers;
-        if (extraControllers != null && extraControllers > 0) {
-          sessionRows.add({
-            'label': AppStrings.extraControllers.tr(),
-            'value':
-                "${extraControllers}x (+${params.extraControllersChargePerHour.toStringAsFixed(2)} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()})",
-            'color': colors.warning,
-          });
-        }
-
-        if (quote?['rooms'] case final List rooms) {
-          for (final raw in rooms.whereType<Map>()) {
-            if (raw['activity'] case final Map activity) {
-              sessionRows.add({
-                'label': AppStrings.selectedActivity.tr(),
-                'value': activity['label'] ?? activity['name'] ?? '',
-              });
-              sessionRows.add({
-                'label': AppStrings.agreedHourlyRate.tr(),
-                'value':
-                    '${raw['effective_hourly_rate']} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}',
-              });
-            }
-          }
-        }
-        final deposit = state.serverDeposit;
-        if (state.serverPaymentAfterPlayAllowed) {
-          sessionRows.add({
-            'label': AppStrings.reservationDeposit.tr(),
-            'value': AppStrings.paymentAfterPlay.tr(),
-          });
-        } else if (state.serverDepositRequired && deposit != null) {
-          sessionRows.add({
-            'label': AppStrings.reservationDeposit.tr(),
-            'value': '${deposit.toStringAsFixed(2)} ${AppStrings.egp.tr()}',
-          });
-          sessionRows.add({
-            'label': AppStrings.balanceAfterDeposit.tr(),
-            'value':
-                '${(finalPrice - deposit).toStringAsFixed(2)} ${AppStrings.egp.tr()}',
-          });
-        }
-
-        // Build canteen / add-ons items
-        final quoteExtras = quote?['extras'];
-        final sourceExtras = quoteExtras is List ? quoteExtras : params.addOns;
-        final canteenItems = sourceExtras.map((rawAddOn) {
-          final addOn = Map<String, dynamic>.from(rawAddOn as Map);
-          IconData icon = Icons.local_drink_outlined;
-          final itemName = (addOn['name'] ?? '').toString();
-          final normalizedName = itemName.toLowerCase();
-          if (normalizedName.contains('snack') ||
-              normalizedName.contains('food') ||
-              normalizedName.contains('popcorn') ||
-              normalizedName.contains('pizza')) {
-            icon = Icons.fastfood_outlined;
-          }
-
-          return OrderItemData(
-            name: itemName,
-            quantity: (addOn['quantity'] as num?)?.toInt() ?? 1,
-            price:
-                (addOn['unit_price'] as num?)?.toDouble() ??
-                (addOn['price'] as num?)?.toDouble() ??
-                0,
-            icon: icon,
-          );
-        }).toList();
-
-        // Build discounts
-        final List<DiscountData> discounts = [];
-        if (roomDiscount > 0) {
-          discounts.add(
-            DiscountData(
-              label: params.discountLabel ?? AppStrings.offerDiscount.tr(),
-              amount: roomDiscount,
-            ),
-          );
-        }
-        if (voucherDiscount > 0) {
-          discounts.add(
-            DiscountData(
-              label: AppStrings.voucherDiscount.tr(),
-              amount: voucherDiscount,
-            ),
-          );
-        }
-
-        final roomSubtitle = params.rooms.length > 1
-            ? "${AppStrings.bookRoomsCount.tr(args: [params.rooms.length.toString()])}: ${params.rooms.map((r) => r.getName(isArabic)).join(', ')}"
-            : "${params.room.spaceTypeLabel(isArabic)} - ${params.room.getName(isArabic)} · ${params.room.controllersCount} ${AppStrings.controllers.tr()} · ${params.room.screenSize} ${AppStrings.screen.tr()}";
-
-        return OrderSummaryCard(
-          title: params.lounge.name,
-          subtitle: roomSubtitle,
-          statusText: AppStrings.pendingConfirmation.tr(),
-          statusColor: colors.warning,
-          baseCostLabel: params.roomActivityIds.isNotEmpty
-              ? AppStrings.originalActivityPrice.tr()
-              : AppStrings.originalRoomPrice.tr(),
-          baseCostAmount: roomOriginalSubtotal,
-          sessionDetailsRows: sessionRows,
-          canteenItems: canteenItems,
-          discounts: discounts,
-          grandTotal: finalPrice,
+        return PlaySpotSurfaceCard(
+          tone: PlaySpotCardTone.flush,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(AppSpacingTokens.s16),
+                child: _SummaryHeader(params: params, isArabic: isArabic),
+              ),
+              Container(height: 1, color: tokens.border),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacingTokens.s16),
+                child: Column(
+                  children: [
+                    KazmoSummaryRow(
+                      label: params.roomActivityIds.isNotEmpty
+                          ? AppStrings.originalActivityPrice.tr()
+                          : AppStrings.checkoutBasePriceLabel.tr(),
+                      valueWidget: PriceWidget(
+                        price: baseAmount,
+                        size: KazmoMoneySize.compact,
+                        color: tokens.ink,
+                      ),
+                    ),
+                    if (roomDiscount > 0)
+                      KazmoSummaryRow(
+                        label:
+                            params.discountLabel ??
+                            AppStrings.offerDiscount.tr(),
+                        variant: KazmoSummaryRowVariant.discount,
+                        valueWidget: PriceWidget(
+                          price: -roomDiscount,
+                          size: KazmoMoneySize.compact,
+                          color: tokens.success,
+                        ),
+                      ),
+                    if (voucherDiscount > 0)
+                      KazmoSummaryRow(
+                        label: AppStrings.voucherDiscount.tr(),
+                        variant: KazmoSummaryRowVariant.discount,
+                        valueWidget: PriceWidget(
+                          price: -voucherDiscount,
+                          size: KazmoMoneySize.compact,
+                          color: tokens.success,
+                        ),
+                      ),
+                    if (tax > 0)
+                      KazmoSummaryRow(
+                        label: AppStrings.checkoutTaxesAndFees.tr(),
+                        valueWidget: PriceWidget(
+                          price: tax,
+                          size: KazmoMoneySize.compact,
+                          color: tokens.ink,
+                        ),
+                      ),
+                    KazmoSummaryRow(
+                      label: AppStrings.checkoutTotalLabel.tr(),
+                      variant: KazmoSummaryRowVariant.total,
+                      valueWidget: PriceWidget(
+                        price: total,
+                        size: KazmoMoneySize.price,
+                        color: tokens.accent,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         );
       },
     );
   }
+}
 
-  String _formatDuration() {
-    final totalMinutes = params.duration;
-    if (totalMinutes < 60) {
-      return "$totalMinutes ${AppStrings.minutesShort.tr()}";
-    }
-    final hours = totalMinutes ~/ 60;
-    final minutes = totalMinutes % 60;
-    final hoursLabel = hours == 1
-        ? AppStrings.hour.tr(args: ['1'])
-        : AppStrings.hourPlural.tr(args: ['$hours']);
-    if (minutes == 0) return hoursLabel;
-    return AppStrings.durationHoursMinutes.tr(args: ['$hours', '$minutes']);
+class _SummaryHeader extends StatelessWidget {
+  final CheckoutParams params;
+  final bool isArabic;
+
+  const _SummaryHeader({required this.params, required this.isArabic});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final facts = <String>[
+      BookingDateTimeFormat.dayMonth(context, params.date),
+      BookingDateTimeFormat.timeOfDay(context, params.startTime),
+      CheckoutLabels.durationLabel(params),
+      if (params.playMode != null)
+        params.playMode == 'single'
+            ? AppStrings.singlePlay.tr()
+            : AppStrings.multiPlay.tr(),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppText(
+                    text: params.lounge.name,
+                    variant: AppTextVariant.bodyStrong,
+                    color: tokens.ink,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: AppSpacingTokens.s4),
+                  AppText(
+                    text: CheckoutLabels.roomLine(params, isArabic),
+                    variant: AppTextVariant.caption,
+                    color: tokens.ink2,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpacingTokens.s8),
+            PlaySpotStatusPill(
+              label: AppStrings.checkoutAwaitingConfirmation.tr(),
+              tone: PlaySpotStatusTone.warning,
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacingTokens.s8),
+        Wrap(
+          spacing: AppSpacingTokens.s8,
+          runSpacing: AppSpacingTokens.s8,
+          children: [
+            for (final fact in facts)
+              PlaySpotStatusPill(label: fact, tone: PlaySpotStatusTone.neutral),
+          ],
+        ),
+      ],
+    );
   }
+}
+
+/// Server-supplied tax figure. Zero means the row is not rendered at all.
+double _suppliedTax(Map<String, dynamic>? quote) {
+  if (quote == null) return 0;
+  for (final key in ['tax_total', 'tax_amount', 'vat_total', 'vat_amount']) {
+    final value = (quote[key] as num?)?.toDouble();
+    if (value != null && value > 0) return value;
+  }
+  return 0;
 }

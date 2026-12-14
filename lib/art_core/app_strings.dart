@@ -827,6 +827,7 @@ class AppStrings {
   static const String tournamentUpdatesUnavailable =
       "tournamentUpdatesUnavailable";
   static const String clearSearchFilters = "clearSearchFilters";
+  static const String searchFilters = "searchFilters";
   static const String remainingTime = "remainingTime";
   static const String profileActivitySection = "profileActivitySection";
   static const String profileRewardsSection = "profileRewardsSection";
@@ -896,6 +897,9 @@ class AppStrings {
   static const String sortedByLabel = "sortedByLabel";
   static const String registerNow = "registerNow";
   static const String loungeRoomsSection = "lounge_rooms_section";
+  static const String loungeAboutSection = "lounge_about_section";
+  static const String loungeVisitSection = "lounge_visit_section";
+  static const String loungePaymentSection = "lounge_payment_section";
   static const String loungeNoMatchingRooms = "lounge_no_matching_rooms";
   static const String sessionExpired = "sessionExpired";
   static const String avatarTooLarge = "avatarTooLarge";
@@ -930,4 +934,159 @@ class AppStrings {
       "notificationTargetUnavailable";
   static const String unauthorizedAction = "unauthorizedAction";
   static const String backButtonLabel = "backButtonLabel";
+
+  // Lounge details, room details and reviews surfaces.
+  static const String startsAt = "startsAt";
+  static const String continueToBooking = "continueToBooking";
+  static const String loungeAmenities = "loungeAmenities";
+  static const String loungeClosedBannerMessage = "loungeClosedBannerMessage";
+  static const String roomPlayers = "roomPlayers";
+  static const String roomIncluded = "roomIncluded";
+  static const String roomSelect = "roomSelect";
+  static const String roomSelectRoom = "roomSelectRoom";
+  static const String roomBusy = "room_busy";
+  static const String roomAvailable = "room_available";
+  static const String roomNextSlot = "roomNextSlot";
+  static const String roomPriceDisclaimer = "roomPriceDisclaimer";
+  static const String reviewCompletedSession = "reviewCompletedSession";
+  static const String reviewVerified = "reviewVerified";
+  static const String reviewTrustNote = "reviewTrustNote";
+
+  // Booking screen surfaces.
+  static const String bookingStepOneOfTwo = "bookingStepOneOfTwo";
+  static const String bookingPickDurationTitle = "bookingPickDurationTitle";
+  static const String bookingMinimumHour = "bookingMinimumHour";
+  static const String bookingAddRoom = "bookingAddRoom";
+  static const String bookingSlotsOpen = "bookingSlotsOpen";
+  static const String bookingNoSlotsTitle = "bookingNoSlotsTitle";
+  static const String bookingNoSlotsBody = "bookingNoSlotsBody";
+  static const String bookingJoinWaitlist = "bookingJoinWaitlist";
+  static const String bookingDurationLimitOneHour =
+      "bookingDurationLimitOneHour";
+  static const String bookingDurationLimitHours = "bookingDurationLimitHours";
+  static const String bookingEstimatedTotal = "bookingEstimatedTotal";
+  static const String bookingEstimatedHoldNote = "bookingEstimatedHoldNote";
+  static const String bookingEditable = "bookingEditable";
+  static const String bookingNoExtraControllers = "bookingNoExtraControllers";
+  static const String bookingExtraControllersCount =
+      "bookingExtraControllersCount";
+  static const String bookingPlayModeNote = "bookingPlayModeNote";
+  static const String bookingRequired = "bookingRequired";
+  static const String bookingPriceChangedDifference =
+      "bookingPriceChangedDifference";
+  static const String bookingPriceChangedReason = "bookingPriceChangedReason";
+  static const String bookingPriceChangedNote = "bookingPriceChangedNote";
+  static const String bookingGoBack = "bookingGoBack";
+  static const String bookingAcceptPrice = "bookingAcceptPrice";
+  static const String bookingWaitlistPickerTitle = "bookingWaitlistPickerTitle";
+  static const String bookingWaitlistPickerBody = "bookingWaitlistPickerBody";
+
+  // Checkout, transfer proof and booking review surfaces.
+  static const String checkoutHoldExpiresIn = "checkoutHoldExpiresIn";
+  static const String checkoutHoldExpiredLabel = "checkoutHoldExpiredLabel";
+  static const String checkoutHoldTransferNote = "checkoutHoldTransferNote";
+  static const String checkoutHoldExpiredNote = "checkoutHoldExpiredNote";
+  static const String checkoutAwaitingConfirmation =
+      "checkoutAwaitingConfirmation";
+  static const String checkoutBasePriceLabel = "checkoutBasePriceLabel";
+  static const String checkoutTaxesAndFees = "checkoutTaxesAndFees";
+  static const String checkoutTotalLabel = "checkoutTotalLabel";
+  static const String checkoutTimeLeft = "checkoutTimeLeft";
+  static const String checkoutExternalCodeTitle = "checkoutExternalCodeTitle";
+  static const String checkoutOptional = "checkoutOptional";
+  static const String checkoutVoucherCodeHint = "checkoutVoucherCodeHint";
+  static const String checkoutApply = "checkoutApply";
+  static const String checkoutReadyCouponHint = "checkoutReadyCouponHint";
+  static const String checkoutViewCoupons = "checkoutViewCoupons";
+  static const String checkoutEncrypted = "checkoutEncrypted";
+  static const String checkoutEncryptionCaption = "checkoutEncryptionCaption";
+  static const String checkoutErrorTitle = "checkoutErrorTitle";
+  static const String checkoutErrorBody = "checkoutErrorBody";
+  static const String checkoutHoldExpiredCta = "checkoutHoldExpiredCta";
+  static const String checkoutPayNowWithAmount = "checkoutPayNowWithAmount";
+  static const String checkoutCouponSheetTitle = "checkoutCouponSheetTitle";
+  static const String checkoutVoucherOff = "checkoutVoucherOff";
+  static const String checkoutVoucherValidUntil = "checkoutVoucherValidUntil";
+  static const String checkoutVoucherAvailable = "checkoutVoucherAvailable";
+  static const String checkoutVoucherCodeLabel = "checkoutVoucherCodeLabel";
+  static const String checkoutTotalAfterCoupon = "checkoutTotalAfterCoupon";
+  static const String checkoutApplyCoupon = "checkoutApplyCoupon";
+  static const String checkoutLeaveStay = "checkoutLeaveStay";
+  static const String checkoutLeaveAction = "checkoutLeaveAction";
+  static const String bookingStepTwoOfTwo = "bookingStepTwoOfTwo";
+  static const String transferHoldTimerLabel = "transferHoldTimerLabel";
+  static const String transferHoldExtendedNote = "transferHoldExtendedNote";
+  static const String transferToLabel = "transferToLabel";
+  static const String transferAmountDueLabel = "transferAmountDueLabel";
+  static const String transferCopy = "transferCopy";
+  static const String transferProofNotice = "transferProofNotice";
+  static const String transferReferenceHelper = "transferReferenceHelper";
+  static const String transferWhatsApp = "transferWhatsApp";
+  static const String transferReviewDisclaimer = "transferReviewDisclaimer";
+  static const String bookingStatusReviewTitle = "bookingStatusReviewTitle";
+  static const String bookingStatusReviewSubtitle =
+      "bookingStatusReviewSubtitle";
+  static const String bookingStatusRejectedTitle = "bookingStatusRejectedTitle";
+  static const String bookingStatusRejectedSubtitle =
+      "bookingStatusRejectedSubtitle";
+  static const String bookingStatusPillPendingReview =
+      "bookingStatusPillPendingReview";
+  static const String bookingStatusPillRejected = "bookingStatusPillRejected";
+  static const String bookingStatusPillConfirmed = "bookingStatusPillConfirmed";
+  static const String bookingReviewStepSubmitted = "bookingReviewStepSubmitted";
+  static const String bookingReviewStepLoungeReview =
+      "bookingReviewStepLoungeReview";
+  static const String bookingReviewStepWaiting = "bookingReviewStepWaiting";
+  static const String bookingReviewStepRejected = "bookingReviewStepRejected";
+  static const String bookingReviewStepRejectedHint =
+      "bookingReviewStepRejectedHint";
+  static const String bookingReviewStepConfirmation =
+      "bookingReviewStepConfirmation";
+  static const String bookingReviewStepLockedHint =
+      "bookingReviewStepLockedHint";
+  static const String bookingReviewStepUnavailable =
+      "bookingReviewStepUnavailable";
+  static const String bookingReviewReviewedAt = "bookingReviewReviewedAt";
+  static const String bookingReviewProofUploadedAt =
+      "bookingReviewProofUploadedAt";
+  static const String bookingNoQrPolicy = "bookingNoQrPolicy";
+  static const String bookingRefreshStatus = "bookingRefreshStatus";
+  static const String bookingBackToMyBookings = "bookingBackToMyBookings";
+  static const String bookingUploadNewProof = "bookingUploadNewProof";
+  static const String bookingReuploadHint = "bookingReuploadHint";
+  static const String bookingMetaDate = "bookingMetaDate";
+  static const String bookingMetaTime = "bookingMetaTime";
+  static const String bookingMetaDuration = "bookingMetaDuration";
+  static const String bookingSessionPrice = "bookingSessionPrice";
+  static const String bookingSlotLabel = "bookingSlotLabel";
+  static const String bookingShowQrOnArrival = "bookingShowQrOnArrival";
+  static const String bookingNoQrShort = "bookingNoQrShort";
+  static const String bookingPendingRequestTitle = "bookingPendingRequestTitle";
+  static const String bookingPendingRequestSubtitle =
+      "bookingPendingRequestSubtitle";
+  static const String bookingUploadFailedSubtitle =
+      "bookingUploadFailedSubtitle";
+  static const String bookingConfirmedQrDesc = "bookingConfirmedQrDesc";
+  static const String live = "live";
+  static const String estCost = "estCost";
+  static const String sessionLabel = "sessionLabel";
+  static const String vipLabel = "vipLabel";
+  static const String helpOrQuestion = "helpOrQuestion";
+  static const String canteenAndDrinks = "canteenAndDrinks";
+  static const String extendSessionTitle = "extendSessionTitle";
+  static const String extendSessionHint = "extendSessionHint";
+  static const String confirmExtension = "confirmExtension";
+  static const String requestSentTitle = "requestSentTitle";
+  static const String staffRequestSentBody = "staffRequestSentBody";
+  static const String basePlayTime = "basePlayTime";
+  static const String canteen = "canteen";
+  static const String billingEstimate = "billingEstimate";
+  static const String currentTotal = "currentTotal";
+  static const String cashierFinalBillNote = "cashierFinalBillNote";
+  static const String addToOrder = "addToOrder";
+  static const String combos = "combos";
+  static const String canteenStockLimited = "canteenStockLimited";
+  static const String activeSessionErrorTitle = "activeSessionErrorTitle";
+  static const String activeSessionErrorBody = "activeSessionErrorBody";
+  static const String connectingSession = "connectingSession";
 }

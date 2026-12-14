@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../theme/app_typography_tokens.dart';
 import '../../theme/play_spot_theme.dart';
 
 class FontsManager {
-  /// Bundled Arabic family, also used as fallback for mixed Arabic venue text.
-  static const String arabicFontFamily = 'Tajawal';
+  /// KAZMO uses Tajawal for both Arabic and English UI text.
+  static const String arabicFontFamily = AppTypographyTokens.uiFontFamily;
 
-  /// Helper to check if current locale is Arabic.
   static bool isArabic(BuildContext context) {
     try {
       return context.locale.languageCode == 'ar';
@@ -18,49 +18,43 @@ class FontsManager {
 
   /// Resolves the active font family from the ambient [ThemeData].
   static String? getFontFamily(BuildContext context) {
-    return Theme.of(context).textTheme.bodyMedium?.fontFamily;
+    return Theme.of(context).textTheme.bodyMedium?.fontFamily ??
+        AppTypographyTokens.uiFontFamily;
   }
 
-  /// Calculates proportioned font size for Arabic vs Latin scripts.
-  /// Arabic Tajawal requires a 1.12x size boost to match Latin visual height.
+  /// Kept for call-site compatibility. KAZMO no longer applies an Arabic
+  /// size multiplier; both scripts use the same size.
   static double getScaledFontSize(BuildContext context, double baseSize) {
-    if (isArabic(context)) {
-      return baseSize * 1.12;
-    }
     return baseSize;
   }
 
-  /// Calculates balanced line height for Arabic vs Latin scripts.
+  /// Kept for call-site compatibility. The Arabic +2 px line-height rule is
+  /// applied in [getStyle] from the resolved pixel line height.
   static double getLineHeight(BuildContext context, {double? height}) {
-    if (isArabic(context)) {
-      // Tajawal has built-in padding; line height between 1.3 and 1.35 is optimal.
-      return height != null ? (height > 2.0 ? 1.3 : height) : 1.35;
-    }
     return height ?? 1.4;
   }
 
-  /// Calculates balanced font weight for Arabic vs Latin scripts.
+  /// No Arabic weight bump: both scripts keep the supplied weight.
   static FontWeight getFontWeight(BuildContext context, FontWeight? weight) {
-    final w = weight ?? FontWeight.w400;
-    if (isArabic(context)) {
-      // Upgrade regular (w400) to Medium (w500) for Arabic to match visual presence.
-      if (w == FontWeight.w400) return FontWeight.w500;
-      if (w == FontWeight.w300) return FontWeight.w400;
-      return w;
-    }
-    return w;
+    return weight ?? FontWeight.w400;
   }
 
-  /// Enforces zero letter spacing for Arabic cursive script.
+  /// Arabic uses 0 tracking; English keeps the supplied tracking.
   static double? getLetterSpacing(BuildContext context, double? spacing) {
-    if (isArabic(context)) {
-      return 0.0;
-    }
-    return spacing;
+    return isArabic(context) ? 0.0 : spacing;
   }
 
-  /// Builds a TextStyle inheriting the script's font family from [ThemeData]
-  /// with Arabic size, line-height, weight, and letter-spacing adjustments.
+  static double? _resolvedHeight(
+    BuildContext context,
+    double fontSize,
+    double? rawMultiplier,
+  ) {
+    if (rawMultiplier == null) return null;
+    if (!isArabic(context)) return rawMultiplier;
+    final pixelHeight = fontSize * rawMultiplier;
+    return (pixelHeight + AppTypographyTokens.arabicLineHeightDelta) / fontSize;
+  }
+
   static TextStyle getStyle({
     required BuildContext context,
     double? fontSize,
@@ -73,35 +67,28 @@ class FontsManager {
     List<Shadow>? shadows,
     TextStyle? baseStyle,
   }) {
-    final rawSize = fontSize ?? baseStyle?.fontSize ?? 14.sp;
-    final finalSize = getScaledFontSize(context, rawSize);
+    final rawSize =
+        fontSize ?? baseStyle?.fontSize ?? AppTypographyTokens.bodySize;
     final finalFamily =
-        fontFamily ?? baseStyle?.fontFamily ?? getFontFamily(context);
-    final fallbackFamilies = <String>{
-      ...?baseStyle?.fontFamilyFallback,
-      if (finalFamily != arabicFontFamily) arabicFontFamily,
-    }.toList();
+        fontFamily ?? baseStyle?.fontFamily ?? AppTypographyTokens.uiFontFamily;
     final finalWeight = getFontWeight(
       context,
       fontWeight ?? baseStyle?.fontWeight,
     );
-    final finalHeight = getLineHeight(
-      context,
-      height: height ?? baseStyle?.height,
-    );
+    final rawHeight = height ?? baseStyle?.height;
+    final finalHeight = _resolvedHeight(context, rawSize, rawHeight);
     final finalLetterSpacing = getLetterSpacing(
       context,
       letterSpacing ?? baseStyle?.letterSpacing,
     );
-
     final defaultColor =
         color ?? baseStyle?.color ?? PlaySpotColors.of(context).ink;
 
     if (baseStyle != null) {
       return baseStyle.copyWith(
-        fontSize: finalSize,
+        fontSize: rawSize,
         fontFamily: finalFamily,
-        fontFamilyFallback: fallbackFamilies,
+        fontFamilyFallback: const [AppTypographyTokens.uiFontFamily],
         fontWeight: finalWeight,
         color: defaultColor,
         height: finalHeight,
@@ -112,12 +99,12 @@ class FontsManager {
     }
 
     return TextStyle(
-      fontSize: finalSize,
+      fontSize: rawSize,
       color: defaultColor,
       fontWeight: finalWeight,
       height: finalHeight,
       fontFamily: finalFamily,
-      fontFamilyFallback: fallbackFamilies,
+      fontFamilyFallback: const [AppTypographyTokens.uiFontFamily],
       letterSpacing: finalLetterSpacing,
       decoration: textDecoration,
       decorationColor: defaultColor,

@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import 'app_color_tokens.dart';
+import 'app_radius_tokens.dart';
+import 'app_typography_tokens.dart';
 import 'play_spot_theme.dart';
 
 class AppTheme {
@@ -19,66 +23,64 @@ class AppTheme {
     String? fontFamily,
   }) {
     final isDark = brightness == Brightness.dark;
+    final colorTokens = isDark ? AppColorTokens.dark : AppColorTokens.light;
+    final effectiveFontFamily = fontFamily ?? AppTypographyTokens.uiFontFamily;
     final scheme = isDark
         ? ColorScheme.dark(
-            primary: colors.accent,
+            primary: colorTokens.accent,
             secondary: colors.secondaryAccent,
             tertiary: colors.coral,
-            surface: colors.surface,
-            error: colors.danger,
-            onPrimary: colors.onAccent,
-            onSecondary: Colors.white,
-            onSurface: colors.ink,
-            onSurfaceVariant: colors.inkSecondary,
-            outline: colors.borderStrong,
-            outlineVariant: colors.border,
+            surface: colorTokens.surface,
+            error: colorTokens.danger,
+            onPrimary: colorTokens.onAccent,
+            onSecondary: colorTokens.onAccent,
+            onSurface: colorTokens.ink,
+            onSurfaceVariant: colorTokens.ink2,
+            outline: colorTokens.borderStrong,
+            outlineVariant: colorTokens.border,
           )
         : ColorScheme.light(
-            primary: colors.accent,
+            primary: colorTokens.accent,
             secondary: colors.secondaryAccent,
             tertiary: colors.coral,
-            surface: colors.surface,
-            error: colors.danger,
-            onPrimary: colors.onAccent,
-            onSecondary: Colors.white,
-            onSurface: colors.ink,
-            onSurfaceVariant: colors.inkSecondary,
-            outline: colors.borderStrong,
-            outlineVariant: colors.border,
+            surface: colorTokens.surface,
+            error: colorTokens.danger,
+            onPrimary: colorTokens.onAccent,
+            onSecondary: colorTokens.onAccent,
+            onSurface: colorTokens.ink,
+            onSurfaceVariant: colorTokens.ink2,
+            outline: colorTokens.borderStrong,
+            outlineVariant: colorTokens.border,
           );
 
     final base = ThemeData(
       useMaterial3: false,
       brightness: brightness,
-      primaryColor: colors.accent,
-      scaffoldBackgroundColor: colors.canvas,
-      cardColor: colors.surface,
-      dividerColor: colors.border,
-      fontFamily: fontFamily,
+      primaryColor: colorTokens.accent,
+      scaffoldBackgroundColor: colorTokens.canvas,
+      cardColor: colorTokens.surface,
+      dividerColor: colorTokens.border,
+      fontFamily: effectiveFontFamily,
       colorScheme: scheme,
     );
 
     return base.copyWith(
-      extensions: [colors],
+      extensions: [colors, colorTokens],
       textTheme: base.textTheme.apply(
-        fontFamily: fontFamily,
-        fontFamilyFallback: fontFamily == 'Tajawal' ? null : const ['Tajawal'],
-        bodyColor: colors.ink,
-        displayColor: colors.ink,
+        fontFamily: effectiveFontFamily,
+        bodyColor: colorTokens.ink,
+        displayColor: colorTokens.ink,
       ),
       appBarTheme: AppBarTheme(
-        backgroundColor: colors.canvas,
-        foregroundColor: colors.ink,
+        backgroundColor: colorTokens.canvas,
+        foregroundColor: colorTokens.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
-        iconTheme: IconThemeData(color: colors.ink),
-        titleTextStyle: TextStyle(
-          fontFamily: fontFamily,
-          color: colors.ink,
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
-        ),
+        iconTheme: IconThemeData(color: colorTokens.ink),
+        titleTextStyle: AppTypographyTokens.heading(
+          color: colorTokens.ink,
+        ).copyWith(fontFamily: effectiveFontFamily),
         systemOverlayStyle: isDark
             ? const SystemUiOverlayStyle(
                 statusBarColor: Colors.transparent,
@@ -92,69 +94,81 @@ class AppTheme {
               ),
       ),
       cardTheme: CardThemeData(
-        color: colors.surface,
+        color: colorTokens.surface,
         elevation: 0,
+        shadowColor: Colors.transparent,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: colors.border),
+          borderRadius: AppRadiusTokens.cardBorderRadius,
+          side: BorderSide(color: colorTokens.border, width: 1),
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: colors.surface,
+        backgroundColor: colorTokens.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: colors.border),
+          borderRadius: AppRadiusTokens.dialogBorderRadius,
+          side: BorderSide(color: colorTokens.border),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: colors.surface,
-        modalBackgroundColor: colors.surface,
+        backgroundColor: colorTokens.surface,
+        modalBackgroundColor: colorTokens.surface,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(AppRadiusTokens.dialog),
+          ),
         ),
       ),
-      dividerTheme: DividerThemeData(color: colors.border, thickness: 1),
-      iconTheme: IconThemeData(color: colors.inkSecondary),
+      dividerTheme: DividerThemeData(color: colorTokens.border, thickness: 1),
+      iconTheme: IconThemeData(color: colorTokens.ink2),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: isDark ? colors.surface : colors.surfaceSunken,
-        hintStyle: TextStyle(color: colors.inkMuted),
+        fillColor: colorTokens.surface,
+        hintStyle: AppTypographyTokens.body(color: colorTokens.inkMuted),
+        labelStyle: AppTypographyTokens.label(color: colorTokens.ink),
+        helperStyle: AppTypographyTokens.caption(color: colorTokens.inkMuted),
+        errorStyle: AppTypographyTokens.caption(color: colorTokens.danger),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: colors.border),
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: colorTokens.borderControl),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: colors.border),
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: colorTokens.borderControl),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: colors.accent, width: 1.5),
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: colorTokens.accent),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: colors.danger),
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: colorTokens.danger),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: colorTokens.danger),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: AppRadiusTokens.controlBorderRadius,
+          borderSide: BorderSide(color: colorTokens.border),
         ),
       ),
       chipTheme: base.chipTheme.copyWith(
-        backgroundColor: colors.surface,
-        selectedColor: colors.accent,
-        labelStyle: TextStyle(
-          color: colors.inkSecondary,
-          fontFamily: fontFamily,
+        backgroundColor: colorTokens.surface,
+        selectedColor: colorTokens.accent,
+        labelStyle: AppTypographyTokens.label(color: colorTokens.ink2),
+        secondaryLabelStyle: AppTypographyTokens.label(
+          color: colorTokens.onAccent,
         ),
-        secondaryLabelStyle: TextStyle(
-          color: colors.onAccent,
-          fontFamily: fontFamily,
+        side: BorderSide(color: colorTokens.borderControl),
+        shape: const RoundedRectangleBorder(
+          borderRadius: AppRadiusTokens.pillBorderRadius,
         ),
-        side: BorderSide(color: colors.border),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: colors.surface,
+        backgroundColor: colorTokens.surface,
         selectedItemColor: colors.accentText,
-        unselectedItemColor: colors.inkMuted,
+        unselectedItemColor: colorTokens.inkMuted,
         type: BottomNavigationBarType.fixed,
         elevation: 0,
       ),
