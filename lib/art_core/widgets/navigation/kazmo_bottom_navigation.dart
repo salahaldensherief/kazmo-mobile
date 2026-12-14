@@ -60,32 +60,39 @@ class KazmoBottomNavigation extends StatelessWidget {
                         AppMotionTokens.standard,
                       ),
                       height: 48,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacingTokens.s12,
+                      ),
                       decoration: BoxDecoration(
                         color: index == selectedIndex
                             ? activeBackground
                             : Colors.transparent,
                         borderRadius: AppRadiusTokens.pillBorderRadius,
                       ),
-                      child: Column(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(
                             items[index].$1,
-                            size: 22,
+                            size: 20,
                             color: index == selectedIndex
                                 ? tokens.onAccent
-                                : tokens.inkMuted,
+                                : tokens.ink2,
                           ),
-                          const SizedBox(height: 2),
-                          AppText(
-                            text: items[index].$2,
-                            variant: AppTextVariant.caption,
-                            fontWeight: FontWeight.w600,
-                            color: index == selectedIndex
-                                ? tokens.onAccent
-                                : tokens.inkMuted,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                          const SizedBox(width: AppSpacingTokens.s8),
+                          Flexible(
+                            child: AppText(
+                              text: items[index].$2,
+                              variant: AppTextVariant.caption,
+                              fontWeight: index == selectedIndex
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
+                              color: index == selectedIndex
+                                  ? tokens.onAccent
+                                  : tokens.ink2,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ],
                       ),

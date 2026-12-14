@@ -126,7 +126,7 @@ class KazmoLoungeCard extends StatelessWidget {
                   distance: distance,
                 ),
                 const SizedBox(height: AppSpacingTokens.s8),
-                _PricePill(label: priceLabel, discounted: hasDiscount),
+                _PricePill(label: priceLabel),
                 if (discountNote != null) ...[
                   const SizedBox(height: AppSpacingTokens.s4),
                   AppText(
@@ -172,7 +172,7 @@ class LoungeCard extends StatelessWidget {
         ? lounge.pricePerHour * (1 - lounge.discountPercentage / 100)
         : lounge.pricePerHour;
     final discountNote = hasDiscount
-        ? '${AppStrings.saveAmount.tr(args: ['${lounge.discountPercentage}%'])} Â· '
+        ? '${AppStrings.saveAmount.tr(args: ['${lounge.discountPercentage}%'])} \u00B7 '
               '${AppStrings.from.tr()} ${lounge.pricePerHour.toInt()} ${AppStrings.egp.tr()}'
         : null;
 
@@ -319,30 +319,26 @@ class _MetaRow extends StatelessWidget {
 
 class _PricePill extends StatelessWidget {
   final String label;
-  final bool discounted;
 
-  const _PricePill({required this.label, required this.discounted});
+  const _PricePill({required this.label});
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final fg = discounted ? tokens.success : tokens.accent;
-    final bg = discounted ? tokens.successSoft : tokens.accentSoft;
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacingTokens.s8,
         vertical: AppSpacingTokens.s4,
       ),
       decoration: BoxDecoration(
-        color: bg,
+        color: tokens.accentSoft,
         borderRadius: AppRadiusTokens.pillBorderRadius,
-        border: Border.all(color: fg.withValues(alpha: 0.22)),
       ),
       child: AppText(
         text: label,
         variant: AppTextVariant.label,
         fontWeight: FontWeight.w700,
-        color: fg,
+        color: tokens.accent,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),

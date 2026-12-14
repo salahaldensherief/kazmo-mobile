@@ -72,6 +72,23 @@ class SignUpScreen extends StatelessWidget {
                         facebookOnTap: cubit.signUpWithFacebook,
                       ),
                       const SizedBox(height: AppSpacingTokens.s16),
+                      Row(
+                        children: [
+                          Expanded(child: Divider(color: tokens.border)),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacingTokens.s8,
+                            ),
+                            child: AppText(
+                              text: AppStrings.or.tr(),
+                              variant: AppTextVariant.overline,
+                              color: tokens.inkMuted,
+                            ),
+                          ),
+                          Expanded(child: Divider(color: tokens.border)),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s16),
                       BlocSelector<SignupCubit, SignupState, String?>(
                         selector: (state) => state.params.avatarUrl,
                         builder: (context, _) {

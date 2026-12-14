@@ -6,10 +6,17 @@ import '../../text/app_text.dart';
 class ButtonContent {
   final String? label;
   final Widget? icon;
+  final Widget? trailingIcon;
   final Widget? body;
   final int? maxLines;
 
-  const ButtonContent({this.label, this.icon, this.body, this.maxLines = 1});
+  const ButtonContent({
+    this.label,
+    this.icon,
+    this.trailingIcon,
+    this.body,
+    this.maxLines = 1,
+  });
 }
 
 class ButtonContentWidget extends StatelessWidget {

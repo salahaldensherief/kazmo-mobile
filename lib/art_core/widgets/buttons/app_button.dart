@@ -236,6 +236,7 @@ class _AppButtonState extends State<AppButton>
           child: icon ?? const SizedBox.shrink(),
         );
       }
+      final trailingIcon = widget.content.trailingIcon;
       return Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -256,6 +257,13 @@ class _AppButtonState extends State<AppButton>
               style: textStyle,
             ),
           ),
+          if (trailingIcon != null) ...[
+            const SizedBox(width: AppSpacingTokens.s8),
+            IconTheme(
+              data: IconThemeData(color: foreground, size: 18),
+              child: trailingIcon,
+            ),
+          ],
         ],
       );
     }

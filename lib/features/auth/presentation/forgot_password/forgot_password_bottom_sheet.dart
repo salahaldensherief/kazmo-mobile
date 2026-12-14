@@ -1,18 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
 import 'package:playspot/art_core/widgets/layout/app_bottom_sheet.dart';
+import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:playspot/art_core/widgets/otp/app_otp_field.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/text_field/app_text_field.dart';
-import 'package:playspot/art_core/widgets/otp/app_otp_field.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:playspot/core/di.dart';
 import 'package:playspot/core/utils/app_validators.dart';
 
@@ -39,7 +38,12 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
     final bottomPadding = MediaQuery.of(context).viewInsets.bottom;
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, bottomPadding + 20.h),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s8,
+        AppSpacingTokens.s16,
+        bottomPadding + AppSpacingTokens.s16,
+      ),
       child: BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
         listenWhen: (previous, current) => previous.status != current.status,
         listener: (context, state) {
@@ -62,28 +66,27 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
             previous.status != current.status ||
             previous.errorMessage != current.errorMessage,
         builder: (context, state) {
-          final colors = PlaySpotColors.of(context);
+          final tokens = AppColorTokens.of(context);
           return SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                10.verticalSpace,
+                const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
                   text: _getTitle(state.status),
-                  color: colors.ink,
-                  fontSize: 19.sp,
-                  fontWeight: FontWeight.w800,
+                  variant: AppTextVariant.heading,
+                  color: tokens.ink,
                 ),
-                6.verticalSpace,
+                const SizedBox(height: AppSpacingTokens.s4),
                 AppText(
                   text: _getSubTitle(state.status),
-                  color: colors.inkSecondary,
-                  fontSize: 13.sp,
+                  variant: AppTextVariant.body,
+                  color: tokens.ink2,
                 ),
-                20.verticalSpace,
-                _buildBody(context, cubit, state, colors),
-                16.verticalSpace,
+                const SizedBox(height: AppSpacingTokens.s24),
+                _buildBody(context, cubit, state),
+                const SizedBox(height: AppSpacingTokens.s16),
               ],
             ),
           );
@@ -118,7 +121,6 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
     BuildContext context,
     ForgotPasswordCubit cubit,
     ForgotPasswordState state,
-    PlaySpotColors colors,
   ) {
     final isLoading = state.status.isLoading;
 
@@ -132,17 +134,14 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
               cubit.verifyOTP();
             },
           ),
-          24.verticalSpace,
+          const SizedBox(height: AppSpacingTokens.s24),
           AppButton(
-            buttonConfig: ButtonConfig.gradient(
-              gradient: colors.primaryGradient,
-              glowColor: colors.accent,
-              borderRadius: 999,
-              width: double.infinity,
-              height: 48.h,
-            ),
+            variant: AppButtonVariant.primary,
+            block: true,
+            loading: isLoading,
             content: ButtonContent(label: AppStrings.verifyOTP.tr()),
             behavior: TapBehavior(
+              isEnabled: !isLoading,
               isLoading: isLoading,
               onTap: () {
                 if (cubit.otpController.text.trim().length == 6) {
@@ -163,30 +162,29 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
             AppTextField(
               controller: cubit.passwordController,
               hint: AppStrings.newPassword.tr(),
+              prefixIcon: Icons.lock_outline_rounded,
               isPassword: true,
               validator: AppValidators.validatePassword,
             ),
-            14.verticalSpace,
+            const SizedBox(height: AppSpacingTokens.s12),
             AppTextField(
               controller: cubit.confirmPasswordController,
               hint: AppStrings.confirmPassword.tr(),
+              prefixIcon: Icons.lock_outline_rounded,
               isPassword: true,
               validator: (val) => AppValidators.validateConfirmPassword(
                 val,
                 cubit.passwordController.text,
               ),
             ),
-            24.verticalSpace,
+            const SizedBox(height: AppSpacingTokens.s24),
             AppButton(
-              buttonConfig: ButtonConfig.gradient(
-                gradient: colors.primaryGradient,
-                glowColor: colors.accent,
-                borderRadius: 999,
-                width: double.infinity,
-                height: 48.h,
-              ),
+              variant: AppButtonVariant.primary,
+              block: true,
+              loading: isLoading,
               content: ButtonContent(label: AppStrings.resetPassword.tr()),
               behavior: TapBehavior(
+                isEnabled: !isLoading,
                 isLoading: isLoading,
                 onTap: () {
                   if (cubit.resetFormKey.currentState?.validate() ?? false) {
@@ -200,7 +198,6 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
       );
     }
 
-    // Default: Email Input
     return Form(
       key: cubit.forgotFormKey,
       child: Column(
@@ -208,20 +205,18 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
           AppTextField(
             controller: cubit.emailController,
             hint: AppStrings.email.tr(),
+            prefixIcon: Icons.mail_outline_rounded,
             textInputType: TextInputType.emailAddress,
             validator: AppValidators.validateEmail,
           ),
-          24.verticalSpace,
+          const SizedBox(height: AppSpacingTokens.s24),
           AppButton(
-            buttonConfig: ButtonConfig.gradient(
-              gradient: colors.primaryGradient,
-              glowColor: colors.accent,
-              borderRadius: 999,
-              width: double.infinity,
-              height: 48.h,
-            ),
+            variant: AppButtonVariant.primary,
+            block: true,
+            loading: isLoading,
             content: ButtonContent(label: AppStrings.sendResetLink.tr()),
             behavior: TapBehavior(
+              isEnabled: !isLoading,
               isLoading: isLoading,
               onTap: () {
                 if (cubit.forgotFormKey.currentState?.validate() ?? false) {
