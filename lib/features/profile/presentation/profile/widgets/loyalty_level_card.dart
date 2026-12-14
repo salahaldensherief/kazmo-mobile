@@ -12,7 +12,9 @@ import '../profile_reward_labels.dart';
 import '../profile_state.dart';
 
 class LoyaltyLevelCard extends StatelessWidget {
-  const LoyaltyLevelCard({super.key});
+  final bool compact;
+
+  const LoyaltyLevelCard({super.key, this.compact = false});
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +42,9 @@ class LoyaltyLevelCard extends StatelessWidget {
         ).format(remaining);
 
         return KazmoTierCard(
-          variant: KazmoTierCardVariant.full,
+          variant: compact
+              ? KazmoTierCardVariant.compact
+              : KazmoTierCardVariant.full,
           tier: ProfileRewardLabels.level(currentLevel),
           multiplier: '${multiplier.toStringAsFixed(1)}x',
           points: formattedPoints,
@@ -50,7 +54,9 @@ class LoyaltyLevelCard extends StatelessWidget {
               : AppStrings.currentLevel.tr(),
           progress: progressRatio,
           progressLabel: '${(progressRatio * 100).round()}%',
-          onRedeem: () => context.pushNamed(RouterKeys.redeemPoints),
+          onRedeem: compact
+              ? null
+              : () => context.pushNamed(RouterKeys.redeemPoints),
         );
       },
     );
