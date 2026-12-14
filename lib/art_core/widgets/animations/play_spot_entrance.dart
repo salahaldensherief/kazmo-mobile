@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/app_motion_tokens.dart';
+
 /// Lightweight one-shot fade + gentle vertical slide-in entrance animation.
 ///
 /// Uses [TweenAnimationBuilder] (no [AnimationController] allocation) so lists
@@ -13,18 +15,24 @@ class PlaySpotEntrance extends StatelessWidget {
   const PlaySpotEntrance({
     super.key,
     required this.child,
-    this.duration = const Duration(milliseconds: 320),
+    this.duration = AppMotionTokens.emphasized,
     this.offsetY = 14,
     this.index = 0,
   });
 
   @override
   Widget build(BuildContext context) {
-    final effectiveMs = (duration.inMilliseconds + (index.clamp(0, 6) * 45));
+    final clampedMs = (duration.inMilliseconds + (index.clamp(0, 4) * 15))
+        .clamp(0, AppMotionTokens.emphasized.inMilliseconds);
+    final resolved = AppMotionTokens.resolveDuration(
+      context,
+      Duration(milliseconds: clampedMs),
+    );
+    if (resolved == Duration.zero) return child;
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0.0, end: 1.0),
-      duration: Duration(milliseconds: effectiveMs),
-      curve: Curves.easeOutCubic,
+      duration: resolved,
+      curve: AppMotionTokens.standardCurve,
       child: child,
       builder: (context, value, builtChild) {
         return Opacity(

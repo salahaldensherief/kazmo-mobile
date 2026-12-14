@@ -47,7 +47,7 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
     if (count <= 0) return const SizedBox.shrink();
 
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 600),
+      duration: const Duration(milliseconds: 200),
       curve: Curves.easeInOutBack,
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
       decoration: BoxDecoration(
@@ -70,7 +70,7 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
         children: [
           Icon(Icons.zoom_out_map_rounded, color: Colors.white, size: 16.sp),
           AnimatedSize(
-            duration: const Duration(milliseconds: 400),
+            duration: const Duration(milliseconds: 200),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

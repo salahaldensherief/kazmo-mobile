@@ -60,15 +60,28 @@ class _LogoWidgetState extends State<LogoWidget>
         curve: AppMotionTokens.standardCurve,
       ),
     );
-    if (widget.animate) _controller.repeat(reverse: true);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncAnimation();
   }
 
   @override
   void didUpdateWidget(LogoWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.animate && !oldWidget.animate) {
-      _controller.repeat(reverse: true);
-    } else if (!widget.animate && oldWidget.animate) {
+    if (widget.animate != oldWidget.animate) {
+      _syncAnimation();
+    }
+  }
+
+  void _syncAnimation() {
+    final shouldAnimate =
+        widget.animate && !MediaQuery.disableAnimationsOf(context);
+    if (shouldAnimate) {
+      if (!_controller.isAnimating) _controller.repeat(reverse: true);
+    } else {
       _controller.stop();
       _controller.reset();
     }

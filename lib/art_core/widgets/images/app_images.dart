@@ -120,7 +120,7 @@ class AppImage extends StatelessWidget {
       context: context,
       barrierDismissible: true,
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-      transitionDuration: const Duration(milliseconds: 300),
+      transitionDuration: const Duration(milliseconds: 200),
       pageBuilder: (context, anim1, anim2) => Dialog(
         backgroundColor: Colors.transparent,
         insetPadding: EdgeInsets.zero,
@@ -213,8 +213,8 @@ class AppImage extends StatelessWidget {
       color: color,
       placeholder: (_, _) => placeholderWidget ?? _buildPlaceholder(),
       errorWidget: (_, _, _) => errorWidget ?? _buildError(),
-      fadeInDuration: const Duration(milliseconds: 300),
-      fadeOutDuration: const Duration(milliseconds: 200),
+      fadeInDuration: const Duration(milliseconds: 180),
+      fadeOutDuration: const Duration(milliseconds: 160),
       memCacheWidth: cacheWidth,
     );
   }
@@ -238,7 +238,7 @@ class AppImage extends StatelessWidget {
               if (wasSynchronouslyLoaded) return child;
               return AnimatedOpacity(
                 opacity: frame == null ? 0 : 1,
-                duration: const Duration(milliseconds: 300),
+                duration: const Duration(milliseconds: 180),
                 curve: Curves.easeOut,
                 child: child,
               );
@@ -255,7 +255,7 @@ class AppImage extends StatelessWidget {
               if (wasSynchronouslyLoaded) return child;
               return AnimatedOpacity(
                 opacity: frame == null ? 0 : 1,
-                duration: const Duration(milliseconds: 300),
+                duration: const Duration(milliseconds: 180),
                 curve: Curves.easeOut,
                 child: child,
               );
