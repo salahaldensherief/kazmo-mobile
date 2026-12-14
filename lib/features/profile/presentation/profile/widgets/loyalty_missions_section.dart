@@ -1,13 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:playspot/art_core/widgets/feedback/kazmo_progress_bar.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/features/profile/data/models/loyalty_mission_model.dart';
+
 import '../profile_cubit.dart';
 import '../profile_state.dart';
 
@@ -16,7 +21,7 @@ class LoyaltyMissionsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final tokens = AppColorTokens.of(context);
     return BlocBuilder<ProfileCubit, ProfileState>(
       buildWhen: (previous, current) =>
           previous.loyaltyMissions != current.loyaltyMissions ||
@@ -25,209 +30,180 @@ class LoyaltyMissionsSection extends StatelessWidget {
         final missions = state.loyaltyMissions;
 
         return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               children: [
-                Icon(TablerIcons.target, color: colors.accent, size: 22.sp),
-                SizedBox(width: 8.w),
-                AppText(
-                  text: AppStrings.loyaltyMissions.tr(),
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                  color: colors.ink,
+                Icon(TablerIcons.target, color: tokens.accent, size: 20),
+                const SizedBox(width: AppSpacingTokens.s8),
+                Expanded(
+                  child: AppText(
+                    text: AppStrings.loyaltyMissions.tr(),
+                    variant: AppTextVariant.heading,
+                    fontWeight: FontWeight.w700,
+                    color: tokens.ink,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ],
             ),
-            SizedBox(height: 12.h),
-
+            const SizedBox(height: AppSpacingTokens.s12),
             if (missions.isEmpty)
-              _buildEmptyState(context)
+              const _EmptyMissionsCard()
             else
-              ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: missions.length,
-                separatorBuilder: (context, index) => SizedBox(height: 12.h),
-                itemBuilder: (context, index) {
-                  final mission = missions[index];
-                  return _buildMissionCard(context, mission);
-                },
+              Column(
+                children: [
+                  for (var i = 0; i < missions.length; i++) ...[
+                    if (i > 0) const SizedBox(height: AppSpacingTokens.s12),
+                    _MissionCard(mission: missions[i]),
+                  ],
+                ],
               ),
           ],
         );
       },
     );
   }
+}
 
-  Widget _buildEmptyState(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+class _EmptyMissionsCard extends StatelessWidget {
+  const _EmptyMissionsCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return PlaySpotSurfaceCard(
-      borderRadius: 18,
-      padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 15.w),
+      tone: PlaySpotCardTone.subtle,
       child: Column(
         children: [
-          Icon(TablerIcons.target_off, color: colors.inkMuted, size: 40.sp),
-          SizedBox(height: 8.h),
+          Icon(TablerIcons.target_off, color: tokens.inkMuted, size: 32),
+          const SizedBox(height: AppSpacingTokens.s8),
           AppText(
             text: AppStrings.noActiveMissions.tr(),
-            fontSize: 14.sp,
-            color: colors.inkSecondary,
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
             textAlign: TextAlign.center,
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildMissionCard(BuildContext context, LoyaltyMissionModel mission) {
-    final colors = PlaySpotColors.of(context);
-    final isArabic = context.locale.languageCode == 'ar';
+class _MissionCard extends StatelessWidget {
+  final LoyaltyMissionModel mission;
+
+  const _MissionCard({required this.mission});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final isArabic = Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
     final title = mission.getDisplayTitle(isArabic);
     final description = mission.getDisplayDescription(isArabic);
 
+    final isDone =
+        mission.isCompleted ||
+        (mission.currentProgress >= mission.targetProgress &&
+            mission.targetProgress > 0);
     final progressRatio = mission.targetProgress > 0
         ? (mission.currentProgress / mission.targetProgress).clamp(0.0, 1.0)
         : (mission.isCompleted ? 1.0 : 0.0);
 
-    final statusText = _getStatusText(mission);
-    final statusColor = _getStatusColor(mission, colors);
+    final statusTone = isDone
+        ? PlaySpotStatusTone.success
+        : mission.currentProgress > 0
+        ? PlaySpotStatusTone.accent
+        : PlaySpotStatusTone.neutral;
+    final statusColor = isDone
+        ? tokens.success
+        : mission.currentProgress > 0
+        ? tokens.accent
+        : tokens.ink2;
+    final statusSoft = isDone
+        ? tokens.successSoft
+        : mission.currentProgress > 0
+        ? tokens.accentSoft
+        : tokens.surfaceSubtle;
+    final statusLabel = isDone
+        ? AppStrings.completed.tr()
+        : mission.currentProgress > 0
+        ? AppStrings.inProgress.tr()
+        : AppStrings.notStarted.tr();
 
     return PlaySpotSurfaceCard(
-      borderRadius: 18,
-      padding: EdgeInsets.all(15.w),
-      borderColor: statusColor.withValues(alpha: 0.28),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: EdgeInsets.all(10.w),
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12.r),
+                  color: statusSoft,
+                  borderRadius: AppRadiusTokens.controlBorderRadius,
                 ),
                 child: Icon(
-                  mission.isCompleted
-                      ? TablerIcons.circle_check
-                      : TablerIcons.trophy,
+                  isDone ? TablerIcons.circle_check : TablerIcons.trophy,
                   color: statusColor,
-                  size: 20.sp,
+                  size: 20,
                 ),
               ),
-              SizedBox(width: 12.w),
+              const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
                       text: title,
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.bold,
-                      color: colors.ink,
+                      variant: AppTextVariant.subheading,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.ink,
                       maxLines: 2,
-                      showAllTextOnTap: true,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     if (description.isNotEmpty) ...[
-                      SizedBox(height: 4.h),
+                      const SizedBox(height: AppSpacingTokens.s4),
                       AppText(
                         text: description,
-                        fontSize: 12.sp,
-                        color: colors.inkSecondary,
+                        variant: AppTextVariant.caption,
+                        color: tokens.ink2,
                         maxLines: 2,
-                        showAllTextOnTap: true,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ],
                 ),
               ),
-              SizedBox(width: 8.w),
-              // Points Reward Badge
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: colors.warningSoft,
-                  borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(
-                    color: colors.warning.withValues(alpha: 0.3),
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.stars, color: colors.warning, size: 14.sp),
-                    SizedBox(width: 4.w),
-                    AppText(
-                      text: "+${mission.pointsReward}",
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.bold,
-                      color: colors.warning,
-                    ),
-                  ],
-                ),
+              const SizedBox(width: AppSpacingTokens.s8),
+              PlaySpotStatusPill(
+                label: '+${mission.pointsReward}',
+                tone: PlaySpotStatusTone.warning,
               ),
             ],
           ),
-          SizedBox(height: 12.h),
-          // Progress Bar & Mission Status Text
+          const SizedBox(height: AppSpacingTokens.s12),
           Row(
             children: [
               Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8.r),
-                  child: LinearProgressIndicator(
-                    value: progressRatio,
-                    minHeight: 8.h,
-                    backgroundColor: colors.surfaceSubtle,
-                    valueColor: AlwaysStoppedAnimation<Color>(statusColor),
-                  ),
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-                decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: AppText(
-                  text:
-                      "$statusText (${mission.currentProgress}/${mission.targetProgress})",
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.bold,
+                child: KazmoProgressBar(
+                  value: progressRatio,
                   color: statusColor,
                 ),
+              ),
+              const SizedBox(width: AppSpacingTokens.s12),
+              PlaySpotStatusPill(
+                label:
+                    '$statusLabel (${mission.currentProgress}/${mission.targetProgress})',
+                tone: statusTone,
               ),
             ],
           ),
         ],
       ),
     );
-  }
-
-  String _getStatusText(LoyaltyMissionModel mission) {
-    if (mission.isCompleted ||
-        (mission.currentProgress >= mission.targetProgress &&
-            mission.targetProgress > 0)) {
-      return AppStrings.completed.tr();
-    }
-    if (mission.currentProgress > 0) {
-      return AppStrings.inProgress.tr();
-    }
-    return AppStrings.notStarted.tr();
-  }
-
-  Color _getStatusColor(LoyaltyMissionModel mission, PlaySpotColors colors) {
-    if (mission.isCompleted ||
-        (mission.currentProgress >= mission.targetProgress &&
-            mission.targetProgress > 0)) {
-      return colors.success;
-    }
-    if (mission.currentProgress > 0) {
-      return colors.accent;
-    }
-    return colors.inkSecondary;
   }
 }
