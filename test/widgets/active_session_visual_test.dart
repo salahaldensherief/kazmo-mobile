@@ -16,7 +16,6 @@ import 'package:playspot/features/active_session/presentation/active_session_cub
 import 'package:playspot/features/active_session/presentation/active_session_state.dart';
 import 'package:playspot/features/active_session/presentation/widgets/active_session_body.dart';
 import '../support/local_translations_loader.dart';
-import 'package:playspot/features/active_session/presentation/widgets/extend_session_button.dart';
 import 'package:playspot/features/active_session/presentation/widgets/extension_bottom_sheet.dart';
 import 'package:playspot/features/active_session/presentation/widgets/quick_actions.dart';
 import '../support/mock_visual_session_cubit.dart';
@@ -165,7 +164,7 @@ void main() {
     await mount(tester, 360, 'ar', 1.6);
     expect(find.byType(QuickActions), findsNothing);
     verifyNever(() => cubit.requestExtension(any()));
-    await tester.tap(find.byType(ExtendSessionButton));
+    await tester.tap(find.byKey(const ValueKey('extend-session-button')));
     await tester.pumpAndSettle();
     expect(find.byType(ExtensionBottomSheet), findsOneWidget);
     await screenshot(tester, 'mobile-extension-sheet-360-ar-1.6');
@@ -200,7 +199,7 @@ void main() {
     }
     watch.stop();
     expect(counts['ActiveSessionBody'] ?? 0, 0);
-    expect(counts['TimerWidget'] ?? 0, greaterThan(0));
+    expect(counts['KazmoProgressRing'] ?? 0, greaterThan(0));
     final directory = Platform.environment['PLAYSPOT_SCREENSHOT_DIR'];
     if (directory != null) {
       File('$directory/../mobile-rebuild-measurement.json').writeAsStringSync(

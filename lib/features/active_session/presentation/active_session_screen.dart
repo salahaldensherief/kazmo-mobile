@@ -1,12 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/back_button_widget.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+
+import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/widgets/badges/play_spot_status_pill.dart';
+import '../../../../art_core/widgets/layout/app_dialog.dart';
+import '../../../../art_core/widgets/navigation/kazmo_app_bar.dart';
+import '../../../../art_core/widgets/notifications/game_hud_toast.dart';
 import 'active_session_cubit.dart';
 import 'active_session_state.dart';
 import 'widgets/active_session_body.dart';
@@ -15,6 +16,7 @@ import 'widgets/extension_prompt_card.dart';
 class ActiveSessionScreen extends StatefulWidget {
   final String? bookingId;
   final int? extensionMinutes;
+
   const ActiveSessionScreen({super.key, this.bookingId, this.extensionMinutes});
 
   @override
@@ -22,16 +24,16 @@ class ActiveSessionScreen extends StatefulWidget {
 }
 
 class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
-  bool _showExtensionBanner = false;
-  int _extensionBannerMinutes = 30;
+  bool _showExtensionPrompt = false;
+  int _promptMinutes = 30;
 
   @override
   void initState() {
     super.initState();
     final minutes = widget.extensionMinutes;
     if (minutes != null) {
-      _extensionBannerMinutes = minutes;
-      _showExtensionBanner = true;
+      _promptMinutes = minutes;
+      _showExtensionPrompt = true;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -44,109 +46,134 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: true,
-      child: SafeArea(
-        child: BlocListener<ActiveSessionCubit, ActiveSessionState>(
-          listenWhen: (prev, curr) =>
-              prev.extendStatus != curr.extendStatus ||
-              prev.orderStatus != curr.orderStatus ||
-              prev.staffRequestStatus != curr.staffRequestStatus ||
-              prev.session?.extensionStatus != curr.session?.extensionStatus ||
-              prev.session?.endTime != curr.session?.endTime ||
-              (prev.status != curr.status &&
-                  (curr.status == ActiveSessionStatus.empty ||
-                      curr.status == ActiveSessionStatus.loaded)),
-          listener: (context, state) {
-            final session = state.session;
-            if (state.status == ActiveSessionStatus.loaded &&
-                session != null &&
-                session.isExpiringSoon &&
-                !_showExtensionBanner &&
-                !session.isExtensionPending) {
-              setState(() {
-                _showExtensionBanner = true;
-              });
-            }
-
-            if (state.extendStatus == ActionStatus.success) {
-              GameHudToast.show(
-                context,
-                AppStrings.extensionSentMsg.tr(),
-                type: ToastType.info,
-              );
-            }
-            if (session != null) {
-              if (session.extensionStatus == 'approved') {
-                GameHudToast.show(
-                  context,
-                  AppStrings.extensionApprovedMsg.tr(),
-                  type: ToastType.success,
-                );
-              } else if (session.extensionStatus == 'rejected') {
-                GameHudToast.show(
-                  context,
-                  AppStrings.extensionDeclinedMsg.tr(),
-                  type: ToastType.warning,
-                );
-              }
-            }
-            if (state.orderStatus == ActionStatus.success) {
-              GameHudToast.show(
-                context,
-                AppStrings.orderPlacedSuccess.tr(),
-                type: ToastType.success,
-              );
-            }
-            if (state.staffRequestStatus == ActionStatus.success) {
-              GameHudToast.show(
-                context,
-                AppStrings.staffNotifiedSuccess.tr(),
-                type: ToastType.success,
-              );
-            }
-            final errorMsg = state.errorMessage;
-            if (errorMsg != null &&
-                (state.extendStatus == ActionStatus.error ||
-                    state.orderStatus == ActionStatus.error ||
-                    state.staffRequestStatus == ActionStatus.error)) {
-              GameHudToast.show(context, errorMsg, type: ToastType.error);
-            }
-          },
-          child: Scaffold(
-            backgroundColor: PlaySpotColors.of(context).canvas,
-            appBar: AppBar(
-              title: AppText(
-                text: AppStrings.activeSession.tr(),
-                fontSize: 18.sp,
-                fontWeight: FontWeight.bold,
-                color: PlaySpotColors.of(context).ink,
+    final tokens = AppColorTokens.of(context);
+    return BlocListener<ActiveSessionCubit, ActiveSessionState>(
+      listenWhen: (previous, current) =>
+          previous.status != current.status ||
+          previous.extendStatus != current.extendStatus ||
+          previous.orderStatus != current.orderStatus ||
+          previous.staffRequestStatus != current.staffRequestStatus ||
+          previous.session?.extensionStatus !=
+              current.session?.extensionStatus ||
+          previous.session?.endTime != current.session?.endTime,
+      listener: _handleStateChange,
+      child: Scaffold(
+        backgroundColor: tokens.canvas,
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              BlocSelector<ActiveSessionCubit, ActiveSessionState, bool>(
+                selector: (state) =>
+                    state.status == ActiveSessionStatus.loaded &&
+                    state.session != null,
+                builder: (context, isLive) => KazmoAppBar(
+                  title: AppStrings.activeSession.tr(),
+                  onBack: () => Navigator.of(context).maybePop(),
+                  end: isLive
+                      ? PlaySpotStatusPill(
+                          label: AppStrings.live.tr(),
+                          tone: PlaySpotStatusTone.success,
+                          showDot: true,
+                        )
+                      : null,
+                ),
               ),
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              centerTitle: true,
-              leading: const BackButtonWidget(),
-            ),
-            body: const ActiveSessionBody(),
-            bottomNavigationBar:
-                _showExtensionBanner &&
-                    context
-                            .watch<ActiveSessionCubit>()
-                            .state
-                            .session
-                            ?.isOpenTime !=
-                        true
-                ? ExtensionPromptCard(
-                    initialMinutes: _extensionBannerMinutes,
-                    onDismiss: () {
-                      if (!mounted) return;
-                      setState(() => _showExtensionBanner = false);
-                    },
-                  )
-                : null,
+              const Expanded(child: ActiveSessionBody()),
+            ],
           ),
         ),
+        bottomNavigationBar: _buildExtensionPrompt(context),
       ),
+    );
+  }
+
+  Widget? _buildExtensionPrompt(BuildContext context) {
+    if (!_showExtensionPrompt) return null;
+    return BlocBuilder<ActiveSessionCubit, ActiveSessionState>(
+      buildWhen: (previous, current) =>
+          previous.session?.isOpenTime != current.session?.isOpenTime ||
+          previous.session?.isExtensionPending !=
+              current.session?.isExtensionPending,
+      builder: (context, state) {
+        final session = state.session;
+        if (session == null ||
+            session.isOpenTime ||
+            session.isExtensionPending) {
+          return const SizedBox.shrink();
+        }
+        return ExtensionPromptCard(
+          initialMinutes: _promptMinutes,
+          onDismiss: _dismissExtensionPrompt,
+        );
+      },
+    );
+  }
+
+  void _dismissExtensionPrompt() {
+    if (!mounted) return;
+    setState(() => _showExtensionPrompt = false);
+  }
+
+  void _handleStateChange(BuildContext context, ActiveSessionState state) {
+    final session = state.session;
+    if (session != null && session.isExpiringSoon) {
+      if (!session.isExtensionPending && !_showExtensionPrompt) {
+        setState(() => _showExtensionPrompt = true);
+      }
+    }
+
+    if (state.extendStatus == ActionStatus.success) {
+      GameHudToast.show(
+        context,
+        AppStrings.extensionSentMsg.tr(),
+        type: ToastType.info,
+      );
+    }
+    if (state.orderStatus == ActionStatus.success) {
+      GameHudToast.show(
+        context,
+        AppStrings.orderPlacedSuccess.tr(),
+        type: ToastType.success,
+      );
+    }
+    if (state.staffRequestStatus == ActionStatus.success) {
+      _showStaffRequestSent(context);
+    }
+    if (session != null) {
+      if (session.extensionStatus == 'approved') {
+        GameHudToast.show(
+          context,
+          AppStrings.extensionApprovedMsg.tr(),
+          type: ToastType.success,
+        );
+      } else if (session.extensionStatus == 'rejected') {
+        GameHudToast.show(
+          context,
+          AppStrings.extensionDeclinedMsg.tr(),
+          type: ToastType.warning,
+        );
+      }
+    }
+
+    final errorMessage = state.errorMessage;
+    if (errorMessage != null &&
+        (state.extendStatus == ActionStatus.error ||
+            state.orderStatus == ActionStatus.error ||
+            state.staffRequestStatus == ActionStatus.error)) {
+      GameHudToast.show(context, errorMessage, type: ToastType.error);
+    }
+  }
+
+  void _showStaffRequestSent(BuildContext context) {
+    if (!context.mounted) return;
+    AppDialog.show(
+      context,
+      type: AppDialogType.success,
+      icon: Icons.notifications_active_rounded,
+      title: AppStrings.requestSentTitle,
+      description: AppStrings.staffRequestSentBody,
+      confirmText: AppStrings.done,
     );
   }
 }

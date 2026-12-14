@@ -2,18 +2,23 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/layout/app_loader.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+
+import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/theme/app_radius_tokens.dart';
+import '../../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../../art_core/widgets/buttons/app_button.dart';
+import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
+import '../../../../art_core/widgets/buttons/res/button_content.dart';
+import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
+import '../../../../art_core/widgets/chips/play_spot_filter_pill.dart';
+import '../../../../art_core/widgets/text/app_text.dart';
+import '../../../../art_core/widgets/text/price_widget.dart';
 import '../active_session_cubit.dart';
 import '../active_session_state.dart';
 
+/// Expiring-soon nudge shown above the screen body. The selection only chooses
+/// how many minutes to request; the cubit still owns the extension RPC.
 class ExtensionPromptCard extends StatefulWidget {
   final int initialMinutes;
   final VoidCallback onDismiss;
@@ -28,239 +33,166 @@ class ExtensionPromptCard extends StatefulWidget {
   State<ExtensionPromptCard> createState() => _ExtensionPromptCardState();
 }
 
-class _ExtensionPromptCardState extends State<ExtensionPromptCard>
-    with SingleTickerProviderStateMixin {
+class _ExtensionPromptCardState extends State<ExtensionPromptCard> {
   late int _selectedMinutes;
-  late AnimationController _slideController;
-  late Animation<Offset> _slideAnimation;
 
   @override
   void initState() {
     super.initState();
     _selectedMinutes = widget.initialMinutes;
-    _slideController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 400),
-    );
-    _slideAnimation = Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero)
-        .animate(
-          CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
-        );
-    _slideController.forward();
-  }
-
-  @override
-  void dispose() {
-    _slideController.dispose();
-    super.dispose();
-  }
-
-  void _handleDismiss() {
-    _slideController.reverse().then((_) {
-      if (mounted) widget.onDismiss();
-    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
     final cubit = context.read<ActiveSessionCubit>();
-    final expectedCost = cubit.calculateExtensionCost(_selectedMinutes);
-
-    return SlideTransition(
-      position: _slideAnimation,
-      child: SafeArea(
-        child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-          padding: EdgeInsets.all(15.w),
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(18.r),
-            border: Border.all(color: colors.accent, width: 1.5),
-            boxShadow: colors.cardShadow,
-          ),
+    final tokens = AppColorTokens.of(context);
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacingTokens.s16,
+          AppSpacingTokens.s8,
+          AppSpacingTokens.s16,
+          AppSpacingTokens.s12,
+        ),
+        child: PlaySpotSurfaceCard(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Header
               Row(
                 children: [
                   Container(
-                    padding: EdgeInsets.all(8.w),
+                    width: 36,
+                    height: 36,
                     decoration: BoxDecoration(
-                      color: colors.accentSoft,
-                      shape: BoxShape.circle,
+                      color: tokens.accentSoft,
+                      borderRadius: BorderRadius.circular(
+                        AppRadiusTokens.control,
+                      ),
                     ),
                     child: Icon(
                       Icons.timer_rounded,
-                      color: colors.accent,
-                      size: 20.sp,
+                      size: 18,
+                      color: tokens.accent,
                     ),
                   ),
-                  SizedBox(width: 10.w),
+                  const SizedBox(width: AppSpacingTokens.s12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         AppText(
                           text: AppStrings.extendTime.tr(),
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.bold,
-                          color: colors.ink,
+                          variant: AppTextVariant.bodyStrong,
+                          fontWeight: FontWeight.w700,
+                          color: tokens.ink,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        SizedBox(height: 2.h),
                         AppText(
                           text: AppStrings.sessionExpiringPromptSubtitle.tr(),
-                          fontSize: 11.5.sp,
-                          color: colors.inkSecondary,
+                          variant: AppTextVariant.caption,
+                          color: tokens.ink2,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),
                   ),
                   IconButton(
-                    icon: Icon(Icons.close_rounded, color: colors.inkSecondary),
-                    onPressed: _handleDismiss,
-                    padding: EdgeInsets.zero,
+                    onPressed: widget.onDismiss,
+                    tooltip: AppStrings.close.tr(),
                     constraints: const BoxConstraints(
                       minWidth: 48,
                       minHeight: 48,
                     ),
+                    icon: Icon(Icons.close_rounded, color: tokens.ink2),
                   ),
                 ],
               ),
-
-              SizedBox(height: 14.h),
-
-              // Quick Extension Chips (+15m, +30m, +60m)
-              Row(
-                children: [15, 30, 60].map((mins) {
-                  final isSelected = _selectedMinutes == mins;
-                  final chipCost = cubit.calculateExtensionCost(mins);
-                  final label = mins == 60
-                      ? AppStrings.hr1.tr()
-                      : (mins == 15
-                            ? AppStrings.min15.tr()
-                            : AppStrings.min30.tr());
-
-                  return Expanded(
-                    child: GestureDetector(
+              const SizedBox(height: AppSpacingTokens.s8),
+              Wrap(
+                spacing: AppSpacingTokens.s8,
+                runSpacing: AppSpacingTokens.s8,
+                children: [
+                  for (final minutes in const [15, 30, 60])
+                    PlaySpotFilterPill(
+                      label: _labelFor(minutes),
+                      selected: _selectedMinutes == minutes,
                       onTap: () {
                         HapticFeedback.selectionClick();
-                        setState(() {
-                          _selectedMinutes = mins;
-                        });
+                        setState(() => _selectedMinutes = minutes);
                       },
-                      child: Container(
-                        margin: EdgeInsets.symmetric(horizontal: 4.w),
-                        padding: EdgeInsets.symmetric(vertical: 10.h),
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? colors.accentSoft
-                              : colors.surfaceSubtle,
-                          borderRadius: BorderRadius.circular(13.r),
-                          border: Border.all(
-                            color: isSelected ? colors.accent : colors.border,
-                            width: isSelected ? 1.8 : 1.0,
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            AppText(
-                              text: label,
-                              fontSize: 13.sp,
-                              fontWeight: FontWeight.bold,
-                              color: isSelected ? colors.accent : colors.ink,
-                            ),
-                            SizedBox(height: 4.h),
-                            AppText(
-                              text:
-                                  '${chipCost.toInt()} ${AppStrings.egpSymbol.tr()}',
-                              fontSize: 11.sp,
-                              color: isSelected
-                                  ? colors.ink
-                                  : colors.inkSecondary,
-                            ),
-                          ],
-                        ),
-                      ),
                     ),
-                  );
-                }).toList(),
+                ],
               ),
-
-              SizedBox(height: 14.h),
-
-              // Cost summary & Confirm Button
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(
-                          text: AppStrings.expectedCost.tr(),
-                          fontSize: 11.sp,
-                          color: colors.inkSecondary,
-                        ),
-                        SizedBox(height: 2.h),
-                        AppText(
-                          text:
-                              '${expectedCost.toInt()} ${AppStrings.egpSymbol.tr()}',
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.w900,
-                          color: colors.accent,
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: 12.w),
-                  BlocBuilder<ActiveSessionCubit, ActiveSessionState>(
-                    buildWhen: (prev, curr) =>
-                        prev.extendStatus != curr.extendStatus,
-                    builder: (context, state) {
-                      final isLoading =
-                          state.extendStatus == ActionStatus.loading;
-                      return AppButton(
+              const SizedBox(height: AppSpacingTokens.s8),
+              BlocBuilder<ActiveSessionCubit, ActiveSessionState>(
+                buildWhen: (previous, current) =>
+                    previous.extendStatus != current.extendStatus ||
+                    previous.extensionQuotes != current.extensionQuotes,
+                builder: (context, state) {
+                  final loading = state.extendStatus == ActionStatus.loading;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: AppText(
+                              text: AppStrings.expectedCost.tr(),
+                              variant: AppTextVariant.caption,
+                              color: tokens.ink2,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacingTokens.s8),
+                          PriceWidget(
+                            price: cubit.calculateExtensionCost(
+                              _selectedMinutes,
+                            ),
+                            size: KazmoMoneySize.price,
+                            color: tokens.accent,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s8),
+                      AppButton(
+                        block: true,
+                        variant: AppButtonVariant.primary,
+                        size: AppButtonSize.compact,
+                        loading: loading,
                         content: ButtonContent(
-                          label: isLoading
-                              ? null
-                              : AppStrings.confirmExtensionTitle.tr(),
-                          body: isLoading
-                              ? SizedBox(
-                                  width: 20.w,
-                                  height: 20.w,
-                                  child: const AppLoader(
-                                    size: 20,
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : null,
+                          label: AppStrings.confirmExtensionTitle.tr(),
                         ),
                         behavior: ButtonBehavior.tap(
-                          isEnabled: !isLoading,
+                          isEnabled: !loading,
                           onTap: () {
                             HapticFeedback.mediumImpact();
                             cubit.requestExtension(_selectedMinutes);
-                            _handleDismiss();
+                            widget.onDismiss();
                           },
                         ),
-                        buttonConfig: ButtonConfig.gradient(
-                          gradient: colors.primaryGradient,
-                          glowColor: colors.accent,
-                          height: 44.h,
-                          width: 140.w,
-                          borderRadius: 999,
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                      ),
+                    ],
+                  );
+                },
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  String _labelFor(int minutes) {
+    return switch (minutes) {
+      15 => AppStrings.min15.tr(),
+      30 => AppStrings.min30.tr(),
+      60 => AppStrings.hr1.tr(),
+      _ => AppStrings.min30.tr(),
+    };
   }
 }
