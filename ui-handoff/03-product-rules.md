@@ -9,6 +9,7 @@ These are copied from the existing product/business documents, not invented here
 - **There is no tax today.** The tax row renders only when tax is greater than zero.
 - **A discount applies to the whole session, including extensions, and both figures are always shown.**
 - **Buttons are 48 height and 12 radius.** No shadow language exists.
-- **All user-facing copy is Egyptian colloquial Arabic**, Modern Standard only where a
-  legal string requires it. Error copy follows **مش قادرين نجيب X**.
+- **All user-facing Arabic copy is Modern Standard Arabic (فصحى)** across every screen, dialog,
+  error state, empty state, toast, and notification — never Egyptian colloquial. Error copy
+  follows clean MSA phrasing (e.g., **تعذّر تحميل X** / **تعذّر إتمام X**).
 - **A root screen has no back control.**
