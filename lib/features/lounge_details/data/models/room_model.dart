@@ -30,6 +30,7 @@ class RoomModel extends Equatable {
   final String? promoTagEn;
   final double promoDiscountValue;
   final String? promoDiscountType;
+  final double? openTimeCustomHourlyRate;
 
   const RoomModel({
     required this.id,
@@ -59,6 +60,7 @@ class RoomModel extends Equatable {
     this.promoTagEn,
     this.promoDiscountValue = 0.0,
     this.promoDiscountType,
+    this.openTimeCustomHourlyRate,
   });
 
   @override
@@ -90,6 +92,7 @@ class RoomModel extends Equatable {
     promoTagEn,
     promoDiscountValue,
     promoDiscountType,
+    openTimeCustomHourlyRate,
   ];
 
   String getName(bool isArabic) => isArabic
@@ -242,6 +245,8 @@ class RoomModel extends Equatable {
       if (promoTagEn != null) 'promo_tag_en': promoTagEn,
       'promo_discount_value': promoDiscountValue,
       if (promoDiscountType != null) 'promo_discount_type': promoDiscountType,
+      if (openTimeCustomHourlyRate != null)
+        'open_time_custom_hourly_rate': openTimeCustomHourlyRate,
     };
   }
 

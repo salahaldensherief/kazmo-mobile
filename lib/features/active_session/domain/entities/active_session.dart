@@ -19,6 +19,9 @@ class ActiveSession extends Equatable {
   final int? requestedExtensionMinutes;
   final DateTime? openTimeEndedAt;
   final Duration serverClockOffset;
+  final double? openTimeRunningTotal;
+  final int? openTimeElapsedMinutes;
+  final bool openTimeIsOverdue;
 
   const ActiveSession({
     required this.bookingId,
@@ -38,6 +41,9 @@ class ActiveSession extends Equatable {
     this.requestedExtensionMinutes,
     this.openTimeEndedAt,
     this.serverClockOffset = Duration.zero,
+    this.openTimeRunningTotal,
+    this.openTimeElapsedMinutes,
+    this.openTimeIsOverdue = false,
   });
 
   @override
@@ -59,6 +65,9 @@ class ActiveSession extends Equatable {
     requestedExtensionMinutes,
     openTimeEndedAt,
     serverClockOffset,
+    openTimeRunningTotal,
+    openTimeElapsedMinutes,
+    openTimeIsOverdue,
   ];
 
   ActiveSession copyWith({
@@ -79,6 +88,9 @@ class ActiveSession extends Equatable {
     int? requestedExtensionMinutes,
     DateTime? openTimeEndedAt,
     Duration? serverClockOffset,
+    double? openTimeRunningTotal,
+    int? openTimeElapsedMinutes,
+    bool? openTimeIsOverdue,
   }) {
     return ActiveSession(
       bookingId: bookingId ?? this.bookingId,
@@ -100,8 +112,17 @@ class ActiveSession extends Equatable {
           requestedExtensionMinutes ?? this.requestedExtensionMinutes,
       openTimeEndedAt: openTimeEndedAt ?? this.openTimeEndedAt,
       serverClockOffset: serverClockOffset ?? this.serverClockOffset,
+      openTimeRunningTotal: openTimeRunningTotal ?? this.openTimeRunningTotal,
+      openTimeElapsedMinutes:
+          openTimeElapsedMinutes ?? this.openTimeElapsedMinutes,
+      openTimeIsOverdue: openTimeIsOverdue ?? this.openTimeIsOverdue,
     );
   }
+
+  /// Authoritative guard: an open-time session can only be treated as settled/closed
+  /// when a server-computed final amount (> 0) exists.
+  bool get hasComputedOpenTimeSettlement =>
+      !isOpenTime || (basePrice > 0 && grandTotal > 0);
 
   double get ordersTotal => orders
       .where((item) => item.isCommittedCharge)

@@ -106,9 +106,10 @@ class _OpenTimeBilling extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final policy = session.openTimePricingSnapshot;
-    final rate = policy['effective_hourly_rate'];
+    final rate = policy['hourly_rate'] ?? policy['effective_hourly_rate'];
     final minimum = policy['minimum_minutes'];
     final rounding = policy['rounding_minutes'];
+    final runningTotal = session.openTimeRunningTotal;
     final chargeableOrders = session.orders
         .where((order) => !order.isCancelled)
         .toList(growable: false);
@@ -129,10 +130,24 @@ class _OpenTimeBilling extends StatelessWidget {
               ),
               PlaySpotStatusPill(
                 label: AppStrings.openTimeDuration.tr(),
-                tone: PlaySpotStatusTone.accent,
+                tone: session.openTimeIsOverdue
+                    ? PlaySpotStatusTone.warning
+                    : PlaySpotStatusTone.accent,
               ),
             ],
           ),
+          if (runningTotal != null && runningTotal > 0) ...[
+            const SizedBox(height: AppSpacingTokens.s12),
+            KazmoSummaryRow(
+              label: AppStrings.openTimeRunningAmount.tr(),
+              variant: KazmoSummaryRowVariant.total,
+              valueWidget: PriceWidget(
+                price: runningTotal,
+                size: KazmoMoneySize.price,
+                color: tokens.accent,
+              ),
+            ),
+          ],
           const SizedBox(height: AppSpacingTokens.s12),
           if (rate is num)
             AppText(

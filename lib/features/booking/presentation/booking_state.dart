@@ -16,6 +16,7 @@ class BookingState extends Equatable {
   final DateTime selectedDate;
   final TimeOfDay? startTime;
   final int durationMinutes;
+  final bool isOpenTime;
   final List<TimeOfDay> bookedTimeSlots;
   final List<RoomSlotPrice> slotPrices;
   final BookingPriceQuote? priceQuote;
@@ -32,6 +33,7 @@ class BookingState extends Equatable {
     required this.selectedDate,
     this.startTime,
     this.durationMinutes = 60,
+    this.isOpenTime = false,
     this.bookedTimeSlots = const [],
     this.slotPrices = const [],
     this.priceQuote,
@@ -50,6 +52,7 @@ class BookingState extends Equatable {
     TimeOfDay? startTime,
     bool clearStartTime = false,
     int? durationMinutes,
+    bool? isOpenTime,
     List<TimeOfDay>? bookedTimeSlots,
     List<RoomSlotPrice>? slotPrices,
     BookingPriceQuote? priceQuote,
@@ -68,6 +71,7 @@ class BookingState extends Equatable {
       selectedDate: selectedDate ?? this.selectedDate,
       startTime: clearStartTime ? null : (startTime ?? this.startTime),
       durationMinutes: durationMinutes ?? this.durationMinutes,
+      isOpenTime: isOpenTime ?? this.isOpenTime,
       bookedTimeSlots: bookedTimeSlots ?? this.bookedTimeSlots,
       slotPrices: slotPrices ?? this.slotPrices,
       priceQuote: clearPriceQuote ? null : (priceQuote ?? this.priceQuote),
@@ -343,6 +347,7 @@ class BookingState extends Equatable {
     selectedDate,
     startTime,
     durationMinutes,
+    isOpenTime,
     bookedTimeSlots,
     slotPrices,
     priceQuote,

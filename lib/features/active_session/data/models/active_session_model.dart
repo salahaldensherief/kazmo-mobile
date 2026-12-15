@@ -24,6 +24,9 @@ class ActiveSessionModel extends ActiveSession {
     super.requestedExtensionMinutes,
     super.openTimeEndedAt,
     super.serverClockOffset,
+    super.openTimeRunningTotal,
+    super.openTimeElapsedMinutes,
+    super.openTimeIsOverdue,
   });
 
   factory ActiveSessionModel.fromEntity(ActiveSession entity) {
@@ -45,6 +48,9 @@ class ActiveSessionModel extends ActiveSession {
       requestedExtensionMinutes: entity.requestedExtensionMinutes,
       openTimeEndedAt: entity.openTimeEndedAt,
       serverClockOffset: entity.serverClockOffset,
+      openTimeRunningTotal: entity.openTimeRunningTotal,
+      openTimeElapsedMinutes: entity.openTimeElapsedMinutes,
+      openTimeIsOverdue: entity.openTimeIsOverdue,
     );
   }
 
@@ -67,6 +73,9 @@ class ActiveSessionModel extends ActiveSession {
     int? requestedExtensionMinutes,
     DateTime? openTimeEndedAt,
     Duration? serverClockOffset,
+    double? openTimeRunningTotal,
+    int? openTimeElapsedMinutes,
+    bool? openTimeIsOverdue,
   }) {
     return ActiveSessionModel(
       bookingId: bookingId ?? this.bookingId,
@@ -88,6 +97,10 @@ class ActiveSessionModel extends ActiveSession {
           requestedExtensionMinutes ?? this.requestedExtensionMinutes,
       openTimeEndedAt: openTimeEndedAt ?? this.openTimeEndedAt,
       serverClockOffset: serverClockOffset ?? this.serverClockOffset,
+      openTimeRunningTotal: openTimeRunningTotal ?? this.openTimeRunningTotal,
+      openTimeElapsedMinutes:
+          openTimeElapsedMinutes ?? this.openTimeElapsedMinutes,
+      openTimeIsOverdue: openTimeIsOverdue ?? this.openTimeIsOverdue,
     );
   }
 
@@ -281,6 +294,10 @@ class ActiveSessionModel extends ActiveSession {
       }
     }
 
+    final openQuote = json['open_time_quote'] is Map
+        ? Map<String, dynamic>.from(json['open_time_quote'] as Map)
+        : null;
+
     return ActiveSessionModel(
       bookingId: json['id']?.toString() ?? '',
       loungeId: json['lounge_id']?.toString() ?? '',
@@ -302,6 +319,9 @@ class ActiveSessionModel extends ActiveSession {
           : const {},
       openTimeEndedAt: openTimeEndedAt,
       serverClockOffset: serverClockOffset,
+      openTimeRunningTotal: (openQuote?['running_total'] as num?)?.toDouble(),
+      openTimeElapsedMinutes: (openQuote?['elapsed_minutes'] as num?)?.toInt(),
+      openTimeIsOverdue: openQuote?['is_overdue'] == true,
     );
   }
 

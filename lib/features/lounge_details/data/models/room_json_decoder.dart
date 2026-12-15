@@ -46,6 +46,8 @@ class RoomJsonDecoder {
     promoTagEn: promotion.tag('en'),
     promoDiscountValue: promotion.discountValue,
     promoDiscountType: promotion.discountType,
+    openTimeCustomHourlyRate: (json['open_time_custom_hourly_rate'] as num?)
+        ?.toDouble(),
   );
 
   String? _spaceType(String field) {

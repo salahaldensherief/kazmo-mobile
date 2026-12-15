@@ -125,6 +125,11 @@ class ActiveSessionRemoteDataSourceImpl
             if (rpcMap['scheduled_end_utc'] != null) {
               hydrated['scheduled_end_utc'] = rpcMap['scheduled_end_utc'];
             }
+            if (rpcMap['open_time_quote'] is Map) {
+              hydrated['open_time_quote'] = Map<String, dynamic>.from(
+                rpcMap['open_time_quote'] as Map,
+              );
+            }
           }
 
           if (hydrated['id'] != null) {

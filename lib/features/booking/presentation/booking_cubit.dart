@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../data/models/booking_params.dart';
 import '../domain/repositories/booking_repository.dart';
 import '../domain/strategies/booking_slot_strategy.dart';
@@ -27,6 +28,7 @@ class BookingCubit extends Cubit<BookingState> {
   final String loungeId;
   final String loungeOpeningTime;
   final String loungeClosingTime;
+  final double? effectiveOpenTimeHourlyRate;
 
   String get roomId => roomIds.isNotEmpty ? roomIds.first : '';
 
@@ -44,6 +46,7 @@ class BookingCubit extends Cubit<BookingState> {
        loungeId = params.lounge.id,
        loungeOpeningTime = params.lounge.openingTime,
        loungeClosingTime = params.lounge.closingTime,
+       effectiveOpenTimeHourlyRate = _resolveOpenTimeRate(params),
        super(
          BookingState(
            selectedDate: params.selectedDate,
@@ -457,13 +460,79 @@ class BookingCubit extends Cubit<BookingState> {
     fetchPriceQuote();
   }
 
+  static double? _resolveOpenTimeRate(BookingDetailsParams params) {
+    final roomRate = params.room.openTimeCustomHourlyRate;
+    if (roomRate != null && roomRate > 0) return roomRate;
+    final loungeRate = params.lounge.openTimeHourlyRate;
+    if (loungeRate != null && loungeRate > 0) return loungeRate;
+    return null;
+  }
+
+  void selectOpenTime() {
+    if (effectiveOpenTimeHourlyRate == null) return;
+    HapticFeedback.lightImpact();
+    _releaseActiveHoldIfAny();
+    ++_holdRequestVersion;
+    emit(
+      state.copyWith(isOpenTime: true, clearHold: true, clearPriceQuote: true),
+    );
+  }
+
+  Future<String?> startOpenTimeBooking() async {
+    if (effectiveOpenTimeHourlyRate == null || roomId.isEmpty) {
+      emit(
+        state.copyWith(
+          status: BookingStatus.error,
+          errorMessage: 'OPEN_TIME_RATE_NOT_SET',
+        ),
+      );
+      return null;
+    }
+    try {
+      final response = await Supabase.instance.client.rpc(
+        'create_my_open_time_booking',
+        params: {'p_room_id': roomId, 'p_play_mode': state.playMode.name},
+      );
+      final map = response is Map
+          ? Map<String, dynamic>.from(response)
+          : const <String, dynamic>{};
+      final bookingId = map['booking_id']?.toString().trim();
+      if (bookingId == null || bookingId.isEmpty) {
+        emit(
+          state.copyWith(
+            status: BookingStatus.error,
+            errorMessage: 'OPEN_TIME_BOOKING_FAILED',
+          ),
+        );
+        return null;
+      }
+      return bookingId;
+    } on Object catch (e) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            status: BookingStatus.error,
+            errorMessage: e.toString(),
+          ),
+        );
+      }
+      return null;
+    }
+  }
+
   void setDurationMinutes(int minutes) {
     final maxAllowed = getMaxAvailableDurationMinutes();
     final cappedMinutes = minutes.clamp(15, maxAllowed);
     HapticFeedback.lightImpact();
     _releaseActiveHoldIfAny();
     ++_holdRequestVersion;
-    emit(state.copyWith(durationMinutes: cappedMinutes, clearHold: true));
+    emit(
+      state.copyWith(
+        durationMinutes: cappedMinutes,
+        isOpenTime: false,
+        clearHold: true,
+      ),
+    );
     fetchPriceQuote();
   }
 
