@@ -27,7 +27,6 @@ import 'package:playspot/features/lounge_details/presentation/lounge_details/wid
 import 'package:playspot/features/lounge_details/domain/entities/lounge_operating_status.dart';
 import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
 import 'package:playspot/art_core/widgets/navigation/kazmo_hero_overlay_button.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_notice_banners.dart';
 import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_technical_issue_banner.dart';
 
 import '../support/local_translations_loader.dart';
