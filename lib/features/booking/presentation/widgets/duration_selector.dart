@@ -29,17 +29,18 @@ class DurationSelector extends StatelessWidget {
     return BlocBuilder<BookingCubit, BookingState>(
       buildWhen: (previous, current) =>
           previous.durationMinutes != current.durationMinutes ||
+          previous.isOpenTime != current.isOpenTime ||
           previous.startTime != current.startTime ||
           previous.bookedTimeSlots != current.bookedTimeSlots ||
           previous.selectedDate != current.selectedDate,
       builder: (context, state) {
         final maxDuration = bookingCubit.getMaxAvailableDurationMinutes();
-        final openBookable = maxDuration > 180;
-        final openSelected =
-            openBookable && state.durationMinutes == maxDuration;
-        final hasUnbookable =
-            _presetMinutes.any((minutes) => minutes > maxDuration) ||
-            !openBookable;
+        final openRate = bookingCubit.effectiveOpenTimeHourlyRate;
+        final openBookable = openRate != null && openRate > 0;
+        final openSelected = openBookable && state.isOpenTime;
+        final hasUnbookableFixed = _presetMinutes.any(
+          (minutes) => minutes > maxDuration,
+        );
 
         return PlaySpotSurfaceCard(
           child: Column(
@@ -84,11 +85,39 @@ class DurationSelector extends StatelessWidget {
                     label: AppStrings.openTimeDuration.tr(),
                     bookable: openBookable,
                     selected: openSelected,
-                    onTap: () => bookingCubit.setDurationMinutes(maxDuration),
+                    onTap: bookingCubit.selectOpenTime,
                   ),
                 ],
               ),
-              if (hasUnbookable) ...[
+              if (!openBookable) ...[
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppText(
+                  text: AppStrings.openTimeRateNotSet.tr(),
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                ),
+              ] else if (openSelected) ...[
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppText(
+                  text: AppStrings.openTimeRatePerHour.tr(
+                    args: [
+                      openRate == openRate.roundToDouble()
+                          ? openRate.toStringAsFixed(0)
+                          : openRate.toStringAsFixed(2),
+                    ],
+                  ),
+                  variant: AppTextVariant.caption,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.accent,
+                ),
+                const SizedBox(height: AppSpacingTokens.s4),
+                AppText(
+                  text: AppStrings.openTimePayAtCloseNote.tr(),
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                ),
+              ],
+              if (hasUnbookableFixed) ...[
                 const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
                   text: _limitReason(state, isArabic, maxDuration),
@@ -107,7 +136,11 @@ class DurationSelector extends StatelessWidget {
     if (maxDuration <= 60) {
       return AppStrings.bookingDurationLimitOneHour.tr();
     }
-    final formatted = state.getFormattedDuration(isArabic);
+    final hours = maxDuration ~/ 60;
+    final mins = maxDuration % 60;
+    final formatted = mins == 0
+        ? '$hours ${AppStrings.hoursShort.tr()}'
+        : '$hours${AppStrings.hoursShort.tr()} $mins${AppStrings.minutesShort.tr()}';
     return AppStrings.bookingDurationLimitHours.tr(
       args: [formatted, formatted],
     );

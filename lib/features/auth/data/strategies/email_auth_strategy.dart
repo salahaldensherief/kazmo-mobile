@@ -33,11 +33,10 @@ class EmailAuthStrategy implements AuthStrategy {
       }
 
       final user = response.user!;
-      final isNewUser = await AuthProfileInitializer(
-        _supabase,
-      ).ensureProfile(user);
+      final initializer = AuthProfileInitializer(_supabase);
+      final isNewUser = await initializer.ensureProfile(user);
 
-      return UserModel.fromSupabaseUser(user.toJson(), isNewUser: isNewUser);
+      return initializer.hydrateUser(user, isNewUser: isNewUser);
     } on AuthException catch (e) {
       if (e.message.contains('Invalid login')) {
         throw const InvalidCredentialsException();

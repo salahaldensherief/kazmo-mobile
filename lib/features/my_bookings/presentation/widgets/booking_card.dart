@@ -214,6 +214,10 @@ class _BookingStatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (tone, label) = switch (status) {
+      BookingStatus.inProgress => (
+        PlaySpotStatusTone.success,
+        AppStrings.live.tr(),
+      ),
       BookingStatus.upcoming => (
         PlaySpotStatusTone.success,
         AppStrings.bookingStatusUpcoming.tr(),
@@ -229,7 +233,11 @@ class _BookingStatusPill extends StatelessWidget {
       _ => (PlaySpotStatusTone.neutral, AppStrings.bookingStatusCompleted.tr()),
     };
 
-    return PlaySpotStatusPill(label: label, tone: tone);
+    return PlaySpotStatusPill(
+      label: label,
+      tone: tone,
+      showDot: status == BookingStatus.inProgress,
+    );
   }
 }
 

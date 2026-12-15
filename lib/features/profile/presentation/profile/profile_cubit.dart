@@ -283,11 +283,15 @@ class ProfileCubit extends Cubit<ProfileState> {
         if (data['success'] == true) {
           final newBalance =
               (data['new_balance'] as num?)?.toInt() ?? state.pointsBalance;
+          final redeemedCode = (data['voucher_code'] ?? data['code'])
+              ?.toString()
+              .trim();
           if (!isClosed) {
             emit(
               state.copyWith(
                 status: ProfileStatus.redeemSuccess,
                 pointsBalance: newBalance,
+                lastRedeemedVoucherCode: redeemedCode,
               ),
             );
           }

@@ -3732,6 +3732,7 @@ class LoungesRow extends Equatable {
     'unconfirmed_alert_lead_minutes',
     'require_deposit_for_future',
     'future_deposit_percentage',
+    'open_time_hourly_rate',
   ];
 
   final String id;
@@ -3787,6 +3788,7 @@ class LoungesRow extends Equatable {
   final int unconfirmedAlertLeadMinutes;
   final bool requireDepositForFuture;
   final int futureDepositPercentage;
+  final double? openTimeHourlyRate;
 
   const LoungesRow({
     required this.id,
@@ -3842,6 +3844,7 @@ class LoungesRow extends Equatable {
     required this.unconfirmedAlertLeadMinutes,
     required this.requireDepositForFuture,
     required this.futureDepositPercentage,
+    this.openTimeHourlyRate,
   });
 
   factory LoungesRow.fromJson(Map<String, dynamic> json) {
@@ -3903,6 +3906,7 @@ class LoungesRow extends Equatable {
       ),
       requireDepositForFuture: _asBool(json['require_deposit_for_future']),
       futureDepositPercentage: _asInt(json['future_deposit_percentage']),
+      openTimeHourlyRate: _asNullableDouble(json['open_time_hourly_rate']),
     );
   }
 
@@ -3960,6 +3964,7 @@ class LoungesRow extends Equatable {
     'unconfirmed_alert_lead_minutes': unconfirmedAlertLeadMinutes,
     'require_deposit_for_future': requireDepositForFuture,
     'future_deposit_percentage': futureDepositPercentage,
+    'open_time_hourly_rate': openTimeHourlyRate,
   };
 
   @override
@@ -4017,6 +4022,7 @@ class LoungesRow extends Equatable {
     unconfirmedAlertLeadMinutes,
     requireDepositForFuture,
     futureDepositPercentage,
+    openTimeHourlyRate,
   ];
 }
 

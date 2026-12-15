@@ -54,6 +54,7 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
 
   StreamSubscription? _realtimeSubscription;
   StreamSubscription? _userSessionsSubscription;
+  Timer? _openTimeQuoteTimer;
   String? _subscribedBookingId;
   int _sessionLoadVersion = 0;
   int _menuLoadVersion = 0;
@@ -256,9 +257,11 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
           loadMenu(session.loungeId);
           loadUpsellSuggestions(session.bookingId);
           if (!session.isOpenTime) {
-            for (final mins in const [15, 30, 60]) {
+            for (final mins in const [15, 30, 60, 90]) {
               unawaited(loadExtensionQuote(mins));
             }
+          } else {
+            _startOpenTimeQuotePolling(session.bookingId);
           }
           _syncLiveActivity(session);
         }
@@ -308,6 +311,23 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
     emit(state.copyWith(unavailableItems: []));
   }
 
+  void clearActionStatuses() {
+    if (isClosed) return;
+    if (state.extendStatus == ActionStatus.initial &&
+        state.orderStatus == ActionStatus.initial &&
+        state.staffRequestStatus == ActionStatus.initial) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        extendStatus: ActionStatus.initial,
+        orderStatus: ActionStatus.initial,
+        staffRequestStatus: ActionStatus.initial,
+        errorMessage: null,
+      ),
+    );
+  }
+
   void _publish(ActiveSessionState next) => emit(next);
   Future<void> loadMenu(String loungeId, {bool forceRefresh = false}) =>
       _loadMenuImpl(loungeId, forceRefresh: forceRefresh);
@@ -348,6 +368,21 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
     await super.close();
   }
 
+  void _startOpenTimeQuotePolling(String bookingId) {
+    _openTimeQuoteTimer?.cancel();
+    _openTimeQuoteTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (isClosed) return;
+      final active = state.session;
+      if (active == null ||
+          !active.isOpenTime ||
+          active.bookingId != bookingId) {
+        _openTimeQuoteTimer?.cancel();
+        return;
+      }
+      unawaited(loadActiveSession(bookingId: bookingId));
+    });
+  }
+
   void _resetSessionScope() {
     ++_sessionEpoch;
     ++_menuLoadVersion;
@@ -356,6 +391,8 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
     _loadedMenuLoungeId = null;
     _pendingBookingId = null;
     _subscribedBookingId = null;
+    _openTimeQuoteTimer?.cancel();
+    _openTimeQuoteTimer = null;
     _realtimeSubscription?.cancel();
     _realtimeSubscription = null;
   }
@@ -400,7 +437,10 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
         _reviewPromptBookings.add(ended.bookingId)) {
       reviewSession = ended;
     }
-    _clearSession(completed: ended, pendingReviewSession: reviewSession);
+    _clearSession(
+      completed: status == BookingStatus.completed ? ended : null,
+      pendingReviewSession: reviewSession,
+    );
     return true;
   }
 }

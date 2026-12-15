@@ -64,6 +64,7 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
         },
         buildWhen: (previous, current) =>
             previous.status != current.status ||
+            previous.step != current.step ||
             previous.errorMessage != current.errorMessage,
         builder: (context, state) {
           final tokens = AppColorTokens.of(context);
@@ -74,13 +75,13 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
               children: [
                 const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
-                  text: _getTitle(state.status),
+                  text: _getTitle(state.step),
                   variant: AppTextVariant.heading,
                   color: tokens.ink,
                 ),
                 const SizedBox(height: AppSpacingTokens.s4),
                 AppText(
-                  text: _getSubTitle(state.status),
+                  text: _getSubTitle(state.step),
                   variant: AppTextVariant.body,
                   color: tokens.ink2,
                 ),
@@ -95,24 +96,24 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
     );
   }
 
-  String _getTitle(ForgotPasswordStatus status) {
-    switch (status) {
-      case ForgotPasswordStatus.emailSent:
+  String _getTitle(ForgotPasswordStep step) {
+    switch (step) {
+      case ForgotPasswordStep.otp:
         return AppStrings.verifyOTP.tr();
-      case ForgotPasswordStatus.otpVerified:
+      case ForgotPasswordStep.reset:
         return AppStrings.resetPassword.tr();
-      default:
+      case ForgotPasswordStep.email:
         return AppStrings.forgotPassword.tr();
     }
   }
 
-  String _getSubTitle(ForgotPasswordStatus status) {
-    switch (status) {
-      case ForgotPasswordStatus.emailSent:
+  String _getSubTitle(ForgotPasswordStep step) {
+    switch (step) {
+      case ForgotPasswordStep.otp:
         return AppStrings.otpVerificationSubtitle.tr();
-      case ForgotPasswordStatus.otpVerified:
+      case ForgotPasswordStep.reset:
         return AppStrings.resetPasswordSubtitle.tr();
-      default:
+      case ForgotPasswordStep.email:
         return AppStrings.forgotPasswordSubtitle.tr();
     }
   }
@@ -124,7 +125,7 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
   ) {
     final isLoading = state.status.isLoading;
 
-    if (state.status == ForgotPasswordStatus.emailSent) {
+    if (state.step == ForgotPasswordStep.otp) {
       return Column(
         children: [
           AppOtpField(
@@ -154,7 +155,7 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
       );
     }
 
-    if (state.status == ForgotPasswordStatus.otpVerified) {
+    if (state.step == ForgotPasswordStep.reset) {
       return Form(
         key: cubit.resetFormKey,
         child: Column(

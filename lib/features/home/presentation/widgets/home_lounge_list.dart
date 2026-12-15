@@ -116,19 +116,16 @@ class HomeLoungeList extends StatelessWidget {
               itemBuilder: (context, index) {
                 final lounge = lounges[index];
                 final heroTag = 'lounge_${lounge.id}_main';
-                return SizedBox(
-                  height: 264.h,
-                  child: LoungeCard(
-                    key: ValueKey(lounge.id),
-                    lounge: lounge,
-                    heroTag: heroTag,
-                    onTap: () {
-                      context.pushNamed(
-                        RouterKeys.loungeDetails,
-                        extra: {'lounge': lounge, 'heroTag': heroTag},
-                      );
-                    },
-                  ),
+                return LoungeCard(
+                  key: ValueKey(lounge.id),
+                  lounge: lounge,
+                  heroTag: heroTag,
+                  onTap: () {
+                    context.pushNamed(
+                      RouterKeys.loungeDetails,
+                      extra: {'lounge': lounge, 'heroTag': heroTag},
+                    );
+                  },
                 );
               },
             ),
@@ -141,7 +138,7 @@ class HomeLoungeList extends StatelessWidget {
                 crossAxisCount: crossAxisCount,
                 crossAxisSpacing: 12.w,
                 mainAxisSpacing: 12.h,
-                mainAxisExtent: 204.h,
+                mainAxisExtent: 236,
               ),
               delegate: SliverChildBuilderDelegate(
                 (context, index) {

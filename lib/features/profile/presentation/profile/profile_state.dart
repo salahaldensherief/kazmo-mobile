@@ -34,6 +34,7 @@ class ProfileState extends Equatable {
   final List<LoyaltyMissionModel> loyaltyMissions;
   final UserReferralStatsModel? referralStats;
   final ClaimReferralResult? claimResult;
+  final String? lastRedeemedVoucherCode;
   final String? errorMessage;
 
   const ProfileState({
@@ -53,6 +54,7 @@ class ProfileState extends Equatable {
     this.loyaltyMissions = const [],
     this.referralStats,
     this.claimResult,
+    this.lastRedeemedVoucherCode,
     this.errorMessage,
   });
 
@@ -73,6 +75,7 @@ class ProfileState extends Equatable {
     List<LoyaltyMissionModel>? loyaltyMissions,
     UserReferralStatsModel? referralStats,
     ClaimReferralResult? claimResult,
+    String? lastRedeemedVoucherCode,
     String? errorMessage,
   }) {
     return ProfileState(
@@ -93,6 +96,8 @@ class ProfileState extends Equatable {
       loyaltyMissions: loyaltyMissions ?? this.loyaltyMissions,
       referralStats: referralStats ?? this.referralStats,
       claimResult: claimResult ?? this.claimResult,
+      lastRedeemedVoucherCode:
+          lastRedeemedVoucherCode ?? this.lastRedeemedVoucherCode,
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }
@@ -115,6 +120,7 @@ class ProfileState extends Equatable {
     loyaltyMissions,
     referralStats,
     claimResult,
+    lastRedeemedVoucherCode,
     errorMessage,
   ];
 }

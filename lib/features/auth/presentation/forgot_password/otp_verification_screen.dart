@@ -74,7 +74,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
         if (state.status == SignupStatus.success) {
           GameHudToast.show(
             context,
-            AppStrings.accountCreatedVerifyEmail.tr(),
+            AppStrings.verifyOTP.tr(),
             type: ToastType.success,
           );
           context.goNamed(RouterKeys.home);
@@ -146,14 +146,17 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                   color: _cooldownSeconds > 0 ? tokens.ink2 : tokens.accent,
                   onTap: _cooldownSeconds > 0
                       ? null
-                      : () {
-                          cubit.resendSignupOTP();
-                          _startCooldown();
-                          GameHudToast.show(
-                            context,
-                            AppStrings.otpSentTo.tr(),
-                            type: ToastType.info,
-                          );
+                      : () async {
+                          await cubit.resendSignupOTP();
+                          if (!context.mounted) return;
+                          if (cubit.state.status != SignupStatus.failure) {
+                            _startCooldown();
+                            GameHudToast.show(
+                              context,
+                              AppStrings.otpSentTo.tr(),
+                              type: ToastType.info,
+                            );
+                          }
                         },
                 ),
                 const SizedBox(height: AppSpacingTokens.s24),

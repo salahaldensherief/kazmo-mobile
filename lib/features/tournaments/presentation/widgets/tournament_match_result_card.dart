@@ -14,6 +14,7 @@ import '../../../../art_core/widgets/buttons/app_button.dart';
 import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
 import '../../../../art_core/widgets/buttons/res/button_content.dart';
 import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
+import '../../../../art_core/widgets/feedback/kazmo_alert.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 
 /// Submit-result card for [TournamentMatchScreen] with I won / I lost options,
@@ -21,6 +22,8 @@ import '../../../../art_core/widgets/text/app_text.dart';
 class TournamentMatchResultCard extends StatelessWidget {
   final bool isPlayer1Winning;
   final bool isPlayer2Winning;
+  final bool canSubmit;
+  final String? disabledReason;
   final XFile? proofFile;
   final bool isSubmittingResult;
   final bool isSubmittingDispute;
@@ -35,6 +38,8 @@ class TournamentMatchResultCard extends StatelessWidget {
     super.key,
     required this.isPlayer1Winning,
     required this.isPlayer2Winning,
+    this.canSubmit = true,
+    this.disabledReason,
     required this.proofFile,
     required this.isSubmittingResult,
     required this.isSubmittingDispute,
@@ -60,33 +65,52 @@ class TournamentMatchResultCard extends StatelessWidget {
             fontWeight: FontWeight.w700,
             color: tokens.ink,
           ),
+          if (!canSubmit && disabledReason != null) ...[
+            const SizedBox(height: AppSpacingTokens.s8),
+            KazmoAlert(
+              tone: KazmoAlertTone.info,
+              icon: Icons.info_outline_rounded,
+              body: disabledReason ?? '',
+            ),
+          ],
           const SizedBox(height: AppSpacingTokens.s12),
-          Row(
-            children: [
-              Expanded(
-                child: _ResultOptionButton(
-                  label: AppStrings.matchIWon.tr(),
-                  icon: Icons.emoji_events_rounded,
-                  selected: isPlayer1Winning,
-                  onTap: onSelectWon,
-                ),
+          IgnorePointer(
+            ignoring: !canSubmit,
+            child: Opacity(
+              opacity: canSubmit ? 1.0 : 0.55,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _ResultOptionButton(
+                          label: AppStrings.matchIWon.tr(),
+                          icon: Icons.emoji_events_rounded,
+                          selected: isPlayer1Winning,
+                          onTap: onSelectWon,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacingTokens.s8),
+                      Expanded(
+                        child: _ResultOptionButton(
+                          label: AppStrings.matchILost.tr(),
+                          selected: isPlayer2Winning,
+                          onTap: onSelectLost,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacingTokens.s12),
+                  KazmoUploadBox(
+                    receiptFile: proofFile,
+                    title: AppStrings.uploadMatchProof.tr(),
+                    onPickSource: onPickProofSource,
+                    onClear: onClearProof,
+                  ),
+                ],
               ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              Expanded(
-                child: _ResultOptionButton(
-                  label: AppStrings.matchILost.tr(),
-                  selected: isPlayer2Winning,
-                  onTap: onSelectLost,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacingTokens.s12),
-          KazmoUploadBox(
-            receiptFile: proofFile,
-            title: AppStrings.uploadMatchProof.tr(),
-            onPickSource: onPickProofSource,
-            onClear: onClearProof,
+            ),
           ),
           const SizedBox(height: AppSpacingTokens.s16),
           AppButton(
@@ -94,7 +118,10 @@ class TournamentMatchResultCard extends StatelessWidget {
             block: true,
             loading: isSubmittingResult,
             content: ButtonContent(label: AppStrings.submitResult.tr()),
-            behavior: ButtonBehavior.tap(onTap: onSubmitResult),
+            behavior: ButtonBehavior.tap(
+              isEnabled: canSubmit && !isSubmittingResult,
+              onTap: canSubmit ? onSubmitResult : null,
+            ),
           ),
           const SizedBox(height: AppSpacingTokens.s8),
           AppButton(
@@ -105,7 +132,10 @@ class TournamentMatchResultCard extends StatelessWidget {
               label: AppStrings.disputeResult.tr(),
               icon: const Icon(Icons.warning_amber_rounded, size: 18),
             ),
-            behavior: ButtonBehavior.tap(onTap: onOpenDispute),
+            behavior: ButtonBehavior.tap(
+              isEnabled: canSubmit && !isSubmittingDispute,
+              onTap: canSubmit ? onOpenDispute : null,
+            ),
           ),
         ],
       ),

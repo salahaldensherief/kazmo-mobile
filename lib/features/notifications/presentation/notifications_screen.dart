@@ -133,6 +133,21 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       } else {
         context.goNamed(RouterKeys.tournaments);
       }
+    } else if (type == NotificationType.canteen ||
+        type == NotificationType.staff) {
+      final bookingId = _extractBookingId(
+        data,
+        '${notification.body} ${notification.title}',
+      );
+      if (bookingId.isNotEmpty) {
+        context.pushNamed(RouterKeys.activeSession, extra: bookingId);
+      } else {
+        context.goNamed(RouterKeys.myBookings);
+      }
+    } else if (type == NotificationType.kyc ||
+        type == NotificationType.system) {
+      // System & KYC notifications are informational; already marked read.
+      return;
     } else {
       context.goNamed(RouterKeys.myBookings);
     }
@@ -181,8 +196,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       final val = data[key]?.toString().trim();
       if (val != null && val.isNotEmpty && val != 'null') return val;
     }
-    final codeMatch = RegExp(r'[A-Z0-9]{5,10}').firstMatch(textFallback);
-    return codeMatch?.group(0) ?? '';
+    return '';
   }
 
   Future<void> _onRefresh() async {

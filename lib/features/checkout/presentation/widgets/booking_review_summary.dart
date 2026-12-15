@@ -7,6 +7,7 @@ import 'package:playspot/features/booking/presentation/widgets/booking_date_time
 
 import '../checkout_state.dart';
 import 'checkout_labels.dart';
+import 'checkout_price_breakdown.dart';
 
 /// Read-only snapshot shown by the booking status reviews. Every amount is the
 /// server-supplied figure from `serverQuote` (with the booking params preview as
@@ -43,6 +44,8 @@ class BookingReviewSummary {
     final baseAmount =
         (quote?['original_rooms_total'] as num?)?.toDouble() ??
         params.originalRoomSubtotal;
+    final extrasAmount =
+        (quote?['extras_total'] as num?)?.toDouble() ?? params.addonsTotal;
     final roomDiscount =
         (quote?['promo_discount_total'] as num?)?.toDouble() ??
         params.discountAmount;
@@ -52,6 +55,18 @@ class BookingReviewSummary {
     final total =
         (quote?['final_total'] as num?)?.toDouble() ??
         params.calculateFinalPrice(voucherDiscount);
+    final breakdown = CheckoutPriceBreakdown.fromAmounts(
+      baseLabel: AppStrings.bookingSessionPrice.tr(),
+      baseAmount: baseAmount,
+      extrasLabel: AppStrings.checkoutExtrasLabel.tr(),
+      extrasAmount: extrasAmount,
+      promoLabel: params.discountLabel ?? AppStrings.offerDiscount.tr(),
+      promoDiscount: roomDiscount,
+      voucherLabel: AppStrings.voucherDiscount.tr(),
+      voucherDiscount: voucherDiscount,
+      adjustmentLabel: AppStrings.checkoutAdjustmentLabel.tr(),
+      total: total,
+    );
 
     return BookingReviewSummary(
       loungeName: params.lounge.name,
@@ -59,17 +74,8 @@ class BookingReviewSummary {
       dateLabel: BookingDateTimeFormat.dayMonth(context, params.date),
       timeLabel: BookingDateTimeFormat.timeOfDay(context, params.startTime),
       durationLabel: CheckoutLabels.durationLabel(params),
-      amountRows: [
-        (AppStrings.bookingSessionPrice.tr(), baseAmount),
-        if (roomDiscount > 0)
-          (
-            params.discountLabel ?? AppStrings.offerDiscount.tr(),
-            -roomDiscount,
-          ),
-        if (voucherDiscount > 0)
-          (AppStrings.voucherDiscount.tr(), -voucherDiscount),
-      ],
-      total: total,
+      amountRows: [for (final row in breakdown.rows) (row.label, row.amount)],
+      total: breakdown.total,
     );
   }
 }

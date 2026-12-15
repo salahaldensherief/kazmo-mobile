@@ -159,7 +159,10 @@ void main() {
       await cubit.loadActiveSession(bookingId: 'a');
       expect(cubit.state.status, ActiveSessionStatus.empty);
       expect(cubit.state.session, isNull);
-      expect(cubit.state.completedSession, ended);
+      expect(
+        cubit.state.completedSession,
+        status == 'completed' ? ended : isNull,
+      );
       verifyNever(() => repo.streamActiveSession(any()));
       verifyNever(() => repo.getCanteenMenu(any()));
     });

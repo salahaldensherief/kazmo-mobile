@@ -114,7 +114,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           state: state,
         ),
         onRetry: () => context.read<CheckoutCubit>().retryAfterRejection(),
-        onCancel: () => context.pop(),
+        onCancel: () => context.goNamed(RouterKeys.myBookings),
       );
       return;
     }

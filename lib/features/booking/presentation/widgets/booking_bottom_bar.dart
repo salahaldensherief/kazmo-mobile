@@ -45,6 +45,7 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
           previous.startTime != current.startTime ||
           previous.status != current.status ||
           previous.durationMinutes != current.durationMinutes ||
+          previous.isOpenTime != current.isOpenTime ||
           previous.playMode != current.playMode ||
           previous.priceQuote != current.priceQuote ||
           previous.extraControllersCount != current.extraControllersCount ||
@@ -63,11 +64,13 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
           state,
           widget.params.lounge,
         );
-        final canProceed =
-            state.startTime != null &&
-            state.status != BookingStatus.loading &&
-            hasAvailableSlot &&
-            !_isVerifying;
+        final isOpenTime = state.isOpenTime;
+        final canProceed = isOpenTime
+            ? (state.status != BookingStatus.loading && !_isVerifying)
+            : (state.startTime != null &&
+                  state.status != BookingStatus.loading &&
+                  hasAvailableSlot &&
+                  !_isVerifying);
         final isLoading = state.status == BookingStatus.loading || _isVerifying;
 
         return StickyBottomBar(
@@ -83,28 +86,40 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         AppText(
-                          text: AppStrings.bookingEstimatedTotal.tr(),
+                          text: isOpenTime
+                              ? AppStrings.openTimeDuration.tr()
+                              : AppStrings.bookingEstimatedTotal.tr(),
                           variant: AppTextVariant.overline,
                           color: tokens.ink2,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(height: 2),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: AlignmentDirectional.centerStart,
-                          child: PriceWidget(
-                            price: totalPrice,
-                            originalAmount: offerInfo.hasOffer
-                                ? originalTotalPrice
-                                : null,
-                            variant: offerInfo.hasOffer
-                                ? KazmoMoneyVariant.discountPair
-                                : KazmoMoneyVariant.amount,
-                            size: KazmoMoneySize.price,
+                        if (isOpenTime)
+                          AppText(
+                            text: AppStrings.openTimeNoUpfrontTotal.tr(),
+                            variant: AppTextVariant.subheading,
+                            fontWeight: FontWeight.w700,
                             color: tokens.accent,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          )
+                        else
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: PriceWidget(
+                              price: totalPrice,
+                              originalAmount: offerInfo.hasOffer
+                                  ? originalTotalPrice
+                                  : null,
+                              variant: offerInfo.hasOffer
+                                  ? KazmoMoneyVariant.discountPair
+                                  : KazmoMoneyVariant.amount,
+                              size: KazmoMoneySize.price,
+                              color: tokens.accent,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
@@ -122,13 +137,15 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                       ),
                       behavior: ButtonBehavior.tap(
                         isEnabled: canProceed,
-                        onTap: () => _continue(
-                          context,
-                          subtotals,
-                          offerInfo,
-                          totalPrice,
-                          originalTotalPrice,
-                        ),
+                        onTap: () => isOpenTime
+                            ? _startOpenTime(context)
+                            : _continue(
+                                context,
+                                subtotals,
+                                offerInfo,
+                                totalPrice,
+                                originalTotalPrice,
+                              ),
                       ),
                     ),
                   ),
@@ -142,11 +159,13 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                   const SizedBox(width: AppSpacingTokens.s4),
                   Flexible(
                     child: AppText(
-                      text: AppStrings.bookingEstimatedHoldNote.tr(),
+                      text: isOpenTime
+                          ? AppStrings.openTimePayAtCloseNote.tr()
+                          : AppStrings.bookingEstimatedHoldNote.tr(),
                       variant: AppTextVariant.overline,
                       color: tokens.ink2,
                       textAlign: TextAlign.center,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -157,6 +176,16 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
         );
       },
     );
+  }
+
+  Future<void> _startOpenTime(BuildContext context) async {
+    setState(() => _isVerifying = true);
+    final cubit = context.read<BookingCubit>();
+    final bookingId = await cubit.startOpenTimeBooking();
+    if (!mounted) return;
+    setState(() => _isVerifying = false);
+    if (bookingId == null || bookingId.isEmpty || !context.mounted) return;
+    unawaited(context.pushNamed(RouterKeys.activeSession, extra: bookingId));
   }
 
   Future<void> _continue(

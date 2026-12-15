@@ -1,13 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
+import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/directions_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
+import 'package:playspot/core/constants/booking_status.dart';
 
 import '../../data/models/booking_model.dart';
 import 'booking_receipt_dialog.dart';
@@ -38,7 +41,28 @@ class BookingCardActions extends StatelessWidget {
       isFullWidth: true,
       isPrimary: false,
     );
-    final action = isUpcoming
+    final isLiveSession = booking.status == BookingStatus.inProgress;
+    final action = isLiveSession
+        ? AppButton(
+            variant: AppButtonVariant.primary,
+            size: AppButtonSize.compact,
+            block: true,
+            content: ButtonContent(
+              label: AppStrings.openLiveSessionCta.tr(),
+              icon: Icon(
+                Icons.play_circle_outline_rounded,
+                size: 16,
+                color: tokens.onAccent,
+              ),
+            ),
+            behavior: ButtonBehavior.tap(
+              onTap: () => context.pushNamed(
+                RouterKeys.activeSession,
+                extra: booking.id,
+              ),
+            ),
+          )
+        : isUpcoming
         ? AppButton(
             variant: AppButtonVariant.dangerOutline,
             size: AppButtonSize.compact,

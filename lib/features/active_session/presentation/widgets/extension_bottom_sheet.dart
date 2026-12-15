@@ -228,7 +228,8 @@ class _DurationOption extends StatelessWidget {
       15 => AppStrings.min15.tr(),
       30 => AppStrings.min30.tr(),
       60 => AppStrings.hr1.tr(),
-      _ => AppStrings.min30.tr(),
+      90 => AppStrings.min90.tr(),
+      _ => '$minutes ${AppStrings.minutesShort.tr()}',
     };
   }
 }

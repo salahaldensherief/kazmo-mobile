@@ -61,13 +61,25 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
         ),
         (bookings) {
           _lastFetchTime = DateTime.now();
-          final upcoming = bookings.where((b) => b.isUpcoming).toList();
+          final upcoming =
+              bookings
+                  .where(
+                    (b) => b.isUpcoming || b.status == BookingStatus.inProgress,
+                  )
+                  .toList()
+                ..sort((a, b) {
+                  if (a.status == BookingStatus.inProgress &&
+                      b.status != BookingStatus.inProgress) {
+                    return -1;
+                  }
+                  if (b.status == BookingStatus.inProgress &&
+                      a.status != BookingStatus.inProgress) {
+                    return 1;
+                  }
+                  return 0;
+                });
           final past = bookings
-              .where(
-                (b) =>
-                    b.status == BookingStatus.completed ||
-                    b.status == BookingStatus.inProgress,
-              )
+              .where((b) => b.status == BookingStatus.completed)
               .toList();
           final cancelled = bookings
               .where((b) => b.status == BookingStatus.cancelled)

@@ -16,7 +16,6 @@ import 'package:playspot/art_core/widgets/controls/kazmo_toggle.dart';
 import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
 import 'package:playspot/art_core/widgets/lists/kazmo_list_row.dart';
 import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 import '../profile/widgets/theme_mode_selector.dart';
@@ -108,12 +107,9 @@ class NotificationSettingsScreen extends StatelessWidget {
                                 icon: TablerIcons.credit_card,
                                 tone: KazmoListRowTone.accent,
                                 label: AppStrings.paymentMethods.tr(),
+                                subtitle: AppStrings.comingSoon.tr(),
+                                chevron: false,
                                 isLast: true,
-                                onTap: () => GameHudToast.show(
-                                  context,
-                                  AppStrings.comingSoon.tr(),
-                                  type: ToastType.info,
-                                ),
                               ),
                             ],
                           ),

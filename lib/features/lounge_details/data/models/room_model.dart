@@ -30,6 +30,7 @@ class RoomModel extends Equatable {
   final String? promoTagEn;
   final double promoDiscountValue;
   final String? promoDiscountType;
+  final double? openTimeCustomHourlyRate;
 
   const RoomModel({
     required this.id,
@@ -59,6 +60,7 @@ class RoomModel extends Equatable {
     this.promoTagEn,
     this.promoDiscountValue = 0.0,
     this.promoDiscountType,
+    this.openTimeCustomHourlyRate,
   });
 
   @override
@@ -90,6 +92,7 @@ class RoomModel extends Equatable {
     promoTagEn,
     promoDiscountValue,
     promoDiscountType,
+    openTimeCustomHourlyRate,
   ];
 
   String getName(bool isArabic) => isArabic
@@ -153,7 +156,7 @@ class RoomModel extends Equatable {
     int extraControllers = 0,
     double loungeDiscountPercentage = 0,
   }) {
-    final base = (isOpenArea && playMode == 'multi')
+    final base = (supportsPlayModePricing && playMode == 'multi')
         ? hourlyRateMulti
         : hourlyRateSingle;
 
@@ -175,7 +178,7 @@ class RoomModel extends Equatable {
     required String playMode,
     int extraControllers = 0,
   }) {
-    final base = (isOpenArea && playMode == 'multi')
+    final base = (supportsPlayModePricing && playMode == 'multi')
         ? hourlyRateMulti
         : hourlyRateSingle;
     return base + (extraControllers * extraControllerPrice);
@@ -237,6 +240,13 @@ class RoomModel extends Equatable {
       'requires_screen': requiresScreen,
       'requires_controllers': requiresControllers,
       'pricing_model': pricingModel,
+      'has_active_promo': hasActivePromo,
+      if (promoTagAr != null) 'promo_tag_ar': promoTagAr,
+      if (promoTagEn != null) 'promo_tag_en': promoTagEn,
+      'promo_discount_value': promoDiscountValue,
+      if (promoDiscountType != null) 'promo_discount_type': promoDiscountType,
+      if (openTimeCustomHourlyRate != null)
+        'open_time_custom_hourly_rate': openTimeCustomHourlyRate,
     };
   }
 

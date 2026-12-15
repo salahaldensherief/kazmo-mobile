@@ -31,13 +31,18 @@ class LoungePromotionDecoder {
     return joined > 0 ? joined : _percentage(json);
   }
 
-  int _percentage(Map<String, dynamic> data) =>
-      ((data['discount_percentage'] ??
-                  data['discount_value'] ??
-                  data['discount'])
-              as num?)
-          ?.toInt() ??
-      0;
+  int _percentage(Map<String, dynamic> data) {
+    final type = data['discount_type']?.toString().toLowerCase();
+    if (type == 'fixed' || type == 'fixed_amount' || type == 'amount') {
+      return 0;
+    }
+    return ((data['discount_percentage'] ??
+                    data['discount_value'] ??
+                    data['discount'])
+                as num?)
+            ?.toInt() ??
+        0;
+  }
 
   String? title(String language) =>
       JsonValueReader.firstNonBlank(json, [
