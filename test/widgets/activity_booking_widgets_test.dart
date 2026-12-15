@@ -43,6 +43,7 @@ void main() {
           ).thenReturn(withActivity ? const {'room': 'cards'} : const {});
           when(() => cubit.state).thenReturn(
             const CheckoutState(
+              selectedMethod: PaymentMethod.cash,
               serverQuote: {
                 'final_total': 60,
                 'payment_after_play_allowed': true,
@@ -54,7 +55,7 @@ void main() {
             () => cubit.processPayment(
               params,
               isArabic: language == 'ar',
-              paymentMethod: 'manual_transfer',
+              paymentMethod: 'cash',
             ),
           ).thenAnswer((_) async {});
           await tester.pumpWidget(
@@ -90,7 +91,7 @@ void main() {
             () => cubit.processPayment(
               params,
               isArabic: language == 'ar',
-              paymentMethod: 'manual_transfer',
+              paymentMethod: 'cash',
             ),
           ).called(1);
           expect(find.byType(BottomSheet), findsNothing);

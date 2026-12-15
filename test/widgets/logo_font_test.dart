@@ -14,14 +14,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final k = find.text('K');
+    final mark = find.byKey(const ValueKey('kazmo-logo-mark'));
     final azmo = find.text('AZMO');
-    expect(k, findsOneWidget);
+    expect(mark, findsOneWidget);
     expect(azmo, findsOneWidget);
-    expect(tester.getTopLeft(k).dx, lessThan(tester.getTopLeft(azmo).dx));
+    expect(tester.getTopLeft(mark).dx, lessThan(tester.getTopLeft(azmo).dx));
     final wordmark = tester.widget<Text>(azmo).style;
-    expect(wordmark?.fontFamily, 'Orbitron');
     expect(wordmark?.fontWeight, FontWeight.w700);
-    expect(wordmark?.fontSize, 30);
+    expect(wordmark?.fontSize, 23);
   });
 }

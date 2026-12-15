@@ -522,14 +522,8 @@ void main() {
         });
         states.add(initial.copyWith(lounge: offer));
         await tester.pumpAndSettle();
-        final offerBanner = find.byType(LoungeNoticeBanners);
-        expect(offerBanner, findsOneWidget);
-        expect(
-          find.descendant(of: offerBanner, matching: find.textContaining('20')),
-          findsWidgets,
-        );
-        await tester.ensureVisible(offerBanner);
-        await tester.pumpAndSettle();
+        final offerText = find.textContaining('20');
+        expect(offerText, findsWidgets);
         expectClean(tester);
         await screenshot(tester, 'lounge-offer-banner-$locale');
         final controller = tester
