@@ -17,11 +17,15 @@ class BookingCardNoticeCallout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isPending = booking.status == BookingStatus.pending;
+    final totalFormatted =
+        booking.totalPrice == booking.totalPrice.roundToDouble()
+        ? booking.totalPrice.toStringAsFixed(0)
+        : booking.totalPrice.toStringAsFixed(2);
     final parts = <String>[
       if (isPending) AppStrings.bookingStatusPendingDesc.tr(),
       '${AppStrings.lateArrivalPolicyTitle.tr()}: ${AppStrings.lateArrivalPolicyDesc.tr()}',
       if (booking.totalPrice > 0)
-        '${AppStrings.total.tr()}: ${booking.totalPrice.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
+        '${AppStrings.total.tr()}: $totalFormatted ${AppStrings.egp.tr()}',
     ];
 
     return KazmoAlert(

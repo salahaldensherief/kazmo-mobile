@@ -1100,4 +1100,18 @@ class AppStrings {
   static const String openLiveSessionCta = "openLiveSessionCta";
   static const String min90 = "min90";
   static const String featureUnavailableDisabled = "featureUnavailableDisabled";
+  static const String cannotWithdrawAfterCheckIn = "cannotWithdrawAfterCheckIn";
+  static const String matchParticipantsOnly = "matchParticipantsOnly";
+  static const String awaitingOpponentConfirmation =
+      "awaitingOpponentConfirmation";
+  static const String tournamentReceiptOptionalFieldNote =
+      "tournamentReceiptOptionalFieldNote";
+  static const String rememberMeAlwaysSavedNote = "rememberMeAlwaysSavedNote";
+  static const String roomPriceFixedPlayersNote = "roomPriceFixedPlayersNote";
+  static const String passwordsDoNotMatch = "passwordsDoNotMatch";
+  static const String supportContactUnavailable = "supportContactUnavailable";
+  static const String tournamentWaitlistNotice = "tournamentWaitlistNotice";
+  static const String tournamentConfirmedNotice = "tournamentConfirmedNotice";
+  static const String tournamentPendingPaymentNotice =
+      "tournamentPendingPaymentNotice";
 }

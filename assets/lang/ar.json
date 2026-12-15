@@ -1065,5 +1065,16 @@
     "openTimeRunningAmount":  "المبلغ الجاري",
     "openLiveSessionCta":  "فتح الجلسة الجارية",
     "min90":  "90 دقيقة",
-    "featureUnavailableDisabled":  "غير متاح حاليًا"
+    "featureUnavailableDisabled":  "غير متاح حاليًا",
+    "cannotWithdrawAfterCheckIn":  "لا يمكن الانسحاب بعد تسجيل الحضور.",
+    "matchParticipantsOnly":  "يمكن للمشاركين في المباراة فقط إرسال النتيجة.",
+    "awaitingOpponentConfirmation":  "بانتظار تأكيد الخصم للنتيجة أو الاعتراض عليها.",
+    "tournamentReceiptOptionalFieldNote":  "اختياري — تُستخدم صورة الإيصال المرفقة للتحقق من الدفع.",
+    "rememberMeAlwaysSavedNote":  "تبقى جلستك مسجّلة الدخول تلقائيًا على هذا الجهاز.",
+    "roomPriceFixedPlayersNote":  "سعر الغرفة ثابت بغض النظر عن عدد اللاعبين.",
+    "passwordsDoNotMatch":  "كلمتا المرور غير متطابقتين",
+    "supportContactUnavailable":  "بيانات التواصل مع الدعم غير متاحة حاليًا.",
+    "tournamentWaitlistNotice":  "أنت في قائمة الانتظار. سنُشعرك فور توفر مقعد.",
+    "tournamentConfirmedNotice":  "تم تأكيد مقعدك. سجّل الحضور قبل بدء المباراة.",
+    "tournamentPendingPaymentNotice":  "ارفع إيصال التحويل قبل انتهاء المهلة لتأكيد مقعدك."
 }

@@ -1065,5 +1065,16 @@
     "openTimeRunningAmount":  "Running amount",
     "openLiveSessionCta":  "Open live session",
     "min90":  "90 min",
-    "featureUnavailableDisabled":  "Not available yet"
+    "featureUnavailableDisabled":  "Not available yet",
+    "cannotWithdrawAfterCheckIn":  "Withdrawal is disabled after check-in.",
+    "matchParticipantsOnly":  "Only match participants can submit a result.",
+    "awaitingOpponentConfirmation":  "Waiting for your opponent to confirm or dispute the result.",
+    "tournamentReceiptOptionalFieldNote":  "Optional — your uploaded receipt image is used to verify payment.",
+    "rememberMeAlwaysSavedNote":  "Your session stays signed in automatically on this device.",
+    "roomPriceFixedPlayersNote":  "Room pricing is fixed regardless of player count.",
+    "passwordsDoNotMatch":  "Passwords do not match",
+    "supportContactUnavailable":  "Support contact is currently unavailable.",
+    "tournamentWaitlistNotice":  "You are on the waitlist. We will notify you if a spot opens.",
+    "tournamentConfirmedNotice":  "Your spot is confirmed. Check in before the match starts.",
+    "tournamentPendingPaymentNotice":  "Upload your transfer receipt before the deadline to confirm your spot."
 }

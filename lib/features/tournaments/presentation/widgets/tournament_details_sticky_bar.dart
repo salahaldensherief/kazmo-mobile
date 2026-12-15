@@ -82,9 +82,15 @@ class TournamentDetailsStickyBar extends StatelessWidget {
                 label: AppStrings.registerForTournament.tr(),
               ),
               behavior: ButtonBehavior.tap(
-                onTap: () => context
-                    .read<TournamentDetailsCubit>()
-                    .registerForTournament(),
+                onTap: () async {
+                  final cubit = context.read<TournamentDetailsCubit>();
+                  await cubit.registerForTournament();
+                  if (!context.mounted) return;
+                  if (tournament.entryFee > 0 &&
+                      cubit.state.userParticipant != null) {
+                    onOpenPaymentModal(false);
+                  }
+                },
               ),
             ),
           ],
@@ -129,7 +135,41 @@ class TournamentDetailsStickyBar extends StatelessWidget {
           KazmoAlert(
             tone: KazmoAlertTone.success,
             icon: TablerIcons.circle_check,
-            body: AppStrings.checkedIn.tr(),
+            title: AppStrings.checkedIn.tr(),
+            body: AppStrings.cannotWithdrawAfterCheckIn.tr(),
+          ),
+          const SizedBox(height: AppSpacingTokens.s8),
+          _SecondaryActionsRow(
+            isWithdrawing: state.isWithdrawing,
+            canWithdraw: false,
+            onOpenDirections: onOpenDirections,
+            onConfirmWithdrawal: onConfirmWithdrawal,
+          ),
+        ],
+      );
+    }
+
+    if (participant != null &&
+        participant.status == ParticipantStatus.pendingPayment &&
+        participant.paymentStatus == PaymentStatus.unpaid) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          KazmoAlert(
+            tone: KazmoAlertTone.warning,
+            icon: TablerIcons.clock,
+            body: AppStrings.tournamentPendingPaymentNotice.tr(),
+          ),
+          const SizedBox(height: AppSpacingTokens.s8),
+          AppButton(
+            variant: AppButtonVariant.primary,
+            block: true,
+            loading: state.isSubmittingPayment,
+            content: ButtonContent(label: AppStrings.uploadReceipt.tr()),
+            behavior: ButtonBehavior.tap(
+              onTap: () => onOpenPaymentModal(false),
+            ),
           ),
           const SizedBox(height: AppSpacingTokens.s8),
           _SecondaryActionsRow(
@@ -189,6 +229,48 @@ class TournamentDetailsStickyBar extends StatelessWidget {
       );
     }
 
+    if (participant != null &&
+        participant.status == ParticipantStatus.confirmed) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          KazmoAlert(
+            tone: KazmoAlertTone.success,
+            icon: TablerIcons.circle_check,
+            body: AppStrings.tournamentConfirmedNotice.tr(),
+          ),
+          const SizedBox(height: AppSpacingTokens.s8),
+          _SecondaryActionsRow(
+            isWithdrawing: state.isWithdrawing,
+            onOpenDirections: onOpenDirections,
+            onConfirmWithdrawal: onConfirmWithdrawal,
+          ),
+        ],
+      );
+    }
+
+    if (participant != null &&
+        participant.status == ParticipantStatus.waitlist) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          KazmoAlert(
+            tone: KazmoAlertTone.warning,
+            icon: TablerIcons.hourglass,
+            body: AppStrings.tournamentWaitlistNotice.tr(),
+          ),
+          const SizedBox(height: AppSpacingTokens.s8),
+          _SecondaryActionsRow(
+            isWithdrawing: state.isWithdrawing,
+            onOpenDirections: onOpenDirections,
+            onConfirmWithdrawal: onConfirmWithdrawal,
+          ),
+        ],
+      );
+    }
+
     if (participant == null &&
         tournament.status == TournamentStatus.registrationOpen &&
         !isRegistrationClosed) {
@@ -229,13 +311,13 @@ class TournamentDetailsStickyBar extends StatelessWidget {
                 label: AppStrings.registerForTournament.tr(),
               ),
               behavior: ButtonBehavior.tap(
-                onTap: () {
-                  if (tournament.entryFee > 0) {
+                onTap: () async {
+                  final cubit = context.read<TournamentDetailsCubit>();
+                  await cubit.registerForTournament();
+                  if (!context.mounted) return;
+                  if (tournament.entryFee > 0 &&
+                      cubit.state.userParticipant != null) {
                     onOpenPaymentModal(false);
-                  } else {
-                    context
-                        .read<TournamentDetailsCubit>()
-                        .registerForTournament();
                   }
                 },
               ),
@@ -251,11 +333,13 @@ class TournamentDetailsStickyBar extends StatelessWidget {
 
 class _SecondaryActionsRow extends StatelessWidget {
   final bool isWithdrawing;
+  final bool canWithdraw;
   final VoidCallback? onOpenDirections;
   final VoidCallback onConfirmWithdrawal;
 
   const _SecondaryActionsRow({
     required this.isWithdrawing,
+    this.canWithdraw = true,
     required this.onOpenDirections,
     required this.onConfirmWithdrawal,
   });
@@ -287,7 +371,10 @@ class _SecondaryActionsRow extends StatelessWidget {
             content: ButtonContent(
               label: AppStrings.withdrawFromTournament.tr(),
             ),
-            behavior: ButtonBehavior.tap(onTap: onConfirmWithdrawal),
+            behavior: ButtonBehavior.tap(
+              isEnabled: canWithdraw && !isWithdrawing,
+              onTap: canWithdraw ? onConfirmWithdrawal : null,
+            ),
           ),
         ),
       ],

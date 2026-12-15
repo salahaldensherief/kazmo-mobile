@@ -163,6 +163,15 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
             state.staffRequestStatus == ActionStatus.error)) {
       GameHudToast.show(context, errorMessage, type: ToastType.error);
     }
+
+    if (state.extendStatus == ActionStatus.success ||
+        state.extendStatus == ActionStatus.error ||
+        state.orderStatus == ActionStatus.success ||
+        state.orderStatus == ActionStatus.error ||
+        state.staffRequestStatus == ActionStatus.success ||
+        state.staffRequestStatus == ActionStatus.error) {
+      context.read<ActiveSessionCubit>().clearActionStatuses();
+    }
   }
 
   void _showStaffRequestSent(BuildContext context) {

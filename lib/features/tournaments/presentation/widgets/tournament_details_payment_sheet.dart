@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/utils/app_logger.dart';
@@ -14,16 +15,14 @@ import '../../../../art_core/widgets/feedback/kazmo_countdown_banner.dart';
 import '../../../../art_core/widgets/layout/app_bottom_sheet.dart';
 import '../../../../art_core/widgets/notifications/game_hud_toast.dart';
 import '../../../../art_core/widgets/text_field/app_text_field.dart';
-import '../../../../core/di.dart';
 import '../../../../core/services/contact_launcher_service.dart';
 import '../../../../core/utils/image_picker_utils.dart';
-import '../../../../core/utils/payment_form_validators.dart';
-import '../../../profile/data/datasources/remote/support_remote_data_source.dart';
 
 /// Tournament payment bottom sheet composed with [AppBottomSheet],
 /// [KazmoCountdownBanner], transfer card, and [KazmoUploadBox].
 class TournamentDetailsPaymentSheet extends StatefulWidget {
   final double amount;
+  final String loungeId;
   final String loungeName;
   final DateTime? paymentDeadline;
   final int? paymentDeadlineMinutes;
@@ -32,6 +31,7 @@ class TournamentDetailsPaymentSheet extends StatefulWidget {
   const TournamentDetailsPaymentSheet({
     super.key,
     required this.amount,
+    required this.loungeId,
     required this.loungeName,
     this.paymentDeadline,
     this.paymentDeadlineMinutes,
@@ -41,6 +41,7 @@ class TournamentDetailsPaymentSheet extends StatefulWidget {
   static Future<void> show({
     required BuildContext context,
     required double amount,
+    required String loungeId,
     required String loungeName,
     DateTime? paymentDeadline,
     int? paymentDeadlineMinutes,
@@ -50,6 +51,7 @@ class TournamentDetailsPaymentSheet extends StatefulWidget {
       context: context,
       child: TournamentDetailsPaymentSheet(
         amount: amount,
+        loungeId: loungeId,
         loungeName: loungeName,
         paymentDeadline: paymentDeadline,
         paymentDeadlineMinutes: paymentDeadlineMinutes,
@@ -144,15 +146,14 @@ class _TournamentDetailsPaymentSheetState
 
   Future<void> _fetchTransferSettings() async {
     try {
-      final settings = await sl<SupportRemoteDataSource>().getSupportSettings();
-      if (settings.isEmpty || !mounted) return;
-      final vcNumber =
-          settings['vodafone_cash_number']?.toString().trim() ??
-          settings['vodafone_cash']?.toString().trim();
-      final ipAccount =
-          settings['instapay_account']?.toString().trim() ??
-          settings['instapay_number']?.toString().trim() ??
-          settings['instapay']?.toString().trim();
+      final row = await Supabase.instance.client
+          .from('lounges')
+          .select('vodafone_cash_number, instapay_account')
+          .eq('id', widget.loungeId)
+          .maybeSingle();
+      if (row == null || !mounted) return;
+      final vcNumber = row['vodafone_cash_number']?.toString().trim();
+      final ipAccount = row['instapay_account']?.toString().trim();
       setState(() {
         if (vcNumber != null && vcNumber.isNotEmpty) {
           _vodafoneCashNumber = vcNumber;
@@ -213,22 +214,6 @@ class _TournamentDetailsPaymentSheetState
   }
 
   void _handleSubmit() {
-    final senderAccount = _senderAccountController.text.trim();
-    final transRef = _transactionRefController.text.trim();
-    final accountError = PaymentFormValidators.validateSenderAccount(
-      senderAccount,
-    );
-    final refError = PaymentFormValidators.validateTransactionReference(
-      transRef,
-    );
-    if (accountError != null || refError != null) {
-      setState(() {
-        _accountError = accountError;
-        _referenceError = refError;
-      });
-      return;
-    }
-
     final receiptFile = _receiptFile;
     if (receiptFile == null) {
       GameHudToast.show(
@@ -282,7 +267,8 @@ class _TournamentDetailsPaymentSheetState
           controller: _senderAccountController,
           label: AppStrings.senderWalletOrInstapay.tr(),
           hint: AppStrings.senderWalletOrInstapayHint.tr(),
-          isRequired: true,
+          helperText: AppStrings.tournamentReceiptOptionalFieldNote.tr(),
+          isRequired: false,
           errorText: _accountError,
           onChanged: (_) {
             if (_accountError != null) setState(() => _accountError = null);
@@ -292,8 +278,8 @@ class _TournamentDetailsPaymentSheetState
           controller: _transactionRefController,
           label: AppStrings.transactionReferenceNumber.tr(),
           hint: AppStrings.transactionReferenceHint.tr(),
-          helperText: AppStrings.transferReferenceHelper.tr(),
-          isRequired: true,
+          helperText: AppStrings.tournamentReceiptOptionalFieldNote.tr(),
+          isRequired: false,
           errorText: _referenceError,
           onChanged: (_) {
             if (_referenceError != null) {

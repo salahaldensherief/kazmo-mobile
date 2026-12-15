@@ -256,7 +256,7 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
           loadMenu(session.loungeId);
           loadUpsellSuggestions(session.bookingId);
           if (!session.isOpenTime) {
-            for (final mins in const [15, 30, 60]) {
+            for (final mins in const [15, 30, 60, 90]) {
               unawaited(loadExtensionQuote(mins));
             }
           }
@@ -306,6 +306,23 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
 
   void clearUnavailableItems() {
     emit(state.copyWith(unavailableItems: []));
+  }
+
+  void clearActionStatuses() {
+    if (isClosed) return;
+    if (state.extendStatus == ActionStatus.idle &&
+        state.orderStatus == ActionStatus.idle &&
+        state.staffRequestStatus == ActionStatus.idle) {
+      return;
+    }
+    emit(
+      state.copyWith(
+        extendStatus: ActionStatus.idle,
+        orderStatus: ActionStatus.idle,
+        staffRequestStatus: ActionStatus.idle,
+        errorMessage: null,
+      ),
+    );
   }
 
   void _publish(ActiveSessionState next) => emit(next);
@@ -400,7 +417,10 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
         _reviewPromptBookings.add(ended.bookingId)) {
       reviewSession = ended;
     }
-    _clearSession(completed: ended, pendingReviewSession: reviewSession);
+    _clearSession(
+      completed: status == BookingStatus.completed ? ended : null,
+      pendingReviewSession: reviewSession,
+    );
     return true;
   }
 }

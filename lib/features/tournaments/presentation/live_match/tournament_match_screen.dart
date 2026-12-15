@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
@@ -11,6 +12,7 @@ import '../../../../art_core/widgets/buttons/app_button.dart';
 import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
 import '../../../../art_core/widgets/buttons/res/button_content.dart';
 import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
+import '../../../../art_core/widgets/feedback/kazmo_alert.dart';
 import '../../../../art_core/widgets/layout/app_dialog.dart';
 import '../../../../art_core/widgets/layout/app_state_view.dart';
 import '../../../../art_core/widgets/navigation/kazmo_app_bar.dart';
@@ -190,6 +192,19 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
 
     final tokens = AppColorTokens.of(context);
     final cubit = context.read<TournamentMatchCubit>();
+    String? currentUserId;
+    try {
+      currentUserId = Supabase.instance.client.auth.currentUser?.id;
+    } on Object {
+      currentUserId = null;
+    }
+    final isPlayer1 = currentUserId != null && currentUserId == match.player1Id;
+    final isPlayer2 = currentUserId != null && currentUserId == match.player2Id;
+    final isParticipant = isPlayer1 || isPlayer2;
+    final isSubmitter =
+        currentUserId != null && currentUserId == match.submittedBy;
+    final canConfirmOrDispute = isParticipant && !isSubmitter;
+
     final isEditable =
         match.status == MatchStatus.inProgress ||
         match.status == MatchStatus.scheduled;
@@ -239,7 +254,7 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
               deadline != null) ...[
             MatchCountdownTimer(
               deadline: deadline,
-              onExpired: cubit.confirmResult,
+              onExpired: canConfirmOrDispute ? cubit.confirmResult : null,
             ),
             const SizedBox(height: AppSpacingTokens.s12),
           ],
@@ -250,7 +265,7 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
             player2Avatar: match.player2Avatar,
             player1Score: state.player1Score,
             player2Score: state.player2Score,
-            isEditable: isEditable,
+            isEditable: isEditable && isParticipant,
             onDecrementPlayer1: () => cubit.updatePlayer1Score(
               (state.player1Score - 1).clamp(0, 999),
             ),
@@ -265,20 +280,40 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
           const SizedBox(height: AppSpacingTokens.s16),
           if (isEditable)
             TournamentMatchResultCard(
-              isPlayer1Winning: state.player1Score > state.player2Score,
-              isPlayer2Winning: state.player2Score > state.player1Score,
+              isPlayer1Winning: isPlayer2
+                  ? state.player2Score > state.player1Score
+                  : state.player1Score > state.player2Score,
+              isPlayer2Winning: isPlayer2
+                  ? state.player1Score > state.player2Score
+                  : state.player2Score > state.player1Score,
+              canSubmit: isParticipant,
+              disabledReason: isParticipant
+                  ? null
+                  : AppStrings.matchParticipantsOnly.tr(),
               proofFile: state.proofFile,
               isSubmittingResult: state.isSubmittingResult,
               isSubmittingDispute: state.isSubmittingDispute,
               onSelectWon: () {
-                if (state.player1Score <= state.player2Score) {
+                if (isPlayer2) {
+                  if (state.player2Score <= state.player1Score) {
+                    cubit.updatePlayer2Score(
+                      (state.player1Score + 1).clamp(1, 999),
+                    );
+                  }
+                } else if (state.player1Score <= state.player2Score) {
                   cubit.updatePlayer1Score(
                     (state.player2Score + 1).clamp(1, 999),
                   );
                 }
               },
               onSelectLost: () {
-                if (state.player2Score <= state.player1Score) {
+                if (isPlayer2) {
+                  if (state.player1Score <= state.player2Score) {
+                    cubit.updatePlayer1Score(
+                      (state.player2Score + 1).clamp(1, 999),
+                    );
+                  }
+                } else if (state.player2Score <= state.player1Score) {
                   cubit.updatePlayer2Score(
                     (state.player1Score + 1).clamp(1, 999),
                   );
@@ -290,12 +325,25 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
               onOpenDispute: () => _openDisputeSheet(context, state.proofFile),
             ),
           if (match.status == MatchStatus.pendingConfirmation) ...[
+            if (!canConfirmOrDispute) ...[
+              KazmoAlert(
+                tone: KazmoAlertTone.info,
+                icon: Icons.hourglass_top_rounded,
+                body: isSubmitter
+                    ? AppStrings.awaitingOpponentConfirmation.tr()
+                    : AppStrings.matchParticipantsOnly.tr(),
+              ),
+              const SizedBox(height: AppSpacingTokens.s8),
+            ],
             AppButton(
               variant: AppButtonVariant.primary,
               block: true,
               loading: state.isConfirmingResult,
               content: ButtonContent(label: AppStrings.confirmResult.tr()),
-              behavior: ButtonBehavior.tap(onTap: cubit.confirmResult),
+              behavior: ButtonBehavior.tap(
+                isEnabled: canConfirmOrDispute && !state.isConfirmingResult,
+                onTap: canConfirmOrDispute ? cubit.confirmResult : null,
+              ),
             ),
             const SizedBox(height: AppSpacingTokens.s8),
             AppButton(
@@ -304,7 +352,10 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
               loading: state.isSubmittingDispute,
               content: ButtonContent(label: AppStrings.disputeResult.tr()),
               behavior: ButtonBehavior.tap(
-                onTap: () => _openDisputeSheet(context, state.proofFile),
+                isEnabled: canConfirmOrDispute && !state.isSubmittingDispute,
+                onTap: canConfirmOrDispute
+                    ? () => _openDisputeSheet(context, state.proofFile)
+                    : null,
               ),
             ),
           ],
