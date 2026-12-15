@@ -313,16 +313,16 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
 
   void clearActionStatuses() {
     if (isClosed) return;
-    if (state.extendStatus == ActionStatus.idle &&
-        state.orderStatus == ActionStatus.idle &&
-        state.staffRequestStatus == ActionStatus.idle) {
+    if (state.extendStatus == ActionStatus.initial &&
+        state.orderStatus == ActionStatus.initial &&
+        state.staffRequestStatus == ActionStatus.initial) {
       return;
     }
     emit(
       state.copyWith(
-        extendStatus: ActionStatus.idle,
-        orderStatus: ActionStatus.idle,
-        staffRequestStatus: ActionStatus.idle,
+        extendStatus: ActionStatus.initial,
+        orderStatus: ActionStatus.initial,
+        staffRequestStatus: ActionStatus.initial,
         errorMessage: null,
       ),
     );

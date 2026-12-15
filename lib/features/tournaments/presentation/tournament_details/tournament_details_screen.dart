@@ -288,7 +288,7 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
     TournamentDetailsPaymentSheet.show(
       context: context,
       amount: tournament.entryFee,
-      loungeId: tournament.loungeId,
+      loungeId: tournament.loungeId ?? '',
       loungeName: tournament.loungeName ?? AppStrings.playSpot,
       paymentDeadline: state.userParticipant?.paymentDeadline,
       paymentDeadlineMinutes: tournament.paymentDeadlineMinutes,

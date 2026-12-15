@@ -74,7 +74,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
         if (state.status == SignupStatus.success) {
           GameHudToast.show(
             context,
-            AppStrings.welcomeBack.tr(),
+            AppStrings.verifyOTP.tr(),
             type: ToastType.success,
           );
           context.goNamed(RouterKeys.home);

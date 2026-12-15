@@ -62,7 +62,7 @@ class CheckoutSummaryCard extends StatelessWidget {
             (quote?['final_total'] as num?)?.toDouble() ??
             params.calculateFinalPrice(voucherDiscount);
         final depositDue = state.serverDepositRequired
-            ? state.serverDepositAmount
+            ? state.serverDeposit
             : null;
         final breakdown = CheckoutPriceBreakdown.fromAmounts(
           baseLabel: params.roomActivityIds.isNotEmpty
@@ -99,7 +99,7 @@ class CheckoutSummaryCard extends StatelessWidget {
                         label: row.label,
                         variant: row.isDiscount
                             ? KazmoSummaryRowVariant.discount
-                            : KazmoSummaryRowVariant.standard,
+                            : KazmoSummaryRowVariant.normal,
                         valueWidget: PriceWidget(
                           price: row.amount,
                           size: KazmoMoneySize.compact,

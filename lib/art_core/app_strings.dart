@@ -1108,7 +1108,6 @@ class AppStrings {
       "tournamentReceiptOptionalFieldNote";
   static const String rememberMeAlwaysSavedNote = "rememberMeAlwaysSavedNote";
   static const String roomPriceFixedPlayersNote = "roomPriceFixedPlayersNote";
-  static const String passwordsDoNotMatch = "passwordsDoNotMatch";
   static const String supportContactUnavailable = "supportContactUnavailable";
   static const String tournamentWaitlistNotice = "tournamentWaitlistNotice";
   static const String tournamentConfirmedNotice = "tournamentConfirmedNotice";

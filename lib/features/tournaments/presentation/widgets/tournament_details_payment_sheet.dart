@@ -145,6 +145,7 @@ class _TournamentDetailsPaymentSheetState
   }
 
   Future<void> _fetchTransferSettings() async {
+    if (widget.loungeId.trim().isEmpty) return;
     try {
       final row = await Supabase.instance.client
           .from('lounges')
