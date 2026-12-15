@@ -1089,4 +1089,15 @@ class AppStrings {
   static const String activeSessionErrorTitle = "activeSessionErrorTitle";
   static const String activeSessionErrorBody = "activeSessionErrorBody";
   static const String connectingSession = "connectingSession";
+  static const String checkoutExtrasLabel = "checkoutExtrasLabel";
+  static const String checkoutAdjustmentLabel = "checkoutAdjustmentLabel";
+  static const String checkoutDepositDueLabel = "checkoutDepositDueLabel";
+  static const String openTimeRateNotSet = "openTimeRateNotSet";
+  static const String openTimePayAtCloseNote = "openTimePayAtCloseNote";
+  static const String openTimeRatePerHour = "openTimeRatePerHour";
+  static const String openTimeNoUpfrontTotal = "openTimeNoUpfrontTotal";
+  static const String openTimeRunningAmount = "openTimeRunningAmount";
+  static const String openLiveSessionCta = "openLiveSessionCta";
+  static const String min90 = "min90";
+  static const String featureUnavailableDisabled = "featureUnavailableDisabled";
 }

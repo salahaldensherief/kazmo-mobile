@@ -431,11 +431,18 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
   }
 
   double? _originalQuoteAmount() {
-    final quote = _cubit?.state.serverQuote;
+    final state = _cubit?.state;
+    // Never cross out the full booking total against a reservation deposit.
+    if (state == null || state.serverDepositRequired) return null;
+    final quote = state.serverQuote;
     if (quote == null) return null;
+    final finalTotal = (quote['final_total'] as num?)?.toDouble();
     final original =
         (quote['original_total'] as num?)?.toDouble() ??
         (quote['subtotal'] as num?)?.toDouble();
+    if (finalTotal == null || (finalTotal - widget.amount).abs() > 0.01) {
+      return null;
+    }
     if (original == null || original <= widget.amount) return null;
     return original;
   }

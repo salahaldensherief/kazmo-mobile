@@ -107,7 +107,11 @@ class DurationSelector extends StatelessWidget {
     if (maxDuration <= 60) {
       return AppStrings.bookingDurationLimitOneHour.tr();
     }
-    final formatted = state.getFormattedDuration(isArabic);
+    final hours = maxDuration ~/ 60;
+    final mins = maxDuration % 60;
+    final formatted = mins == 0
+        ? '$hours ${AppStrings.hoursShort.tr()}'
+        : '$hours${AppStrings.hoursShort.tr()} $mins${AppStrings.minutesShort.tr()}';
     return AppStrings.bookingDurationLimitHours.tr(
       args: [formatted, formatted],
     );

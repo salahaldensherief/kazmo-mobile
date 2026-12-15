@@ -70,10 +70,7 @@ class _PayBarContent extends StatelessWidget {
         state.serverFinalTotal ??
         params.calculateFinalPrice(state.discountAmount);
     final transferAmount = state.serverTransferAmount;
-    final paymentAfterPlay =
-        state.serverPaymentAfterPlayAllowed && !state.serverDepositRequired;
-    final isCashOrPostPay =
-        state.selectedMethod == PaymentMethod.cash || paymentAfterPlay;
+    final isCashOrPostPay = state.selectedMethod == PaymentMethod.cash;
     final quoteFailed =
         (state.serverFinalTotal != null && transferAmount == null ||
             state.status == CheckoutStatus.failure &&
@@ -183,13 +180,7 @@ class _PayBarContent extends StatelessWidget {
 
     final isArabic = Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
     if (isCashOrPostPay) {
-      cubit.processPayment(
-        params,
-        isArabic: isArabic,
-        paymentMethod: state.selectedMethod == PaymentMethod.cash
-            ? 'cash'
-            : 'manual_transfer',
-      );
+      cubit.processPayment(params, isArabic: isArabic, paymentMethod: 'cash');
       return;
     }
 

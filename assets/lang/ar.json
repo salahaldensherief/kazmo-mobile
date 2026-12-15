@@ -976,7 +976,7 @@
     "checkoutReadyCouponHint":  "أو استخدم كوبون جاهز من حسابك.",
     "checkoutViewCoupons":  "عرض",
     "checkoutEncrypted":  "مشفّر",
-    "checkoutEncryptionCaption":  "دفع آمن ومشفّر · مش بنحتفظ ببيانات الكارت",
+    "checkoutEncryptionCaption":  "تحويلات موثّقة وآمنة · لا نطلب بيانات بطاقة بنكية",
     "checkoutErrorTitle":  "مش قادرين نحسب الإجمالي",
     "checkoutErrorBody":  "السعر مش ظاهر دلوقتي. جرّب تحديث الصفحة قبل الدفع.",
     "checkoutHoldExpiredCta":  "انتهت المهلة — ارجع للاختيار",
@@ -1054,5 +1054,16 @@
     "canteenStockLimited":  "بعض الأصناف قربت تخلص. الكميات محدودة بالمتوفر.",
     "activeSessionErrorTitle":  "مش قادرين نجيب الجلسة",
     "activeSessionErrorBody":  "الجلسة شغالة، بس التفاصيل مش ظاهرة. جرّب تحديث.",
-    "connectingSession":  "بنربط بجلستك…"
+    "connectingSession":  "جارٍ الاتصال بجلستك…",
+    "checkoutExtrasLabel":  "الكانتين والإضافات",
+    "checkoutAdjustmentLabel":  "رسوم إضافية / تسوية",
+    "checkoutDepositDueLabel":  "العربون المستحق الآن",
+    "openTimeRateNotSet":  "الوقت المفتوح غير متاح لأن الصالة لم تحدد سعر الوقت المفتوح بعد.",
+    "openTimePayAtCloseNote":  "لا يُخصم مبلغ مقدّمًا. يُحتسب المبلغ النهائي عبر الخادم عند إنهاء الجلسة.",
+    "openTimeRatePerHour":  "سعر الوقت المفتوح: {} ج.م / ساعة",
+    "openTimeNoUpfrontTotal":  "يُحتسب عند الإنهاء",
+    "openTimeRunningAmount":  "المبلغ الجاري",
+    "openLiveSessionCta":  "فتح الجلسة الجارية",
+    "min90":  "90 دقيقة",
+    "featureUnavailableDisabled":  "غير متاح حاليًا"
 }
