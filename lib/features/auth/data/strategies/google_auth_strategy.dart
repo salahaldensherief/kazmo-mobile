@@ -140,6 +140,6 @@ class GoogleAuthStrategy implements AuthStrategy {
     final initializer =
         _profileInitializer ?? AuthProfileInitializer(_supabase);
     final isNewUser = await initializer.ensureProfile(user);
-    return UserModel.fromSupabaseUser(user.toJson(), isNewUser: isNewUser);
+    return initializer.hydrateUser(user, isNewUser: isNewUser);
   }
 }

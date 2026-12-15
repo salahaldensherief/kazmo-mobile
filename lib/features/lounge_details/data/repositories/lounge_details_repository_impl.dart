@@ -60,23 +60,23 @@ class LoungeDetailsRepositoryImpl
       ),
     );
 
-    result.fold(
-      (_) {
+    return result.fold(
+      (failure) {
         if (isUnfiltered) {
           final cached = _cacheLocalDataSource.getCachedLoungeRooms(loungeId);
           if (cached != null && cached.isNotEmpty) {
             return Right(cached);
           }
         }
+        return Left(failure);
       },
       (rooms) {
         if (isUnfiltered && rooms.isNotEmpty) {
           _cacheLocalDataSource.cacheLoungeRooms(loungeId, rooms);
         }
+        return Right(rooms);
       },
     );
-
-    return result;
   }
 
   @override
@@ -107,21 +107,21 @@ class LoungeDetailsRepositoryImpl
       () => _remoteDataSource.getExtras(loungeId),
     );
 
-    result.fold(
-      (_) {
+    return result.fold(
+      (failure) {
         final cached = _cacheLocalDataSource.getCachedLoungeMenu(loungeId);
         if (cached != null && cached.isNotEmpty) {
           return Right(cached);
         }
+        return Left(failure);
       },
       (extras) {
         if (extras.isNotEmpty) {
           _cacheLocalDataSource.cacheLoungeMenu(loungeId, extras);
         }
+        return Right(extras);
       },
     );
-
-    return result;
   }
 
   @override

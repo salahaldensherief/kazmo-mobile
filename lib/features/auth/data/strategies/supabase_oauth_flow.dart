@@ -187,6 +187,6 @@ class SupabaseOAuthFlow {
     }
 
     final isNewUser = await initializer.ensureProfile(user);
-    return UserModel.fromSupabaseUser(user.toJson(), isNewUser: isNewUser);
+    return initializer.hydrateUser(user, isNewUser: isNewUser);
   }
 }

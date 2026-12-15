@@ -61,23 +61,23 @@ class HomeRepositoryImpl with RepositoryHelper implements HomeRepository {
     final result = await callRepository(
       () => _remoteDataSource.getPromotions(loungeId: loungeId),
     );
-    result.fold(
-      (_) {
-        // Fallback to local cache if network fails
+    return result.fold(
+      (failure) {
         if (loungeId == null) {
           final cached = _cacheLocalDataSource.getCachedPromotions();
           if (cached != null && cached.isNotEmpty) {
             return Right(cached);
           }
         }
+        return Left(failure);
       },
       (promos) {
         if (loungeId == null && promos.isNotEmpty) {
           _cacheLocalDataSource.cachePromotions(promos);
         }
+        return Right(promos);
       },
     );
-    return result;
   }
 
   @override
@@ -106,20 +106,21 @@ class HomeRepositoryImpl with RepositoryHelper implements HomeRepository {
     final result = await callRepository(
       () => _remoteDataSource.getCategories(),
     );
-    result.fold(
-      (_) {
+    return result.fold(
+      (failure) {
         final cached = _cacheLocalDataSource.getCachedCategories();
         if (cached != null && cached.isNotEmpty) {
           return Right(cached);
         }
+        return Left(failure);
       },
       (categories) {
         if (categories.isNotEmpty) {
           _cacheLocalDataSource.cacheCategories(categories);
         }
+        return Right(categories);
       },
     );
-    return result;
   }
 
   @override

@@ -113,7 +113,8 @@ class NotificationItem extends StatelessWidget {
   }
 
   String _formatRelativeTime(DateTime createdAt, String lang) {
-    final diff = DateTime.now().difference(createdAt);
+    final local = createdAt.toLocal();
+    final diff = DateTime.now().difference(local);
     if (diff.inMinutes < 1) return lang == 'ar' ? 'الآن' : 'now';
     if (diff.inMinutes < 60) {
       return lang == 'ar' ? 'منذ ${diff.inMinutes}د' : '${diff.inMinutes}m';
@@ -124,7 +125,7 @@ class NotificationItem extends StatelessWidget {
     if (diff.inDays < 7) {
       return lang == 'ar' ? 'منذ ${diff.inDays}ي' : '${diff.inDays}d';
     }
-    return DateFormat('dd MMM', lang).format(createdAt);
+    return DateFormat('dd MMM', lang).format(local);
   }
 
   (IconData, Color) _resolveIconAndColor(AppColorTokens tokens) {

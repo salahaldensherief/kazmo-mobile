@@ -138,16 +138,40 @@ class MaintenanceScreen extends StatelessWidget {
                   ),
                 ],
                 const Spacer(),
-                AppButton(
-                  variant: AppButtonVariant.primary,
-                  block: true,
-                  content: ButtonContent(
-                    label: AppStrings.contactSupport.tr(),
-                    icon: const Icon(Icons.support_agent_rounded),
-                  ),
-                  behavior: ButtonBehavior.tap(
-                    onTap: () => _contactSupport(context),
-                  ),
+                Builder(
+                  builder: (context) {
+                    final hasSupport = (entity?.contactSupportNumber ?? '')
+                        .trim()
+                        .isNotEmpty;
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppButton(
+                          variant: AppButtonVariant.primary,
+                          block: true,
+                          content: ButtonContent(
+                            label: AppStrings.contactSupport.tr(),
+                            icon: const Icon(Icons.support_agent_rounded),
+                          ),
+                          behavior: ButtonBehavior.tap(
+                            isEnabled: hasSupport,
+                            onTap: hasSupport
+                                ? () => _contactSupport(context)
+                                : null,
+                          ),
+                        ),
+                        if (!hasSupport) ...[
+                          const SizedBox(height: AppSpacingTokens.s8),
+                          AppText(
+                            text: AppStrings.supportContactUnavailable.tr(),
+                            variant: AppTextVariant.caption,
+                            color: tokens.ink2,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ],
+                    );
+                  },
                 ),
                 const SizedBox(height: AppSpacingTokens.s16),
               ],

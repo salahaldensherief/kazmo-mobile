@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+enum ForgotPasswordStep { email, otp, reset }
+
 enum ForgotPasswordStatus {
   initial,
   loading,
@@ -20,30 +22,36 @@ extension ForgotPasswordStatusX on ForgotPasswordStatus {
 
 class ForgotPasswordState extends Equatable {
   final ForgotPasswordStatus status;
+  final ForgotPasswordStep step;
   final String? errorMessage;
   final String? email;
 
   const ForgotPasswordState({
     required this.status,
+    this.step = ForgotPasswordStep.email,
     this.errorMessage,
     this.email,
   });
 
-  factory ForgotPasswordState.initial() =>
-      const ForgotPasswordState(status: ForgotPasswordStatus.initial);
+  factory ForgotPasswordState.initial() => const ForgotPasswordState(
+    status: ForgotPasswordStatus.initial,
+    step: ForgotPasswordStep.email,
+  );
 
   ForgotPasswordState copyWith({
     ForgotPasswordStatus? status,
+    ForgotPasswordStep? step,
     String? errorMessage,
     String? email,
   }) {
     return ForgotPasswordState(
       status: status ?? this.status,
+      step: step ?? this.step,
       errorMessage: errorMessage ?? this.errorMessage,
       email: email ?? this.email,
     );
   }
 
   @override
-  List<Object?> get props => [status, errorMessage, email];
+  List<Object?> get props => [status, step, errorMessage, email];
 }

@@ -342,7 +342,9 @@ class _HomeScrollView extends StatelessWidget {
             SliverToBoxAdapter(child: _HomeEmptyView(state: state))
           else
             _LoungeGrid(lounges: lounges),
-          if (state.isLoungesLoading && lounges.isNotEmpty)
+          if ((state.isLoungesLoading ||
+                  state.status == HomeStatus.loadingMore) &&
+              lounges.isNotEmpty)
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(

@@ -37,10 +37,13 @@ class RedeemPointsScreen extends StatelessWidget {
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
         if (state.status == ProfileStatus.redeemSuccess) {
+          final directCode = state.lastRedeemedVoucherCode?.trim();
           final lastVoucher = state.myVouchers.isNotEmpty
               ? state.myVouchers.last
               : null;
-          final code = lastVoucher?['code']?.toString() ?? '';
+          final code = (directCode != null && directCode.isNotEmpty)
+              ? directCode
+              : (lastVoucher?['code']?.toString() ?? '');
 
           AppDialog.show(
             context,

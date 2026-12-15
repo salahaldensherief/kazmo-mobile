@@ -349,7 +349,7 @@ class _QuickFiltersRow extends StatelessWidget {
             ],
             PlaySpotFilterPill(
               label: AppStrings.all.tr(),
-              selected: !openNow && sortFilterIndex == 0,
+              selected: !hasActiveFilters && !openNow && sortFilterIndex == 0,
               onTap: onClear,
             ),
             const SizedBox(width: AppSpacingTokens.s8),
