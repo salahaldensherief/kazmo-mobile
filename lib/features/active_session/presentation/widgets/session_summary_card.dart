@@ -102,7 +102,7 @@ class SessionSummaryCard extends StatelessWidget {
                   icon: Icons.storefront_rounded,
                   label: session.loungeName.isNotEmpty
                       ? session.loungeName
-                      : AppStrings.playSpot,
+                      : AppStrings.playSpot.tr(),
                 ),
                 _DetailRow(
                   icon: Icons.videogame_asset_rounded,

@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -54,7 +56,7 @@ class ActionCard extends StatelessWidget {
                   size: 32.sp,
                 ),
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: AppSpacingTokens.s16),
               AppText(
                 text: AppStrings.confirmExtensionTitle.tr(),
                 fontSize: 18.sp,
@@ -67,11 +69,11 @@ class ActionCard extends StatelessWidget {
                 text: AppStrings.confirmExtensionSubtitle.tr(
                   args: [label, cost.toInt().toString()],
                 ),
-                fontSize: 13.5.sp,
+                fontSize: AppTypographyTokens.bodySize,
                 color: colors.inkSecondary,
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: AppSpacingTokens.s24),
               Row(
                 children: [
                   Expanded(
@@ -86,13 +88,13 @@ class ActionCard extends StatelessWidget {
                         borderRadius: 999,
                         textStyle: TextStyle(
                           color: colors.ink,
-                          fontSize: 13.sp,
+                          fontSize: AppTypographyTokens.labelSize,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(width: 12.w),
+                  SizedBox(width: AppSpacingTokens.s12),
                   Expanded(
                     child: AppButton(
                       content: ButtonContent(label: AppStrings.next.tr()),
@@ -149,7 +151,7 @@ class ActionCard extends StatelessWidget {
                 AppText(
                   text: label,
                   fontWeight: FontWeight.bold,
-                  fontSize: 14.sp,
+                  fontSize: AppTypographyTokens.bodySize,
                   color: colors.ink,
                 ),
                 SizedBox(height: 6.h),
@@ -161,7 +163,7 @@ class ActionCard extends StatelessWidget {
                   ),
                   child: AppText(
                     text: "${cost.toInt()} ${AppStrings.egpSymbol.tr()}",
-                    fontSize: 12.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                     fontWeight: FontWeight.bold,
                     color: colors.accent,
                   ),

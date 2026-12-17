@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -62,7 +63,7 @@ class DateItem extends StatelessWidget {
                         : colors.onAccent.withValues(alpha: 0.85))
                   : colors.inkSecondary,
             ),
-            SizedBox(height: 4.h),
+            SizedBox(height: AppSpacingTokens.s4),
             AppText(
               text: date.day.toString(),
               fontSize: 20,
@@ -72,7 +73,7 @@ class DateItem extends StatelessWidget {
                   : colors.ink,
             ),
             if (isToday) ...[
-              SizedBox(height: 4.h),
+              SizedBox(height: AppSpacingTokens.s4),
               AppText(
                 text: AppStrings.today.tr(),
                 fontSize: 10,

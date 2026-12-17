@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -49,7 +50,7 @@ class SocialButtons extends StatelessWidget {
             AppText(
               text: AppStrings.or.tr(),
               color: colors.inkMuted,
-              fontSize: 11.sp,
+              fontSize: AppTypographyTokens.overlineSize,
               fontWeight: FontWeight.w600,
             ),
             SizedBox(width: 10.w),
@@ -96,7 +97,7 @@ class SocialButtons extends StatelessWidget {
                     color: colors.isDark
                         ? colors.secondaryAccent
                         : colors.accent,
-                    fontSize: 12.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                     fontWeight: FontWeight.w700,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

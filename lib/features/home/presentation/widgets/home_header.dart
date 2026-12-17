@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -82,7 +84,7 @@ class HomeHeader extends StatelessWidget {
           (s) => _lineHeight(
             context,
             s.toUpperCase(),
-            10.sp,
+            AppTypographyTokens.overlineSize,
             weight: FontWeight.w900,
           ),
         )
@@ -100,10 +102,17 @@ class HomeHeader extends StatelessWidget {
     );
     final location = math.max(
       13.sp,
-      _lineHeight(context, currentLocation, 12.sp),
+      _lineHeight(context, currentLocation, AppTypographyTokens.captionSize),
     );
     final identity = greeting + 2.h + location;
-    final points = _lineHeight(context, '$pointsBalance', 12.sp) + 16.h + 2;
+    final points =
+        _lineHeight(
+          context,
+          '$pointsBalance',
+          AppTypographyTokens.captionSize,
+        ) +
+        16.h +
+        2;
     final firstRow = math.max(
       identity,
       math.max(points, math.max(48.0, 38.w + 2)),
@@ -115,7 +124,7 @@ class HomeHeader extends StatelessWidget {
             style: FontsManager.getStyle(
               context: context,
               fontFamily: FontsManager.getFontFamily(context),
-              fontSize: 14,
+              fontSize: AppTypographyTokens.labelSize,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -124,7 +133,7 @@ class HomeHeader extends StatelessWidget {
         )..layout(
           maxWidth: math.max(1.0, MediaQuery.sizeOf(context).width - 64.w - 32),
         );
-    final search = math.max(48.0, math.max(22.0, searchText.height) + 20.h);
+    final search = math.max(48.0, math.max(22.0, searchText.height) + 22.h + 2);
     searchText.dispose();
     final content =
         16.h +
@@ -173,13 +182,13 @@ class HomeHeader extends StatelessWidget {
                       child: Row(
                         children: [
                           PlaySpotSvgIcon(PlaySpotIcons.loungePin, size: 14.sp),
-                          SizedBox(width: 4.w),
+                          SizedBox(width: AppSpacingTokens.s4),
                           Expanded(
                             child: AppText(
                               text: showTurnOnLocation
                                   ? '${AppStrings.turnOnLocation.tr()} · $currentLocation'
                                   : currentLocation,
-                              fontSize: 12.sp,
+                              fontSize: AppTypographyTokens.captionSize,
                               color: showTurnOnLocation
                                   ? colors.accent
                                   : colors.inkSecondary,
@@ -195,7 +204,7 @@ class HomeHeader extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSpacingTokens.s8),
 
               _buildTournamentsShortcut(context, colors),
 
@@ -219,7 +228,7 @@ class HomeHeader extends StatelessWidget {
                 onTap: () => context.pushNamed(RouterKeys.search),
                 borderRadius: BorderRadius.circular(999),
                 child: Container(
-                  constraints: const BoxConstraints(minHeight: 46),
+                  constraints: const BoxConstraints(minHeight: 48),
                   padding: EdgeInsets.symmetric(
                     horizontal: 14.w,
                     vertical: 11.h,
@@ -244,7 +253,7 @@ class HomeHeader extends StatelessWidget {
                         child: AppText(
                           text: AppStrings.searchLoungesHint.tr(),
                           fontFamily: FontsManager.getFontFamily(context),
-                          fontSize: 13.sp,
+                          fontSize: AppTypographyTokens.labelSize,
                           fontWeight: FontWeight.w500,
                           textAlign: TextAlign.start,
                           color: colors.inkMuted,
@@ -268,7 +277,8 @@ class HomeHeader extends StatelessWidget {
                     cities.length +
                     1 +
                     (isManualCitySelection && onEnableAutoCity != null ? 1 : 0),
-                separatorBuilder: (context, index) => SizedBox(width: 8.w),
+                separatorBuilder: (context, index) =>
+                    SizedBox(width: AppSpacingTokens.s8),
                 itemBuilder: (context, index) {
                   final showAutoChip =
                       isManualCitySelection && onEnableAutoCity != null;
@@ -290,7 +300,7 @@ class HomeHeader extends StatelessWidget {
                         alignment: Alignment.center,
                         child: AppText(
                           text: AppStrings.automaticCity.tr().toUpperCase(),
-                          fontSize: 10.sp,
+                          fontSize: AppTypographyTokens.overlineSize,
                           fontWeight: FontWeight.w900,
                           color: colors.accent,
                         ),
@@ -328,10 +338,10 @@ class HomeHeader extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.stars_rounded, color: colors.warning, size: 16.sp),
-            SizedBox(width: 4.w),
+            SizedBox(width: AppSpacingTokens.s4),
             AppText(
               text: pointsBalance.toString(),
-              fontSize: 12.sp,
+              fontSize: AppTypographyTokens.captionSize,
               fontWeight: FontWeight.w800,
               color: colors.ink,
             ),
@@ -446,7 +456,7 @@ class HomeHeader extends StatelessWidget {
         child: Center(
           child: AppText(
             text: label,
-            fontSize: 11.sp,
+            fontSize: AppTypographyTokens.overlineSize,
             fontWeight: FontWeight.w700,
             color: isSelected ? colors.onAccent : colors.inkSecondary,
           ),

@@ -131,54 +131,49 @@ class _OfferHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsetsDirectional.fromSTEB(18, 12, 10, 16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: colors.metallicHeaderGradient,
-        border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
-      ),
-      child: Column(
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 8, 8),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              const Icon(
-                Icons.auto_awesome_rounded,
-                color: Color(0xFF93C5FD),
-                size: 17,
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: AppText(
-                  text: AppStrings.bookingCanteenOfferEyebrow.tr(),
-                  color: const Color(0xFF93C5FD),
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: colors.accentSoft,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              Icons.local_cafe_outlined,
+              color: colors.accent,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: AppStrings.bookingCanteenOfferTitle.tr(),
+                  variant: AppTextVariant.heading,
+                  fontWeight: FontWeight.w700,
+                  color: colors.ink,
                 ),
-              ),
-              IconButton(
-                tooltip: AppStrings.close.tr(),
-                onPressed: () => Navigator.of(context).pop(),
-                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                icon: const Icon(Icons.close_rounded, color: Colors.white),
-              ),
-            ],
+                const SizedBox(height: 2),
+                AppText(
+                  text: AppStrings.bookingCanteenOfferSubtitle.tr(),
+                  variant: AppTextVariant.caption,
+                  color: colors.inkSecondary,
+                ),
+              ],
+            ),
           ),
-          AppText(
-            text: AppStrings.bookingCanteenOfferTitle.tr(),
-            color: colors.onDarkSurface,
-            fontSize: 21,
-            fontWeight: FontWeight.w800,
-          ),
-          const SizedBox(height: 5),
-          AppText(
-            text: AppStrings.bookingCanteenOfferSubtitle.tr(),
-            color: colors.onDarkMuted,
-            fontSize: 13,
-            height: 1.35,
+          IconButton(
+            tooltip: AppStrings.close.tr(),
+            onPressed: () => Navigator.of(context).pop(),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            icon: Icon(Icons.close_rounded, color: colors.inkSecondary),
           ),
         ],
       ),
@@ -213,15 +208,14 @@ class _OfferItem extends StatelessWidget {
       ),
     );
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: quantity > 0 ? colors.accent : colors.border,
-          width: quantity > 0 ? 1.4 : 1,
+          width: quantity > 0 ? 1.5 : 1,
         ),
-        boxShadow: colors.cardShadow,
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {

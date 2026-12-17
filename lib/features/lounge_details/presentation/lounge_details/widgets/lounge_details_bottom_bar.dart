@@ -38,6 +38,7 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
         buildWhen: (a, b) =>
             a.selectedRoomIds != b.selectedRoomIds ||
             a.rooms != b.rooms ||
+            a.extras != b.extras ||
             a.lounge != b.lounge ||
             a.operatingStatus != b.operatingStatus ||
             a.isDateLoading != b.isDateLoading ||
@@ -54,13 +55,14 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppText(
-                  text: AppStrings.startsAt.tr(),
-                  variant: AppTextVariant.overline,
-                  color: tokens.ink2,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                if (lounge.pricePerHour > 0)
+                  AppText(
+                    text: AppStrings.startsAt.tr(),
+                    variant: AppTextVariant.overline,
+                    color: tokens.ink2,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 if (lounge.pricePerHour > 0)
                   FittedBox(
                     fit: BoxFit.scaleDown,
@@ -76,19 +78,41 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
                     text: AppStrings.priceOnRequest.tr(),
                     variant: AppTextVariant.label,
                     color: tokens.ink2,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
               ],
             ),
-            primaryAction: AppButton(
-              variant: AppButtonVariant.primary,
-              loading: _checkingMenu,
-              content: ButtonContent(label: _label(state, isActive)),
-              behavior: ButtonBehavior.tap(
-                isEnabled: isActive,
-                onTap: () => _book(context),
-              ),
+            primaryAction: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppButton(
+                  variant: AppButtonVariant.primary,
+                  loading: _checkingMenu,
+                  content: ButtonContent(
+                    label: _label(state, isActive),
+                    trailingIcon: isActive && !_checkingMenu
+                        ? Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 16,
+                            color: tokens.onAccent,
+                          )
+                        : null,
+                  ),
+                  behavior: ButtonBehavior.tap(
+                    isEnabled: isActive,
+                    onTap: () => _book(context),
+                  ),
+                ),
+                if (isActive && state.extras.any((extra) => extra.isAvailable))
+                  AppButton(
+                    variant: AppButtonVariant.secondary,
+                    content: ButtonContent(label: AppStrings.extras.tr()),
+                    behavior: ButtonBehavior.tap(
+                      onTap: () => _book(context, openMenu: true),
+                    ),
+                  ),
+              ],
             ),
           );
         },
@@ -99,7 +123,7 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
     if (isActive) return AppStrings.continueToBooking.tr();
     final opStatus = state.operatingStatus;
     if (opStatus == null || opStatus.status == 'unavailable') {
-      return AppStrings.operatingStatusUnavailable.tr();
+      return AppStrings.temporarilyUnavailable.tr();
     }
     if (opStatus.canBookOnline == false &&
         opStatus.canBookOnDate(state.selectedDate) != true &&
@@ -116,7 +140,7 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
     return AppStrings.selectRoomsPrompt.tr();
   }
 
-  Future<void> _book(BuildContext context) async {
+  Future<void> _book(BuildContext context, {bool openMenu = false}) async {
     if (_checkingMenu) return;
     final cubit = context.read<LoungeDetailsCubit>();
     final state = cubit.state;
@@ -124,34 +148,39 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
     if (LoungeBookingSelection(state, lounge).params == null) {
       return;
     }
-    setState(() => _checkingMenu = true);
-    final bool? hasCanteen;
-    try {
-      hasCanteen = await cubit.refreshBookingCanteen(lounge.id);
-    } finally {
-      if (mounted) setState(() => _checkingMenu = false);
-    }
-    if (!context.mounted) return;
-    if (hasCanteen == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: AppText(text: AppStrings.canteenRefreshError.tr())),
-      );
-      return;
-    }
-    if (hasCanteen) {
-      final keepExtras = await showModalBottomSheet<bool>(
-        context: context,
-        isScrollControlled: true,
-        useSafeArea: true,
-        constraints: const BoxConstraints(maxWidth: 600),
-        backgroundColor: Colors.transparent,
-        builder: (_) => BlocProvider.value(
-          value: cubit,
-          child: const BookingCanteenOfferDialog(),
-        ),
-      );
-      if (!context.mounted || keepExtras == null) return;
-      if (!keepExtras) cubit.clearSelectedExtras();
+    if (openMenu || state.selectedExtras.isNotEmpty) {
+      setState(() => _checkingMenu = true);
+      final bool? hasCanteen;
+      try {
+        hasCanteen = await cubit.refreshBookingCanteen(lounge.id);
+      } finally {
+        if (mounted) setState(() => _checkingMenu = false);
+      }
+      if (!context.mounted) return;
+      if (hasCanteen == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: AppText(text: AppStrings.canteenRefreshError.tr())),
+        );
+        return;
+      }
+      if (openMenu && hasCanteen) {
+        final keepExtras = await showModalBottomSheet<bool>(
+          context: context,
+          isScrollControlled: true,
+          useSafeArea: true,
+          constraints: const BoxConstraints(maxWidth: 600),
+          backgroundColor: Colors.transparent,
+          builder: (_) => BlocProvider.value(
+            value: cubit,
+            child: const BookingCanteenOfferDialog(),
+          ),
+        );
+        if (!context.mounted || keepExtras == null) return;
+        if (!keepExtras) cubit.clearSelectedExtras();
+        return;
+      }
+
+      if (openMenu) return;
     }
 
     final currentState = cubit.state;

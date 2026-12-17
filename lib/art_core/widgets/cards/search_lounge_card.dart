@@ -128,37 +128,47 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                   ],
                   const SizedBox(height: AppSpacingTokens.s8),
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Flexible(
-                        child: PriceWidget(
-                          amountText: priceText,
-                          originalAmountText: originalPriceText,
-                          variant: originalPriceText == null
-                              ? KazmoMoneyVariant.amount
-                              : KazmoMoneyVariant.discountPair,
-                          color: tokens.accent,
-                          showCurrency: false,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              PriceWidget(
+                                amountText: priceText,
+                                variant: KazmoMoneyVariant.amount,
+                                color: tokens.accent,
+                              ),
+                              const SizedBox(width: 2),
+                              AppText(
+                                text: '/${AppStrings.hourUnit.tr()}',
+                                variant: AppTextVariant.caption,
+                                color: tokens.inkMuted,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                      const SizedBox(width: AppSpacingTokens.s4),
-                      AppText(
-                        text: '/${AppStrings.hourUnit.tr()}',
-                        variant: AppTextVariant.caption,
-                        color: tokens.inkMuted,
-                      ),
+                      if (discountNote != null) ...[
+                        const SizedBox(width: AppSpacingTokens.s8),
+                        Flexible(
+                          child: AppText(
+                            text: discountNote ?? '',
+                            variant: AppTextVariant.overline,
+                            color: tokens.ink2,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.end,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
-                  if (discountNote != null) ...[
-                    const SizedBox(height: AppSpacingTokens.s4),
-                    AppText(
-                      text: discountNote ?? '',
-                      variant: AppTextVariant.overline,
-                      color: tokens.ink2,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
                 ],
               ),
             ),

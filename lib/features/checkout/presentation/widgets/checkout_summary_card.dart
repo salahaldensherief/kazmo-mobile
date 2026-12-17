@@ -107,7 +107,11 @@ class CheckoutSummaryCard extends StatelessWidget {
                         ),
                       ),
                     KazmoSummaryRow(
-                      label: AppStrings.checkoutTotalLabel.tr(),
+                      label:
+                          (state.serverFinalTotal == null
+                                  ? AppStrings.bookingEstimatedTotal
+                                  : AppStrings.checkoutTotalLabel)
+                              .tr(),
                       variant: KazmoSummaryRowVariant.total,
                       valueWidget: PriceWidget(
                         price: breakdown.total,
@@ -157,32 +161,30 @@ class _SummaryHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    text: params.lounge.name,
-                    variant: AppTextVariant.bodyStrong,
-                    color: tokens.ink,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s4),
-                  AppText(
-                    text: CheckoutLabels.roomLine(params, isArabic),
-                    variant: AppTextVariant.caption,
-                    color: tokens.ink2,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: params.lounge.name,
+                  variant: AppTextVariant.bodyStrong,
+                  color: tokens.ink,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: AppSpacingTokens.s4),
+                AppText(
+                  text: CheckoutLabels.roomLine(params, isArabic),
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
             ),
-            const SizedBox(width: AppSpacingTokens.s8),
+            const SizedBox(height: AppSpacingTokens.s8),
             PlaySpotStatusPill(
               label: AppStrings.checkoutAwaitingConfirmation.tr(),
               tone: PlaySpotStatusTone.warning,

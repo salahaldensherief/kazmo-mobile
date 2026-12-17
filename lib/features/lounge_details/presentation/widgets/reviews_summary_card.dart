@@ -33,26 +33,32 @@ class ReviewsSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          AppText(
+            text: AppStrings.reviewsVenueRating.tr(),
+            variant: AppTextVariant.overline,
+            color: tokens.inkMuted,
+          ),
+          const SizedBox(height: AppSpacingTokens.s4),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: AppText(
+                  text: average.toStringAsFixed(1),
+                  variant: AppTextVariant.display,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
+                  style: const TextStyle(
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: AppText(
-                        text: average.toStringAsFixed(1),
-                        variant: AppTextVariant.display,
-                        fontWeight: FontWeight.w700,
-                        color: tokens.ink,
-                        style: const TextStyle(
-                          fontFeatures: [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacingTokens.s4),
                     RatingDisplayWidget(rating: average, starSize: 15),
                     const SizedBox(height: AppSpacingTokens.s4),
                     AppText(
@@ -63,7 +69,7 @@ class ReviewsSummaryCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: AppSpacingTokens.s12),
+              const SizedBox(width: AppSpacingTokens.s8),
               PlaySpotStatusPill(
                 label: AppStrings.reviewVerified.tr(),
                 tone: PlaySpotStatusTone.success,
@@ -119,9 +125,7 @@ class _StarBarRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacingTokens.s8),
-        Expanded(
-          child: KazmoProgressBar(value: fraction, color: tokens.warning),
-        ),
+        Expanded(child: KazmoProgressBar(value: fraction)),
         const SizedBox(width: AppSpacingTokens.s8),
         SizedBox(
           width: 32,

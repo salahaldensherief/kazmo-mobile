@@ -14,9 +14,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
-import 'package:playspot/art_core/theme/app_colors.dart';
+import 'package:playspot/art_core/theme/app_theme.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/helper/screens_size_handler.dart';
 import 'package:playspot/features/home/data/models/lounge_model.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
@@ -109,29 +108,6 @@ void main() {
     ]) {
       await (FontLoader(pair[0])..addFont(rootBundle.load(pair[1]))).load();
     }
-    final artifactsDir = Directory(
-      Platform.resolvedExecutable,
-    ).parent.parent.parent;
-    final robotoDir = Directory(
-      '${artifactsDir.path}${Platform.pathSeparator}material_fonts',
-    );
-    if (robotoDir.existsSync()) {
-      final robotoLoader = FontLoader('Roboto');
-      for (final fileName in [
-        'roboto-regular.ttf',
-        'roboto-medium.ttf',
-        'roboto-bold.ttf',
-      ]) {
-        final file = File(
-          '${robotoDir.path}${Platform.pathSeparator}$fileName',
-        );
-        if (file.existsSync()) {
-          final bytes = Uint8List.fromList(file.readAsBytesSync());
-          robotoLoader.addFont(Future.value(ByteData.sublistView(bytes)));
-        }
-      }
-      await robotoLoader.load();
-    }
   });
   setUp(() {
     cubit = MockLoungeDetailsCubit();
@@ -175,12 +151,9 @@ void main() {
                 locale: context.locale,
                 supportedLocales: context.supportedLocales,
                 localizationsDelegates: context.localizationDelegates,
-                theme: ThemeData.dark().copyWith(
-                  scaffoldBackgroundColor: AppColors.scaffoldBackground,
-                  textTheme: ThemeData.dark().textTheme.apply(
-                    fontFamily: locale == 'ar' ? 'Tajawal' : 'Roboto',
-                  ),
-                ),
+                theme: Platform.environment['KAZMO_ROOM_THEME'] == 'light'
+                    ? AppTheme.lightTheme
+                    : AppTheme.darkTheme,
                 builder: (context, child) => MediaQuery(
                   data: MediaQuery.of(
                     context,
@@ -249,7 +222,7 @@ void main() {
     });
   }
 
-  for (final width in [360.0, 600.0, 768.0, 1024.0, 1440.0]) {
+  for (final width in [320.0, 390.0, 360.0, 600.0, 768.0, 1024.0, 1440.0]) {
     for (final locale in ['ar', 'en']) {
       for (final scale in [1.0, 1.6]) {
         testWidgets('lounge page $width $locale scale=$scale', (tester) async {
@@ -536,7 +509,7 @@ void main() {
         await tester.pumpAndSettle();
         final selectButton = find.descendant(
           of: card,
-          matching: find.byType(AppButton),
+          matching: find.text(AppStrings.roomSelect.tr()),
         );
         expect(selectButton, findsOneWidget);
         await tester.tap(selectButton);

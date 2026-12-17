@@ -289,7 +289,7 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
       context: context,
       amount: tournament.entryFee,
       loungeId: tournament.loungeId ?? '',
-      loungeName: tournament.loungeName ?? AppStrings.playSpot,
+      loungeName: tournament.loungeName ?? AppStrings.playSpot.tr(),
       paymentDeadline: state.userParticipant?.paymentDeadline,
       paymentDeadlineMinutes: tournament.paymentDeadlineMinutes,
       onConfirm: (method, receiptFile) {

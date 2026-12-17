@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,10 +26,10 @@ class LoungeClosedBanner extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.info_outline, color: colors.danger, size: 20.sp),
-          SizedBox(width: 8.w),
+          SizedBox(width: AppSpacingTokens.s8),
           AppText(
             text: AppStrings.closed.tr().toUpperCase(),
-            fontSize: 14.sp,
+            fontSize: AppTypographyTokens.bodySize,
             fontWeight: FontWeight.bold,
             color: colors.danger,
             letterSpacing: 1,

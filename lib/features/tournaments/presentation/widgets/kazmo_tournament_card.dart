@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -134,6 +132,7 @@ class KazmoTournamentCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             PlaySpotStatusPill(
                               label: _statusLabel(),
@@ -148,6 +147,7 @@ class KazmoTournamentCard extends StatelessWidget {
                                 child: PlaySpotStatusPill(
                                   label: area,
                                   tone: PlaySpotStatusTone.darkSoft,
+                                  icon: Icons.location_on_outlined,
                                 ),
                               ),
                             ],
@@ -196,16 +196,16 @@ class KazmoTournamentCard extends StatelessWidget {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
-                                  AppText(
-                                    text: AppStrings.prize.tr(),
-                                    variant: AppTextVariant.overline,
-                                    color: Colors.white.withValues(alpha: 0.65),
-                                  ),
-                                  const SizedBox(height: AppSpacingTokens.s4),
                                   PriceWidget(
                                     price: pool,
                                     size: KazmoMoneySize.price,
                                     color: tokens.warning,
+                                  ),
+                                  const SizedBox(height: 2),
+                                  AppText(
+                                    text: AppStrings.prize.tr(),
+                                    variant: AppTextVariant.overline,
+                                    color: Colors.white.withValues(alpha: 0.65),
                                   ),
                                 ],
                               ),
@@ -216,17 +216,14 @@ class KazmoTournamentCard extends StatelessWidget {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Directionality(
-                              textDirection: ui.TextDirection.ltr,
-                              child: AppText(
-                                text:
-                                    '${tournament.registeredParticipantsCount} / $bracketSize',
-                                variant: AppTextVariant.caption,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white,
-                                style: const TextStyle(
-                                  fontFeatures: [FontFeature.tabularFigures()],
-                                ),
+                            AppText(
+                              text:
+                                  '${AppStrings.tournamentSlotsPrefix.tr()} ${tournament.registeredParticipantsCount} / $bracketSize',
+                              variant: AppTextVariant.caption,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                              style: const TextStyle(
+                                fontFeatures: [FontFeature.tabularFigures()],
                               ),
                             ),
                             AppText(
@@ -272,7 +269,14 @@ class KazmoTournamentCard extends StatelessWidget {
                             AppButton(
                               variant: AppButtonVariant.primary,
                               size: AppButtonSize.compact,
-                              content: ButtonContent(label: _ctaLabel()),
+                              content: ButtonContent(
+                                label: _ctaLabel(),
+                                trailingIcon: Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 15,
+                                  color: tokens.onAccent,
+                                ),
+                              ),
                               behavior: ButtonBehavior.tap(onTap: onTap),
                             ),
                           ],

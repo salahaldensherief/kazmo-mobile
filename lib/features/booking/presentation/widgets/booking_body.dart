@@ -90,6 +90,7 @@ class BookingBody extends StatelessWidget {
       return _BookingPhase.loading;
     }
     if (state.status == BookingStatus.loading &&
+        state.startTime == null &&
         state.bookedTimeSlots.isEmpty &&
         state.slotPrices.isEmpty) {
       return _BookingPhase.loading;

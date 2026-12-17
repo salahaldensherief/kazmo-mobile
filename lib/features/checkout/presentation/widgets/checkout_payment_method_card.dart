@@ -94,7 +94,7 @@ class _MethodBadge extends StatelessWidget {
     final tokens = AppColorTokens.of(context);
     final (Color background, Color foreground, String label) = switch (kind) {
       CheckoutMethodBadge.vodafoneCash => (_vodafoneRed, Colors.white, 'VF'),
-      CheckoutMethodBadge.instaPay => (tokens.surfaceSubtle, tokens.ink, 'IP'),
+      CheckoutMethodBadge.instaPay => (tokens.accentSoft, tokens.accent, 'IP'),
       CheckoutMethodBadge.cash => (tokens.successSoft, tokens.success, ''),
     };
 

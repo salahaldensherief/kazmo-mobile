@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -120,7 +121,7 @@ class AnnouncementDialog extends StatelessWidget {
                   AppText(
                     text: body,
                     textAlign: TextAlign.center,
-                    fontSize: 13.sp,
+                    fontSize: AppTypographyTokens.labelSize,
                     color: colors.inkSecondary,
                   ),
                   20.verticalSpace,
@@ -137,7 +138,7 @@ class AnnouncementDialog extends StatelessWidget {
                             textStyle: TextStyle(
                               color: colors.inkSecondary,
                               fontWeight: FontWeight.w600,
-                              fontSize: 13.sp,
+                              fontSize: AppTypographyTokens.labelSize,
                             ),
                           ),
                           content: ButtonContent(label: AppStrings.close.tr()),

@@ -9,12 +9,12 @@ import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/cards/lounge_card.dart';
 import 'package:playspot/art_core/widgets/layout/app_refresh_indicator.dart';
 import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
 import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
 import 'package:playspot/art_core/widgets/shimmer/base_shimmer.dart';
+import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 import 'favorites_cubit.dart';
 import 'favorites_state.dart';
@@ -46,17 +46,16 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   prev.status != curr.status ||
                   prev.favoriteLounges.length != curr.favoriteLounges.length,
               builder: (context, state) {
-                final showCount =
-                    state.status == FavoritesStatus.success &&
-                    state.favoriteLounges.isNotEmpty;
                 return KazmoAppBar(
                   title: AppStrings.favoritesTitle.tr(),
-                  end: showCount
-                      ? PlaySpotStatusPill(
-                          label: '${state.favoriteLounges.length}',
-                          tone: PlaySpotStatusTone.neutral,
-                        )
-                      : null,
+                  end: AppText(
+                    text: '${state.favoriteLounges.length}',
+                    variant: AppTextVariant.caption,
+                    color: tokens.inkMuted,
+                    style: const TextStyle(
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
+                  ),
                 );
               },
             ),
@@ -104,6 +103,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                           .favoritesEmptyDescription
                                           .tr(),
                                       icon: Icons.favorite_border_rounded,
+                                      actionLabel: AppStrings.discoverLounges
+                                          .tr(),
+                                      onAction: () =>
+                                          context.goNamed(RouterKeys.home),
                                     ),
                                   ),
                                 ),
@@ -125,7 +128,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         crossAxisCount: columns,
                         crossAxisSpacing: AppSpacingTokens.s12,
                         mainAxisSpacing: AppSpacingTokens.s12,
-                        mainAxisExtent: columns == 1 ? 250 : 232,
+                        mainAxisExtent: columns == 1 ? 256 : 246,
                       ),
                       itemCount: state.favoriteLounges.length,
                       itemBuilder: (context, index) {
@@ -165,7 +168,7 @@ class _FavoritesLoadingGrid extends StatelessWidget {
         crossAxisCount: 2,
         crossAxisSpacing: AppSpacingTokens.s12,
         mainAxisSpacing: AppSpacingTokens.s12,
-        mainAxisExtent: 232,
+        mainAxisExtent: 246,
       ),
       itemCount: 4,
       itemBuilder: (_, _) => const BaseShimmer(

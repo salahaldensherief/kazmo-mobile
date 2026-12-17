@@ -67,24 +67,26 @@ class _BaseShimmerState extends State<BaseShimmer>
         borderRadius: radius,
       ),
       child: animate
-          ? AnimatedBuilder(
-              animation: _controller,
-              builder: (context, child) {
-                return DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                      colors: tokens.skeletonGradient.colors,
-                      stops: tokens.skeletonGradient.stops,
-                      transform: _SlidingGradientTransform(_controller.value),
+          ? RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (context, child) {
+                  return DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: tokens.skeletonGradient.colors,
+                        stops: tokens.skeletonGradient.stops,
+                        transform: _SlidingGradientTransform(_controller.value),
+                      ),
+                      borderRadius: radius,
                     ),
-                    borderRadius: radius,
-                  ),
-                  child: child,
-                );
-              },
-              child: const SizedBox.expand(),
+                    child: child,
+                  );
+                },
+                child: const SizedBox.expand(),
+              ),
             )
           : null,
     );

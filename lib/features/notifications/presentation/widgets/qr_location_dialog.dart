@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -58,22 +60,22 @@ class QrLocationDialog extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10.r),
               ),
             ),
-            SizedBox(height: 24.h),
+            SizedBox(height: AppSpacingTokens.s24),
             AppText(
               text: AppStrings.loungeLocation.tr(),
               fontSize: 18.sp,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSpacingTokens.s8),
             AppText(
               text: loungeName,
-              fontSize: 14.sp,
+              fontSize: AppTypographyTokens.bodySize,
               fontWeight: FontWeight.w600,
               color: colors.accent,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 24.h),
+            SizedBox(height: AppSpacingTokens.s24),
             isValidLocationUrl(mapsLink)
                 ? Container(
                     padding: EdgeInsets.all(16.w),
@@ -93,19 +95,19 @@ class QrLocationDialog extends StatelessWidget {
                     padding: EdgeInsets.symmetric(vertical: 30.h),
                     child: AppText(
                       text: AppStrings.directionsCoordinatesUnavailable.tr(),
-                      fontSize: 14.sp,
+                      fontSize: AppTypographyTokens.bodySize,
                       color: colors.inkSecondary,
                       textAlign: TextAlign.center,
                     ),
                   ),
-            SizedBox(height: 24.h),
+            SizedBox(height: AppSpacingTokens.s24),
             AppText(
               text: AppStrings.scanDirections.tr(),
-              fontSize: 12.sp,
+              fontSize: AppTypographyTokens.captionSize,
               color: colors.inkSecondary,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 20.h),
+            SizedBox(height: AppSpacingTokens.s20),
             AppButton(
               content: ButtonContent(
                 label: AppStrings.close.tr().toUpperCase(),
@@ -120,7 +122,7 @@ class QrLocationDialog extends StatelessWidget {
                 textStyle: TextStyle(
                   color: colors.ink,
                   fontWeight: FontWeight.w700,
-                  fontSize: 13.sp,
+                  fontSize: AppTypographyTokens.labelSize,
                 ),
               ),
             ),

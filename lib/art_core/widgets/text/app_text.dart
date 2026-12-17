@@ -488,7 +488,14 @@ class _AppTextState extends State<AppText> {
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = _getTextStyle();
+    final textStyle = _getTextStyle().copyWith(
+      leadingDistribution: TextLeadingDistribution.even,
+    );
+    const heightBehavior = TextHeightBehavior(
+      applyHeightToFirstAscent: false,
+      applyHeightToLastDescent: false,
+      leadingDistribution: TextLeadingDistribution.even,
+    );
     final displayText = widget.text.isNotNullOrEmptyX ? widget.text : "";
 
     final maxLines = widget.maxLines;
@@ -510,6 +517,7 @@ class _AppTextState extends State<AppText> {
                 child: Text(
                   displayText,
                   style: textStyle,
+                  textHeightBehavior: heightBehavior,
                   maxLines: _showAll ? null : widget.maxLines,
                   overflow: _showAll
                       ? TextOverflow.visible
@@ -548,6 +556,7 @@ class _AppTextState extends State<AppText> {
     final textWidget = Text(
       displayText,
       style: textStyle,
+      textHeightBehavior: heightBehavior,
       maxLines: widget.maxLines,
       overflow: widget.maxLines != null
           ? (widget.overflow ?? TextOverflow.ellipsis)

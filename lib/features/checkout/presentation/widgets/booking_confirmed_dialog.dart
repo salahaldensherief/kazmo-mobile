@@ -139,7 +139,7 @@ class BookingConfirmedDialog extends StatelessWidget {
                   ),
                   child: Icon(
                     isConfirmed
-                        ? Icons.check_circle_rounded
+                        ? Icons.calendar_month_rounded
                         : Icons.schedule_rounded,
                     color: isConfirmed ? tokens.success : tokens.warning,
                     size: 26,

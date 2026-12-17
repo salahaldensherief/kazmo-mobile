@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -111,7 +112,7 @@ class SoftUpdateDialog extends StatelessWidget {
             AppText(
               text: message,
               textAlign: TextAlign.center,
-              fontSize: 13.sp,
+              fontSize: AppTypographyTokens.labelSize,
               color: colors.inkSecondary,
             ),
             24.verticalSpace,
@@ -128,7 +129,7 @@ class SoftUpdateDialog extends StatelessWidget {
                       textStyle: TextStyle(
                         color: colors.inkSecondary,
                         fontWeight: FontWeight.w600,
-                        fontSize: 13.sp,
+                        fontSize: AppTypographyTokens.labelSize,
                       ),
                     ),
                     content: ButtonContent(label: AppStrings.later.tr()),

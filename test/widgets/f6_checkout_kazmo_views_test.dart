@@ -1,3 +1,7 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +20,8 @@ import 'package:playspot/features/checkout/presentation/widgets/booking_qr_code.
 import 'package:playspot/features/checkout/presentation/widgets/booking_rejected_dialog.dart';
 import 'package:playspot/features/checkout/presentation/widgets/booking_review_summary.dart';
 import 'package:playspot/features/checkout/presentation/widgets/checkout_skeleton.dart';
+import 'package:playspot/features/checkout/presentation/widgets/checkout_payment_methods_section.dart';
+import 'package:playspot/features/checkout/presentation/widgets/checkout_bottom_pay_bar.dart';
 import 'package:playspot/features/checkout/presentation/widgets/checkout_summary_card.dart';
 import 'package:playspot/features/checkout/presentation/widgets/checkout_voucher_sheet.dart';
 import 'package:playspot/features/home/data/models/lounge_model.dart';
@@ -38,11 +44,25 @@ void main() {
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
     await EasyLocalization.ensureInitialized();
+    if (Platform.environment['KAZMO_CAPTURE_DIR'] != null) {
+      final font = FontLoader('Tajawal');
+      for (final weight in ['Regular', 'Medium', 'Bold', 'ExtraBold']) {
+        font.addFont(
+          rootBundle.load('assets/fonts/Tajawal/Tajawal-$weight.ttf'),
+        );
+      }
+      await font.load();
+    }
     registerFallbackValue(_sampleParams());
     registerFallbackValue(PaymentMethod.vodafoneCash);
   });
 
-  Widget wrap(Widget child, {Locale locale = const Locale('en')}) {
+  Widget wrap(
+    Widget child, {
+    Locale locale = const Locale('en'),
+    bool dark = false,
+    double scale = 1,
+  }) {
     return EasyLocalization(
       supportedLocales: const [Locale('ar'), Locale('en')],
       startLocale: locale,
@@ -51,7 +71,13 @@ void main() {
       assetLoader: const LocalTranslationsLoader(),
       child: Builder(
         builder: (context) => MaterialApp(
-          theme: AppTheme.lightTheme,
+          theme: dark ? AppTheme.darkTheme : AppTheme.lightTheme,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(scale)),
+            child: child ?? const SizedBox.shrink(),
+          ),
           locale: context.locale,
           supportedLocales: context.supportedLocales,
           localizationsDelegates: context.localizationDelegates,
@@ -108,7 +134,7 @@ void main() {
 
       when(() => cubit.state).thenReturn(
         const CheckoutState(
-          status: CheckoutStatus.success,
+          status: CheckoutStatus.initial,
           remainingSeconds: 420,
           serverQuote: {
             'original_rooms_total': 200,
@@ -146,6 +172,84 @@ void main() {
     },
   );
 
+  for (final lang in ['ar', 'en']) {
+    for (final width in [320, 390]) {
+      for (final dark in [false, true]) {
+        for (final scale in [1.0, 2.0]) {
+          testWidgets('checkout layout $lang $width $dark $scale', (
+            tester,
+          ) async {
+            await tester.binding.setSurfaceSize(Size(width.toDouble(), 844));
+            addTearDown(() => tester.binding.setSurfaceSize(null));
+            final cubit = _MockCheckoutCubit();
+            final profile = _MockProfileCubit();
+            when(() => profile.state).thenReturn(const ProfileState());
+            when(() => cubit.initCheckout(any())).thenAnswer((_) async {});
+            when(() => cubit.state).thenReturn(
+              const CheckoutState(
+                remainingSeconds: 420,
+                selectedMethod: PaymentMethod.cash,
+                serverQuote: {'final_total': 185},
+              ),
+            );
+            final key = GlobalKey();
+            await tester.pumpWidget(
+              RepaintBoundary(
+                key: key,
+                child: wrap(
+                  BlocProvider<ProfileCubit>.value(
+                    value: profile,
+                    child: BlocProvider<CheckoutCubit>.value(
+                      value: cubit,
+                      child: CheckoutScreen(params: _sampleParams()),
+                    ),
+                  ),
+                  locale: Locale(lang),
+                  dark: dark,
+                  scale: scale,
+                ),
+              ),
+            );
+            await tester.pump(const Duration(milliseconds: 300));
+            final directory = Platform.environment['KAZMO_CAPTURE_DIR'];
+            if (directory != null) {
+              await tester.runAsync(() async {
+                final boundary = key.currentContext?.findRenderObject();
+                if (boundary is! RenderRepaintBoundary) {
+                  throw StateError('Missing screenshot boundary');
+                }
+                final image = await boundary.toImage();
+                try {
+                  final png = await image.toByteData(
+                    format: ui.ImageByteFormat.png,
+                  );
+                  if (png == null) {
+                    throw StateError('Screenshot encoding failed');
+                  }
+                  await Directory(directory).create(recursive: true);
+                  await File(
+                    '$directory/$lang-$width-${dark ? "dark" : "light"}-$scale.png',
+                  ).writeAsBytes(png.buffer.asUint8List());
+                } finally {
+                  image.dispose();
+                }
+              });
+            }
+            expect(find.byType(CheckoutSummaryCard), findsOneWidget);
+            final payment = find.byType(CheckoutPaymentMethodsSection);
+            final footer = find.byType(CheckoutBottomPayBar);
+            await tester.ensureVisible(payment);
+            await tester.pump();
+            expect(
+              tester.getTopLeft(payment).dy,
+              lessThan(tester.getTopLeft(footer).dy),
+            );
+            expect(tester.takeException(), isNull);
+          });
+        }
+      }
+    }
+  }
   testWidgets('BookingConfirmedDialog shows QR only when confirmed', (
     tester,
   ) async {

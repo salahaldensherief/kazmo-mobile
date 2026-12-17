@@ -10,7 +10,6 @@ import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/utils/extensions/date_time_extensions.dart';
 import 'package:playspot/art_core/widgets/navigation/kazmo_hero_overlay_button.dart';
-import 'package:playspot/art_core/widgets/rating/rating_display_widget.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/features/favorites/presentation/favorites_cubit.dart';
 import 'package:playspot/features/favorites/presentation/favorites_state.dart';
@@ -131,20 +130,24 @@ class LoungeDetailsHero extends StatelessWidget {
                         ),
                       ),
                     if (lounge.rating > 0) ...[
-                      RatingDisplayWidget(
-                        rating: lounge.rating,
-                        starSize: 13,
-                        filledColor: tokens.warning,
-                        unfilledColor: Colors.white.withValues(alpha: 0.38),
-                      ),
+                      Icon(Icons.star_rounded, size: 15, color: tokens.warning),
                       const SizedBox(width: AppSpacingTokens.s4),
                       AppText(
                         text: lounge.rating.toStringAsFixed(1),
                         variant: AppTextVariant.caption,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white.withValues(alpha: 0.9),
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
                         textDirection: TextDirection.ltr,
                       ),
+                      if ((lounge.totalReviews ?? 0) > 0) ...[
+                        const SizedBox(width: AppSpacingTokens.s4),
+                        AppText(
+                          text: '(${lounge.totalReviews})',
+                          variant: AppTextVariant.caption,
+                          color: Colors.white.withValues(alpha: 0.78),
+                          textDirection: TextDirection.ltr,
+                        ),
+                      ],
                     ],
                   ],
                 ),

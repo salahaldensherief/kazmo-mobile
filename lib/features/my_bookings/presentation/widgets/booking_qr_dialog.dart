@@ -78,7 +78,7 @@ class BookingQrDialog extends StatelessWidget {
             AppText(
               text: booking.loungeName.isNotEmpty
                   ? booking.loungeName
-                  : AppStrings.playSpot,
+                  : AppStrings.playSpot.tr(),
               fontSize: 16.sp,
               fontWeight: FontWeight.bold,
               color: colors.accent,

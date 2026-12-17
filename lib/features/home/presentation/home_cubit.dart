@@ -500,14 +500,18 @@ class HomeCubit extends Cubit<HomeState> {
     await getHomeData();
   }
 
-  void toggleCategory(String categoryId) async {
-    final currentSelected = List<String>.from(state.selectedCategoryIds);
-    if (currentSelected.contains(categoryId)) {
-      currentSelected.remove(categoryId);
-    } else {
-      currentSelected.add(categoryId);
-    }
+  Future<void> toggleCategory(String id) {
+    final selected = state.selectedCategoryIds.toSet();
+    if (!selected.remove(id)) selected.add(id);
+    return setActivityCategories(selected.toList());
+  }
 
+  Future<void> setActivityCategories(List<String> categoryIds) async {
+    final currentSelected = List<String>.unmodifiable(categoryIds);
+    if (currentSelected.length == state.selectedCategoryIds.length &&
+        currentSelected.every(state.selectedCategoryIds.contains)) {
+      return;
+    }
     _safeEmit(
       state.copyWith(
         selectedCategoryIds: currentSelected,

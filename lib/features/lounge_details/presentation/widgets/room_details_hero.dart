@@ -74,7 +74,7 @@ class RoomDetailsHero extends StatelessWidget {
               children: [
                 if (photoCount > 0)
                   PlaySpotStatusPill(
-                    label: '$photoCount · ${AppStrings.roomPhotos.tr()}',
+                    label: '1 / $photoCount ${AppStrings.roomPhotos.tr()}',
                     tone: PlaySpotStatusTone.darkSoft,
                     icon: Icons.photo_library_outlined,
                   ),
@@ -85,8 +85,12 @@ class RoomDetailsHero extends StatelessWidget {
                               ? AppStrings.roomAvailable
                               : AppStrings.roomBusy)
                           .tr(),
-                  tone: PlaySpotStatusTone.darkSoft,
-                  showDot: true,
+                  tone: room.isEnabledForBooking
+                      ? PlaySpotStatusTone.success
+                      : PlaySpotStatusTone.darkSoft,
+                  icon: room.isEnabledForBooking
+                      ? Icons.check_rounded
+                      : Icons.schedule_rounded,
                 ),
               ],
             ),

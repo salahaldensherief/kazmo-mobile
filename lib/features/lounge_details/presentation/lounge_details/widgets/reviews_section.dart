@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -122,7 +124,7 @@ class ReviewsSection extends StatelessWidget {
                   children: [
                     AppText(
                       text: review.userName,
-                      fontSize: 13.sp,
+                      fontSize: AppTypographyTokens.labelSize,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                     ),
@@ -137,16 +139,16 @@ class ReviewsSection extends StatelessWidget {
               ),
               AppText(
                 text: DateFormat('dd/MM/yyyy').format(review.createdAt),
-                fontSize: 10.sp,
+                fontSize: AppTypographyTokens.overlineSize,
                 color: colors.inkSecondary,
               ),
             ],
           ),
           if (comment.isNotEmpty) ...[
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSpacingTokens.s8),
             AppText(
               text: comment,
-              fontSize: 12.sp,
+              fontSize: AppTypographyTokens.captionSize,
               color: colors.inkSecondary,
               height: 1.4,
             ),
@@ -197,7 +199,7 @@ class ReviewsSection extends StatelessWidget {
                       height: 42.h,
                       textStyle: TextStyle(
                         color: colors.accent,
-                        fontSize: 13.sp,
+                        fontSize: AppTypographyTokens.labelSize,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -267,23 +269,23 @@ class ReviewsSection extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(width: 16.w),
+          SizedBox(width: AppSpacingTokens.s16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
                   text: AppStrings.reviews.tr(),
-                  fontSize: 16.sp,
+                  fontSize: AppTypographyTokens.titleSize,
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: AppSpacingTokens.s4),
                 AppText(
                   text: AppStrings.basedOnUserReviews.tr(
                     args: [totalCount.toString()],
                   ),
-                  fontSize: 12.sp,
+                  fontSize: AppTypographyTokens.captionSize,
                   color: colors.inkSecondary,
                 ),
               ],

@@ -22,7 +22,7 @@ class AppStrings {
   static const reviewSubmissionInProgress = 'reviewSubmissionInProgress';
   static const String futureBookingsAvailableFrom =
       'future_bookings_available_from';
-  static const String playSpot = 'PlaySpot';
+  static const String playSpot = 'playSpot';
   static const String showMore = "showMore";
   static const String showLess = "showLess";
   static const String bookPlayWin = "bookPlayWin";
@@ -255,6 +255,7 @@ class AppStrings {
   static const String securedPayment = "securedPayment";
   static const String confirmBookingWithPrice = "confirmBookingWithPrice";
   static const String payNowWithPrice = "payNowWithPrice";
+  static const String sendBookingRequest = 'sendBookingRequest';
   static const String sendBookingRequestWithPrice =
       "sendBookingRequestWithPrice";
   static const String cashDisabledFirstTime = "cashDisabledFirstTime";
@@ -503,6 +504,8 @@ class AppStrings {
   static const String tournamentResultsCount = "tournamentResultsCount";
   static const String clearTournamentFilters = "clearTournamentFilters";
   static const String filterByGame = "filterByGame";
+  static const String homeActivityFilter = 'homeActivityFilter';
+  static const String resetActivityFilter = 'resetActivityFilter';
   static const String filterByActivity = "filterByActivity";
   static const String filterByCity = "filterByCity";
   static const String filterByStatus = "filterByStatus";
@@ -942,6 +945,21 @@ class AppStrings {
   static const String loungeClosedBannerMessage = "loungeClosedBannerMessage";
   static const String roomPlayers = "roomPlayers";
   static const String roomIncluded = "roomIncluded";
+  static const String equipmentPc = "equipmentPc";
+  static const String equipmentPlaystation = "equipmentPlaystation";
+  static const String equipmentXbox = "equipmentXbox";
+  static const String equipmentVr = "equipmentVr";
+  static const String equipmentBilliards = "equipmentBilliards";
+  static const String equipmentTennis = "equipmentTennis";
+  static const String equipmentFoosball = "equipmentFoosball";
+  static const String equipmentDarts = "equipmentDarts";
+  static const String equipmentSimulator = "equipmentSimulator";
+  static const String equipmentBoard = "equipmentBoard";
+  static const String equipmentKaraoke = "equipmentKaraoke";
+  static const String equipmentBowling = "equipmentBowling";
+  static const String equipmentArcade = "equipmentArcade";
+  static const String equipmentScreens = "equipmentScreens";
+  static const String equipmentMixed = "equipmentMixed";
   static const String roomSelect = "roomSelect";
   static const String roomSelectRoom = "roomSelectRoom";
   static const String roomBusy = "room_busy";
@@ -1089,6 +1107,57 @@ class AppStrings {
   static const String activeSessionErrorTitle = "activeSessionErrorTitle";
   static const String activeSessionErrorBody = "activeSessionErrorBody";
   static const String connectingSession = "connectingSession";
+  static const String directionsShort = "directionsShort";
+  static const String temporarilyUnavailable = "temporarilyUnavailable";
+  static const String loungesCountLabel = "loungesCountLabel";
+  static const String activityFootball = "activityFootball";
+  static const String activityFighting = "activityFighting";
+  static const String activityRacing = "activityRacing";
+  static const String activityShooter = "activityShooter";
+  static const String activitySports = "activitySports";
+  static const String activityBilliard = "activityBilliard";
+  static const String activityAdventure = "activityAdventure";
+  static const String activityBoardGames = "activityBoardGames";
+  static const String activityTableTennis = "activityTableTennis";
+  static const String activityFoosball = "activityFoosball";
+  static const String activityBowling = "activityBowling";
+  static const String activityKaraoke = "activityKaraoke";
+  static const String activityDarts = "activityDarts";
+  static const String activityArcade = "activityArcade";
+  static const String profileMenuTournamentsSubtitle =
+      "profileMenuTournamentsSubtitle";
+  static const String profileMenuFavoritesSubtitle =
+      "profileMenuFavoritesSubtitle";
+  static const String profileMenuVouchersSubtitle =
+      "profileMenuVouchersSubtitle";
+  static const String profileMenuPointsHistorySubtitle =
+      "profileMenuPointsHistorySubtitle";
+  static const String profileMenuNotificationsSubtitle =
+      "profileMenuNotificationsSubtitle";
+  static const String roomsAvailableCount = "roomsAvailableCount";
+  static const String roomPriceFixed = "roomPriceFixed";
+  static const String roomSpecActivity = "roomSpecActivity";
+  static const String onboardingCardCaption = "onboardingCardCaption";
+  static const String onboardingChipInstant = "onboardingChipInstant";
+  static const String onboardingChipSecure = "onboardingChipSecure";
+  static const String onboardingChipPoints = "onboardingChipPoints";
+  static const String signInNewHere = "signInNewHere";
+  static const String rememberMe = "rememberMe";
+  static const String signInCreateOne = "signInCreateOne";
+  static const String reviewsVenueRating = "reviewsVenueRating";
+  static const String discoverLounges = "discoverLounges";
+  static const String findALounge = "findALounge";
+  static const String weekly = "weekly";
+  static const String pointsAvailableSuffix = "pointsAvailableSuffix";
+  static const String settingsAppearanceSubtitle = "settingsAppearanceSubtitle";
+  static const String settingsSavedToAccount = "settingsSavedToAccount";
+  static const String supportTypicalReplyTime = "supportTypicalReplyTime";
+  static const String notificationNewBadge = "notificationNewBadge";
+  static const String upcomingTournaments = "upcomingTournaments";
+  static const String viewHistory = "viewHistory";
+  static const String tournamentSlotsPrefix = "tournamentSlotsPrefix";
+  static const String tournamentMatchResultHelper =
+      "tournamentMatchResultHelper";
   static const String checkoutExtrasLabel = "checkoutExtrasLabel";
   static const String checkoutAdjustmentLabel = "checkoutAdjustmentLabel";
   static const String checkoutDepositDueLabel = "checkoutDepositDueLabel";

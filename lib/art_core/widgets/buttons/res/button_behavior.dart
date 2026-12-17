@@ -1,5 +1,5 @@
-import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
+import 'package:playspot/art_core/widgets/layout/app_dialog.dart';
 
 /// Strategy Pattern interface for Button interaction behaviors.
 /// Encapsulates different tap policies (direct tap, confirmation dialog, debounced double-click protection).
@@ -113,24 +113,14 @@ class ConfirmBehavior implements ButtonBehavior {
   @override
   void handleTap(BuildContext context) {
     if (!isEnabled || isLoading) return;
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        content: AppText(text: message),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: AppText(text: cancelText),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              onConfirm();
-            },
-            child: AppText(text: confirmText),
-          ),
-        ],
-      ),
+    AppDialog.show(
+      context,
+      type: AppDialogType.confirm,
+      title: confirmText,
+      description: message,
+      confirmText: confirmText,
+      cancelText: cancelText,
+      onConfirm: onConfirm,
     );
   }
 }

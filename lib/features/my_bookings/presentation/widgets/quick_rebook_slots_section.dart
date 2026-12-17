@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,7 +47,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
             borderRadius: 999,
             textStyle: TextStyle(
               color: colors.ink,
-              fontSize: 13.sp,
+              fontSize: AppTypographyTokens.labelSize,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -67,17 +69,17 @@ class QuickRebookSlotsSection extends StatelessWidget {
         if (state.suggestedDates.length > 1) ...[
           AppText(
             text: AppStrings.suggestedAlternativeDates.tr(),
-            fontSize: 12.sp,
+            fontSize: AppTypographyTokens.captionSize,
             fontWeight: FontWeight.w600,
             color: colors.inkSecondary,
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: AppSpacingTokens.s8),
           SizedBox(
             height: 40.h,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.suggestedDates.length,
-              separatorBuilder: (_, _) => SizedBox(width: 8.w),
+              separatorBuilder: (_, _) => SizedBox(width: AppSpacingTokens.s8),
               itemBuilder: (context, index) {
                 final date = state.suggestedDates[index];
                 final isSelected =
@@ -107,7 +109,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                     child: Center(
                       child: AppText(
                         text: dateStr,
-                        fontSize: 11.sp,
+                        fontSize: AppTypographyTokens.overlineSize,
                         fontWeight: isSelected
                             ? FontWeight.bold
                             : FontWeight.normal,
@@ -119,11 +121,11 @@ class QuickRebookSlotsSection extends StatelessWidget {
               },
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSpacingTokens.s12),
         ],
         AppText(
           text: AppStrings.quickRebookNearestSlots.tr(),
-          fontSize: 13.sp,
+          fontSize: AppTypographyTokens.labelSize,
           fontWeight: FontWeight.bold,
           color: colors.ink,
         ),
@@ -143,11 +145,11 @@ class QuickRebookSlotsSection extends StatelessWidget {
                   color: colors.inkSecondary,
                   size: 16.sp,
                 ),
-                SizedBox(width: 8.w),
+                SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
                   child: AppText(
                     text: AppStrings.quickRebookNoSlots.tr(),
-                    fontSize: 11.sp,
+                    fontSize: AppTypographyTokens.overlineSize,
                     color: colors.inkSecondary,
                   ),
                 ),
@@ -160,7 +162,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.availableSlots.length,
-              separatorBuilder: (_, _) => SizedBox(width: 8.w),
+              separatorBuilder: (_, _) => SizedBox(width: AppSpacingTokens.s8),
               itemBuilder: (context, index) {
                 final slot = state.availableSlots[index];
                 final isSelected = state.selectedSlot == slot;
@@ -186,7 +188,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                     child: Center(
                       child: AppText(
                         text: slot.format(context),
-                        fontSize: 12.sp,
+                        fontSize: AppTypographyTokens.captionSize,
                         fontWeight: isSelected
                             ? FontWeight.bold
                             : FontWeight.normal,

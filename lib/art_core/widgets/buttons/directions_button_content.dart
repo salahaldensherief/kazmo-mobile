@@ -22,6 +22,15 @@ class DirectionsButtonContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
+    if (button.compactInline) {
+      return AppButton(
+        variant: AppButtonVariant.ghost,
+        size: AppButtonSize.compact,
+        loading: launching,
+        content: ButtonContent(label: AppStrings.directionsShort.tr()),
+        behavior: ButtonBehavior.tap(onTap: onTap, isLoading: launching),
+      );
+    }
     final fg = button.isPrimary
         ? colors.onAccent
         : (colors.isDark ? colors.secondaryAccent : colors.accent);

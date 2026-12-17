@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,7 +30,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
       children: [
         AppText(
           text: AppStrings.previousAddons.tr(),
-          fontSize: 13.sp,
+          fontSize: AppTypographyTokens.labelSize,
           fontWeight: FontWeight.bold,
           color: colors.ink,
         ),
@@ -54,20 +56,20 @@ class QuickRebookAddonsSection extends StatelessWidget {
                       color: colors.inkSecondary,
                       size: 16.sp,
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: AppSpacingTokens.s8),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           AppText(
                             text: name,
-                            fontSize: 12.sp,
+                            fontSize: AppTypographyTokens.captionSize,
                             color: colors.ink,
                           ),
                           AppText(
                             text:
                                 '${extra.price.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
-                            fontSize: 10.sp,
+                            fontSize: AppTypographyTokens.overlineSize,
                             color: colors.inkSecondary,
                           ),
                         ],
@@ -85,7 +87,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: 6.w),
                         child: AppText(
                           text: quantity.toString(),
-                          fontSize: 12.sp,
+                          fontSize: AppTypographyTokens.captionSize,
                           fontWeight: FontWeight.bold,
                           color: colors.ink,
                         ),

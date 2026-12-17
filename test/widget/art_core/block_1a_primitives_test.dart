@@ -360,7 +360,7 @@ void main() {
     expect(k, findsOneWidget);
     expect(azmo, findsOneWidget);
     expect(tester.getTopLeft(k).dx, lessThan(tester.getTopLeft(azmo).dx));
-    expect(tester.widget<Text>(azmo).style?.fontFamily, 'Tajawal');
+    expect(tester.widget<Text>(azmo).style?.fontFamily, 'Orbitron');
   });
 
   testWidgets('avatar supports all five sizes and photo fallback', (

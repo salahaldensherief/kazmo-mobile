@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/layout/app_loader.dart';
 
@@ -137,7 +136,7 @@ class _AppRefreshIndicatorState extends State<AppRefreshIndicator> {
           ),
           if (visible)
             Positioned(
-              top: 10.h,
+              top: 32,
               left: 0,
               right: 0,
               child: IgnorePointer(
@@ -156,7 +155,7 @@ class _AppRefreshIndicatorState extends State<AppRefreshIndicator> {
                           builder: (context) {
                             final colors = PlaySpotColors.of(context);
                             return Container(
-                              padding: EdgeInsets.all(7.r),
+                              padding: const EdgeInsets.all(7),
                               decoration: BoxDecoration(
                                 color: colors.surface,
                                 shape: BoxShape.circle,
@@ -171,8 +170,8 @@ class _AppRefreshIndicatorState extends State<AppRefreshIndicator> {
                                     color: colors.accent.withValues(
                                       alpha: ready ? 0.45 : 0.3 * progress,
                                     ),
-                                    blurRadius: 10.r,
-                                    spreadRadius: 1.5.r,
+                                    blurRadius: 10,
+                                    spreadRadius: 1.5,
                                   ),
                                 ],
                               ),

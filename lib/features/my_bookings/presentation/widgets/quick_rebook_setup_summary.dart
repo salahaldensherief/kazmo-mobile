@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -49,18 +51,18 @@ class QuickRebookSetupSummary extends StatelessWidget {
                     color: colors.accent,
                     size: 16.sp,
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
                     child: AppText(
                       text: '$loungeName • $roomName',
-                      fontSize: 13.sp,
+                      fontSize: AppTypographyTokens.labelSize,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 8.h),
+              SizedBox(height: AppSpacingTokens.s8),
               Row(
                 children: [
                   Icon(
@@ -73,7 +75,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                     child: AppText(
                       text:
                           '$playMode • ${durationHours.toStringAsFixed(durationHours % 1 == 0 ? 0 : 1)} ${AppStrings.hour.tr()}',
-                      fontSize: 11.sp,
+                      fontSize: AppTypographyTokens.overlineSize,
                       color: colors.inkSecondary,
                     ),
                   ),
@@ -83,7 +85,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
           ),
         ),
         if (state.removedAddonNames.isNotEmpty) ...[
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16),
           Container(
             width: double.infinity,
             padding: EdgeInsets.all(12.w),
@@ -99,13 +101,13 @@ class QuickRebookSetupSummary extends StatelessWidget {
                   color: colors.warning,
                   size: 18.sp,
                 ),
-                SizedBox(width: 8.w),
+                SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
                   child: AppText(
                     text: AppStrings.quickRebookRemovedAddons.tr(
                       args: [state.removedAddonNames.join(', ')],
                     ),
-                    fontSize: 11.sp,
+                    fontSize: AppTypographyTokens.overlineSize,
                     color: colors.warning,
                     overflow: TextOverflow.visible,
                   ),

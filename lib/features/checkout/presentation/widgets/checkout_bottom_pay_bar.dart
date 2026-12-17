@@ -92,9 +92,7 @@ class _PayBarContent extends StatelessWidget {
         : quoteFailed
         ? AppStrings.retryPriceCalculation.tr()
         : isCashOrPostPay
-        ? AppStrings.sendBookingRequestWithPrice.tr(
-            args: [finalPrice.toStringAsFixed(2)],
-          )
+        ? AppStrings.sendBookingRequest.tr()
         : AppStrings.checkoutPayNowWithAmount.tr(
             args: [(transferAmount ?? 0).toStringAsFixed(2)],
           );
@@ -107,7 +105,7 @@ class _PayBarContent extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
               child: Column(
@@ -115,7 +113,11 @@ class _PayBarContent extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AppText(
-                    text: AppStrings.checkoutTotalLabel.tr(),
+                    text:
+                        (state.serverFinalTotal == null
+                                ? AppStrings.bookingEstimatedTotal
+                                : AppStrings.checkoutTotalLabel)
+                            .tr(),
                     variant: AppTextVariant.overline,
                     color: tokens.ink2,
                     maxLines: 1,
@@ -135,7 +137,7 @@ class _PayBarContent extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacingTokens.s12),
-            _HoldCountdown(expired: expired),
+            Flexible(child: _HoldCountdown(expired: expired)),
           ],
         ),
         const SizedBox(height: AppSpacingTokens.s12),
@@ -234,14 +236,13 @@ class _HoldCountdown extends StatelessWidget {
           state.isHoldExpired ? '00:00' : state.formattedRemainingTime,
       builder: (context, remaining) => Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           AppText(
             text: AppStrings.checkoutTimeLeft.tr(),
             variant: AppTextVariant.overline,
             color: tokens.ink2,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.end,
           ),
           const SizedBox(height: AppSpacingTokens.s4),
           AppText(

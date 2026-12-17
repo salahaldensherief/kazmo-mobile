@@ -5,6 +5,15 @@ import 'app_radius_tokens.dart';
 /// Shared primitives carry a single canonical value. Split mobile/dashboard
 /// dimensions are named explicitly per platform without silent normalization.
 abstract final class AppComponentTokens {
+  // Match the visible K in the 288dp Android 12 and 256pt iOS launch assets.
+  static const double splashMarkStart = 120;
+  static const double splashMarkCompactStart = 106;
+  static const double splashMarkEnd = 76;
+  static const double splashWordmarkSize = 48;
+
+  static const double roomArtworkWidth = 112;
+  static const double roomArtworkHeight = 88;
+
   // Shared primitives.
   static const double buttonHeight = 48.0;
   static const double buttonCompactHeight = 40.0;

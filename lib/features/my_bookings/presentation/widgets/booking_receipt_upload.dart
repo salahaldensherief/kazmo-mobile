@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -69,11 +71,11 @@ class BookingReceiptUpload extends StatelessWidget {
                         size: 16.sp,
                         color: colors.danger,
                       ),
-                      SizedBox(width: 8.w),
+                      SizedBox(width: AppSpacingTokens.s8),
                       Expanded(
                         child: AppText(
                           text: AppStrings.receiptAttachmentRetryFailed.tr(),
-                          fontSize: 12.sp,
+                          fontSize: AppTypographyTokens.captionSize,
                           color: colors.danger,
                           maxLines: 3,
                         ),
@@ -97,7 +99,7 @@ class BookingReceiptUpload extends StatelessWidget {
                   gradient: colors.primaryGradient,
                   textStyle: TextStyle(
                     color: colors.onAccent,
-                    fontSize: 13.5.sp,
+                    fontSize: AppTypographyTokens.bodySize,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -115,10 +117,10 @@ class BookingReceiptUpload extends StatelessWidget {
                   },
                 ),
               ),
-              SizedBox(height: 8.h),
+              SizedBox(height: AppSpacingTokens.s8),
               AppText(
                 text: AppStrings.receiptAttachmentPendingNotice.tr(),
-                fontSize: 11.5.sp,
+                fontSize: AppTypographyTokens.captionSize,
                 color: colors.inkMuted,
                 height: 1.4,
                 textAlign: TextAlign.center,

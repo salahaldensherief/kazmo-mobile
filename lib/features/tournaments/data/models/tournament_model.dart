@@ -79,7 +79,7 @@ class TournamentModel extends TournamentEntity {
         : (json['game']?.toString().trim().isNotEmpty == true ||
               json['game_name']?.toString().trim().isNotEmpty == true)
         ? '${json['game'] ?? json['game_name']} Championship'
-        : 'PlaySpot Tournament';
+        : 'KAZMO Tournament';
 
     return TournamentModel(
       id: json['id']?.toString() ?? '',

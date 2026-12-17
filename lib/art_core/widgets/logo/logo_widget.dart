@@ -25,6 +25,7 @@ class LogoWidget extends StatefulWidget {
   final bool textOnly;
   final KazmoLogoSize size;
   final double revealProgress;
+  final double? wordmarkProgress;
 
   const LogoWidget({
     super.key,
@@ -40,6 +41,7 @@ class LogoWidget extends StatefulWidget {
     this.textOnly = false,
     this.size = KazmoLogoSize.regular,
     this.revealProgress = 1.0,
+    this.wordmarkProgress,
   });
 
   @override
@@ -149,8 +151,18 @@ class _LogoWidgetState extends State<LogoWidget>
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             mark,
-            const SizedBox(width: 2),
-            Transform.translate(offset: const Offset(0, 1), child: wordmark),
+            if (widget.wordmarkProgress case final progress?)
+              ClipRect(
+                child: Align(
+                  widthFactor: progress,
+                  alignment: Alignment.centerLeft,
+                  child: Opacity(opacity: progress, child: wordmark),
+                ),
+              )
+            else ...[
+              const SizedBox(width: 2),
+              Transform.translate(offset: const Offset(0, 1), child: wordmark),
+            ],
           ],
         ),
       ),
@@ -205,7 +217,7 @@ class _LogoWidgetState extends State<LogoWidget>
       textDirection: TextDirection.ltr,
       child: AppText(
         text: text,
-        fontFamily: AppTypographyTokens.uiFontFamily,
+        fontFamily: AppTypographyTokens.wordmarkFontFamily,
         fontSize: fontSize,
         height: 1.05,
         letterSpacing: fontSize * 0.05,

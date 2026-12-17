@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -52,10 +54,10 @@ class CanteenQtyStepper extends StatelessWidget {
                   size: 16.sp,
                   color: canAdd ? effectiveAccent : colors.inkMuted,
                 ),
-                SizedBox(width: 4.w),
+                SizedBox(width: AppSpacingTokens.s4),
                 AppText(
                   text: AppStrings.addSuggestion.tr(),
-                  fontSize: 12.sp,
+                  fontSize: AppTypographyTokens.captionSize,
                   fontWeight: FontWeight.bold,
                   color: canAdd ? effectiveAccent : colors.inkMuted,
                 ),
@@ -107,7 +109,7 @@ class CanteenQtyStepper extends StatelessWidget {
             padding: EdgeInsetsDirectional.symmetric(horizontal: 10.w),
             child: AppText(
               text: '$qty',
-              fontSize: 14.5.sp,
+              fontSize: AppTypographyTokens.bodySize,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),

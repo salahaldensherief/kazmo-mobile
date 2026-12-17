@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -45,7 +47,7 @@ class QuickRebookActions extends StatelessWidget {
               Expanded(
                 child: AppText(
                   text: AppStrings.quickRebookPricingAtCheckout.tr(),
-                  fontSize: 12.sp,
+                  fontSize: AppTypographyTokens.captionSize,
                   color: colors.inkSecondary,
                   overflow: TextOverflow.visible,
                 ),
@@ -53,7 +55,7 @@ class QuickRebookActions extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 20.h),
+        SizedBox(height: AppSpacingTokens.s20),
         AppButton(
           content: ButtonContent(
             label: AppStrings.instantCheckout.tr(),
@@ -70,7 +72,7 @@ class QuickRebookActions extends StatelessWidget {
             borderRadius: 999,
             textStyle: TextStyle(
               color: canCheckout ? colors.onAccent : colors.inkMuted,
-              fontSize: 14.sp,
+              fontSize: AppTypographyTokens.bodySize,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -90,7 +92,7 @@ class QuickRebookActions extends StatelessWidget {
             borderRadius: 999,
             textStyle: TextStyle(
               color: colors.ink,
-              fontSize: 13.sp,
+              fontSize: AppTypographyTokens.labelSize,
               fontWeight: FontWeight.w700,
             ),
           ),

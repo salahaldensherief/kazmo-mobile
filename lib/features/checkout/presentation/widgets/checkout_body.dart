@@ -26,8 +26,6 @@ enum _CheckoutPhase { loading, quoteError, ready }
 /// this widget only decides between the shaped skeleton, the quote error state
 /// and the checkout content with its sticky footer.
 class CheckoutBody extends StatelessWidget {
-  static const double bottomClearance = 140;
-
   final CheckoutParams params;
   final TextEditingController voucherController;
 
@@ -57,39 +55,40 @@ class CheckoutBody extends StatelessWidget {
               onRetry: () => context.read<CheckoutCubit>().retryServerQuote(),
             );
           case _CheckoutPhase.ready:
-            return Stack(
-              fit: StackFit.expand,
+            return Column(
               children: [
-                SingleChildScrollView(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    AppSpacingTokens.s16,
-                    AppSpacingTokens.s12,
-                    AppSpacingTokens.s16,
-                    bottomClearance,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const CheckoutRealtimeBanner(),
-                      const CheckoutCountdownTimerWidget(),
-                      const SizedBox(height: AppSpacingTokens.s12),
-                      CheckoutSummaryCard(params: params),
-                      const SizedBox(height: AppSpacingTokens.s12),
-                      CheckoutVoucherSection(
-                        voucherController: voucherController,
-                      ),
-                      const SizedBox(height: AppSpacingTokens.s16),
-                      const _PaymentMethodHeader(),
-                      const SizedBox(height: AppSpacingTokens.s8),
-                      CheckoutPaymentMethodsSection(lounge: params.lounge),
-                      const SizedBox(height: AppSpacingTokens.s12),
-                      CheckoutLateArrivalBanner(lounge: params.lounge),
-                      const SizedBox(height: AppSpacingTokens.s16),
-                      const _EncryptionCaption(),
-                    ],
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      AppSpacingTokens.s16,
+                      AppSpacingTokens.s12,
+                      AppSpacingTokens.s16,
+                      AppSpacingTokens.s16,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const CheckoutRealtimeBanner(),
+                        const CheckoutCountdownTimerWidget(),
+                        const SizedBox(height: AppSpacingTokens.s12),
+                        CheckoutSummaryCard(params: params),
+                        const SizedBox(height: AppSpacingTokens.s12),
+                        CheckoutVoucherSection(
+                          voucherController: voucherController,
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s16),
+                        const _PaymentMethodHeader(),
+                        const SizedBox(height: AppSpacingTokens.s8),
+                        CheckoutPaymentMethodsSection(lounge: params.lounge),
+                        const SizedBox(height: AppSpacingTokens.s12),
+                        CheckoutLateArrivalBanner(lounge: params.lounge),
+                        const SizedBox(height: AppSpacingTokens.s16),
+                        const _EncryptionCaption(),
+                      ],
+                    ),
                   ),
                 ),
-                CheckoutBottomPayBar(params: params, overlay: true),
+                CheckoutBottomPayBar(params: params),
               ],
             );
         }
@@ -99,7 +98,7 @@ class CheckoutBody extends StatelessWidget {
 
   _CheckoutPhase _phase(CheckoutState state) {
     final hasQuote = state.serverQuote != null;
-    if (state.status == CheckoutStatus.initial) {
+    if (!hasQuote && state.status == CheckoutStatus.initial) {
       return _CheckoutPhase.loading;
     }
     if (!hasQuote && state.status == CheckoutStatus.loading) {

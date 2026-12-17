@@ -7,7 +7,7 @@ import '../cache/preference_manager.dart';
 
 class AppConfig {
   // App Information
-  static const String appName = "PlaySpot";
+  static const String appName = "KAZMO";
 
   // Context-aware isDarkMode for widgets usage
   static bool isDarkModeWithContext(BuildContext context) {

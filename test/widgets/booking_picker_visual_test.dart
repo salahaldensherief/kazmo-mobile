@@ -18,6 +18,8 @@ import 'package:playspot/features/lounge_details/presentation/lounge_details/wid
 import 'package:playspot/features/booking/presentation/booking_cubit.dart';
 import 'package:playspot/features/booking/presentation/booking_state.dart';
 import 'package:playspot/features/booking/presentation/widgets/time_slot_grid.dart';
+import 'package:playspot/features/booking/presentation/widgets/booking_activity_selection.dart';
+import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
 import 'package:playspot/features/booking/domain/entities/room_slot_price.dart';
 import '../support/local_translations_loader.dart';
 import '../support/mock_booking_cubit.dart';
@@ -99,8 +101,10 @@ void main() {
     WidgetTester tester,
     double width,
     String locale,
-    double scale,
-  ) async {
+    double scale, {
+    bool dark = true,
+    bool showMode = false,
+  }) async {
     tester.view.physicalSize = Size(width, 1000);
     tester.view.devicePixelRatio = 1;
     await tester.pumpWidget(
@@ -128,11 +132,13 @@ void main() {
               locale: context.locale,
               supportedLocales: context.supportedLocales,
               localizationsDelegates: context.localizationDelegates,
-              theme: ThemeData.dark().copyWith(
-                scaffoldBackgroundColor: AppColors.scaffoldBackground,
-                textTheme: ThemeData.dark().textTheme.apply(
-                  fontFamily: 'Tajawal',
-                ),
+              theme: (dark ? ThemeData.dark() : ThemeData.light()).copyWith(
+                scaffoldBackgroundColor: dark
+                    ? AppColors.scaffoldBackground
+                    : null,
+                textTheme: (dark ? ThemeData.dark() : ThemeData.light())
+                    .textTheme
+                    .apply(fontFamily: 'Tajawal'),
               ),
               home: MediaQuery(
                 data: MediaQuery.of(
@@ -152,6 +158,11 @@ void main() {
                         child: Column(
                           children: [
                             RoomCard(room: room),
+                            if (showMode)
+                              BookingActivitySelection(
+                                rooms: [room],
+                                roomPlayModes: const {'r': 'single'},
+                              ),
                             TimeSlotGrid(lounge: lounge),
                           ],
                         ),
@@ -188,6 +199,32 @@ void main() {
     });
   }
 
+  for (final width in [320.0, 390.0]) {
+    for (final language in ['ar', 'en']) {
+      for (final dark in [true, false]) {
+        testWidgets('read-only booking mode $width $language $dark', (
+          tester,
+        ) async {
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          await mount(tester, width, language, 1.6, dark: dark, showMode: true);
+          final mode = find.byType(BookingActivitySelection);
+          expect(mode, findsOneWidget);
+          await screenshot(tester, 'mode-$width-$language-$dark');
+          if (Platform.environment['KAZMO_REVIEW_BASELINE'] == null) {
+            expect(
+              find.descendant(
+                of: mode,
+                matching: find.byType(PlaySpotFilterPill),
+              ),
+              findsNothing,
+            );
+          }
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  }
   for (final width in [360.0, 600.0, 768.0, 1024.0, 1440.0]) {
     for (final locale in ['ar', 'en']) {
       for (final scale in [1.0, 1.6]) {

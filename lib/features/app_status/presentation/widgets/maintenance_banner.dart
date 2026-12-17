@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -46,12 +48,12 @@ class MaintenanceBanner extends StatelessWidget {
               size: 20.r,
             ),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: AppText(
               text: message,
               color: colors.warning,
-              fontSize: 12.sp,
+              fontSize: AppTypographyTokens.captionSize,
               fontWeight: FontWeight.w600,
               height: 1.3,
             ),

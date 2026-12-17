@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -66,13 +68,13 @@ class AuthAppBar extends StatelessWidget {
                     SizedBox(width: 40.w),
                 ],
               ),
-              SizedBox(height: 14.h),
+              SizedBox(height: AppSpacingTokens.s16),
               PlaySpotEntrance(
                 offsetY: 10,
                 child: Column(
                   children: [
                     LogoWidget(showWordmark: false, width: 62.w),
-                    SizedBox(height: 14.h),
+                    SizedBox(height: AppSpacingTokens.s16),
                     AppText(
                       text: title ?? AppStrings.createAnAcc.tr(),
                       textAlign: TextAlign.center,
@@ -82,13 +84,13 @@ class AuthAppBar extends StatelessWidget {
                     ),
                     if (subTitle case final String resolvedSub
                         when resolvedSub.isNotEmpty) ...[
-                      SizedBox(height: 6.h),
+                      SizedBox(height: AppSpacingTokens.s4),
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 12.w),
                         child: AppText(
                           text: resolvedSub,
                           textAlign: TextAlign.center,
-                          fontSize: 13.5.sp,
+                          fontSize: AppTypographyTokens.bodySize,
                           fontWeight: FontWeight.w500,
                           color: colors.inkSecondary,
                           maxLines: 2,

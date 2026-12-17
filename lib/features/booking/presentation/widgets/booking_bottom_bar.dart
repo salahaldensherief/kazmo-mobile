@@ -134,6 +134,13 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                         label: _isVerifying
                             ? AppStrings.checkingAvailability.tr()
                             : AppStrings.continueText.tr(),
+                        trailingIcon: _isVerifying
+                            ? null
+                            : Icon(
+                                Icons.arrow_forward_rounded,
+                                size: 16,
+                                color: tokens.onAccent,
+                              ),
                       ),
                       behavior: ButtonBehavior.tap(
                         isEnabled: canProceed,

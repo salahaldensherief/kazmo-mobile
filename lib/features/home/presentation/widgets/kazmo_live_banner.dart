@@ -87,6 +87,17 @@ class KazmoLiveBanner extends StatelessWidget {
                           children: [
                             Row(
                               children: [
+                                Flexible(
+                                  child: AppText(
+                                    text: AppStrings.liveNow.tr(),
+                                    variant: AppTextVariant.overline,
+                                    fontWeight: FontWeight.w700,
+                                    color: tokens.accentBorder,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacingTokens.s4),
                                 Container(
                                   width: _dotSize,
                                   height: _dotSize,
@@ -95,29 +106,19 @@ class KazmoLiveBanner extends StatelessWidget {
                                     shape: BoxShape.circle,
                                   ),
                                 ),
-                                const SizedBox(width: AppSpacingTokens.s4),
-                                Expanded(
-                                  child: AppText(
-                                    text: AppStrings.liveNow.tr(),
-                                    variant: AppTextVariant.overline,
-                                    fontWeight: FontWeight.w700,
-                                    color: tokens.success,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
                               ],
                             ),
-                            const SizedBox(height: 2),
+                            const SizedBox(height: AppSpacingTokens.s4),
                             AppText(
                               text:
-                                  '${session.loungeName} - ${session.deviceName}',
-                              variant: AppTextVariant.bodyStrong,
+                                  '${session.loungeName} \u00B7 ${session.deviceName}',
+                              variant: AppTextVariant.label,
+                              fontWeight: FontWeight.w700,
                               color: Colors.white,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            const SizedBox(height: 2),
+                            const SizedBox(height: AppSpacingTokens.s4),
                             _RemainingTime(
                               startTime: session.startTime,
                               endTime: session.endTime,
@@ -137,12 +138,23 @@ class KazmoLiveBanner extends StatelessWidget {
                           color: Colors.white,
                           borderRadius: AppRadiusTokens.pillBorderRadius,
                         ),
-                        child: AppText(
-                          text: AppStrings.joinNow.tr(),
-                          variant: AppTextVariant.overline,
-                          fontWeight: FontWeight.w700,
-                          color: tokens.live,
-                          maxLines: 1,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            AppText(
+                              text: AppStrings.joinNow.tr(),
+                              variant: AppTextVariant.overline,
+                              fontWeight: FontWeight.w700,
+                              color: tokens.live,
+                              maxLines: 1,
+                            ),
+                            const SizedBox(width: AppSpacingTokens.s4),
+                            Icon(
+                              Icons.arrow_forward_rounded,
+                              size: 12,
+                              color: tokens.live,
+                            ),
+                          ],
                         ),
                       ),
                     ],

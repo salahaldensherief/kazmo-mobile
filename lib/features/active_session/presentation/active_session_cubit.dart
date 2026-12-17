@@ -285,7 +285,7 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
           sessionId: session.bookingId,
           hallName: session.loungeName.isNotEmpty
               ? session.loungeName
-              : 'PlaySpot Lounge',
+              : 'KAZMO Lounge',
           deviceName: session.deviceName.isNotEmpty
               ? session.deviceName
               : session.roomName,

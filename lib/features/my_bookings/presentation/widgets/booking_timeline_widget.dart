@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -98,11 +100,11 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                       size: 16.sp,
                     ),
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
                     child: AppText(
                       text: AppStrings.bookingTimelineTitle.tr(),
-                      fontSize: 14.5.sp,
+                      fontSize: AppTypographyTokens.bodySize,
                       fontWeight: FontWeight.w700,
                       color: colors.ink,
                       maxLines: 1,
@@ -153,7 +155,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                     shape: BoxShape.circle,
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSpacingTokens.s12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -209,11 +211,11 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                 color: colors.danger,
                 size: 18.sp,
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: AppText(
                   text: error,
-                  fontSize: 12.5.sp,
+                  fontSize: AppTypographyTokens.captionSize,
                   color: colors.ink,
                   maxLines: 3,
                 ),
@@ -232,7 +234,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                   backgroundColor: colors.danger,
                   borderRadius: 10.r,
                   textStyle: TextStyle(
-                    fontSize: 12.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                     fontWeight: FontWeight.w700,
                     color: colors.onAccent,
                   ),
@@ -268,11 +270,11 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
             color: colors.inkSecondary,
             size: 18.sp,
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: AppSpacingTokens.s8),
           Expanded(
             child: AppText(
               text: AppStrings.noTimelineUpdates.tr(),
-              fontSize: 12.5.sp,
+              fontSize: AppTypographyTokens.captionSize,
               color: colors.inkSecondary,
               maxLines: 2,
             ),
@@ -422,7 +424,7 @@ class _TimelineTileNode extends StatelessWidget {
                 children: [
                   AppText(
                     text: title,
-                    fontSize: 13.5.sp,
+                    fontSize: AppTypographyTokens.bodySize,
                     fontWeight: FontWeight.w700,
                     color: colors.ink,
                     maxLines: 2,
@@ -430,7 +432,7 @@ class _TimelineTileNode extends StatelessWidget {
                   SizedBox(height: 3.h),
                   AppText(
                     text: timestampText,
-                    fontSize: 11.5.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                     color: colors.inkSecondary,
                   ),
                   if (payload != null && payload.isNotEmpty) ...[
@@ -468,7 +470,7 @@ class _TimelineTileNode extends StatelessWidget {
           final valStr = e.value.toString();
           return AppText(
             text: '$keyStr: $valStr',
-            fontSize: 10.5.sp,
+            fontSize: AppTypographyTokens.overlineSize,
             color: colors.inkSecondary,
           );
         }).toList(),

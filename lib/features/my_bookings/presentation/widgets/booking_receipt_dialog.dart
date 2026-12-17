@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -195,11 +197,11 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                         color: colors.danger,
                         size: 48.sp,
                       ),
-                      SizedBox(height: 8.h),
+                      SizedBox(height: AppSpacingTokens.s8),
                       AppText(
                         text: AppStrings.receiptImageLoadError.tr(),
                         color: Colors.white70,
-                        fontSize: 14.sp,
+                        fontSize: AppTypographyTokens.bodySize,
                       ),
                     ],
                   ),
@@ -317,7 +319,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                 ),
 
                 BookingActivitySummary(booking: booking),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSpacingTokens.s16),
 
                 // Receipt Proof Card (Loaded / Image / Clean Dropzone)
                 if (_isLoadingUrl) ...[
@@ -367,7 +369,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                   SizedBox(height: 6.h),
                                   AppText(
                                     text: AppStrings.receiptImageLoadError.tr(),
-                                    fontSize: 12.sp,
+                                    fontSize: AppTypographyTokens.captionSize,
                                     color: colors.inkSecondary,
                                   ),
                                 ],
@@ -395,10 +397,11 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                       color: Colors.white,
                                       size: 14.sp,
                                     ),
-                                    SizedBox(width: 4.w),
+                                    SizedBox(width: AppSpacingTokens.s4),
                                     AppText(
                                       text: AppStrings.tapToZoomReceipt.tr(),
-                                      fontSize: 10.5.sp,
+                                      fontSize:
+                                          AppTypographyTokens.overlineSize,
                                       fontWeight: FontWeight.w600,
                                       color: Colors.white,
                                     ),
@@ -446,7 +449,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                           text: isCash
                               ? AppStrings.cashPaymentAtLounge.tr()
                               : AppStrings.noReceiptImageAttached.tr(),
-                          fontSize: 13.5.sp,
+                          fontSize: AppTypographyTokens.bodySize,
                           fontWeight: FontWeight.w700,
                           color: colors.ink,
                           textAlign: TextAlign.center,
@@ -466,7 +469,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                   ),
                 ],
 
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSpacingTokens.s16),
 
                 // High-Contrast Booking Summary Card
                 Container(
@@ -552,7 +555,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                     borderRadius: 14.r,
                     textStyle: TextStyle(
                       color: colors.ink,
-                      fontSize: 13.5.sp,
+                      fontSize: AppTypographyTokens.bodySize,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -580,8 +583,12 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
     return Row(
       children: [
         Icon(icon, color: colors.inkMuted, size: 16.sp),
-        SizedBox(width: 8.w),
-        AppText(text: label, fontSize: 12.5.sp, color: colors.inkSecondary),
+        SizedBox(width: AppSpacingTokens.s8),
+        AppText(
+          text: label,
+          fontSize: AppTypographyTokens.captionSize,
+          color: colors.inkSecondary,
+        ),
         SizedBox(width: 10.w),
         Expanded(
           child: AppText(

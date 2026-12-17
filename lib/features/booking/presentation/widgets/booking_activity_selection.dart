@@ -64,7 +64,7 @@ class BookingActivitySelection extends StatelessWidget {
                   color: tokens.ink2,
                 ),
                 const Padding(
-                  padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s12),
+                  padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s8),
                   child: Divider(height: 1),
                 ),
               ],
@@ -187,40 +187,23 @@ class _PlayModeRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final isSingle = playMode == PlayMode.single;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final mode = playMode == PlayMode.single
+        ? AppStrings.singlePlay.tr()
+        : AppStrings.multiPlay.tr();
+    return Wrap(
+      spacing: AppSpacingTokens.s8,
+      runSpacing: AppSpacingTokens.s4,
       children: [
         AppText(
           text: AppStrings.playMode.tr(),
-          variant: AppTextVariant.bodyStrong,
-          fontWeight: FontWeight.w700,
-          color: tokens.ink,
-        ),
-        const SizedBox(height: 2),
-        AppText(
-          text: AppStrings.bookingPlayModeNote.tr(),
           variant: AppTextVariant.caption,
           color: tokens.ink2,
         ),
-        const SizedBox(height: AppSpacingTokens.s8),
-        Wrap(
-          spacing: AppSpacingTokens.s8,
-          runSpacing: AppSpacingTokens.s8,
-          children: [
-            PlaySpotFilterPill(
-              label: isSingle
-                  ? AppStrings.singlePlay.tr()
-                  : AppStrings.multiPlay.tr(),
-              selected: true,
-            ),
-            PlaySpotFilterPill(
-              label: isSingle
-                  ? AppStrings.multiPlay.tr()
-                  : AppStrings.singlePlay.tr(),
-              variant: PlaySpotFilterPillVariant.disabled,
-            ),
-          ],
+        AppText(
+          text: mode,
+          variant: AppTextVariant.caption,
+          fontWeight: FontWeight.w700,
+          color: tokens.ink,
         ),
       ],
     );

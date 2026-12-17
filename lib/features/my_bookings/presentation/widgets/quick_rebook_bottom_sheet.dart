@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -154,10 +156,10 @@ class QuickRebookBottomSheet extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const AppLoader(size: 40),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16),
           AppText(
             text: AppStrings.quickRebookChecking.tr(),
-            fontSize: 13.sp,
+            fontSize: AppTypographyTokens.labelSize,
             color: colors.inkSecondary,
           ),
         ],
@@ -176,12 +178,12 @@ class QuickRebookBottomSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.event_busy_rounded, color: colors.warning, size: 48.sp),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSpacingTokens.s12),
           AppText(
             text: state.status == QuickRebookStatus.error
                 ? AppStrings.somethingWentWrong.tr()
                 : AppStrings.quickRebookUnavailableTitle.tr(),
-            fontSize: 16.sp,
+            fontSize: AppTypographyTokens.titleSize,
             fontWeight: FontWeight.bold,
             color: colors.ink,
           ),
@@ -190,11 +192,11 @@ class QuickRebookBottomSheet extends StatelessWidget {
             text: state.status == QuickRebookStatus.error
                 ? AppStrings.quickRebookSlotsLoadFailed.tr()
                 : AppStrings.quickRebookUnavailableMessage.tr(),
-            fontSize: 12.sp,
+            fontSize: AppTypographyTokens.captionSize,
             color: colors.inkSecondary,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: AppSpacingTokens.s20),
           if (state.status == QuickRebookStatus.error) ...[
             AppButton(
               content: ButtonContent(label: AppStrings.retry.tr()),
@@ -210,7 +212,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 12.h),
+            SizedBox(height: AppSpacingTokens.s12),
           ],
           AppButton(
             content: ButtonContent(
@@ -253,7 +255,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
           QuickRebookHeader(onClose: () => Navigator.of(context).pop()),
           SizedBox(height: 18.h),
           QuickRebookSetupSummary(booking: booking, state: state),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16),
           QuickRebookSlotsSection(state: state),
           if (state.availableExtras.isNotEmpty) ...[
             SizedBox(height: 18.h),

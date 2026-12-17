@@ -71,7 +71,8 @@ class RoomDetailsView extends StatelessWidget {
             price: rate.effective,
             originalPrice: rate.hasOffer ? rate.original : null,
           ),
-          if (showPlayMode)
+          if (showPlayMode) ...[
+            LoungeSectionHeading(title: AppStrings.playMode.tr()),
             KazmoSegmentedControl(
               labels: [AppStrings.singlePlay.tr(), AppStrings.multiPlay.tr()],
               selectedIndex: mode == 'multi' ? 1 : 0,
@@ -79,6 +80,7 @@ class RoomDetailsView extends StatelessWidget {
                   .read<LoungeDetailsCubit>()
                   .setRoomPlayMode(room.id, index == 1 ? 'multi' : 'single'),
             ),
+          ],
           RoomPlayersCard(
             room: room,
             extraControllers: controllers,
@@ -88,14 +90,30 @@ class RoomDetailsView extends StatelessWidget {
           ),
           if (features.isNotEmpty) ...[
             LoungeSectionHeading(title: AppStrings.roomIncluded.tr()),
-            LoungeAmenities(amenities: features),
+            LoungeAmenities(amenities: features, leadingCheck: true),
           ],
           PlaySpotSurfaceCard(
             tone: PlaySpotCardTone.subtle,
-            child: AppText(
-              text: AppStrings.roomPriceDisclaimer.tr(),
-              variant: AppTextVariant.caption,
-              color: tokens.ink2,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 1),
+                  child: Icon(
+                    Icons.info_outline_rounded,
+                    size: 16,
+                    color: tokens.accent,
+                  ),
+                ),
+                const SizedBox(width: AppSpacingTokens.s8),
+                Expanded(
+                  child: AppText(
+                    text: AppStrings.roomPriceDisclaimer.tr(),
+                    variant: AppTextVariant.caption,
+                    color: tokens.ink2,
+                  ),
+                ),
+              ],
             ),
           ),
         ];

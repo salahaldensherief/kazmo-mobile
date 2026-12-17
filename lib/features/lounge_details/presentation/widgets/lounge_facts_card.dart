@@ -40,9 +40,10 @@ class LoungeFactsCard extends StatelessWidget {
         tone: KazmoListRowTone.accent,
         label: AppStrings.loungeVisitSection.tr(),
         subtitle: address.isEmpty ? null : address,
-        trailing: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 132),
-          child: DirectionsButton(lat: lounge.lat, lng: lounge.lng, height: 48),
+        trailing: DirectionsButton(
+          lat: lounge.lat,
+          lng: lounge.lng,
+          compactInline: true,
         ),
         chevron: false,
         isLast: methods.isEmpty,

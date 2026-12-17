@@ -351,7 +351,7 @@ void main() {
     await flush();
     await cubit.selectCity('Cairo');
     await flush();
-    cubit.toggleCategory('ps5');
+    await cubit.toggleCategory('ps5');
     await flush();
     expect(cubit.state.selectedCity, 'Cairo');
     expect(cubit.state.selectedCategoryIds, ['ps5']);

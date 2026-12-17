@@ -8,15 +8,17 @@ class SwipeBackWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final screenWidth = MediaQuery.sizeOf(context).width;
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
       onHorizontalDragUpdate: (details) {
-        // If swiping right starting near the left edge (within 50 pixels)
-        if (details.delta.dx > 8 &&
-            (details.globalPosition.dx - details.delta.dx) < 50) {
-          if (context.canPop()) {
-            context.pop();
-          }
+        final startX = details.globalPosition.dx - details.delta.dx;
+        final triggered = isRtl
+            ? details.delta.dx < -12 && startX > screenWidth - 28
+            : details.delta.dx > 12 && startX < 28;
+        if (triggered && context.canPop()) {
+          context.pop();
         }
       },
       child: child,

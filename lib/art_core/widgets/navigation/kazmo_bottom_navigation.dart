@@ -74,7 +74,7 @@ class KazmoBottomNavigation extends StatelessWidget {
                         children: [
                           Icon(
                             items[index].$1,
-                            size: 20,
+                            size: 22,
                             color: index == selectedIndex
                                 ? tokens.onAccent
                                 : tokens.ink2,
@@ -86,7 +86,7 @@ class KazmoBottomNavigation extends StatelessWidget {
                               variant: AppTextVariant.caption,
                               fontWeight: index == selectedIndex
                                   ? FontWeight.w600
-                                  : FontWeight.w500,
+                                  : FontWeight.w400,
                               color: index == selectedIndex
                                   ? tokens.onAccent
                                   : tokens.ink2,

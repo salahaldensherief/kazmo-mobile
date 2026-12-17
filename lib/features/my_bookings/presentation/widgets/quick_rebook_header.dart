@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +26,7 @@ class QuickRebookHeader extends StatelessWidget {
           ),
           child: Icon(Icons.bolt_rounded, color: colors.accent, size: 24.sp),
         ),
-        SizedBox(width: 12.w),
+        SizedBox(width: AppSpacingTokens.s12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +40,7 @@ class QuickRebookHeader extends StatelessWidget {
               SizedBox(height: 2.h),
               AppText(
                 text: AppStrings.quickRebookSubtitle.tr(),
-                fontSize: 12.sp,
+                fontSize: AppTypographyTokens.captionSize,
                 color: colors.inkSecondary,
               ),
             ],

@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -39,7 +41,7 @@ class TournamentPrizesTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildPrizePoolHeader(colors, sorted),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSpacingTokens.s16),
 
           // 3-Column Prize Podium Card — shared single component
           TournamentPrizePodiumCard(prizes: sorted),
@@ -94,7 +96,7 @@ class TournamentPrizesTab extends StatelessWidget {
                 AppText(
                   text: AppStrings.tournamentPrizes.tr(),
                   color: colors.onDarkMuted,
-                  fontSize: 11.5.sp,
+                  fontSize: AppTypographyTokens.captionSize,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: 3.h),
@@ -124,7 +126,7 @@ class TournamentPrizesTab extends StatelessWidget {
       child: Row(
         children: [
           PlaySpotSvgIcon(PlaySpotIcons.trophy, size: 22.sp),
-          SizedBox(width: 12.w),
+          SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,14 +134,14 @@ class TournamentPrizesTab extends StatelessWidget {
                 AppText(
                   text: '#${prize.placement}',
                   color: colors.ink,
-                  fontSize: 13.5.sp,
+                  fontSize: AppTypographyTokens.bodySize,
                   fontWeight: FontWeight.w700,
                 ),
                 if (desc != null && desc.isNotEmpty)
                   AppText(
                     text: desc,
                     color: colors.inkSecondary,
-                    fontSize: 12.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                   ),
               ],
             ),
@@ -147,7 +149,7 @@ class TournamentPrizesTab extends StatelessWidget {
           AppText(
             text: '${prize.amount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
             color: colors.accent,
-            fontSize: 14.sp,
+            fontSize: AppTypographyTokens.bodySize,
             fontWeight: FontWeight.w800,
           ),
         ],

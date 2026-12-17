@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -91,7 +93,7 @@ class CanteenExtraCard extends StatelessWidget {
                   fit: BoxFit.cover,
                   borderRadius: 12.r,
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSpacingTokens.s12),
               ] else ...[
                 Container(
                   width: 48.w,
@@ -109,7 +111,7 @@ class CanteenExtraCard extends StatelessWidget {
                     size: 22.sp,
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSpacingTokens.s12),
               ],
               Expanded(
                 child: Column(
@@ -117,7 +119,7 @@ class CanteenExtraCard extends StatelessWidget {
                   children: [
                     AppText(
                       text: displayName,
-                      fontSize: 14.sp,
+                      fontSize: AppTypographyTokens.bodySize,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                       maxLines: 1,
@@ -139,7 +141,7 @@ class CanteenExtraCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: AppSpacingTokens.s8),
           Wrap(
             spacing: 6.w,
             runSpacing: 4.h,
@@ -148,7 +150,7 @@ class CanteenExtraCard extends StatelessWidget {
               AppText(
                 text:
                     "${item.price.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
-                fontSize: 13.sp,
+                fontSize: AppTypographyTokens.labelSize,
                 fontWeight: FontWeight.bold,
                 color: colors.accent,
               ),
@@ -171,7 +173,7 @@ class CanteenExtraCard extends StatelessWidget {
             ],
           ),
           if (!item.isAvailable || unavailableItem != null) ...[
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSpacingTokens.s8),
             Container(
               padding: EdgeInsetsDirectional.symmetric(
                 horizontal: 8.w,
@@ -187,7 +189,7 @@ class CanteenExtraCard extends StatelessWidget {
                     : AppStrings.remainingQuantity.tr(
                         args: [stockIssue.available.toString()],
                       ),
-                fontSize: 11.sp,
+                fontSize: AppTypographyTokens.overlineSize,
                 fontWeight: FontWeight.bold,
                 color: colors.danger,
               ),

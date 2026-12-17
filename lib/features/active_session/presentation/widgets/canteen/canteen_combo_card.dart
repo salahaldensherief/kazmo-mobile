@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -88,7 +90,7 @@ class CanteenComboCard extends StatelessWidget {
                 ),
               ),
               if (hasSavings) ...[
-                SizedBox(width: 8.w),
+                SizedBox(width: AppSpacingTokens.s8),
                 Container(
                   padding: EdgeInsetsDirectional.symmetric(
                     horizontal: 8.w,
@@ -125,7 +127,7 @@ class CanteenComboCard extends StatelessWidget {
                   fit: BoxFit.cover,
                   borderRadius: 12.r,
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSpacingTokens.s12),
               ] else ...[
                 Container(
                   width: 58.w,
@@ -143,7 +145,7 @@ class CanteenComboCard extends StatelessWidget {
                     size: 26.sp,
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSpacingTokens.s12),
               ],
               Expanded(
                 child: Column(
@@ -151,7 +153,7 @@ class CanteenComboCard extends StatelessWidget {
                   children: [
                     AppText(
                       text: title,
-                      fontSize: 14.5.sp,
+                      fontSize: AppTypographyTokens.bodySize,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                       maxLines: 1,
@@ -161,13 +163,13 @@ class CanteenComboCard extends StatelessWidget {
                       SizedBox(height: 3.h),
                       AppText(
                         text: componentsSummary,
-                        fontSize: 11.5.sp,
+                        fontSize: AppTypographyTokens.captionSize,
                         color: colors.inkSecondary,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
-                    SizedBox(height: 4.h),
+                    SizedBox(height: AppSpacingTokens.s4),
                   ],
                 ),
               ),
@@ -183,7 +185,7 @@ class CanteenComboCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: AppSpacingTokens.s8),
           Wrap(
             spacing: 8.w,
             runSpacing: 4.h,
@@ -192,7 +194,7 @@ class CanteenComboCard extends StatelessWidget {
               AppText(
                 text:
                     "${combo.price.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
-                fontSize: 14.sp,
+                fontSize: AppTypographyTokens.bodySize,
                 fontWeight: FontWeight.bold,
                 color: colors.accent,
               ),
@@ -201,7 +203,7 @@ class CanteenComboCard extends StatelessWidget {
                   text:
                       "${combo.separateItemsPrice.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
                   style: TextStyle(
-                    fontSize: 11.5.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                     color: colors.inkMuted,
                     decoration: TextDecoration.lineThrough,
                   ),
@@ -209,7 +211,7 @@ class CanteenComboCard extends StatelessWidget {
             ],
           ),
           if (!combo.isAvailable || unavailableItem != null) ...[
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSpacingTokens.s8),
             Container(
               padding: EdgeInsetsDirectional.symmetric(
                 horizontal: 8.w,
@@ -225,7 +227,7 @@ class CanteenComboCard extends StatelessWidget {
                     : AppStrings.remainingQuantity.tr(
                         args: [stockIssue.available.toString()],
                       ),
-                fontSize: 11.sp,
+                fontSize: AppTypographyTokens.overlineSize,
                 fontWeight: FontWeight.bold,
                 color: colors.danger,
               ),

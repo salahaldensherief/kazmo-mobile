@@ -8,6 +8,7 @@ class DirectionsButton extends StatefulWidget {
   final double? width;
   final bool isFullWidth;
   final bool isPrimary;
+  final bool compactInline;
   final VoidCallback? onBeforeLaunch;
   const DirectionsButton({
     super.key,
@@ -17,6 +18,7 @@ class DirectionsButton extends StatefulWidget {
     this.width,
     this.isFullWidth = false,
     this.isPrimary = false,
+    this.compactInline = false,
     this.onBeforeLaunch,
   });
 

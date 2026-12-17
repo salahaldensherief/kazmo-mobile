@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,34 +7,30 @@ import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_component_tokens.dart';
-import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/avatar/kazmo_avatar.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/cards/lounge_card.dart';
-import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
 import 'package:playspot/art_core/widgets/controls/kazmo_segmented_control.dart';
 import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
 import 'package:playspot/art_core/widgets/layout/app_refresh_indicator.dart';
 import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
 import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
 import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/text_field/home_search_bar.dart';
 import 'package:playspot/core/cache/preference_manager.dart';
 import 'package:playspot/core/di.dart';
 import 'package:playspot/core/services/location_service.dart';
-import 'package:playspot/features/home/data/models/category_model.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
 import 'package:playspot/features/home/presentation/home_cubit.dart';
 import 'package:playspot/features/home/presentation/home_state.dart';
-import 'package:playspot/features/home/presentation/widgets/kazmo_category_card.dart';
+import 'package:playspot/features/home/presentation/widgets/kazmo_home_activity_filter.dart';
+import 'package:playspot/features/home/presentation/widgets/kazmo_home_city_pills.dart';
+import 'package:playspot/features/home/presentation/widgets/kazmo_home_empty_view.dart';
+import 'package:playspot/features/home/presentation/widgets/kazmo_home_header.dart';
+import 'package:playspot/features/home/presentation/widgets/kazmo_home_lounge_grid.dart';
+import 'package:playspot/features/home/presentation/widgets/kazmo_home_search_row.dart';
+import 'package:playspot/features/home/presentation/widgets/kazmo_home_section_header.dart';
 import 'package:playspot/features/home/presentation/widgets/kazmo_live_banner.dart';
 import 'package:playspot/features/notifications/presentation/notifications_cubit.dart';
-import 'package:playspot/features/notifications/presentation/notifications_state.dart';
 
 class HomeScreen extends StatelessWidget {
   final bool isActive;
@@ -232,9 +226,9 @@ class _HomeViewState extends State<_HomeView> {
 
   bool _isInitialLoading(HomeState state) =>
       state.nearestLounges.isEmpty &&
-      !state.isLoungesLoading &&
       (state.status == HomeStatus.initial ||
-          state.status == HomeStatus.loading);
+          state.status == HomeStatus.loading ||
+          state.isLoungesLoading);
 }
 
 class _HomeScrollView extends StatelessWidget {
@@ -283,7 +277,7 @@ class _HomeScrollView extends StatelessWidget {
               ),
             ),
           SliverToBoxAdapter(
-            child: _HomeHeader(
+            child: KazmoHomeHeader(
               greeting: AppStrings.heyUser.tr(args: [displayName]),
               locationText: showLocationAction
                   ? '${AppStrings.turnOnLocation.tr()} \u00B7 $locationText'
@@ -298,13 +292,13 @@ class _HomeScrollView extends StatelessWidget {
             ),
           ),
           SliverToBoxAdapter(
-            child: _SearchRow(
+            child: KazmoHomeSearchRow(
               onSearchTap: () => context.pushNamed(RouterKeys.search),
             ),
           ),
           if (state.availableCities.isNotEmpty || state.isManualCitySelection)
             SliverToBoxAdapter(
-              child: _CityPills(
+              child: KazmoHomeCityPills(
                 cities: state.availableCities,
                 selectedCity: state.selectedCity,
                 isManualCitySelection: state.isManualCitySelection,
@@ -315,33 +309,53 @@ class _HomeScrollView extends StatelessWidget {
               ),
             ),
           const SliverToBoxAdapter(child: KazmoLiveBanner()),
-          if (state.categories.isNotEmpty) ...[
-            SliverToBoxAdapter(
-              child: _SectionHeader(text: AppStrings.browseByCategory.tr()),
-            ),
-            _CategoryGrid(
-              categories: state.categories,
-              selectedCategoryIds: state.selectedCategoryIds,
-              isArabic: isArabic,
-              onToggle: (categoryId) =>
-                  context.read<HomeCubit>().toggleCategory(categoryId),
-            ),
-          ],
           SliverToBoxAdapter(
-            child: _SectionHeader(text: AppStrings.allLounges.tr()),
+            child: KazmoHomeSectionHeader(
+              text: AppStrings.allLounges.tr(),
+              trailing: lounges.isNotEmpty
+                  ? AppStrings.loungesCountLabel.tr(
+                      args: [lounges.length.toString()],
+                    )
+                  : null,
+              action: state.categories.isNotEmpty
+                  ? KazmoHomeActivityFilter(
+                      categories: state.categories,
+                      selectedCategoryIds: state.selectedCategoryIds,
+                      isArabic: isArabic,
+                      onChanged: context
+                          .read<HomeCubit>()
+                          .setActivityCategories,
+                    )
+                  : null,
+            ),
           ),
           SliverToBoxAdapter(
-            child: _SortControl(
-              sortType: state.sortType,
-              hasLocation: state.hasLocation,
-              onChanged: (type) =>
-                  context.read<HomeCubit>().changeSortType(type),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacingTokens.s16,
+              ),
+              child: KazmoSegmentedControl(
+                labels: [
+                  state.hasLocation
+                      ? AppStrings.nearest.tr()
+                      : AppStrings.nearestLocationOff.tr(),
+                  AppStrings.topRated.tr(),
+                ],
+                selectedIndex:
+                    state.hasLocation &&
+                        state.sortType == LoungeSortType.nearest
+                    ? 0
+                    : 1,
+                onChanged: (index) => context.read<HomeCubit>().changeSortType(
+                  index == 0 ? LoungeSortType.nearest : LoungeSortType.topRated,
+                ),
+              ),
             ),
           ),
           if (lounges.isEmpty)
-            SliverToBoxAdapter(child: _HomeEmptyView(state: state))
+            SliverToBoxAdapter(child: KazmoHomeEmptyView(state: state))
           else
-            _LoungeGrid(lounges: lounges),
+            KazmoHomeLoungeGrid(lounges: lounges),
           if ((state.isLoungesLoading ||
                   state.status == HomeStatus.loadingMore) &&
               lounges.isNotEmpty)
@@ -433,556 +447,6 @@ class _OfflineAlert extends StatelessWidget {
           content: ButtonContent(label: AppStrings.retry.tr()),
           behavior: ButtonBehavior.tap(onTap: onRetry),
         ),
-      ),
-    );
-  }
-}
-
-class _HomeHeader extends StatelessWidget {
-  final String greeting;
-  final String locationText;
-  final bool showLocationAction;
-  final VoidCallback? onLocationTap;
-  final int pointsBalance;
-  final String initials;
-  final VoidCallback? onProfileTap;
-
-  const _HomeHeader({
-    required this.greeting,
-    required this.locationText,
-    required this.showLocationAction,
-    this.onLocationTap,
-    required this.pointsBalance,
-    required this.initials,
-    this.onProfileTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacingTokens.s16,
-        AppSpacingTokens.s16,
-        AppSpacingTokens.s16,
-        0,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: greeting,
-                  variant: AppTextVariant.heading,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.ink,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 2),
-                _LocationRow(
-                  text: locationText,
-                  isActionable: showLocationAction,
-                  onTap: onLocationTap,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppSpacingTokens.s8),
-          _PointsPill(balance: pointsBalance),
-          const SizedBox(width: AppSpacingTokens.s8),
-          Semantics(
-            button: onProfileTap != null,
-            label: AppStrings.profile.tr(),
-            child: InkWell(
-              onTap: onProfileTap,
-              customBorder: const CircleBorder(),
-              child: SizedBox(
-                width: AppComponentTokens.minHitTarget,
-                height: AppComponentTokens.minHitTarget,
-                child: Center(
-                  child: KazmoAvatar(
-                    size: AppComponentTokens.mobileAvatarSm,
-                    tone: KazmoAvatarTone.purple,
-                    initials: initials,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LocationRow extends StatelessWidget {
-  final String text;
-  final bool isActionable;
-  final VoidCallback? onTap;
-
-  const _LocationRow({
-    required this.text,
-    required this.isActionable,
-    this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    final row = Row(
-      children: [
-        Icon(
-          Icons.place_outlined,
-          size: 14,
-          color: isActionable ? tokens.accent : tokens.ink2,
-        ),
-        const SizedBox(width: AppSpacingTokens.s4),
-        Expanded(
-          child: AppText(
-            text: text,
-            variant: AppTextVariant.caption,
-            fontWeight: FontWeight.w600,
-            color: isActionable ? tokens.accent : tokens.ink2,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
-    );
-    if (onTap == null) return row;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: AppRadiusTokens.badgeBorderRadius,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AppComponentTokens.minHitTarget,
-          ),
-          child: Align(alignment: AlignmentDirectional.centerStart, child: row),
-        ),
-      ),
-    );
-  }
-}
-
-class _PointsPill extends StatelessWidget {
-  final int balance;
-
-  static const double _pillHeight = 34;
-
-  const _PointsPill({required this.balance});
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    return Semantics(
-      button: true,
-      label: '${AppStrings.points.tr()} $balance',
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () => context.pushNamed(RouterKeys.pointsHistory),
-          borderRadius: AppRadiusTokens.pillBorderRadius,
-          child: SizedBox(
-            height: AppComponentTokens.minHitTarget,
-            child: Center(
-              child: Container(
-                height: _pillHeight,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacingTokens.s12,
-                ),
-                decoration: BoxDecoration(
-                  color: tokens.surface,
-                  borderRadius: AppRadiusTokens.pillBorderRadius,
-                  border: Border.all(color: tokens.border),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.star_rounded, size: 16, color: tokens.warning),
-                    const SizedBox(width: AppSpacingTokens.s4),
-                    Directionality(
-                      textDirection: ui.TextDirection.ltr,
-                      child: AppText(
-                        text: '$balance',
-                        variant: AppTextVariant.label,
-                        fontWeight: FontWeight.w700,
-                        color: tokens.ink,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SearchRow extends StatelessWidget {
-  final VoidCallback onSearchTap;
-
-  static const double _notificationButtonSize = AppComponentTokens.searchHeight;
-
-  const _SearchRow({required this.onSearchTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacingTokens.s16,
-        AppSpacingTokens.s12,
-        AppSpacingTokens.s16,
-        0,
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: HomeSearchBar(
-              readOnly: true,
-              onTap: onSearchTap,
-              onFilterTap: onSearchTap,
-            ),
-          ),
-          const SizedBox(width: AppSpacingTokens.s8),
-          const _NotificationButton(size: _notificationButtonSize),
-        ],
-      ),
-    );
-  }
-}
-
-class _NotificationButton extends StatelessWidget {
-  final double size;
-
-  const _NotificationButton({required this.size});
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    return Semantics(
-      button: true,
-      label: AppStrings.notifications.tr(),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () => context.pushNamed(RouterKeys.notifications),
-          borderRadius: AppRadiusTokens.controlBorderRadius,
-          child: SizedBox(
-            width: AppComponentTokens.minHitTarget,
-            height: AppComponentTokens.minHitTarget,
-            child: Center(
-              child: Container(
-                width: size,
-                height: size,
-                decoration: BoxDecoration(
-                  color: tokens.surface,
-                  borderRadius: AppRadiusTokens.controlBorderRadius,
-                  border: Border.all(color: tokens.border),
-                ),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Icon(
-                      Icons.notifications_none_rounded,
-                      size: 20,
-                      color: tokens.ink,
-                    ),
-                    BlocBuilder<NotificationsCubit, NotificationsState>(
-                      buildWhen: (previous, current) =>
-                          previous.unreadCount != current.unreadCount,
-                      builder: (context, state) {
-                        if (state.unreadCount <= 0) {
-                          return const SizedBox.shrink();
-                        }
-                        return PositionedDirectional(
-                          top: 8,
-                          end: 8,
-                          child: Container(
-                            width: 7,
-                            height: 7,
-                            decoration: BoxDecoration(
-                              color: tokens.danger,
-                              shape: BoxShape.circle,
-                              border: Border.all(color: tokens.surface),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CityPills extends StatelessWidget {
-  final List<Map<String, dynamic>> cities;
-  final String? selectedCity;
-  final bool isManualCitySelection;
-  final ValueChanged<String?> onSelected;
-  final VoidCallback onEnableAutoCity;
-
-  const _CityPills({
-    required this.cities,
-    required this.selectedCity,
-    required this.isManualCitySelection,
-    required this.onSelected,
-    required this.onEnableAutoCity,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final showAutoPill = isManualCitySelection;
-    final itemCount = cities.length + 1 + (showAutoPill ? 1 : 0);
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacingTokens.s16,
-        AppSpacingTokens.s8,
-        AppSpacingTokens.s16,
-        0,
-      ),
-      child: SizedBox(
-        height: AppComponentTokens.minHitTarget,
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          itemCount: itemCount,
-          separatorBuilder: (context, index) =>
-              const SizedBox(width: AppSpacingTokens.s8),
-          itemBuilder: (context, index) {
-            if (showAutoPill && index == 0) {
-              return PlaySpotFilterPill(
-                label: AppStrings.automaticCity.tr(),
-                icon: Icons.my_location_rounded,
-                variant: PlaySpotFilterPillVariant.accentSoft,
-                onTap: onEnableAutoCity,
-              );
-            }
-            final cityIndex = showAutoPill ? index - 1 : index;
-            if (cityIndex == 0) {
-              return PlaySpotFilterPill(
-                label: AppStrings.all.tr(),
-                selected: selectedCity == null,
-                onTap: () => onSelected(null),
-              );
-            }
-            final city = cities[cityIndex - 1]['city']?.toString() ?? '';
-            return PlaySpotFilterPill(
-              label: city,
-              selected: selectedCity == city,
-              onTap: () => onSelected(city),
-            );
-          },
-        ),
-      ),
-    );
-  }
-}
-
-class _SectionHeader extends StatelessWidget {
-  final String text;
-
-  const _SectionHeader({required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacingTokens.s16,
-        AppSpacingTokens.s20,
-        AppSpacingTokens.s16,
-        AppSpacingTokens.s12,
-      ),
-      child: AppText(
-        text: text,
-        variant: AppTextVariant.subheading,
-        fontWeight: FontWeight.w700,
-        color: tokens.ink,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-    );
-  }
-}
-
-class _CategoryGrid extends StatelessWidget {
-  final List<CategoryModel> categories;
-  final List<String> selectedCategoryIds;
-  final bool isArabic;
-  final ValueChanged<String> onToggle;
-
-  const _CategoryGrid({
-    required this.categories,
-    required this.selectedCategoryIds,
-    required this.isArabic,
-    required this.onToggle,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
-      sliver: SliverGrid(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: AppSpacingTokens.s12,
-          mainAxisSpacing: AppSpacingTokens.s12,
-          mainAxisExtent: 86,
-        ),
-        delegate: SliverChildBuilderDelegate((context, index) {
-          final category = categories[index];
-          final id = category.id;
-          return KazmoCategoryCard(
-            key: ValueKey('category-$id'),
-            name: category.getName(isArabic),
-            icon: category.icon,
-            imageUrl: category.imageUrl,
-            selected: selectedCategoryIds.contains(id),
-            onTap: () => onToggle(id),
-          );
-        }, childCount: categories.length),
-      ),
-    );
-  }
-}
-
-class _SortControl extends StatelessWidget {
-  final LoungeSortType sortType;
-  final bool hasLocation;
-  final ValueChanged<LoungeSortType> onChanged;
-
-  const _SortControl({
-    required this.sortType,
-    required this.hasLocation,
-    required this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final selectedIndex = hasLocation && sortType == LoungeSortType.nearest
-        ? 0
-        : 1;
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacingTokens.s16,
-        0,
-        AppSpacingTokens.s16,
-        0,
-      ),
-      child: KazmoSegmentedControl(
-        labels: [
-          hasLocation
-              ? AppStrings.nearest.tr()
-              : AppStrings.nearestLocationOff.tr(),
-          AppStrings.topRated.tr(),
-        ],
-        selectedIndex: selectedIndex,
-        onChanged: (index) => onChanged(
-          index == 0 ? LoungeSortType.nearest : LoungeSortType.topRated,
-        ),
-      ),
-    );
-  }
-}
-
-class _LoungeGrid extends StatelessWidget {
-  final List<LoungeModel> lounges;
-
-  const _LoungeGrid({required this.lounges});
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverPadding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacingTokens.s16,
-        AppSpacingTokens.s12,
-        AppSpacingTokens.s16,
-        0,
-      ),
-      sliver: SliverGrid(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: AppSpacingTokens.s12,
-          mainAxisSpacing: AppSpacingTokens.s12,
-          mainAxisExtent: 232,
-        ),
-        delegate: SliverChildBuilderDelegate((context, index) {
-          final lounge = lounges[index];
-          final id = lounge.id;
-          final heroTag = 'lounge_${id}_main';
-          return LoungeCard(
-            key: ValueKey(id),
-            lounge: lounge,
-            heroTag: heroTag,
-            compact: true,
-            onTap: () {
-              context.pushNamed(
-                RouterKeys.loungeDetails,
-                extra: {'lounge': lounge, 'heroTag': heroTag},
-              );
-            },
-          );
-        }, childCount: lounges.length),
-      ),
-    );
-  }
-}
-
-class _HomeEmptyView extends StatelessWidget {
-  final HomeState state;
-
-  const _HomeEmptyView({required this.state});
-
-  @override
-  Widget build(BuildContext context) {
-    final selectedCity = state.selectedCity;
-    final hasAreaFilter =
-        (selectedCity != null && selectedCity.isNotEmpty) || state.hasLocation;
-    final hasRadiusFilter =
-        state.hasLocation &&
-        (selectedCity == null || selectedCity.isEmpty) &&
-        state.searchRadiusKm != null;
-    final hasCategoryFilter = state.selectedCategoryIds.isNotEmpty;
-
-    final String title;
-    final String actionLabel;
-    final VoidCallback onAction;
-    if (hasRadiusFilter) {
-      final radius = state.searchRadiusKm;
-      title = AppStrings.noLoungesWithinRadius.tr(
-        args: [(radius ?? 0).toInt().toString()],
-      );
-      actionLabel = AppStrings.searchFurther.tr();
-      onAction = () => context.read<HomeCubit>().widenSearchRadius();
-    } else if (hasAreaFilter || hasCategoryFilter) {
-      title = AppStrings.noLoungesFound.tr();
-      actionLabel = AppStrings.allLounges.tr();
-      onAction = () => context.read<HomeCubit>().clearFilters();
-    } else {
-      title = AppStrings.noLoungesAvailable.tr();
-      actionLabel = AppStrings.retry.tr();
-      onAction = () => context.read<HomeCubit>().getHomeData();
-    }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacingTokens.s32),
-      child: KazmoEmptyState(
-        title: title,
-        icon: Icons.search_off_rounded,
-        actionLabel: actionLabel,
-        onAction: onAction,
       ),
     );
   }

@@ -58,8 +58,8 @@ class KazmoCategoryCard extends StatelessWidget {
                 _CategoryPhoto(
                   imageUrl: imageUrl,
                   icon: icon,
-                  fallbackColor: tokens.surfaceSubtle,
-                  iconColor: tokens.inkMuted,
+                  fallbackColor: tokens.live,
+                  accentColor: tokens.accent,
                 ),
                 const _Scrim(),
                 PositionedDirectional(
@@ -95,13 +95,13 @@ class _CategoryPhoto extends StatelessWidget {
   final String? imageUrl;
   final IconData icon;
   final Color fallbackColor;
-  final Color iconColor;
+  final Color accentColor;
 
   const _CategoryPhoto({
     required this.imageUrl,
     required this.icon,
     required this.fallbackColor,
-    required this.iconColor,
+    required this.accentColor,
   });
 
   @override
@@ -119,9 +119,29 @@ class _CategoryPhoto extends StatelessWidget {
   }
 
   Widget _fallback() {
-    return ColoredBox(
-      color: fallbackColor,
-      child: Center(child: Icon(icon, size: 24, color: iconColor)),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: fallbackColor,
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [
+            Color.lerp(fallbackColor, accentColor, 0.28) ?? fallbackColor,
+            fallbackColor,
+          ],
+        ),
+      ),
+      child: Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(end: AppSpacingTokens.s12),
+          child: Icon(
+            icon,
+            size: 42,
+            color: Colors.white.withValues(alpha: 0.14),
+          ),
+        ),
+      ),
     );
   }
 }

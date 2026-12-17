@@ -58,6 +58,8 @@ class KazmoLoungeCard extends StatelessWidget {
         : AppStrings.closed.tr();
     final priceLabel = price <= 0
         ? AppStrings.priceOnRequest.tr()
+        : hasDiscount
+        ? '${price.toInt()} ${AppStrings.egp.tr()}'
         : '${AppStrings.from.tr()} ${price.toInt()} ${AppStrings.egp.tr()}';
 
     return RepaintBoundary(
@@ -91,7 +93,7 @@ class KazmoLoungeCard extends StatelessWidget {
                   PositionedDirectional(
                     top: 8,
                     start: 8,
-                    child: _OpenPill(label: statusLabel),
+                    child: _OpenPill(label: statusLabel, isOpen: isOpen),
                   ),
                   if (favoriteButton != null)
                     PositionedDirectional(
@@ -104,7 +106,7 @@ class KazmoLoungeCard extends StatelessWidget {
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                vertical: compact ? AppSpacingTokens.s12 : AppSpacingTokens.s12,
+                vertical: compact ? AppSpacingTokens.s8 : AppSpacingTokens.s12,
                 horizontal: AppSpacingTokens.s12,
               ),
               child: Column(
@@ -240,12 +242,14 @@ class _LoungeImage extends StatelessWidget {
 
 class _OpenPill extends StatelessWidget {
   final String label;
+  final bool isOpen;
 
-  const _OpenPill({required this.label});
+  const _OpenPill({required this.label, required this.isOpen});
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
+    final statusColor = isOpen ? tokens.success : tokens.danger;
     return Container(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacingTokens.s8,
@@ -264,7 +268,7 @@ class _OpenPill extends StatelessWidget {
             width: 5,
             height: 5,
             decoration: BoxDecoration(
-              color: tokens.success,
+              color: statusColor,
               shape: BoxShape.circle,
             ),
           ),
@@ -273,7 +277,7 @@ class _OpenPill extends StatelessWidget {
             text: label,
             variant: AppTextVariant.overline,
             fontWeight: FontWeight.w700,
-            color: tokens.success,
+            color: statusColor,
           ),
         ],
       ),
@@ -293,27 +297,39 @@ class _MetaRow extends StatelessWidget {
     final tokens = AppColorTokens.of(context);
     final locationText = location?.trim();
     final distanceText = distance?.trim();
-    final parts = [
-      if (rating > 0) rating.toStringAsFixed(1),
+    final tailParts = [
       if (locationText != null && locationText.isNotEmpty) locationText,
       if (distanceText != null && distanceText.isNotEmpty) distanceText,
     ];
-    if (parts.isEmpty) return const SizedBox.shrink();
+    if (rating <= 0 && tailParts.isEmpty) return const SizedBox.shrink();
     return Row(
       children: [
         if (rating > 0) ...[
           Icon(Icons.star_rounded, size: 12, color: tokens.warning),
           const SizedBox(width: 2),
-        ],
-        Expanded(
-          child: AppText(
-            text: parts.join(' \u00B7 '),
+          AppText(
+            text: rating.toStringAsFixed(1),
             variant: AppTextVariant.caption,
-            color: tokens.ink2,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            fontWeight: FontWeight.w700,
+            color: tokens.warning,
           ),
-        ),
+          if (tailParts.isNotEmpty)
+            AppText(
+              text: ' \u00B7 ',
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+            ),
+        ],
+        if (tailParts.isNotEmpty)
+          Expanded(
+            child: AppText(
+              text: tailParts.join(' \u00B7 '),
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
       ],
     );
   }

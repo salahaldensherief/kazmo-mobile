@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -44,19 +46,23 @@ class TournamentInfoTile extends StatelessWidget {
             ),
             child: Icon(icon, color: effectiveIconColor, size: 18.sp),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppText(text: label, color: colors.inkMuted, fontSize: 11.sp),
+                AppText(
+                  text: label,
+                  color: colors.inkMuted,
+                  fontSize: AppTypographyTokens.overlineSize,
+                ),
                 SizedBox(height: 2.h),
                 customValueWidget ??
                     AppText(
                       text: value,
                       color: colors.ink,
                       fontWeight: FontWeight.bold,
-                      fontSize: 13.sp,
+                      fontSize: AppTypographyTokens.labelSize,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

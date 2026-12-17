@@ -22,7 +22,7 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "showCustomNotification" -> {
-                    val loungeName = call.argument<String>("loungeName") ?: "PlaySpot"
+                    val loungeName = call.argument<String>("loungeName") ?: "KAZMO"
                     val deviceName = call.argument<String>("deviceName") ?: "Session"
                     val timeText = call.argument<String>("timeText") ?: ""
                     showCustomNotification(loungeName, deviceName, timeText)

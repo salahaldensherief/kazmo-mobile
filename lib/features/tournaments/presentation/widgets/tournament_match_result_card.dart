@@ -65,6 +65,12 @@ class TournamentMatchResultCard extends StatelessWidget {
             fontWeight: FontWeight.w700,
             color: tokens.ink,
           ),
+          const SizedBox(height: AppSpacingTokens.s4),
+          AppText(
+            text: AppStrings.tournamentMatchResultHelper.tr(),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
+          ),
           if (!canSubmit && disabledReason != null) ...[
             const SizedBox(height: AppSpacingTokens.s8),
             KazmoAlert(

@@ -252,7 +252,7 @@ class _MyAppState extends State<MyApp> {
               value: overlayStyle,
               child: MaterialApp.router(
                 debugShowCheckedModeBanner: false,
-                title: 'PlaySpot',
+                title: 'KAZMO',
                 locale: context.locale,
                 supportedLocales: context.supportedLocales,
                 localizationsDelegates: [

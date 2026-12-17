@@ -1,7 +1,9 @@
+import 'room_visual.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:playspot/art_core/app_strings.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
@@ -10,6 +12,7 @@ import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
 import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
 import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
 import 'package:playspot/art_core/widgets/shimmer/base_shimmer.dart';
+import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
 import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
 import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
@@ -17,6 +20,7 @@ import 'package:playspot/features/lounge_details/presentation/lounge_details/roo
 import 'package:playspot/features/lounge_details/presentation/lounge_details/room_rate_presentation.dart';
 import 'package:playspot/features/lounge_details/presentation/widgets/kazmo_room_card.dart';
 import 'package:playspot/features/lounge_details/presentation/widgets/lounge_section_heading.dart';
+import 'package:playspot/features/lounge_details/presentation/widgets/room_details_dialog.dart';
 
 /// `Rooms and stations` header, category pills and the vertical room list.
 class LoungeRoomsSection extends StatelessWidget {
@@ -42,10 +46,26 @@ class LoungeRoomsSection extends StatelessWidget {
           previous.lounge != current.lounge,
       builder: (context, state) {
         final isArabic = context.locale.languageCode == 'ar';
+        final tokens = AppColorTokens.of(context);
+        final availableCount = state.filteredRooms
+            .where((room) => !state.bookedRoomIds.contains(room.id))
+            .length;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            LoungeSectionHeading(title: AppStrings.loungeRoomsSection.tr()),
+            LoungeSectionHeading(
+              title: AppStrings.loungeRoomsSection.tr(),
+              trailing: availableCount > 0
+                  ? AppText(
+                      text: AppStrings.roomsAvailableCount.tr(
+                        args: ['$availableCount'],
+                      ),
+                      variant: AppTextVariant.caption,
+                      fontWeight: FontWeight.w600,
+                      color: tokens.success,
+                    )
+                  : null,
+            ),
             if (state.deviceCategories.isNotEmpty) ...[
               _CategoryPills(state: state, isArabic: isArabic),
               const SizedBox(height: AppSpacingTokens.s12),
@@ -132,20 +152,56 @@ class _RoomEntry extends StatelessWidget {
     final rate = RoomRatePresentation.fromState(room, state);
     final booked = state.bookedRoomIds.contains(room.id);
     final selectable = presentation.isAvailable && !booked;
+    final lounge = state.lounge;
+    final slots = state.bookedSlotsByRoom[room.id];
+    final nextSlot = booked && slots != null && slots.isNotEmpty
+        ? DateFormat('h:mm a', isArabic ? 'ar' : 'en').format(slots.first.start)
+        : null;
+    final roomType = switch (room.spaceTypeName) {
+      'vip_room' => AppStrings.vipRoom.tr(),
+      'open_area' => AppStrings.openArea.tr(),
+      'standard_room' => AppStrings.standardRoom.tr(),
+      _ => room.spaceType?.trim() ?? '',
+    };
+    final capacityText = AppStrings.roomCapacity.tr(
+      namedArgs: {'count': '${room.capacity}'},
+    );
+    final visual = RoomVisual.resolve(
+      room,
+      state.selectedActivityForRoom(room),
+    );
+    final name = room.getName(isArabic);
+    final equipment = visual.labelKey?.tr();
+    final subtitle = [
+      if (equipment != null &&
+          !name.toLowerCase().contains(equipment.toLowerCase()) &&
+          !name.toLowerCase().contains(visual.name.toLowerCase()))
+        equipment,
+      if (roomType.isNotEmpty) roomType,
+      if (room.capacity > 0) capacityText,
+    ].join(' · ');
 
     return KazmoRoomCard(
       key: ValueKey(room.id),
-      name: room.getName(isArabic),
-      subtitle: AppStrings.roomCapacity.tr(
-        namedArgs: {'count': '${room.capacity}'},
-      ),
+      visual: visual,
+      name: name,
+      subtitle: subtitle,
       imageUrl: room.images.isEmpty ? null : room.images.first,
       price: rate.effective,
       originalPrice: rate.hasOffer ? rate.original : null,
       statusLabel: presentation.availabilityKey.tr(),
+      nextSlotLabel: nextSlot,
       selected: presentation.isSelected,
       booked: booked,
       selectable: selectable,
+      onTap: lounge == null
+          ? null
+          : () => RoomDetailsDialog.show(
+              context,
+              lounge: lounge,
+              room: room,
+              cubit: context.read<LoungeDetailsCubit>(),
+            ),
       onSelect: selectable
           ? () =>
                 context.read<LoungeDetailsCubit>().toggleRoomSelection(room.id)

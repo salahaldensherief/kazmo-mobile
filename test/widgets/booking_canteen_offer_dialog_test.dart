@@ -168,22 +168,34 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  final bookingButton = find.byWidgetPredicate(
+    (w) => w is AppButton && w.variant == AppButtonVariant.primary,
+  );
+  final extrasButton = find.byWidgetPredicate(
+    (w) => w is AppButton && w.variant == AppButtonVariant.secondary,
+  );
+  Future<void> continueBooking(WidgetTester tester) async {
+    expect(find.byType(BookingCanteenOfferDialog), findsNothing);
+    expect(destination, isNull);
+    await tester.tap(bookingButton);
+    await tester.pumpAndSettle();
+  }
+
   for (final language in ['ar', 'en']) {
     testWidgets('declining canteen clears extras and continues in $language', (
       tester,
     ) async {
       cubit.updateExtraQuantity(water.id, 1);
       await mount(tester, language);
-      await tester.tap(find.byType(AppButton));
+      await tester.tap(extrasButton);
       await tester.pumpAndSettle();
       expect(find.byType(BookingCanteenOfferDialog), findsOneWidget);
       expect(find.text(language == 'ar' ? 'مياه' : 'Water'), findsOneWidget);
       await tester.tap(
-        find.text(
-          language == 'ar' ? 'كمّل من غير طلب' : 'Continue without snacks',
-        ),
+        find.text(language == 'ar' ? 'إزالة الإضافات' : 'Remove extras'),
       );
       await tester.pumpAndSettle();
+      await continueBooking(tester);
       expect(destination?.extras, isEmpty);
       expect(cubit.state.selectedExtras, isEmpty);
       expect(find.text('booking destination'), findsOneWidget);
@@ -195,13 +207,14 @@ void main() {
     tester,
   ) async {
     await mount(tester, 'en');
-    await tester.tap(find.byType(AppButton));
+    await tester.tap(extrasButton);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Add'));
     await tester.pumpAndSettle();
     expect(cubit.state.selectedExtras['water'], 1);
-    await tester.tap(find.text('Add to booking and continue'));
+    await tester.tap(find.text('Save extras'));
     await tester.pumpAndSettle();
+    await continueBooking(tester);
     expect(destination?.extras, [
       {'id': 'water', 'name': 'Water', 'price': 18.0, 'quantity': 1},
     ]);
@@ -216,7 +229,7 @@ void main() {
     ).thenAnswer((_) async => const Right([water, popcorn]));
     cubit.emit(cubit.state.copyWith(extras: const [water, popcorn]));
     await mount(tester, 'en');
-    await tester.tap(find.byType(AppButton));
+    await tester.tap(extrasButton);
     await tester.pumpAndSettle();
 
     expect(find.text('Water'), findsOneWidget);
@@ -240,10 +253,11 @@ void main() {
     await tester.tap(find.textContaining('Multi'));
     await tester.pumpAndSettle();
     expect(cubit.state.roomPlayModes[room.id], 'multi');
-    await tester.tap(find.byType(AppButton));
+    await tester.tap(extrasButton);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Continue without snacks'));
+    await tester.tap(find.text('Remove extras'));
     await tester.pumpAndSettle();
+    await continueBooking(tester);
 
     expect(destination?.playMode, 'multi');
     expect(destination?.roomPlayModes[room.id], 'multi');
@@ -252,7 +266,7 @@ void main() {
 
   testWidgets('closing the offer does not start a booking', (tester) async {
     await mount(tester, 'en');
-    await tester.tap(find.byType(AppButton));
+    await tester.tap(extrasButton);
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
@@ -268,7 +282,7 @@ void main() {
     ).thenAnswer((_) async => const Right([]));
     cubit.updateExtraQuantity(water.id, 1);
     await mount(tester, 'en');
-    await tester.tap(find.byType(AppButton));
+    await tester.tap(bookingButton);
     await tester.pumpAndSettle();
 
     expect(find.byType(BookingCanteenOfferDialog), findsNothing);
@@ -284,7 +298,7 @@ void main() {
       () => details.getExtras('lounge', forceRefresh: true),
     ).thenAnswer((_) async => const Left(ServerFailure('Offline')));
     await mount(tester, 'en');
-    await tester.tap(find.byType(AppButton));
+    await tester.tap(extrasButton);
     await tester.pumpAndSettle();
 
     expect(find.byType(BookingCanteenOfferDialog), findsNothing);
@@ -297,7 +311,7 @@ void main() {
 
   testWidgets('offer fits a narrow phone in Arabic', (tester) async {
     await mount(tester, 'ar', size: const Size(320, 640));
-    await tester.tap(find.byType(AppButton));
+    await tester.tap(extrasButton);
     await tester.pumpAndSettle();
     expect(find.byType(BookingCanteenOfferDialog), findsOneWidget);
     expect(tester.takeException(), isNull);

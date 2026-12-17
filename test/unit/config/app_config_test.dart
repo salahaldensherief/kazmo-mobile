@@ -12,7 +12,7 @@ void main() {
     });
 
     test('app name is defined', () {
-      expect(AppConfig.appName, 'PlaySpot');
+      expect(AppConfig.appName, 'KAZMO');
     });
   });
 }
