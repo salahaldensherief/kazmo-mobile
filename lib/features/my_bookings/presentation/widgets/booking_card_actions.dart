@@ -127,6 +127,7 @@ class BookingCardActions extends StatelessWidget {
             size: AppButtonSize.compact,
             content: ButtonContent(
               label: AppStrings.bookingDetailsAndReceipt.tr(),
+              maxLines: 2,
               icon: Icon(
                 Icons.receipt_long_rounded,
                 size: 16,

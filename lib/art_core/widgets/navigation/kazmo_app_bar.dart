@@ -51,7 +51,7 @@ class KazmoAppBar extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                   color: tokens.ink,
                   textAlign: TextAlign.center,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
                 if (subline != null) ...[

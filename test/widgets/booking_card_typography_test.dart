@@ -31,7 +31,7 @@ void main() {
   });
   final booking = BookingModel(
     id: 'fixture',
-    loungeName: 'PlaySpot',
+    loungeName: 'Arena Lounge',
     loungeLocation: 'القاهرة',
     roomName: 'غرفة ٤',
     controllersCount: 2,
@@ -46,9 +46,9 @@ void main() {
     lat: 30.0444,
     lng: 31.2357,
   );
-  for (final width in [360.0, 600.0, 768.0, 1024.0, 1440.0]) {
+  for (final width in [320.0, 360.0, 390.0, 600.0, 768.0, 1024.0, 1440.0]) {
     for (final language in ['ar', 'en']) {
-      for (final scale in [1.0, 1.6]) {
+      for (final scale in [1.0, 1.6, 2.0]) {
         testWidgets('booking card $width $language text $scale', (
           tester,
         ) async {
@@ -107,6 +107,17 @@ void main() {
           );
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
+          final grid = find.byKey(const ValueKey('kazmo-meta-grid'));
+          expect(grid, findsOneWidget);
+          for (final paragraph in tester.renderObjectList<RenderParagraph>(
+            find.descendant(of: grid, matching: find.byType(RichText)),
+          )) {
+            expect(
+              paragraph.didExceedMaxLines,
+              isFalse,
+              reason: paragraph.text.toPlainText(),
+            );
+          }
           expect(
             find.text(DateFormat('EEE, d MMM', language).format(booking.date)),
             findsOneWidget,
@@ -122,6 +133,12 @@ void main() {
               matching: find.byType(Text),
             );
             if (text.evaluate().isNotEmpty) {
+              expect(
+                tester
+                    .renderObject<RenderParagraph>(text.first)
+                    .didExceedMaxLines,
+                isFalse,
+              );
               expect(
                 tester.widget<Text>(text.first).textAlign,
                 TextAlign.center,

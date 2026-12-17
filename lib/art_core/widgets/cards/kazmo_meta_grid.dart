@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
+import '../../theme/app_typography_tokens.dart';
 import '../text/app_text.dart';
 
-/// Three-column Date / Time / Duration strip shared by booking status surfaces
+/// Responsive booking summary shared by booking status surfaces
 /// (booking pending, booking rejected and my bookings).
 ///
 /// Every label and value is supplied by the caller: this widget never derives,
@@ -29,26 +30,57 @@ class KazmoMetaGrid extends StatelessWidget {
         borderRadius: AppRadiusTokens.controlBorderRadius,
         border: Border.all(color: tokens.border),
       ),
-      child: Row(
-        children: [
-          for (var index = 0; index < cells.length; index++)
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.all(AppSpacingTokens.s8),
-                decoration: index == cells.length - 1
-                    ? null
-                    : BoxDecoration(
-                        border: BorderDirectional(
-                          end: BorderSide(color: tokens.border),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final stacked =
+              constraints.maxWidth / cells.length <
+              MediaQuery.textScalerOf(
+                    context,
+                  ).scale(AppTypographyTokens.overlineSize) *
+                  9;
+          return Table(
+            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+            border: TableBorder.symmetric(
+              inside: BorderSide(color: tokens.border),
+            ),
+            children: [
+              if (stacked)
+                for (final (label, value) in cells)
+                  TableRow(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(AppSpacingTokens.s8),
+                        child: AppText(
+                          text: label,
+                          variant: AppTextVariant.overline,
+                          fontWeight: FontWeight.w700,
+                          color: tokens.ink2,
                         ),
                       ),
-                child: _MetaCell(
-                  label: cells[index].$1,
-                  value: cells[index].$2,
+                      Padding(
+                        padding: const EdgeInsets.all(AppSpacingTokens.s8),
+                        child: AppText(
+                          text: value,
+                          variant: AppTextVariant.bodyStrong,
+                          color: tokens.ink,
+                          textAlign: TextAlign.end,
+                        ),
+                      ),
+                    ],
+                  )
+              else
+                TableRow(
+                  children: [
+                    for (final (label, value) in cells)
+                      Padding(
+                        padding: const EdgeInsets.all(AppSpacingTokens.s8),
+                        child: _MetaCell(label: label, value: value),
+                      ),
+                  ],
                 ),
-              ),
-            ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }
@@ -72,8 +104,6 @@ class _MetaCell extends StatelessWidget {
           variant: AppTextVariant.overline,
           fontWeight: FontWeight.w700,
           color: tokens.ink2,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: AppSpacingTokens.s4),
         AppText(

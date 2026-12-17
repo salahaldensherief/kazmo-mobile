@@ -44,15 +44,15 @@ void main() {
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
     await EasyLocalization.ensureInitialized();
-    if (Platform.environment['KAZMO_CAPTURE_DIR'] != null) {
-      final font = FontLoader('Tajawal');
-      for (final weight in ['Regular', 'Medium', 'Bold', 'ExtraBold']) {
-        font.addFont(
-          rootBundle.load('assets/fonts/Tajawal/Tajawal-$weight.ttf'),
-        );
-      }
-      await font.load();
+
+    final font = FontLoader('Tajawal');
+    for (final weight in ['Regular', 'Medium', 'Bold', 'ExtraBold']) {
+      font.addFont(rootBundle.load('assets/fonts/Tajawal/Tajawal-$weight.ttf'));
     }
+    await font.load();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
     registerFallbackValue(_sampleParams());
     registerFallbackValue(PaymentMethod.vodafoneCash);
   });
@@ -71,6 +71,7 @@ void main() {
       assetLoader: const LocalTranslationsLoader(),
       child: Builder(
         builder: (context) => MaterialApp(
+          debugShowCheckedModeBanner: false,
           theme: dark ? AppTheme.darkTheme : AppTheme.lightTheme,
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
@@ -212,6 +213,10 @@ void main() {
             );
             await tester.pump(const Duration(milliseconds: 300));
             final directory = Platform.environment['KAZMO_CAPTURE_DIR'];
+            final heading = tester.renderObject<RenderParagraph>(
+              find.text('orderSummary'.tr()),
+            );
+            expect(heading.didExceedMaxLines, isFalse);
             if (directory != null) {
               await tester.runAsync(() async {
                 final boundary = key.currentContext?.findRenderObject();

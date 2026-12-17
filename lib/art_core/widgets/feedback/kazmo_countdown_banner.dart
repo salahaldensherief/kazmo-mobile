@@ -34,27 +34,31 @@ class KazmoCountdownBanner extends StatelessWidget {
           color: tone.withValues(alpha: expired ? 0.30 : 0.24),
         ),
       ),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            expired ? Icons.warning_amber_rounded : Icons.schedule_rounded,
-            color: tone,
-            size: 18,
-          ),
-          const SizedBox(width: AppSpacingTokens.s8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
+          Row(
+            children: [
+              Icon(
+                expired ? Icons.warning_amber_rounded : Icons.schedule_rounded,
+                color: tone,
+                size: 18,
+              ),
+              const SizedBox(width: AppSpacingTokens.s8),
+              Expanded(
+                child: AppText(
                   text: label,
                   variant: AppTextVariant.overline,
                   fontWeight: FontWeight.w700,
                   color: tone,
                 ),
-                AppText(
+              ),
+              const SizedBox(width: AppSpacingTokens.s8),
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: AppText(
                   text: timerText,
-                  textDirection: TextDirection.ltr,
                   variant: AppTextVariant.label,
                   fontWeight: FontWeight.w700,
                   color: tokens.ink,
@@ -62,19 +66,17 @@ class KazmoCountdownBanner extends StatelessWidget {
                     fontFeatures: [FontFeature.tabularFigures()],
                   ),
                 ),
-              ],
-            ),
-          ),
-          if (note != null)
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 130),
-              child: AppText(
-                text: note ?? '',
-                variant: AppTextVariant.caption,
-                color: tokens.ink2,
-                textAlign: TextAlign.end,
               ),
+            ],
+          ),
+          if (note case final message? when message.isNotEmpty) ...[
+            const SizedBox(height: AppSpacingTokens.s4),
+            AppText(
+              text: message,
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
             ),
+          ],
         ],
       ),
     );
