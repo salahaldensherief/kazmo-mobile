@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
@@ -21,19 +22,19 @@ class RoomPriceSummary extends StatelessWidget {
         if (rate.hasOffer)
           AppText(
             text: '${rate.original} ${AppStrings.egp.tr()}',
-            fontSize: 11,
+            fontSize: AppTypographyTokens.overlineSize,
             color: colors.inkMuted,
             textDecoration: TextDecoration.lineThrough,
           ),
         PriceWidget(
           price: rate.effective,
-          fontSize: 18,
+          fontSize: AppTypographyTokens.sectionHeadingSize,
           currencyFontSize: 12,
           color: rate.hasOffer ? colors.success : colors.ink,
         ),
         AppText(
           text: AppStrings.perHour.tr(),
-          fontSize: 12,
+          fontSize: AppTypographyTokens.captionSize,
           color: colors.inkSecondary,
         ),
       ],

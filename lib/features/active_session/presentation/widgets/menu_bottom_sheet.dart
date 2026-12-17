@@ -609,60 +609,55 @@ class _MenuRow extends StatelessWidget {
       padding: const EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s8),
       child: PlaySpotSurfaceCard(
         tone: PlaySpotCardTone.tight,
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AppText(
-                    text: title,
-                    variant: AppTextVariant.bodyStrong,
-                    color: canChange ? tokens.ink : tokens.inkMuted,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (subtitleText != null && subtitleText.isNotEmpty)
-                    AppText(
-                      text: subtitleText,
-                      variant: AppTextVariant.caption,
-                      color: tokens.ink2,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  const SizedBox(height: AppSpacingTokens.s4),
-                  PriceWidget(
-                    price: price,
-                    originalAmount: originalAmount,
-                    variant: originalAmount == null
-                        ? KazmoMoneyVariant.amount
-                        : KazmoMoneyVariant.discountPair,
-                    size: KazmoMoneySize.compact,
-                    color: canChange ? tokens.accent : tokens.inkMuted,
-                  ),
-                  if (unavailableLabel != null) ...[
-                    const SizedBox(height: AppSpacingTokens.s4),
-                    AppText(
-                      text: unavailableLabel ?? '',
-                      variant: AppTextVariant.caption,
-                      color: tokens.danger,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ],
+        child: KazmoStepper(
+          key: stepperKey,
+          value: quantity,
+          min: 0,
+          max: canChange ? max : 0,
+          onChanged: canChange ? onChanged : null,
+          incrementLabel: AppStrings.canteenAddItem.tr(),
+          decrementLabel: AppStrings.canteenRemoveItem.tr(),
+          details: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AppText(
+                text: title,
+                variant: AppTextVariant.bodyStrong,
+                color: canChange ? tokens.ink : tokens.inkMuted,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
-            ),
-            const SizedBox(width: AppSpacingTokens.s8),
-            KazmoStepper(
-              key: stepperKey,
-              value: quantity,
-              min: 0,
-              max: canChange ? max : 0,
-              onChanged: canChange ? onChanged : null,
-            ),
-          ],
+              if (subtitleText != null && subtitleText.isNotEmpty)
+                AppText(
+                  text: subtitleText,
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              const SizedBox(height: AppSpacingTokens.s4),
+              PriceWidget(
+                price: price,
+                originalAmount: originalAmount,
+                variant: originalAmount == null
+                    ? KazmoMoneyVariant.amount
+                    : KazmoMoneyVariant.discountPair,
+                size: KazmoMoneySize.compact,
+                color: canChange ? tokens.accentText : tokens.inkMuted,
+              ),
+              if (unavailableLabel != null) ...[
+                const SizedBox(height: AppSpacingTokens.s4),
+                AppText(
+                  text: unavailableLabel ?? '',
+                  variant: AppTextVariant.caption,
+                  color: tokens.danger,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
@@ -704,7 +699,7 @@ class _OrderFooter extends StatelessWidget {
             PriceWidget(
               price: total,
               size: KazmoMoneySize.price,
-              color: tokens.accent,
+              color: tokens.accentText,
             ),
           ],
         ),

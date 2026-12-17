@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'base_shimmer.dart';
@@ -10,7 +11,7 @@ class RoomCardShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: height,
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(20.r),
@@ -26,9 +27,9 @@ class RoomCardShimmer extends StatelessWidget {
               BaseShimmer(width: 50.w, height: 12.h),
             ],
           ),
-          SizedBox(height: 20.h),
+          const SizedBox(height: AppSpacingTokens.s20),
           BaseShimmer(width: 100.w, height: 12.h),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           BaseShimmer(width: 90.w, height: 12.h),
         ],
       ),

@@ -35,8 +35,8 @@ class CanteenQtyStepper extends StatelessWidget {
           child: Container(
             constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
             padding: EdgeInsetsDirectional.symmetric(
-              horizontal: 14.w,
-              vertical: 8.h,
+              horizontal: AppSpacingTokens.s12,
+              vertical: AppSpacingTokens.s8,
             ),
             decoration: BoxDecoration(
               color: effectiveAccent.withValues(alpha: canAdd ? 0.14 : 0.06),
@@ -54,7 +54,7 @@ class CanteenQtyStepper extends StatelessWidget {
                   size: 16.sp,
                   color: canAdd ? effectiveAccent : colors.inkMuted,
                 ),
-                SizedBox(width: AppSpacingTokens.s4),
+                const SizedBox(width: AppSpacingTokens.s4),
                 AppText(
                   text: AppStrings.addSuggestion.tr(),
                   fontSize: AppTypographyTokens.captionSize,
@@ -70,7 +70,10 @@ class CanteenQtyStepper extends StatelessWidget {
 
     return Container(
       constraints: const BoxConstraints(minHeight: 48),
-      padding: EdgeInsetsDirectional.symmetric(horizontal: 4.w, vertical: 4.h),
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s4,
+        vertical: AppSpacingTokens.s4,
+      ),
       decoration: BoxDecoration(
         color: colors.surfaceSubtle,
         borderRadius: BorderRadius.circular(999),
@@ -106,7 +109,9 @@ class CanteenQtyStepper extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsetsDirectional.symmetric(horizontal: 10.w),
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpacingTokens.s12,
+            ),
             child: AppText(
               text: '$qty',
               fontSize: AppTypographyTokens.bodySize,

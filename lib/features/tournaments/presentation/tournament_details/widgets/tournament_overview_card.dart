@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,7 +30,7 @@ class TournamentOverviewCard extends StatelessWidget {
     final feeSoft = isPaid ? colors.warningSoft : colors.successSoft;
 
     return PlaySpotSurfaceCard(
-      padding: EdgeInsets.all(15.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s16),
       borderRadius: 18,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,7 +38,7 @@ class TournamentOverviewCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: EdgeInsets.all(8.w),
+                padding: EdgeInsets.all(AppSpacingTokens.s8),
                 decoration: BoxDecoration(
                   color: colors.accentSoft,
                   borderRadius: BorderRadius.circular(10.r),
@@ -50,23 +52,23 @@ class TournamentOverviewCard extends StatelessWidget {
                   size: 20.sp,
                 ),
               ),
-              SizedBox(width: 12.w),
+              const SizedBox(width: AppSpacingTokens.s12),
               AppText(
                 text: AppStrings.tournamentDetails.tr(),
                 color: colors.ink,
-                fontSize: 15.sp,
+                fontSize: AppTypographyTokens.subtitleSize,
                 fontWeight: FontWeight.bold,
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s16),
           TournamentInfoTile(
             icon: TablerIcons.device_gamepad,
             label: AppStrings.filterByGame.tr(),
             value: tournament.game,
           ),
           if (tournament.loungeName case final loungeName?) ...[
-            SizedBox(height: 10.h),
+            const SizedBox(height: AppSpacingTokens.s8),
             TournamentInfoTile(
               icon: TablerIcons.building,
               label: AppStrings.loungeVenue.tr(),
@@ -74,7 +76,7 @@ class TournamentOverviewCard extends StatelessWidget {
             ),
           ],
           if (tournament.cityName case final cityName?) ...[
-            SizedBox(height: 10.h),
+            const SizedBox(height: AppSpacingTokens.s8),
             TournamentInfoTile(
               icon: TablerIcons.map_pin,
               label: AppStrings.city.tr(),
@@ -82,14 +84,14 @@ class TournamentOverviewCard extends StatelessWidget {
             ),
           ],
           if (tournament.startDate case final startDate?) ...[
-            SizedBox(height: 10.h),
+            const SizedBox(height: AppSpacingTokens.s8),
             TournamentInfoTile(
               icon: TablerIcons.calendar_event,
               label: AppStrings.tournamentDate.tr(),
               value: DateFormat('yyyy-MM-dd HH:mm').format(startDate),
             ),
           ],
-          SizedBox(height: 10.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           TournamentInfoTile(
             icon: TablerIcons.ticket,
             label: AppStrings.entryFee.tr(),
@@ -99,7 +101,7 @@ class TournamentOverviewCard extends StatelessWidget {
               label: entryFeeText,
               foregroundColor: feeColor,
               backgroundColor: feeSoft,
-              fontSize: 12,
+              fontSize: AppTypographyTokens.captionSize,
             ),
           ),
         ],

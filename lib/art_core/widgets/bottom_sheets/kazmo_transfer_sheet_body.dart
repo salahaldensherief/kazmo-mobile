@@ -102,7 +102,7 @@ class KazmoTransferSheetBody extends StatelessWidget {
                               text: destination,
                               variant: AppTextVariant.subheading,
                               fontWeight: FontWeight.w700,
-                              color: tokens.accent,
+                              color: tokens.accentText,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),

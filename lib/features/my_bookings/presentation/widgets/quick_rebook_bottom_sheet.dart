@@ -120,11 +120,11 @@ class QuickRebookBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
     return Container(
-      padding: EdgeInsets.only(
-        left: 20.w,
-        right: 20.w,
-        top: 16.h,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 24.h,
+      padding: EdgeInsetsDirectional.only(
+        start: AppSpacingTokens.s20,
+        end: AppSpacingTokens.s20,
+        top: AppSpacingTokens.s16,
+        bottom: MediaQuery.of(context).viewInsets.bottom + AppSpacingTokens.s24,
       ),
       decoration: BoxDecoration(
         color: colors.surface,
@@ -156,7 +156,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const AppLoader(size: 40),
-          SizedBox(height: AppSpacingTokens.s16),
+          const SizedBox(height: AppSpacingTokens.s16),
           AppText(
             text: AppStrings.quickRebookChecking.tr(),
             fontSize: AppTypographyTokens.labelSize,
@@ -173,12 +173,12 @@ class QuickRebookBottomSheet extends StatelessWidget {
     QuickRebookState state,
   ) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 24.h),
+      padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.event_busy_rounded, color: colors.warning, size: 48.sp),
-          SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s12),
           AppText(
             text: state.status == QuickRebookStatus.error
                 ? AppStrings.somethingWentWrong.tr()
@@ -187,7 +187,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
             fontWeight: FontWeight.bold,
             color: colors.ink,
           ),
-          SizedBox(height: 6.h),
+          const SizedBox(height: AppSpacingTokens.s4),
           AppText(
             text: state.status == QuickRebookStatus.error
                 ? AppStrings.quickRebookSlotsLoadFailed.tr()
@@ -196,7 +196,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
             color: colors.inkSecondary,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: AppSpacingTokens.s20),
+          const SizedBox(height: AppSpacingTokens.s20),
           if (state.status == QuickRebookStatus.error) ...[
             AppButton(
               content: ButtonContent(label: AppStrings.retry.tr()),
@@ -212,7 +212,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: AppSpacingTokens.s12),
+            const SizedBox(height: AppSpacingTokens.s12),
           ],
           AppButton(
             content: ButtonContent(
@@ -245,7 +245,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
             child: Container(
               width: 40.w,
               height: 4.h,
-              margin: EdgeInsets.only(bottom: 16.h),
+              margin: EdgeInsets.only(bottom: AppSpacingTokens.s16),
               decoration: BoxDecoration(
                 color: colors.borderStrong,
                 borderRadius: BorderRadius.circular(999),
@@ -253,15 +253,15 @@ class QuickRebookBottomSheet extends StatelessWidget {
             ),
           ),
           QuickRebookHeader(onClose: () => Navigator.of(context).pop()),
-          SizedBox(height: 18.h),
+          const SizedBox(height: AppSpacingTokens.s16),
           QuickRebookSetupSummary(booking: booking, state: state),
-          SizedBox(height: AppSpacingTokens.s16),
+          const SizedBox(height: AppSpacingTokens.s16),
           QuickRebookSlotsSection(state: state),
           if (state.availableExtras.isNotEmpty) ...[
-            SizedBox(height: 18.h),
+            const SizedBox(height: AppSpacingTokens.s16),
             QuickRebookAddonsSection(state: state),
           ],
-          SizedBox(height: 18.h),
+          const SizedBox(height: AppSpacingTokens.s16),
           QuickRebookActions(
             canCheckout: state.selectedSlot != null,
             onCheckout: () => _proceedToQuickCheckout(context),

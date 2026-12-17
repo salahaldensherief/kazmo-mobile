@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../theme/play_spot_theme.dart';
@@ -25,7 +27,7 @@ class InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 6.h),
+      padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -38,22 +40,22 @@ class InfoRow extends StatelessWidget {
                     size: 16.sp,
                     color: labelColor ?? colors.inkSecondary,
                   ),
-                  SizedBox(width: 8.w),
+                  const SizedBox(width: AppSpacingTokens.s8),
                 ],
                 Flexible(
                   child: AppText(
                     text: label,
-                    fontSize: fontSize ?? 14.sp,
+                    fontSize: fontSize ?? AppTypographyTokens.bodySize,
                     color: labelColor ?? colors.inkSecondary,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(width: 16.w),
+          const SizedBox(width: AppSpacingTokens.s16),
           AppText(
             text: value,
-            fontSize: fontSize ?? 14.sp,
+            fontSize: fontSize ?? AppTypographyTokens.bodySize,
             color: valueColor ?? colors.ink,
             fontWeight: FontWeight.w600,
           ),

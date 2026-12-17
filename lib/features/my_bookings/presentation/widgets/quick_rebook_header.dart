@@ -19,25 +19,25 @@ class QuickRebookHeader extends StatelessWidget {
     return Row(
       children: [
         Container(
-          padding: EdgeInsets.all(8.w),
+          padding: EdgeInsets.all(AppSpacingTokens.s8),
           decoration: BoxDecoration(
             color: colors.accentSoft,
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Icon(Icons.bolt_rounded, color: colors.accent, size: 24.sp),
         ),
-        SizedBox(width: AppSpacingTokens.s12),
+        const SizedBox(width: AppSpacingTokens.s12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppText(
                 text: AppStrings.quickRebookTitle.tr(),
-                fontSize: 18.sp,
+                fontSize: AppTypographyTokens.sectionHeadingSize,
                 fontWeight: FontWeight.bold,
                 color: colors.ink,
               ),
-              SizedBox(height: 2.h),
+              const SizedBox(height: AppSpacingTokens.s4),
               AppText(
                 text: AppStrings.quickRebookSubtitle.tr(),
                 fontSize: AppTypographyTokens.captionSize,

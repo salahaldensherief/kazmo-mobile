@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -36,7 +37,7 @@ class LoungeOperatingHours extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(Icons.schedule_outlined, size: 20, color: colors.inkSecondary),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpacingTokens.s12),
         Expanded(
           child: AppText(
             text: (overnight ? 'lounge_hours_overnight' : 'lounge_hours').tr(

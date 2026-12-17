@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -113,7 +115,7 @@ class TournamentPromoCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: EdgeInsets.all(16.w),
+              padding: EdgeInsets.all(AppSpacingTokens.s16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -123,8 +125,8 @@ class TournamentPromoCard extends StatelessWidget {
                     children: [
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 4.h,
+                          horizontal: AppSpacingTokens.s8,
+                          vertical: AppSpacingTokens.s4,
                         ),
                         decoration: BoxDecoration(
                           color: colors.accent.withValues(alpha: 0.22),
@@ -141,7 +143,7 @@ class TournamentPromoCard extends StatelessWidget {
                             4.horizontalSpace,
                             AppText(
                               text: AppStrings.tournaments.tr(),
-                              fontSize: 10.5.sp,
+                              fontSize: AppTypographyTokens.overlineSize,
                               fontWeight: FontWeight.w700,
                               color: const Color(0xFFFBBF24),
                             ),
@@ -151,8 +153,8 @@ class TournamentPromoCard extends StatelessWidget {
                       if (participant case final p? when isRegistered)
                         Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: 10.w,
-                            vertical: 4.h,
+                            horizontal: AppSpacingTokens.s8,
+                            vertical: AppSpacingTokens.s4,
                           ),
                           decoration: BoxDecoration(
                             color: const Color(
@@ -162,7 +164,7 @@ class TournamentPromoCard extends StatelessWidget {
                           ),
                           child: AppText(
                             text: p.status.toLocalizedName(),
-                            fontSize: 10.5.sp,
+                            fontSize: AppTypographyTokens.overlineSize,
                             fontWeight: FontWeight.w700,
                             color: const Color(0xFF34D399),
                           ),
@@ -172,7 +174,7 @@ class TournamentPromoCard extends StatelessWidget {
                   8.verticalSpace,
                   AppText(
                     text: title,
-                    fontSize: 17.sp,
+                    fontSize: AppTypographyTokens.titleSize,
                     fontWeight: FontWeight.w800,
                     color: colors.onDarkSurface,
                     height: 1.2,
@@ -204,7 +206,7 @@ class TournamentPromoCard extends StatelessWidget {
                             Expanded(
                               child: AppText(
                                 text: tournament.game,
-                                fontSize: 11.5.sp,
+                                fontSize: AppTypographyTokens.captionSize,
                                 fontWeight: FontWeight.w600,
                                 color: colors.onDarkMuted,
                                 maxLines: 1,
@@ -243,7 +245,10 @@ class _TournamentCountdownTimer extends StatelessWidget {
         final seconds = timeLeft.inSeconds.remainder(60);
 
         return Container(
-          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacingTokens.s8,
+            vertical: AppSpacingTokens.s4,
+          ),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(999),
@@ -251,7 +256,7 @@ class _TournamentCountdownTimer extends StatelessWidget {
           child: AppText(
             text:
                 '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}',
-            fontSize: 11.sp,
+            fontSize: AppTypographyTokens.overlineSize,
             fontWeight: FontWeight.w700,
             color: colors.onDarkSurface,
           ),

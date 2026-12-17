@@ -301,27 +301,13 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
               },
             ),
             Expanded(
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: IndexedStack(
-                      index: _selectedIndex,
-                      children: screens,
-                    ),
-                  ),
-                  PositionedDirectional(
-                    start: 0,
-                    end: 0,
-                    bottom: 0,
-                    child: RepaintBoundary(
-                      child: KazmoBottomNavigation(
-                        items: navigationItems,
-                        selectedIndex: _selectedIndex,
-                        onChanged: _onItemTapped,
-                      ),
-                    ),
-                  ),
-                ],
+              child: IndexedStack(index: _selectedIndex, children: screens),
+            ),
+            RepaintBoundary(
+              child: KazmoBottomNavigation(
+                items: navigationItems,
+                selectedIndex: _selectedIndex,
+                onChanged: _onItemTapped,
               ),
             ),
           ],

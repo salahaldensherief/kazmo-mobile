@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -66,8 +68,8 @@ class BracketMatchNode extends StatelessWidget {
                 Container(
                   width: double.infinity,
                   padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 4.h,
+                    horizontal: AppSpacingTokens.s8,
+                    vertical: AppSpacingTokens.s4,
                   ),
                   color: isGrandFinal ? colors.goldSoft : colors.accentSoft,
                   child: Row(
@@ -87,12 +89,12 @@ class BracketMatchNode extends StatelessWidget {
                                       ? colors.secondaryAccent
                                       : colors.accent),
                           ),
-                          SizedBox(width: 4.w),
+                          const SizedBox(width: AppSpacingTokens.s4),
                           AppText(
                             text: isGrandFinal
                                 ? AppStrings.grandFinal.tr()
                                 : AppStrings.liveNow.tr(),
-                            fontSize: 10.sp,
+                            fontSize: AppTypographyTokens.overlineSize,
                             fontWeight: FontWeight.w800,
                             color: isGrandFinal
                                 ? colors.gold
@@ -105,7 +107,7 @@ class BracketMatchNode extends StatelessWidget {
                       if (isLive && isGrandFinal)
                         AppText(
                           text: AppStrings.liveNow.tr(),
-                          fontSize: 9.5.sp,
+                          fontSize: AppTypographyTokens.overlineSize,
                           fontWeight: FontWeight.w800,
                           color: colors.coral,
                         ),
@@ -154,7 +156,10 @@ class BracketMatchNode extends StatelessWidget {
         : colors.inkSecondary;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 9.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s8,
+        vertical: AppSpacingTokens.s8,
+      ),
       color: rowBg,
       child: Row(
         children: [
@@ -166,22 +171,22 @@ class BracketMatchNode extends StatelessWidget {
               size: 13.sp,
               color: scoreColor,
             ),
-            SizedBox(width: 5.w),
+            const SizedBox(width: AppSpacingTokens.s4),
           ],
           Expanded(
             child: AppText(
               text: displayName,
-              fontSize: 12.sp,
+              fontSize: AppTypographyTokens.captionSize,
               fontWeight: isWinner ? FontWeight.w800 : FontWeight.w600,
               color: isWinner ? colors.ink : colors.inkSecondary,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          SizedBox(width: 8.w),
+          const SizedBox(width: AppSpacingTokens.s8),
           AppText(
             text: score != null ? score.toString() : '—',
-            fontSize: 12.5.sp,
+            fontSize: AppTypographyTokens.captionSize,
             fontWeight: FontWeight.w800,
             color: scoreColor,
           ),

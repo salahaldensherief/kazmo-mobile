@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,7 +39,10 @@ class MatchCountdownTimer extends StatelessWidget {
         .padLeft(2, '0');
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s12,
+        vertical: AppSpacingTokens.s12,
+      ),
       decoration: BoxDecoration(
         color: colors.warningSoft,
         borderRadius: BorderRadius.circular(16.r),
@@ -50,7 +55,7 @@ class MatchCountdownTimer extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(TablerIcons.clock_hour_4, color: colors.warning, size: 20.sp),
-          SizedBox(width: 8.w),
+          const SizedBox(width: AppSpacingTokens.s8),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -58,13 +63,13 @@ class MatchCountdownTimer extends StatelessWidget {
               AppText(
                 text: AppStrings.autoApprovalTimer.tr(),
                 color: colors.warning,
-                fontSize: 11.sp,
+                fontSize: AppTypographyTokens.overlineSize,
                 fontWeight: FontWeight.w600,
               ),
               AppText(
                 text: '$minutes:$seconds',
                 color: colors.warning,
-                fontSize: 16.sp,
+                fontSize: AppTypographyTokens.titleSize,
                 fontWeight: FontWeight.w800,
               ),
             ],

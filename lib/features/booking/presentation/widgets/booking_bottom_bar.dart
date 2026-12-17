@@ -94,13 +94,13 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: AppSpacingTokens.s4),
                         if (isOpenTime)
                           AppText(
                             text: AppStrings.openTimeNoUpfrontTotal.tr(),
                             variant: AppTextVariant.subheading,
                             fontWeight: FontWeight.w700,
-                            color: tokens.accent,
+                            color: tokens.accentText,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           )
@@ -117,7 +117,7 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                                   ? KazmoMoneyVariant.discountPair
                                   : KazmoMoneyVariant.amount,
                               size: KazmoMoneySize.price,
-                              color: tokens.accent,
+                              color: tokens.accentText,
                             ),
                           ),
                       ],

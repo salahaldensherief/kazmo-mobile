@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_motion_tokens.dart';
@@ -70,7 +71,10 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.isOutlined = false,
   }) : textStyle =
            textStyle ??
-           const TextStyle(fontSize: 13, fontWeight: FontWeight.w600);
+           const TextStyle(
+             fontSize: AppTypographyTokens.labelSize,
+             fontWeight: FontWeight.w600,
+           );
 
   ButtonConfig.secondary({
     this.backgroundColor,
@@ -88,7 +92,11 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.animationDuration = AppMotionTokens.emphasized,
     this.isOutlined = false,
   }) : textStyle =
-           textStyle ?? TextStyle(fontSize: 13, fontWeight: FontWeight.w700);
+           textStyle ??
+           TextStyle(
+             fontSize: AppTypographyTokens.labelSize,
+             fontWeight: FontWeight.w700,
+           );
 
   ButtonConfig.outlined({
     this.backgroundColor = Colors.transparent,
@@ -106,7 +114,11 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.animationDuration = AppMotionTokens.emphasized,
     this.isOutlined = true,
   }) : textStyle =
-           textStyle ?? TextStyle(fontSize: 13, fontWeight: FontWeight.w700);
+           textStyle ??
+           TextStyle(
+             fontSize: AppTypographyTokens.labelSize,
+             fontWeight: FontWeight.w700,
+           );
 
   ButtonConfig.gradient({
     required Gradient this.gradient,
@@ -124,5 +136,9 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
   }) : backgroundColor = Colors.transparent,
        isOutlined = false,
        textStyle =
-           textStyle ?? TextStyle(fontSize: 13, fontWeight: FontWeight.w700);
+           textStyle ??
+           TextStyle(
+             fontSize: AppTypographyTokens.labelSize,
+             fontWeight: FontWeight.w700,
+           );
 }

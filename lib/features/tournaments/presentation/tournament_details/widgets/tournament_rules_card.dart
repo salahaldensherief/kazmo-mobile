@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -30,7 +32,7 @@ class TournamentRulesCard extends StatelessWidget {
         .toList();
 
     return PlaySpotSurfaceCard(
-      padding: EdgeInsets.all(15.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s16),
       borderRadius: 18,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,7 +40,7 @@ class TournamentRulesCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: EdgeInsets.all(8.w),
+                padding: EdgeInsets.all(AppSpacingTokens.s8),
                 decoration: BoxDecoration(
                   color: colors.accentSoft,
                   borderRadius: BorderRadius.circular(10.r),
@@ -51,22 +53,23 @@ class TournamentRulesCard extends StatelessWidget {
                   size: 22.sp,
                 ),
               ),
-              SizedBox(width: 12.w),
+              const SizedBox(width: AppSpacingTokens.s12),
               AppText(
                 text: AppStrings.tournamentRules.tr(),
                 color: colors.ink,
-                fontSize: 16.sp,
+                fontSize: AppTypographyTokens.titleSize,
                 fontWeight: FontWeight.bold,
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s16),
           if (lines.length > 1)
             ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: lines.length,
-              separatorBuilder: (context, index) => SizedBox(height: 10.h),
+              separatorBuilder: (context, index) =>
+                  const SizedBox(height: AppSpacingTokens.s8),
               itemBuilder: (context, index) {
                 final lineText = lines[index].replaceFirst(
                   RegExp(r'^\d+[.\-)]\s*'),
@@ -88,20 +91,20 @@ class TournamentRulesCard extends StatelessWidget {
                       child: Center(
                         child: AppText(
                           text: '${index + 1}',
-                          color: colors.accent,
-                          fontSize: 11.sp,
+                          color: colors.accentText,
+                          fontSize: AppTypographyTokens.overlineSize,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
-                    SizedBox(width: 12.w),
+                    const SizedBox(width: AppSpacingTokens.s12),
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsets.only(top: 2.h),
+                        padding: EdgeInsets.only(top: AppSpacingTokens.s4),
                         child: AppText(
                           text: lineText,
                           color: colors.inkSecondary,
-                          fontSize: 13.sp,
+                          fontSize: AppTypographyTokens.labelSize,
                           height: 1.4,
                         ),
                       ),
@@ -113,7 +116,7 @@ class TournamentRulesCard extends StatelessWidget {
           else
             Container(
               width: double.infinity,
-              padding: EdgeInsets.all(12.w),
+              padding: EdgeInsets.all(AppSpacingTokens.s12),
               decoration: BoxDecoration(
                 color: colors.surfaceSubtle,
                 borderRadius: BorderRadius.circular(13.r),
@@ -122,7 +125,7 @@ class TournamentRulesCard extends StatelessWidget {
               child: AppText(
                 text: rulesText,
                 color: colors.inkSecondary,
-                fontSize: 14.sp,
+                fontSize: AppTypographyTokens.bodySize,
                 height: 1.5,
               ),
             ),

@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -90,7 +92,7 @@ class TournamentCard extends StatelessWidget {
         : tournament.game;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 14.h),
+      padding: EdgeInsets.only(bottom: AppSpacingTokens.s12),
       child: PlaySpotPressable(
         child: Material(
           color: Colors.transparent,
@@ -98,7 +100,7 @@ class TournamentCard extends StatelessWidget {
             onTap: onTap,
             borderRadius: BorderRadius.circular(20.r),
             child: Container(
-              padding: EdgeInsets.all(18.w),
+              padding: EdgeInsets.all(AppSpacingTokens.s16),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   begin: AlignmentDirectional.topStart,
@@ -127,8 +129,8 @@ class TournamentCard extends StatelessWidget {
                       ),
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 4.h,
+                          horizontal: AppSpacingTokens.s12,
+                          vertical: AppSpacingTokens.s4,
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.12),
@@ -142,11 +144,11 @@ class TournamentCard extends StatelessWidget {
                               size: 14.sp,
                               color: const Color(0xFFFBBF24),
                             ),
-                            SizedBox(width: 5.w),
+                            const SizedBox(width: AppSpacingTokens.s4),
                             AppText(
                               text: prizeText,
                               color: const Color(0xFFFBBF24),
-                              fontSize: 11.sp,
+                              fontSize: AppTypographyTokens.overlineSize,
                               fontWeight: FontWeight.w800,
                               maxLines: 1,
                             ),
@@ -155,32 +157,32 @@ class TournamentCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: 12.h),
+                  const SizedBox(height: AppSpacingTokens.s12),
 
                   // Title & Venue/Game/Date
                   AppText(
                     text: tournament.title,
                     color: colors.onDarkSurface,
-                    fontSize: 17.sp,
+                    fontSize: AppTypographyTokens.titleSize,
                     fontWeight: FontWeight.w800,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                   if (sub.isNotEmpty || hasPrizePool) ...[
-                    SizedBox(height: 4.h),
+                    const SizedBox(height: AppSpacingTokens.s4),
                     AppText(
                       text: [
                         if (hasPrizePool) tournament.game,
                         if (sub.isNotEmpty) sub,
                       ].join(' · '),
                       color: colors.onDarkMuted,
-                      fontSize: 12.sp,
+                      fontSize: AppTypographyTokens.captionSize,
                       fontWeight: FontWeight.w500,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
-                  SizedBox(height: 14.h),
+                  const SizedBox(height: AppSpacingTokens.s16),
 
                   // Capacity + Progress Track
                   Row(
@@ -194,18 +196,18 @@ class TournamentCard extends StatelessWidget {
                           ],
                         ),
                         color: colors.onDarkMuted,
-                        fontSize: 11.sp,
+                        fontSize: AppTypographyTokens.overlineSize,
                         fontWeight: FontWeight.w600,
                       ),
                       AppText(
                         text: '$spotsLeft ${AppStrings.remainingSeats.tr()}',
                         color: colors.onDarkSurface,
-                        fontSize: 11.sp,
+                        fontSize: AppTypographyTokens.overlineSize,
                         fontWeight: FontWeight.w700,
                       ),
                     ],
                   ),
-                  SizedBox(height: 6.h),
+                  const SizedBox(height: AppSpacingTokens.s4),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(999),
                     child: Stack(
@@ -229,7 +231,7 @@ class TournamentCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(height: 14.h),
+                  const SizedBox(height: AppSpacingTokens.s16),
 
                   // Bottom row: Entry Fee + Royal Cobalt Pill CTA
                   Row(
@@ -241,23 +243,23 @@ class TournamentCard extends StatelessWidget {
                           AppText(
                             text: AppStrings.entryFee.tr().toUpperCase(),
                             color: colors.onDarkMuted,
-                            fontSize: 9.5.sp,
+                            fontSize: AppTypographyTokens.overlineSize,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.6,
                           ),
-                          SizedBox(height: 2.h),
+                          const SizedBox(height: AppSpacingTokens.s4),
                           AppText(
                             text: feeText,
                             color: colors.onDarkSurface,
-                            fontSize: 15.sp,
+                            fontSize: AppTypographyTokens.subtitleSize,
                             fontWeight: FontWeight.w800,
                           ),
                         ],
                       ),
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 16.w,
-                          vertical: 9.h,
+                          horizontal: AppSpacingTokens.s16,
+                          vertical: AppSpacingTokens.s8,
                         ),
                         decoration: BoxDecoration(
                           color: colors.accent,
@@ -269,10 +271,10 @@ class TournamentCard extends StatelessWidget {
                             AppText(
                               text: _ctaLabel(),
                               color: Colors.white,
-                              fontSize: 12.sp,
+                              fontSize: AppTypographyTokens.captionSize,
                               fontWeight: FontWeight.w700,
                             ),
-                            SizedBox(width: 5.w),
+                            const SizedBox(width: AppSpacingTokens.s4),
                             Icon(
                               Icons.arrow_forward_rounded,
                               color: Colors.white,
@@ -310,10 +312,10 @@ class TournamentCard extends StatelessWidget {
     final topRightText = hasPrizePool ? prizeText : feeText;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 12.h),
+      padding: EdgeInsets.only(bottom: AppSpacingTokens.s12),
       child: PlaySpotSurfaceCard(
         borderRadius: 18,
-        padding: EdgeInsets.all(15.w),
+        padding: EdgeInsets.all(AppSpacingTokens.s16),
         onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -328,22 +330,25 @@ class TournamentCard extends StatelessWidget {
                         status: tournament.status,
                         compact: true,
                       ),
-                      SizedBox(width: 6.w),
+                      const SizedBox(width: AppSpacingTokens.s4),
                       Flexible(
                         child: PlaySpotStatusPill(
                           label: tournament.game,
                           foregroundColor: colors.inkSecondary,
                           backgroundColor: colors.surfaceSubtle,
                           borderColor: colors.border,
-                          fontSize: 10.5,
+                          fontSize: AppTypographyTokens.overlineSize,
                         ),
                       ),
                     ],
                   ),
                 ),
-                SizedBox(width: 8.w),
+                const SizedBox(width: AppSpacingTokens.s8),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacingTokens.s8,
+                    vertical: AppSpacingTokens.s4,
+                  ),
                   decoration: BoxDecoration(
                     color: colors.warningSoft,
                     borderRadius: BorderRadius.circular(999),
@@ -356,11 +361,11 @@ class TournamentCard extends StatelessWidget {
                         size: 12.sp,
                         color: colors.warning,
                       ),
-                      SizedBox(width: 4.w),
+                      const SizedBox(width: AppSpacingTokens.s4),
                       AppText(
                         text: topRightText,
                         color: colors.warning,
-                        fontSize: 10.5.sp,
+                        fontSize: AppTypographyTokens.overlineSize,
                         fontWeight: FontWeight.w800,
                         maxLines: 1,
                       ),
@@ -369,29 +374,29 @@ class TournamentCard extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 10.h),
+            const SizedBox(height: AppSpacingTokens.s8),
 
             // Title & Venue Subtitle
             AppText(
               text: tournament.title,
               color: colors.ink,
-              fontSize: 15.sp,
+              fontSize: AppTypographyTokens.subtitleSize,
               fontWeight: FontWeight.w700,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
             if (sub.isNotEmpty) ...[
-              SizedBox(height: 4.h),
+              const SizedBox(height: AppSpacingTokens.s4),
               AppText(
                 text: sub,
                 color: colors.inkSecondary,
-                fontSize: 12.sp,
+                fontSize: AppTypographyTokens.captionSize,
                 fontWeight: FontWeight.w500,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
             ],
-            SizedBox(height: 12.h),
+            const SizedBox(height: AppSpacingTokens.s12),
 
             // Bottom Entry Fee + Capacity + Action Pill
             Row(
@@ -402,13 +407,13 @@ class TournamentCard extends StatelessWidget {
                     text:
                         '${AppStrings.entryFee.tr()}: $feeText · ${AppStrings.participantsCapacity.tr(args: ['${tournament.registeredParticipantsCount}', '${tournament.bracketSize}'])}',
                     color: colors.inkMuted,
-                    fontSize: 11.5.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                     fontWeight: FontWeight.w600,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                SizedBox(width: 8.w),
+                const SizedBox(width: AppSpacingTokens.s8),
                 PlaySpotStatusPill(
                   label: _ctaLabel(),
                   trailingIcon: Icons.arrow_forward_rounded,
@@ -416,7 +421,7 @@ class TournamentCard extends StatelessWidget {
                       ? colors.secondaryAccent
                       : colors.accent,
                   backgroundColor: colors.accentSoft,
-                  fontSize: 11,
+                  fontSize: AppTypographyTokens.overlineSize,
                 ),
               ],
             ),

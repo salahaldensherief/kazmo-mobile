@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -109,14 +111,14 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                         color: colors.onAccent,
                         size: 18.sp,
                       ),
-                      SizedBox(width: 8.w),
+                      const SizedBox(width: AppSpacingTokens.s8),
                       Flexible(
                         child: AppText(
                           text: isOffline
                               ? AppStrings.noInternetConnection.tr()
                               : AppStrings.internetRestored.tr(),
                           color: Colors.white,
-                          fontSize: 13.sp,
+                          fontSize: AppTypographyTokens.labelSize,
                           fontWeight: FontWeight.bold,
                           textAlign: TextAlign.center,
                           maxLines: 2,

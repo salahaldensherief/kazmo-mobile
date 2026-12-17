@@ -53,10 +53,10 @@ class BookingReceiptUpload extends StatelessWidget {
               if (state.status == ReceiptUploadStatus.failed) ...[
                 Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 8.h,
+                    horizontal: AppSpacingTokens.s12,
+                    vertical: AppSpacingTokens.s8,
                   ),
-                  margin: EdgeInsets.only(bottom: 10.h),
+                  margin: EdgeInsets.only(bottom: AppSpacingTokens.s8),
                   decoration: BoxDecoration(
                     color: colors.dangerSoft,
                     borderRadius: BorderRadius.circular(10.r),
@@ -71,7 +71,7 @@ class BookingReceiptUpload extends StatelessWidget {
                         size: 16.sp,
                         color: colors.danger,
                       ),
-                      SizedBox(width: AppSpacingTokens.s8),
+                      const SizedBox(width: AppSpacingTokens.s8),
                       Expanded(
                         child: AppText(
                           text: AppStrings.receiptAttachmentRetryFailed.tr(),
@@ -117,7 +117,7 @@ class BookingReceiptUpload extends StatelessWidget {
                   },
                 ),
               ),
-              SizedBox(height: AppSpacingTokens.s8),
+              const SizedBox(height: AppSpacingTokens.s8),
               AppText(
                 text: AppStrings.receiptAttachmentPendingNotice.tr(),
                 fontSize: AppTypographyTokens.captionSize,

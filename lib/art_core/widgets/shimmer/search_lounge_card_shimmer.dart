@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'base_shimmer.dart';
@@ -8,7 +9,7 @@ class SearchLoungeCardShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(20.r),
@@ -17,22 +18,22 @@ class SearchLoungeCardShimmer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BaseShimmer(width: 100.w, height: 100.h, borderRadius: 15.r),
-          SizedBox(width: 12.w),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 BaseShimmer(width: 140.w, height: 18.h),
-                SizedBox(height: 8.h),
+                const SizedBox(height: AppSpacingTokens.s8),
                 BaseShimmer(width: 100.w, height: 12.h),
-                SizedBox(height: 12.h),
+                const SizedBox(height: AppSpacingTokens.s12),
                 BaseShimmer(width: 80.w, height: 12.h),
-                SizedBox(height: 12.h),
+                const SizedBox(height: AppSpacingTokens.s12),
                 BaseShimmer(width: 90.w, height: 20.h),
               ],
             ),
           ),
-          SizedBox(width: 8.w),
+          const SizedBox(width: AppSpacingTokens.s8),
           BaseShimmer(width: 80.w, height: 50.h, borderRadius: 15.r),
         ],
       ),

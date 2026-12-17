@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -51,7 +52,7 @@ class _PromoCarouselState extends State<PromoCarousel> {
         }
 
         return Padding(
-          padding: EdgeInsets.only(bottom: 16.h),
+          padding: EdgeInsets.only(bottom: AppSpacingTokens.s16),
           child: SizedBox(
             height: totalCount > 1 ? 180.h : 160.h,
             child: Column(
@@ -123,7 +124,7 @@ class _PromoCarouselState extends State<PromoCarousel> {
                   ),
                 ),
                 if (totalCount > 1) ...[
-                  SizedBox(height: 8.h),
+                  const SizedBox(height: AppSpacingTokens.s8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(totalCount, (index) {
@@ -133,7 +134,9 @@ class _PromoCarouselState extends State<PromoCarousel> {
                       return Container(
                         width: active ? 22.w : 7.w,
                         height: 7.h,
-                        margin: EdgeInsets.symmetric(horizontal: 3.w),
+                        margin: EdgeInsets.symmetric(
+                          horizontal: AppSpacingTokens.s4,
+                        ),
                         decoration: BoxDecoration(
                           color: active ? colors.accent : colors.borderStrong,
                           borderRadius: BorderRadius.circular(999),

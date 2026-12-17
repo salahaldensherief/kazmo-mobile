@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,7 +44,7 @@ class BookingTimelineBottomSheet extends StatelessWidget {
       ),
       child: PlaySpotSurfaceCard(
         borderRadius: 24,
-        padding: EdgeInsets.all(20.w),
+        padding: EdgeInsets.all(AppSpacingTokens.s20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,14 +60,14 @@ class BookingTimelineBottomSheet extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: AppSpacingTokens.s16),
             // Header
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 AppText(
                   text: AppStrings.bookingTimelineTitle.tr(),
-                  fontSize: 18.sp,
+                  fontSize: AppTypographyTokens.sectionHeadingSize,
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),
@@ -76,13 +78,13 @@ class BookingTimelineBottomSheet extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: AppSpacingTokens.s16),
             Flexible(
               child: SingleChildScrollView(
                 child: BookingTimelineWidget(bookingId: bookingId),
               ),
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: AppSpacingTokens.s16),
             AppButton(
               content: ButtonContent(label: AppStrings.done.tr()),
               buttonConfig: ButtonConfig.gradient(

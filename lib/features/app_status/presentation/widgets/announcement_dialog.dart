@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -66,7 +67,7 @@ class AnnouncementDialog extends StatelessWidget {
 
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
+      insetPadding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s20),
       child: PlaySpotSurfaceCard(
         borderRadius: 24,
         padding: EdgeInsets.zero,
@@ -107,13 +108,13 @@ class AnnouncementDialog extends StatelessWidget {
               12.verticalSpace,
             ],
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s20),
               child: Column(
                 children: [
                   AppText(
                     text: title,
                     textAlign: TextAlign.center,
-                    fontSize: 18.sp,
+                    fontSize: AppTypographyTokens.sectionHeadingSize,
                     fontWeight: FontWeight.bold,
                     color: colors.ink,
                   ),

@@ -65,7 +65,7 @@ class SignInForm extends StatelessWidget {
                     child: AppText(
                       text: AppStrings.forgotPassword.tr(),
                       variant: AppTextVariant.caption,
-                      color: tokens.accent,
+                      color: tokens.accentText,
                       fontWeight: FontWeight.w700,
                     ),
                   ),

@@ -57,7 +57,7 @@ class KazmoHomeHeader extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacingTokens.s4),
                 _LocationRow(
                   text: locationText,
                   isActionable: showLocationAction,

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -86,13 +87,13 @@ class LoungeDetailPanel extends StatelessWidget {
             ),
             child: Icon(icon, size: 16, color: colors.accent),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacingTokens.s8),
           Expanded(
             child: AppText(text: titleKey.tr(), style: titleStyle),
           ),
         ],
       ),
-      const SizedBox(height: 10),
+      const SizedBox(height: AppSpacingTokens.s8),
       child,
     ],
   );

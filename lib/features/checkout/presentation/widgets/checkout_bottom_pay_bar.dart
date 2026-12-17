@@ -130,7 +130,7 @@ class _PayBarContent extends StatelessWidget {
                     child: PriceWidget(
                       price: finalPrice,
                       size: KazmoMoneySize.price,
-                      color: tokens.accent,
+                      color: tokens.accentText,
                     ),
                   ),
                 ],

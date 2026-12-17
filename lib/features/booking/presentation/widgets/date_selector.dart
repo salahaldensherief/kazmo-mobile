@@ -1,6 +1,6 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'date_item.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class DateSelector extends StatelessWidget {
   final DateTime selectedDate;
@@ -22,8 +22,9 @@ class DateSelector extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: dates.length,
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        separatorBuilder: (context, index) => SizedBox(width: 12.w),
+        padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
+        separatorBuilder: (context, index) =>
+            const SizedBox(width: AppSpacingTokens.s12),
         itemBuilder: (context, index) {
           final date = dates[index];
           final isToday = index == 0;

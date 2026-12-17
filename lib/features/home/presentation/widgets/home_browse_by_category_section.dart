@@ -1,6 +1,6 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
 import 'package:playspot/art_core/widgets/layout/sliver_section_header.dart';
@@ -27,7 +27,9 @@ class HomeBrowseByCategorySection extends StatelessWidget {
           slivers: [
             SliverSectionHeader(title: AppStrings.browseByCategory),
             const SliverToBoxAdapter(child: ActivityCategories()),
-            SliverToBoxAdapter(child: SizedBox(height: 8.h)),
+            SliverToBoxAdapter(
+              child: const SizedBox(height: AppSpacingTokens.s8),
+            ),
           ],
         );
       },

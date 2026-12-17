@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,7 +40,12 @@ class TournamentDetailsActionPanel extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s12,
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s16,
+      ),
       decoration: BoxDecoration(
         color: colors.surface,
         border: Border(top: BorderSide(color: colors.border)),
@@ -72,7 +79,10 @@ class TournamentDetailsActionPanel extends StatelessWidget {
           children: [
             Container(
               width: double.infinity,
-              padding: EdgeInsets.symmetric(vertical: 7.h, horizontal: 12.w),
+              padding: EdgeInsets.symmetric(
+                vertical: AppSpacingTokens.s8,
+                horizontal: AppSpacingTokens.s12,
+              ),
               decoration: BoxDecoration(
                 color: colors.dangerSoft,
                 borderRadius: BorderRadius.circular(10.r),
@@ -85,19 +95,19 @@ class TournamentDetailsActionPanel extends StatelessWidget {
                     color: colors.danger,
                     size: 16.sp,
                   ),
-                  SizedBox(width: 8.w),
+                  const SizedBox(width: AppSpacingTokens.s8),
                   AppText(
                     text: participant.status == ParticipantStatus.withdrawn
                         ? AppStrings.withdrawSuccess.tr()
                         : participant.status.name.tr(),
                     color: colors.danger,
                     fontWeight: FontWeight.bold,
-                    fontSize: 12.5.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                   ),
                 ],
               ),
             ),
-            SizedBox(height: 10.h),
+            const SizedBox(height: AppSpacingTokens.s8),
             AppButton(
               buttonConfig: ButtonConfig.gradient(
                 gradient: colors.primaryGradient,
@@ -125,7 +135,7 @@ class TournamentDetailsActionPanel extends StatelessWidget {
               : participant.status.name.tr(),
           color: colors.danger,
           fontWeight: FontWeight.bold,
-          fontSize: 13.5.sp,
+          fontSize: AppTypographyTokens.bodySize,
         ),
       );
     }
@@ -147,11 +157,11 @@ class TournamentDetailsActionPanel extends StatelessWidget {
               onTap: () => context.read<TournamentDetailsCubit>().checkIn(),
             ),
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           Row(
             children: [
               Expanded(child: _buildDirectionsButton(tournament)),
-              SizedBox(width: 8.w),
+              const SizedBox(width: AppSpacingTokens.s8),
               Expanded(child: _buildWithdrawButton(colors)),
             ],
           ),
@@ -171,20 +181,20 @@ class TournamentDetailsActionPanel extends StatelessWidget {
                 color: colors.success,
                 size: 18.sp,
               ),
-              SizedBox(width: 6.w),
+              const SizedBox(width: AppSpacingTokens.s4),
               AppText(
                 text: AppStrings.checkedIn.tr(),
                 color: colors.success,
                 fontWeight: FontWeight.bold,
-                fontSize: 14.sp,
+                fontSize: AppTypographyTokens.bodySize,
               ),
             ],
           ),
-          SizedBox(height: 10.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           Row(
             children: [
               Expanded(child: _buildDirectionsButton(tournament)),
-              SizedBox(width: 8.w),
+              const SizedBox(width: AppSpacingTokens.s8),
               Expanded(child: _buildWithdrawButton(colors)),
             ],
           ),
@@ -198,7 +208,7 @@ class TournamentDetailsActionPanel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           PlaySpotSurfaceCard(
-            padding: EdgeInsets.all(10.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s12),
             borderRadius: 12,
             backgroundColor: colors.dangerSoft,
             borderColor: colors.danger.withValues(alpha: 0.35),
@@ -209,22 +219,22 @@ class TournamentDetailsActionPanel extends StatelessWidget {
                   text: AppStrings.paymentRejected.tr(),
                   color: colors.danger,
                   fontWeight: FontWeight.bold,
-                  fontSize: 13.sp,
+                  fontSize: AppTypographyTokens.labelSize,
                 ),
                 if (participant.paymentRejectionReason case final reason?
                     when reason.isNotEmpty) ...[
-                  SizedBox(height: 4.h),
+                  const SizedBox(height: AppSpacingTokens.s4),
                   AppText(
                     text: AppStrings.paymentRejectedReason.tr(args: [reason]),
                     color: colors.inkSecondary,
-                    fontSize: 12.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                     textAlign: TextAlign.center,
                   ),
                 ],
               ],
             ),
           ),
-          SizedBox(height: 10.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           AppButton(
             buttonConfig: ButtonConfig.gradient(
               gradient: colors.primaryGradient,
@@ -248,7 +258,7 @@ class TournamentDetailsActionPanel extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           PlaySpotSurfaceCard(
-            padding: EdgeInsets.all(10.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s12),
             borderRadius: 12,
             backgroundColor: colors.warningSoft,
             borderColor: colors.warning.withValues(alpha: 0.35),
@@ -257,23 +267,23 @@ class TournamentDetailsActionPanel extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(TablerIcons.clock, color: colors.warning, size: 17.sp),
-                SizedBox(width: 8.w),
+                const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
                   child: AppText(
                     text: AppStrings.manualTransfer.tr(),
                     color: colors.warning,
                     fontWeight: FontWeight.bold,
-                    fontSize: 12.5.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 10.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           Row(
             children: [
               Expanded(child: _buildDirectionsButton(tournament)),
-              SizedBox(width: 8.w),
+              const SizedBox(width: AppSpacingTokens.s8),
               Expanded(child: _buildWithdrawButton(colors)),
             ],
           ),
@@ -296,17 +306,17 @@ class TournamentDetailsActionPanel extends StatelessWidget {
               AppText(
                 text: feeLabel,
                 color: colors.ink,
-                fontSize: 16.sp,
+                fontSize: AppTypographyTokens.titleSize,
                 fontWeight: FontWeight.w800,
               ),
               AppText(
                 text: AppStrings.entryFee.tr(),
                 color: colors.inkMuted,
-                fontSize: 11.sp,
+                fontSize: AppTypographyTokens.overlineSize,
               ),
             ],
           ),
-          SizedBox(width: 14.w),
+          const SizedBox(width: AppSpacingTokens.s16),
           Expanded(
             child: AppButton(
               buttonConfig: ButtonConfig.gradient(
@@ -359,7 +369,7 @@ class TournamentDetailsActionPanel extends StatelessWidget {
         textStyle: TextStyle(
           color: colors.danger,
           fontWeight: FontWeight.w700,
-          fontSize: 13.sp,
+          fontSize: AppTypographyTokens.labelSize,
         ),
       ),
       content: ButtonContent(label: AppStrings.withdrawFromTournament.tr()),

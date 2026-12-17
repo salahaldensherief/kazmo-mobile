@@ -50,7 +50,7 @@ class SessionTimerSection extends StatelessWidget {
                   : PriceWidget(
                       price: session.grandTotal,
                       size: KazmoMoneySize.compact,
-                      color: tokens.accent,
+                      color: tokens.accentText,
                     );
 
               return Center(

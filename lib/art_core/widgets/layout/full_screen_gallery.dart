@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import '../images/app_images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -74,7 +76,7 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
           ),
           SafeArea(
             child: Padding(
-              padding: EdgeInsets.all(16.w),
+              padding: EdgeInsets.all(AppSpacingTokens.s16),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -87,8 +89,8 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
                   ),
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 12.w,
-                      vertical: 6.h,
+                      horizontal: AppSpacingTokens.s12,
+                      vertical: AppSpacingTokens.s8,
                     ),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.5),
@@ -97,7 +99,7 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
                     child: AppText(
                       text: "${_currentIndex + 1} / ${widget.images.length}",
                       color: Colors.white,
-                      fontSize: 14.sp,
+                      fontSize: AppTypographyTokens.bodySize,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

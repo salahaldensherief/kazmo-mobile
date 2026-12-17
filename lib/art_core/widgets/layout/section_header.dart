@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,19 +30,24 @@ class SectionHeader extends StatelessWidget {
     context.watch<LocaleCubit>();
     final colors = PlaySpotColors.of(context);
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: compact ? 8 : 12),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: compact ? AppSpacingTokens.s8 : AppSpacingTokens.s12,
+      ),
       child: Row(
         children: [
           Expanded(
             child: AppText(
               text: title.tr(),
-              fontSize: compact ? 16 : 20,
+              fontSize: compact
+                  ? AppTypographyTokens.titleSize
+                  : AppTypographyTokens.headingSize,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
           ),
           if (onSeeAllTap != null) ...[
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSpacingTokens.s8),
             AppButton(
               content: ButtonContent(
                 label: (seeAllText ?? AppStrings.seeAll).tr(),
@@ -55,9 +62,9 @@ class SectionHeader extends StatelessWidget {
                 width: 112,
                 height: 48 * MediaQuery.textScalerOf(context).scale(1),
                 textStyle: TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTypographyTokens.captionSize,
                   fontWeight: FontWeight.w600,
-                  color: colors.accent,
+                  color: colors.accentText,
                 ),
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -68,20 +69,22 @@ class AuthBackgroundScaffold extends StatelessWidget {
               child: Column(
                 children: [
                   ?appBar,
-                  SizedBox(height: 12.h),
+                  const SizedBox(height: AppSpacingTokens.s12),
                   Padding(
-                    padding: padding ?? EdgeInsets.symmetric(horizontal: 16.w),
+                    padding:
+                        padding ??
+                        EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
                     child: PlaySpotSurfaceCard(
                       borderRadius: 18,
-                      padding: EdgeInsets.all(18.w),
+                      padding: EdgeInsets.all(AppSpacingTokens.s16),
                       child: child,
                     ),
                   ),
                   if (footer case final footerWidget?) ...[
-                    SizedBox(height: 20.h),
+                    const SizedBox(height: AppSpacingTokens.s20),
                     footerWidget,
                   ],
-                  SizedBox(height: 16.h),
+                  const SizedBox(height: AppSpacingTokens.s16),
                   const SafeBottomSpacer(),
                 ],
               ),

@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,7 +53,10 @@ class RoomActionArea extends StatelessWidget {
             : (isSelected || isDistinctTable ? themeColor : colors.ink);
 
         return Container(
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacingTokens.s12,
+            vertical: AppSpacingTokens.s12,
+          ),
           decoration: BoxDecoration(
             border: BorderDirectional(start: BorderSide(color: colors.border)),
           ),
@@ -61,7 +66,7 @@ class RoomActionArea extends StatelessWidget {
               if (rate.isStartingPrice)
                 AppText(
                   text: AppStrings.from.tr(),
-                  fontSize: 10.sp,
+                  fontSize: AppTypographyTokens.overlineSize,
                   color: colors.inkSecondary,
                 ),
               if (rate.hasOffer) ...[
@@ -69,7 +74,7 @@ class RoomActionArea extends StatelessWidget {
                   text: '${rate.original.toInt()} ${AppStrings.egp.tr()}',
                   style: TextStyle(
                     color: colors.inkMuted,
-                    fontSize: 10.sp,
+                    fontSize: AppTypographyTokens.overlineSize,
                     fontWeight: FontWeight.w600,
                     decoration: TextDecoration.lineThrough,
                   ),
@@ -78,16 +83,16 @@ class RoomActionArea extends StatelessWidget {
               ],
               PriceWidget(
                 price: rate.effective,
-                fontSize: 16.sp,
+                fontSize: AppTypographyTokens.titleSize,
                 color: priceColor,
               ),
               AppText(
                 text: AppStrings.perHour.tr(),
-                fontSize: 10.sp,
+                fontSize: AppTypographyTokens.overlineSize,
                 color: colors.inkSecondary,
                 fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: 8.h),
+              const SizedBox(height: AppSpacingTokens.s8),
               RoomSelectButton(
                 roomId: room.id,
                 selected: isSelected,

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -34,7 +35,9 @@ class TournamentStatusBadge extends StatelessWidget {
       backgroundColor: bg,
       borderColor: fg.withValues(alpha: onDarkMedia ? 0.55 : 0.28),
       showDot: true,
-      fontSize: compact ? 10 : 11,
+      fontSize: compact
+          ? AppTypographyTokens.overlineSize
+          : AppTypographyTokens.captionSize,
     );
   }
 

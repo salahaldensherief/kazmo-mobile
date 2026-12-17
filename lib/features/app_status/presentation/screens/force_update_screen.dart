@@ -126,7 +126,7 @@ class ForceUpdateScreen extends StatelessWidget {
                               text: 'v$minVersion+',
                               variant: AppTextVariant.label,
                               fontWeight: FontWeight.w700,
-                              color: tokens.accent,
+                              color: tokens.accentText,
                             ),
                           ],
                         ),

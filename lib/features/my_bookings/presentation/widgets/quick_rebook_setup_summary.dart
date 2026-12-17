@@ -35,7 +35,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
       children: [
         Container(
           width: double.infinity,
-          padding: EdgeInsets.all(15.w),
+          padding: EdgeInsets.all(AppSpacingTokens.s16),
           decoration: BoxDecoration(
             color: colors.surfaceSubtle,
             borderRadius: BorderRadius.circular(18.r),
@@ -51,7 +51,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                     color: colors.accent,
                     size: 16.sp,
                   ),
-                  SizedBox(width: AppSpacingTokens.s8),
+                  const SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
                     child: AppText(
                       text: '$loungeName • $roomName',
@@ -62,7 +62,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: AppSpacingTokens.s8),
+              const SizedBox(height: AppSpacingTokens.s8),
               Row(
                 children: [
                   Icon(
@@ -70,7 +70,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                     color: colors.inkSecondary,
                     size: 14.sp,
                   ),
-                  SizedBox(width: 6.w),
+                  const SizedBox(width: AppSpacingTokens.s4),
                   Expanded(
                     child: AppText(
                       text:
@@ -85,10 +85,10 @@ class QuickRebookSetupSummary extends StatelessWidget {
           ),
         ),
         if (state.removedAddonNames.isNotEmpty) ...[
-          SizedBox(height: AppSpacingTokens.s16),
+          const SizedBox(height: AppSpacingTokens.s16),
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(12.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s12),
             decoration: BoxDecoration(
               color: colors.warningSoft,
               borderRadius: BorderRadius.circular(14.r),
@@ -101,7 +101,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                   color: colors.warning,
                   size: 18.sp,
                 ),
-                SizedBox(width: AppSpacingTokens.s8),
+                const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
                   child: AppText(
                     text: AppStrings.quickRebookRemovedAddons.tr(

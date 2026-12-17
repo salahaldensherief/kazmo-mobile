@@ -184,7 +184,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                 AppText(
                   text: AppStrings.backButtonLabel.tr(),
                   variant: AppTextVariant.label,
-                  color: tokens.accent,
+                  color: tokens.accentText,
                   onTap: () => context.goNamed(RouterKeys.signUp),
                 ),
                 const SizedBox(height: AppSpacingTokens.s24),

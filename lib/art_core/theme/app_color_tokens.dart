@@ -123,6 +123,16 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
         (theme.brightness == Brightness.dark ? dark : light);
   }
 
+  // Text on a tinted surface needs a lighter indigo than a filled dark-mode CTA.
+  static const darkAccentInk = Color(0xFFA4AAFF);
+  static const lightMutedInk = Color(0xFF626D7D);
+  static const darkMutedInk = Color(0xFF8D9BB1);
+  static const lightSuccessInk = Color(0xFF04734E);
+  static const lightWarningInk = Color(0xFF964A0C);
+  static const lightDangerInk = Color(0xFFBF2032);
+  Color get accentText =>
+      canvas.computeLuminance() < .2 ? darkAccentInk : accent;
+
   static const AppColorTokens light = AppColorTokens(
     canvas: Color(0xFFF8F9FB),
     surface: Color(0xFFFFFFFF),
@@ -133,17 +143,17 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     borderControl: Color(0xFF868F9D),
     ink: Color(0xFF111827),
     ink2: Color(0xFF5B6472),
-    inkMuted: Color(0xFF626D7D),
+    inkMuted: lightMutedInk,
     accent: Color(0xFF4338CA),
     accentPress: Color(0xFF3730A3),
     accentSoft: Color(0xFFEEF0FF),
     accentBorder: Color(0xFFC7CBF7),
     onAccent: Color(0xFFFFFFFF),
-    success: Color(0xFF059669),
+    success: lightSuccessInk,
     successSoft: Color(0xFFECFDF5),
-    warning: Color(0xFFD97706),
+    warning: lightWarningInk,
     warningSoft: Color(0xFFFFF7ED),
-    danger: Color(0xFFDC2626),
+    danger: lightDangerInk,
     dangerSoft: Color(0xFFFEF2F2),
     live: Color(0xFF111827),
     scrim: Color(0x70111827),
@@ -201,9 +211,9 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     borderControl: Color(0xFF626B7B),
     ink: Color(0xFFF8FAFC),
     ink2: Color(0xFF94A3B8),
-    inkMuted: Color(0xFF8D9BB1),
+    inkMuted: darkMutedInk,
     accent: Color(0xFF6265F1),
-    accentPress: Color(0xFF7C7FF5),
+    accentPress: Color(0xFF514FCB),
     accentSoft: Color(0x296265F1),
     accentBorder: Color(0x7A6265F1),
     onAccent: Color(0xFFFFFFFF),
@@ -211,7 +221,7 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     successSoft: Color(0x1F34D399),
     warning: Color(0xFFFBBF24),
     warningSoft: Color(0x1FFBBF24),
-    danger: Color(0xFFF87171),
+    danger: Color(0xFFFF8383),
     dangerSoft: Color(0x1FF87171),
     live: Color(0xFF080B12),
     scrim: Color(0x9E000000),

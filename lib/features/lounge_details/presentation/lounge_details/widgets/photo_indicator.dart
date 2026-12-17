@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +51,10 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       curve: Curves.easeInOutBack,
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s12,
+        vertical: AppSpacingTokens.s4,
+      ),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.7),
         borderRadius: BorderRadius.circular(25.r),
@@ -75,10 +80,10 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (_isExpanded) ...[
-                  SizedBox(width: 8.w),
+                  const SizedBox(width: AppSpacingTokens.s8),
                   AppText(
                     text: AppStrings.viewPhotos.tr(),
-                    fontSize: 10.sp,
+                    fontSize: AppTypographyTokens.overlineSize,
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
@@ -88,7 +93,7 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
           ),
           if (count > 1) ...[
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.w),
+              padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s8),
               child: Container(
                 height: 10.h,
                 width: 1.w,
@@ -97,7 +102,7 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
             ),
             AppText(
               text: "1/$count",
-              fontSize: 10.sp,
+              fontSize: AppTypographyTokens.overlineSize,
               color: Colors.white,
               fontWeight: FontWeight.bold,
             ),

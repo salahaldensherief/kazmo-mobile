@@ -58,8 +58,6 @@ class _HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<_HomeView> {
-  static const double _rootTabScrollClearance = 100;
-
   late final String userName;
   late final String currentLocation;
   final ScrollController _scrollController = ScrollController();
@@ -261,7 +259,6 @@ class _HomeScrollView extends StatelessWidget {
         : address;
     final displayName = _displayName(userName);
     final showOffline = state.status == HomeStatus.failure;
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
     final lounges = state.nearestLounges;
 
     return AppRefreshIndicator(
@@ -373,11 +370,7 @@ class _HomeScrollView extends StatelessWidget {
                 ),
               ),
             ),
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: _HomeViewState._rootTabScrollClearance + bottomInset,
-            ),
-          ),
+          SliverToBoxAdapter(child: SizedBox(height: AppSpacingTokens.s16)),
         ],
       ),
     );

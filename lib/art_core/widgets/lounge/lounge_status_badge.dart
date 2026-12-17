@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -73,7 +75,10 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
     final fg = widget.isOpen ? colors.success : colors.danger;
     final bg = widget.isOpen ? colors.successSoft : colors.dangerSoft;
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s8,
+        vertical: AppSpacingTokens.s4,
+      ),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(999),
@@ -104,12 +109,12 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
                     ),
                   ),
           ),
-          SizedBox(width: 5.w),
+          const SizedBox(width: AppSpacingTokens.s4),
           AppText(
             text: widget.isOpen
                 ? AppStrings.openNow.tr()
                 : AppStrings.closed.tr(),
-            fontSize: 10.5.sp,
+            fontSize: AppTypographyTokens.overlineSize,
             color: fg,
             fontWeight: FontWeight.w700,
           ),

@@ -1,7 +1,7 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import '../../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
@@ -16,7 +16,7 @@ class ExtraRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.h),
+      padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s8),
       child: Row(
         children: [
           Expanded(

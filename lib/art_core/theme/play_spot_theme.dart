@@ -68,9 +68,9 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
     borderStrong: Color(0xFF3A4A63),
     ink: Color(0xFFF8FAFC),
     inkSecondary: Color(0xFF94A3B8),
-    inkMuted: Color(0xFF64748B),
+    inkMuted: AppColorTokens.darkMutedInk,
     accent: Color(0xFF6265F1),
-    accentPress: Color(0xFF7C7FF5),
+    accentPress: Color(0xFF514FCB),
     accentSoft: Color(0x296265F1),
     secondaryAccent: Color(0xFF818CF8),
     secondaryAccentSoft: Color(0xFF202243),
@@ -78,7 +78,7 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
     coralSoft: Color(0xFF281724),
     success: Color(0xFF34D399),
     warning: Color(0xFFFBBF24),
-    danger: Color(0xFFF87171),
+    danger: Color(0xFFFF8383),
     onAccent: Color(0xFFFFFFFF),
   );
 
@@ -91,7 +91,7 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
     borderStrong: Color(0xFFC0C9D6),
     ink: Color(0xFF111827),
     inkSecondary: Color(0xFF5B6472),
-    inkMuted: Color(0xFF9CA3AF),
+    inkMuted: AppColorTokens.lightMutedInk,
     accent: Color(0xFF4338CA),
     accentPress: Color(0xFF3730A3),
     accentSoft: Color(0xFFEEF0FF),
@@ -99,15 +99,15 @@ class PlaySpotColors extends ThemeExtension<PlaySpotColors> {
     secondaryAccentSoft: Color(0xFFE0E7FF),
     coral: Color(0xFFBE123C),
     coralSoft: Color(0xFFFFF1F2),
-    success: Color(0xFF059669),
-    warning: Color(0xFFD97706),
-    danger: Color(0xFFDC2626),
+    success: AppColorTokens.lightSuccessInk,
+    warning: AppColorTokens.lightWarningInk,
+    danger: AppColorTokens.lightDangerInk,
     onAccent: Color(0xFFFFFFFF),
   );
 
   bool get isDark => canvas.computeLuminance() < 0.2;
 
-  Color get accentText => isDark ? Color(0xFF818CF8) : accent;
+  Color get accentText => isDark ? AppColorTokens.darkAccentInk : accent;
 
   Color get coralFill => Color(0xFFF43F5E);
 

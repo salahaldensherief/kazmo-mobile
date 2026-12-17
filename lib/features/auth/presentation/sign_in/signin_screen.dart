@@ -100,7 +100,7 @@ class SignInScreen extends StatelessWidget {
                     text: AppStrings.dontHaveAccount.tr(),
                     variant: AppTextVariant.label,
                     fontWeight: FontWeight.w600,
-                    color: tokens.accent,
+                    color: tokens.accentText,
                     onTap: () => context.goNamed(RouterKeys.signUp),
                   ),
                 ),

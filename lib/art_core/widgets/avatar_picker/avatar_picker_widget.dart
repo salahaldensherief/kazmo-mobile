@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -70,7 +72,7 @@ class AvatarPickerWidget extends StatelessWidget {
                   ? AppText(
                       text: cleanInitials,
                       color: colors.onAccent,
-                      fontSize: 22.sp,
+                      fontSize: AppTypographyTokens.headingSize,
                       fontWeight: FontWeight.w800,
                     )
                   : Icon(
@@ -80,7 +82,7 @@ class AvatarPickerWidget extends StatelessWidget {
                     ),
             ),
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           InkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(999),
@@ -90,7 +92,7 @@ class AvatarPickerWidget extends StatelessWidget {
                   ? colors.secondaryAccent
                   : colors.accent,
               backgroundColor: colors.accentSoft,
-              fontSize: 11,
+              fontSize: AppTypographyTokens.overlineSize,
             ),
           ),
         ],

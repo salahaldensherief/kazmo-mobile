@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -63,7 +65,7 @@ class MatchProofUploadBox extends StatelessWidget {
     return CustomPaint(
       painter: DashedRRectPainter(color: colors.borderStrong, radius: 14.r),
       child: Container(
-        padding: EdgeInsets.all(18.w),
+        padding: EdgeInsets.all(AppSpacingTokens.s16),
         decoration: BoxDecoration(
           color: colors.surfaceSubtle,
           borderRadius: BorderRadius.circular(14.r),
@@ -75,23 +77,23 @@ class MatchProofUploadBox extends StatelessWidget {
               color: colors.isDark ? colors.secondaryAccent : colors.accent,
               size: 28.sp,
             ),
-            SizedBox(height: 8.h),
+            const SizedBox(height: AppSpacingTokens.s8),
             AppText(
               text: AppStrings.uploadMatchProof.tr(),
               color: colors.ink,
-              fontSize: 13.sp,
+              fontSize: AppTypographyTokens.labelSize,
               fontWeight: FontWeight.w700,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 3.h),
+            const SizedBox(height: AppSpacingTokens.s4),
             AppText(
               text: AppStrings.uploadProofHint.tr(),
               color: colors.inkMuted,
-              fontSize: 11.sp,
+              fontSize: AppTypographyTokens.overlineSize,
               fontWeight: FontWeight.w500,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 8.h),
+            const SizedBox(height: AppSpacingTokens.s8),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -108,12 +110,12 @@ class MatchProofUploadBox extends StatelessWidget {
                             : colors.accent,
                         backgroundColor: colors.accentSoft,
                         icon: TablerIcons.camera,
-                        fontSize: 12,
+                        fontSize: AppTypographyTokens.captionSize,
                       ),
                     ),
                   ),
                 ),
-                SizedBox(width: 10.w),
+                const SizedBox(width: AppSpacingTokens.s8),
                 InkWell(
                   onTap: () => onPickSource(ImageSource.gallery),
                   borderRadius: BorderRadius.circular(999),
@@ -126,7 +128,7 @@ class MatchProofUploadBox extends StatelessWidget {
                         backgroundColor: colors.surfaceSubtle,
                         borderColor: colors.border,
                         icon: TablerIcons.photo,
-                        fontSize: 12,
+                        fontSize: AppTypographyTokens.captionSize,
                       ),
                     ),
                   ),

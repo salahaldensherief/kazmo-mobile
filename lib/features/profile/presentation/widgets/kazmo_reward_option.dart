@@ -84,7 +84,7 @@ class KazmoRewardOption extends StatelessWidget {
                         text: valueLabel,
                         variant: AppTextVariant.caption,
                         fontWeight: FontWeight.w600,
-                        color: tokens.accent,
+                        color: tokens.accentText,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),

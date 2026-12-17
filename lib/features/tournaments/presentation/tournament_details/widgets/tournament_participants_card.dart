@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,7 +30,7 @@ class TournamentParticipantsCard extends StatelessWidget {
         : 0.0;
 
     return PlaySpotSurfaceCard(
-      padding: EdgeInsets.all(15.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s16),
       borderRadius: 18,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,7 +38,7 @@ class TournamentParticipantsCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: EdgeInsets.all(8.w),
+                padding: EdgeInsets.all(AppSpacingTokens.s8),
                 decoration: BoxDecoration(
                   color: colors.accentSoft,
                   borderRadius: BorderRadius.circular(10.r),
@@ -50,12 +52,12 @@ class TournamentParticipantsCard extends StatelessWidget {
                   size: 20.sp,
                 ),
               ),
-              SizedBox(width: 12.w),
+              const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: AppText(
                   text: AppStrings.maxParticipants.tr(),
                   color: colors.ink,
-                  fontSize: 15.sp,
+                  fontSize: AppTypographyTokens.subtitleSize,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -67,29 +69,29 @@ class TournamentParticipantsCard extends StatelessWidget {
                 backgroundColor: remainingSeats > 0
                     ? colors.successSoft
                     : colors.dangerSoft,
-                fontSize: 11,
+                fontSize: AppTypographyTokens.overlineSize,
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               AppText(
                 text: AppStrings.maxParticipants.tr(),
                 color: colors.inkSecondary,
-                fontSize: 12.sp,
+                fontSize: AppTypographyTokens.captionSize,
               ),
               AppText(
                 text:
                     '${tournament.registeredParticipantsCount} / ${tournament.bracketSize}',
                 color: colors.ink,
                 fontWeight: FontWeight.bold,
-                fontSize: 13.sp,
+                fontSize: AppTypographyTokens.labelSize,
               ),
             ],
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           ClipRRect(
             borderRadius: BorderRadius.circular(999.r),
             child: LinearProgressIndicator(
@@ -101,9 +103,9 @@ class TournamentParticipantsCard extends StatelessWidget {
           ),
           if (tournament.registrationClosesAt != null ||
               tournament.checkInOpensAt != null) ...[
-            SizedBox(height: 16.h),
+            const SizedBox(height: AppSpacingTokens.s16),
             Divider(color: colors.border, height: 1),
-            SizedBox(height: 12.h),
+            const SizedBox(height: AppSpacingTokens.s12),
           ],
           if (tournament.registrationClosesAt case final closesAt?) ...[
             TournamentInfoTile(
@@ -111,7 +113,7 @@ class TournamentParticipantsCard extends StatelessWidget {
               label: AppStrings.registrationClosesAt.tr(),
               value: DateFormat('yyyy-MM-dd HH:mm').format(closesAt),
             ),
-            SizedBox(height: 10.h),
+            const SizedBox(height: AppSpacingTokens.s8),
           ],
           if (tournament.checkInOpensAt case final checkInOpens?) ...[
             TournamentInfoTile(

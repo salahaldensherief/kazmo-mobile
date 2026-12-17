@@ -262,7 +262,7 @@ class _HeroOfferDock extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacingTokens.s4),
                 AppText(
                   text: subtitle,
                   variant: AppTextVariant.caption,

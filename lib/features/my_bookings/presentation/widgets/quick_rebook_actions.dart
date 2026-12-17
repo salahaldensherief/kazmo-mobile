@@ -30,7 +30,7 @@ class QuickRebookActions extends StatelessWidget {
     return Column(
       children: [
         Container(
-          padding: EdgeInsets.all(14.w),
+          padding: EdgeInsets.all(AppSpacingTokens.s12),
           decoration: BoxDecoration(
             color: colors.accentSoft,
             borderRadius: BorderRadius.circular(18.r),
@@ -43,7 +43,7 @@ class QuickRebookActions extends StatelessWidget {
                 color: colors.accent,
                 size: 18.sp,
               ),
-              SizedBox(width: 10.w),
+              const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: AppText(
                   text: AppStrings.quickRebookPricingAtCheckout.tr(),
@@ -55,7 +55,7 @@ class QuickRebookActions extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: AppSpacingTokens.s20),
+        const SizedBox(height: AppSpacingTokens.s20),
         AppButton(
           content: ButtonContent(
             label: AppStrings.instantCheckout.tr(),
@@ -81,7 +81,7 @@ class QuickRebookActions extends StatelessWidget {
             onTap: canCheckout ? onCheckout : null,
           ),
         ),
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s8),
         AppButton(
           content: ButtonContent(label: AppStrings.quickRebookCustomize.tr()),
           buttonConfig: ButtonConfig(

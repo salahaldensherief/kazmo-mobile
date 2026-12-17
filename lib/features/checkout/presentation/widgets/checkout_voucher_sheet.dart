@@ -159,7 +159,7 @@ class _VoucherTicket extends StatelessWidget {
                       text: 'KAZMO',
                       variant: AppTextVariant.overline,
                       fontWeight: FontWeight.w700,
-                      color: tokens.accent,
+                      color: tokens.accentText,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -225,7 +225,7 @@ class _VoucherCodeCard extends StatelessWidget {
                   child: AppText(
                     text: code,
                     variant: AppTextVariant.bodyStrong,
-                    color: tokens.accent,
+                    color: tokens.accentText,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -261,7 +261,7 @@ class _VoucherCodeCard extends StatelessWidget {
               valueWidget: PriceWidget(
                 price: totalValue,
                 size: KazmoMoneySize.price,
-                color: tokens.accent,
+                color: tokens.accentText,
               ),
             ),
           ],
@@ -306,7 +306,7 @@ class _VoucherList extends StatelessWidget {
                         child: AppText(
                           text: voucher['code']?.toString() ?? '',
                           variant: AppTextVariant.bodyStrong,
-                          color: tokens.accent,
+                          color: tokens.accentText,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),

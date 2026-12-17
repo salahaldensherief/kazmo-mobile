@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -70,8 +72,8 @@ class CanteenCategoryBar extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           constraints: const BoxConstraints(minHeight: 48),
           padding: EdgeInsetsDirectional.symmetric(
-            horizontal: 14.w,
-            vertical: 8.h,
+            horizontal: AppSpacingTokens.s12,
+            vertical: AppSpacingTokens.s8,
           ),
           decoration: BoxDecoration(
             color: isSelected
@@ -91,10 +93,10 @@ class CanteenCategoryBar extends StatelessWidget {
                 size: 15.sp,
                 color: isSelected ? activeColor : colors.inkSecondary,
               ),
-              SizedBox(width: 6.w),
+              const SizedBox(width: AppSpacingTokens.s4),
               AppText(
                 text: label,
-                fontSize: 12.sp,
+                fontSize: AppTypographyTokens.captionSize,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                 color: isSelected ? activeColor : colors.inkSecondary,
               ),
@@ -112,7 +114,9 @@ class CanteenCategoryBar extends StatelessWidget {
       height: 48,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: AppSpacingTokens.s16,
+        ),
         children: [
           _buildPill(
             colors,
@@ -122,7 +126,7 @@ class CanteenCategoryBar extends StatelessWidget {
             isSelected: selectedCategory == 'all',
           ),
           if (hasCombos) ...[
-            SizedBox(width: 8.w),
+            const SizedBox(width: AppSpacingTokens.s8),
             _buildPill(
               colors,
               id: 'combos',
@@ -134,7 +138,7 @@ class CanteenCategoryBar extends StatelessWidget {
           ],
           ...categories.map((cat) {
             return Padding(
-              padding: EdgeInsetsDirectional.only(start: 8.w),
+              padding: EdgeInsetsDirectional.only(start: AppSpacingTokens.s8),
               child: _buildPill(
                 colors,
                 id: cat,

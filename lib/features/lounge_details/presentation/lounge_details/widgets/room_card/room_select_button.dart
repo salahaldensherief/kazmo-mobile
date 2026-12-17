@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,7 +34,7 @@ class RoomSelectButton extends StatelessWidget {
           child: Center(
             child: AnimatedContainer(
               duration: RoomConstants.toggleDuration,
-              padding: EdgeInsets.all(8.w),
+              padding: EdgeInsets.all(AppSpacingTokens.s8),
               decoration: BoxDecoration(
                 color: selected ? color : colors.surfaceSubtle,
                 shape: BoxShape.circle,

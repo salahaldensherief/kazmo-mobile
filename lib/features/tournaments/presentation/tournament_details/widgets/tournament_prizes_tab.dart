@@ -36,23 +36,24 @@ class TournamentPrizesTab extends StatelessWidget {
 
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildPrizePoolHeader(colors, sorted),
-          SizedBox(height: AppSpacingTokens.s16),
+          const SizedBox(height: AppSpacingTokens.s16),
 
           // 3-Column Prize Podium Card — shared single component
           TournamentPrizePodiumCard(prizes: sorted),
 
           if (rest.isNotEmpty) ...[
-            SizedBox(height: 14.h),
+            const SizedBox(height: AppSpacingTokens.s16),
             ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: rest.length,
-              separatorBuilder: (context, index) => SizedBox(height: 10.h),
+              separatorBuilder: (context, index) =>
+                  const SizedBox(height: AppSpacingTokens.s8),
               itemBuilder: (context, index) =>
                   _buildExtraPrizeRow(colors, rest[index]),
             ),
@@ -70,7 +71,7 @@ class TournamentPrizesTab extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(18.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         gradient: colors.metallicHeaderGradient,
         borderRadius: BorderRadius.circular(18.r),
@@ -80,7 +81,7 @@ class TournamentPrizesTab extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            padding: EdgeInsets.all(10.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s12),
             decoration: BoxDecoration(
               color: colors.gold.withValues(alpha: 0.16),
               shape: BoxShape.circle,
@@ -88,7 +89,7 @@ class TournamentPrizesTab extends StatelessWidget {
             ),
             child: PlaySpotSvgIcon(PlaySpotIcons.trophy, size: 32.sp),
           ),
-          SizedBox(width: 14.w),
+          const SizedBox(width: AppSpacingTokens.s16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,12 +100,12 @@ class TournamentPrizesTab extends StatelessWidget {
                   fontSize: AppTypographyTokens.captionSize,
                   fontWeight: FontWeight.w600,
                 ),
-                SizedBox(height: 3.h),
+                const SizedBox(height: AppSpacingTokens.s4),
                 AppText(
                   text:
                       '${totalAmount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
                   color: const Color(0xFFFBBF24),
-                  fontSize: 22.sp,
+                  fontSize: AppTypographyTokens.headingSize,
                   fontWeight: FontWeight.w900,
                 ),
               ],
@@ -121,12 +122,15 @@ class TournamentPrizesTab extends StatelessWidget {
   ) {
     final desc = prize.description;
     return PlaySpotSurfaceCard(
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s12,
+        vertical: AppSpacingTokens.s12,
+      ),
       borderRadius: 14,
       child: Row(
         children: [
           PlaySpotSvgIcon(PlaySpotIcons.trophy, size: 22.sp),
-          SizedBox(width: AppSpacingTokens.s12),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,7 +152,7 @@ class TournamentPrizesTab extends StatelessWidget {
           ),
           AppText(
             text: '${prize.amount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
-            color: colors.accent,
+            color: colors.accentText,
             fontSize: AppTypographyTokens.bodySize,
             fontWeight: FontWeight.w800,
           ),

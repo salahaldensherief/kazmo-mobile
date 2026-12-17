@@ -57,7 +57,7 @@ class _AmenityPill extends StatelessWidget {
             size: 13,
             color: leadingCheck ? tokens.success : tokens.success,
           ),
-          const SizedBox(width: 5),
+          const SizedBox(width: AppSpacingTokens.s4),
           AppText(
             text: label,
             variant: AppTextVariant.caption,

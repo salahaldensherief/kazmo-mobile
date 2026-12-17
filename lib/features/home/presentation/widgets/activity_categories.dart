@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,9 +46,10 @@ class ActivityCategories extends StatelessWidget {
           height: 122.h,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
             itemCount: uniqueCategories.length,
-            separatorBuilder: (_, _) => SizedBox(width: 10.w),
+            separatorBuilder: (_, _) =>
+                const SizedBox(width: AppSpacingTokens.s8),
             itemBuilder: (context, index) {
               final category = uniqueCategories[index];
               return PlaySpotEntrance(

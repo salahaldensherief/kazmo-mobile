@@ -11,10 +11,8 @@ import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
 import 'package:playspot/features/my_bookings/presentation/widgets/booking_card.dart';
 
 /// Scrollable list for one My Bookings tab with pull-to-refresh, empty state,
-/// and floating bottom-nav clearance.
+/// and consistent list insets.
 class MyBookingsList extends StatelessWidget {
-  static const double _navClearance = 100;
-
   final List<BookingModel> bookings;
   final String emptyTitle;
   final IconData emptyIcon;
@@ -42,7 +40,6 @@ class MyBookingsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
     return AppRefreshIndicator(
       onRefresh: onRefresh,
       child: bookings.isEmpty
@@ -55,7 +52,7 @@ class MyBookingsList extends StatelessWidget {
                     padding: EdgeInsetsDirectional.only(
                       start: AppSpacingTokens.s16,
                       end: AppSpacingTokens.s16,
-                      bottom: _navClearance + bottomInset,
+                      bottom: AppSpacingTokens.s16,
                     ),
                     child: Center(
                       child: AppStateView.empty(
@@ -79,7 +76,7 @@ class MyBookingsList extends StatelessWidget {
                 AppSpacingTokens.s16,
                 AppSpacingTokens.s16,
                 AppSpacingTokens.s16,
-                _navClearance + bottomInset,
+                AppSpacingTokens.s16,
               ),
               itemCount: bookings.length,
               separatorBuilder: (_, _) =>

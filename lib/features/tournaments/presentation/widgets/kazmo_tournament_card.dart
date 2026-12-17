@@ -201,7 +201,7 @@ class KazmoTournamentCard extends StatelessWidget {
                                     size: KazmoMoneySize.price,
                                     color: tokens.warning,
                                   ),
-                                  const SizedBox(height: 2),
+                                  const SizedBox(height: AppSpacingTokens.s4),
                                   AppText(
                                     text: AppStrings.prize.tr(),
                                     variant: AppTextVariant.overline,

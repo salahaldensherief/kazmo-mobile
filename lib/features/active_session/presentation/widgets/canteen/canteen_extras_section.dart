@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -40,11 +42,11 @@ class CanteenExtrasSection extends StatelessWidget {
         Row(
           children: [
             Icon(Icons.fastfood_rounded, color: colors.accent, size: 19.sp),
-            SizedBox(width: 6.w),
+            const SizedBox(width: AppSpacingTokens.s4),
             Expanded(
               child: AppText(
                 text: AppStrings.singleItems.tr(),
-                fontSize: 15.sp,
+                fontSize: AppTypographyTokens.subtitleSize,
                 fontWeight: FontWeight.bold,
                 color: colors.ink,
                 maxLines: 2,
@@ -53,7 +55,7 @@ class CanteenExtrasSection extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s8),
         ...extras.map((item) {
           final qty = getQty(item.id);
           final unavail = findUnavailable(unavailable, item.id);
@@ -66,7 +68,7 @@ class CanteenExtrasSection extends StatelessWidget {
             onRemove: () => onRemove(item),
           );
         }),
-        SizedBox(height: 14.h),
+        const SizedBox(height: AppSpacingTokens.s16),
       ],
     );
   }

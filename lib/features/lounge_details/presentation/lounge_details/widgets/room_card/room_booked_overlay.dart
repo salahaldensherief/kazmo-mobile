@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,14 +22,17 @@ class RoomBookedOverlay extends StatelessWidget {
         ),
         child: Center(
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacingTokens.s16,
+              vertical: AppSpacingTokens.s8,
+            ),
             decoration: BoxDecoration(
               color: colors.danger,
               borderRadius: BorderRadius.circular(999),
             ),
             child: AppText(
               text: AppStrings.booked.tr().toUpperCase(),
-              fontSize: 10.sp,
+              fontSize: AppTypographyTokens.overlineSize,
               fontWeight: FontWeight.w900,
               color: Colors.white,
               letterSpacing: 1,

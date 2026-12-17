@@ -82,7 +82,7 @@ class SessionSummaryCard extends StatelessWidget {
                         text: AppStrings.sessionDetails.tr(),
                         variant: AppTextVariant.bodyStrong,
                         fontWeight: FontWeight.w700,
-                        color: tokens.accent,
+                        color: tokens.accentText,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -179,7 +179,7 @@ class _DetailRow extends StatelessWidget {
             AppText(
               text: trailing,
               variant: AppTextVariant.bodyStrong,
-              color: tokens.accent,
+              color: tokens.accentText,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

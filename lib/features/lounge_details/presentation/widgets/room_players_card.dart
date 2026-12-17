@@ -52,68 +52,58 @@ class _RoomPlayersCardState extends State<RoomPlayersCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: AppStrings.roomPlayers.tr(),
-                      variant: AppTextVariant.bodyStrong,
-                      color: tokens.ink,
-                    ),
-                    const SizedBox(height: 2),
-                    AppText(
-                      text: AppStrings.roomPriceFixed.tr(),
-                      variant: AppTextVariant.caption,
-                      color: tokens.inkMuted,
-                    ),
-                  ],
+          KazmoStepper(
+            value: _players,
+            min: 1,
+            max: maxCap,
+            onChanged: (value) => setState(() => _players = value),
+            incrementLabel: AppStrings.canteenAddItem.tr(),
+            decrementLabel: AppStrings.canteenRemoveItem.tr(),
+            details: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: AppStrings.roomPlayers.tr(),
+                  variant: AppTextVariant.bodyStrong,
+                  color: tokens.ink,
                 ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s12),
-              KazmoStepper(
-                value: _players,
-                min: 1,
-                max: maxCap,
-                onChanged: (value) => setState(() => _players = value),
-              ),
-            ],
+                const SizedBox(height: AppSpacingTokens.s4),
+                AppText(
+                  text: AppStrings.roomPriceFixed.tr(),
+                  variant: AppTextVariant.caption,
+                  color: tokens.inkMuted,
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacingTokens.s12),
           Divider(height: 1, color: tokens.border),
           const SizedBox(height: AppSpacingTokens.s12),
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: AppStrings.extraControllers.tr(),
-                      variant: AppTextVariant.bodyStrong,
-                      color: tokens.ink,
-                    ),
-                    const SizedBox(height: 2),
-                    AppText(
-                      text:
-                          '+$extraPriceText ${AppStrings.egp.tr()} / ${AppStrings.hourUnit.tr()}',
-                      variant: AppTextVariant.caption,
-                      color: tokens.inkMuted,
-                    ),
-                  ],
+          KazmoStepper(
+            value: widget.extraControllers,
+            min: 0,
+            max: RoomPlayersCard.maxExtraControllers,
+            onChanged: (value) =>
+                widget.onControllersDelta(value - widget.extraControllers),
+            incrementLabel: AppStrings.canteenAddItem.tr(),
+            decrementLabel: AppStrings.canteenRemoveItem.tr(),
+            details: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: AppStrings.extraControllers.tr(),
+                  variant: AppTextVariant.bodyStrong,
+                  color: tokens.ink,
                 ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s12),
-              KazmoStepper(
-                value: widget.extraControllers,
-                min: 0,
-                max: RoomPlayersCard.maxExtraControllers,
-                onChanged: (value) =>
-                    widget.onControllersDelta(value - widget.extraControllers),
-              ),
-            ],
+                const SizedBox(height: AppSpacingTokens.s4),
+                AppText(
+                  text:
+                      '+$extraPriceText ${AppStrings.egp.tr()} / ${AppStrings.hourUnit.tr()}',
+                  variant: AppTextVariant.caption,
+                  color: tokens.inkMuted,
+                ),
+              ],
+            ),
           ),
         ],
       ),

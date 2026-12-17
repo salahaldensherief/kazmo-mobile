@@ -19,14 +19,11 @@ import 'widgets/profile_menu_section.dart';
 import 'widgets/referral_card.dart';
 
 class ProfileScreen extends StatelessWidget {
-  static const double _navClearance = 100;
-
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return ProfileLogoutListener(
       child: Scaffold(
@@ -70,7 +67,7 @@ class ProfileScreen extends StatelessWidget {
                   AppSpacingTokens.s16,
                   AppSpacingTokens.s16,
                   AppSpacingTokens.s16,
-                  _navClearance + bottomInset,
+                  AppSpacingTokens.s16,
                 ),
                 child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,

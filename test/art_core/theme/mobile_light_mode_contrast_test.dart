@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:playspot/art_core/theme/app_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 
 double _contrastRatio(Color a, Color b) {
@@ -27,7 +28,7 @@ void main() {
         );
         expect(
           _contrastRatio(c.inkMuted, c.surface),
-          greaterThanOrEqualTo(2.5),
+          greaterThanOrEqualTo(4.5),
         );
 
         // Primary brand accent (Electric Indigo) on white & white on accent
@@ -39,9 +40,9 @@ void main() {
         );
 
         // Semantic status colors on canvas, surface & soft pill tints
-        expect(_contrastRatio(c.success, c.surface), greaterThanOrEqualTo(3.5));
-        expect(_contrastRatio(c.warning, c.canvas), greaterThanOrEqualTo(3.0));
-        expect(_contrastRatio(c.warning, c.surface), greaterThanOrEqualTo(3.0));
+        expect(_contrastRatio(c.success, c.surface), greaterThanOrEqualTo(4.5));
+        expect(_contrastRatio(c.warning, c.canvas), greaterThanOrEqualTo(4.5));
+        expect(_contrastRatio(c.warning, c.surface), greaterThanOrEqualTo(4.5));
         expect(_contrastRatio(c.danger, c.canvas), greaterThanOrEqualTo(4.5));
         expect(_contrastRatio(c.danger, c.surface), greaterThanOrEqualTo(4.5));
         expect(_contrastRatio(c.coral, c.canvas), greaterThanOrEqualTo(4.5));
@@ -59,17 +60,17 @@ void main() {
     test('dark mode contrast tokens pass WCAG AA while fills stay intact', () {
       const d = PlaySpotColors.dark;
 
-      expect(d.inkMuted, const Color(0xFF64748B));
-      expect(_contrastRatio(d.inkMuted, d.canvas), greaterThanOrEqualTo(3.5));
-      expect(_contrastRatio(d.inkMuted, d.surface), greaterThanOrEqualTo(3.5));
+      expect(d.inkMuted, AppColorTokens.dark.inkMuted);
+      expect(_contrastRatio(d.inkMuted, d.canvas), greaterThanOrEqualTo(4.5));
+      expect(_contrastRatio(d.inkMuted, d.surface), greaterThanOrEqualTo(4.5));
       expect(
         _contrastRatio(d.inkMuted, d.surfaceRaised),
-        greaterThanOrEqualTo(3.0),
+        greaterThanOrEqualTo(4.5),
       );
 
       expect(d.accent, const Color(0xFF6265F1));
       expect(_contrastRatio(d.onAccent, d.accent), greaterThanOrEqualTo(4.5));
-      expect(d.accentText, const Color(0xFF818CF8));
+      expect(d.accentText, AppColorTokens.dark.accentText);
       expect(_contrastRatio(d.accentText, d.canvas), greaterThanOrEqualTo(4.5));
       expect(
         _contrastRatio(d.accentText, d.surface),
@@ -79,12 +80,42 @@ void main() {
         _contrastRatio(d.accentText, d.surfaceRaised),
         greaterThanOrEqualTo(4.5),
       );
+    });
 
-      // The dark soft tints are alpha surfaces; their contrast is validated
-      // against the composited surface during the component visual review.
-      expect(d.successSoft.a, greaterThan(0));
-      expect(d.warningSoft.a, greaterThan(0));
-      expect(d.dangerSoft.a, greaterThan(0));
+    test('status labels remain legible on composited card backgrounds', () {
+      for (final theme in [AppTheme.darkTheme, AppTheme.lightTheme]) {
+        final c = theme.extension<AppColorTokens>();
+        if (c == null) {
+          fail('Missing app colors');
+        }
+        for (final surface in [
+          c.canvas,
+          c.surface,
+          c.surfaceRaised,
+          c.surfaceSubtle,
+        ]) {
+          expect(
+            _contrastRatio(c.inkMuted, surface),
+            greaterThanOrEqualTo(4.5),
+          );
+          for (final pair in [
+            (c.warning, c.warningSoft),
+            (c.success, c.successSoft),
+            (c.danger, c.dangerSoft),
+            (c.accentText, c.accentSoft),
+          ]) {
+            expect(
+              _contrastRatio(pair.$1, Color.alphaBlend(pair.$2, surface)),
+              greaterThanOrEqualTo(4.5),
+              reason: 'Contrast below threshold',
+            );
+          }
+        }
+        expect(
+          _contrastRatio(c.onAccent, c.accentPress),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
     });
 
     test('AppTheme attaches PlaySpotColors for both light and dark themes', () {

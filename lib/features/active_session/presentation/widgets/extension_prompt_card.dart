@@ -154,7 +154,7 @@ class _ExtensionPromptCardState extends State<ExtensionPromptCard> {
                               _selectedMinutes,
                             ),
                             size: KazmoMoneySize.price,
-                            color: tokens.accent,
+                            color: tokens.accentText,
                           ),
                         ],
                       ),

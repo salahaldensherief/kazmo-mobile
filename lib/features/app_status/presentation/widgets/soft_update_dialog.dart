@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'dart:io';
 
@@ -76,7 +77,7 @@ class SoftUpdateDialog extends StatelessWidget {
 
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+      insetPadding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s24),
       child: PlaySpotSurfaceCard(
         borderRadius: 24,
         padding: EdgeInsets.all(24.r),
@@ -104,7 +105,7 @@ class SoftUpdateDialog extends StatelessWidget {
             AppText(
               text: title,
               textAlign: TextAlign.center,
-              fontSize: 18.sp,
+              fontSize: AppTypographyTokens.sectionHeadingSize,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),

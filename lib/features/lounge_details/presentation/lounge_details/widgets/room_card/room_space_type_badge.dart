@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -48,8 +50,11 @@ class RoomSpaceTypeBadge extends StatelessWidget {
         room.archetype == RoomArchetype.standard ||
         room.archetype == RoomArchetype.pc;
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 4.h),
-      padding: EdgeInsetsDirectional.symmetric(horizontal: 9.w, vertical: 3.h),
+      margin: EdgeInsets.symmetric(vertical: AppSpacingTokens.s4),
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s8,
+        vertical: AppSpacingTokens.s4,
+      ),
       decoration: BoxDecoration(
         color: isNeutral ? colors.surfaceSunken : room.archetypeSoftBg(colors),
         borderRadius: BorderRadius.circular(999),
@@ -61,11 +66,11 @@ class RoomSpaceTypeBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           PlaySpotSvgIcon(_archetypeIcon(room.archetype), size: 14.sp),
-          SizedBox(width: 5.w),
+          const SizedBox(width: AppSpacingTokens.s4),
           Flexible(
             child: AppText(
               text: label,
-              fontSize: 11,
+              fontSize: AppTypographyTokens.overlineSize,
               fontWeight: FontWeight.w700,
               color: isNeutral ? colors.inkSecondary : themeColor,
               letterSpacing: 0.2,

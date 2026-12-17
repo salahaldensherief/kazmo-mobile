@@ -60,7 +60,7 @@ class KazmoReviewCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: AppSpacingTokens.s4),
                     Directionality(
                       textDirection: TextDirection.ltr,
                       child: AppText(

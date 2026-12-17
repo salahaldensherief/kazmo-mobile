@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,17 +27,17 @@ class RoomPlayModeSelector extends StatelessWidget {
     return Wrap(
       alignment: WrapAlignment.spaceBetween,
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 10.w,
-      runSpacing: 8.h,
+      spacing: AppSpacingTokens.s8,
+      runSpacing: AppSpacingTokens.s8,
       children: [
         AppText(
           text: AppStrings.playMode.tr(),
-          fontSize: 12.5.sp,
+          fontSize: AppTypographyTokens.captionSize,
           color: colors.inkSecondary,
           fontWeight: FontWeight.w700,
         ),
         Container(
-          padding: EdgeInsets.all(3.w),
+          padding: EdgeInsets.all(AppSpacingTokens.s4),
           decoration: BoxDecoration(
             color: colors.surfaceSunken,
             borderRadius: BorderRadius.circular(12.r),
@@ -51,7 +53,7 @@ class RoomPlayModeSelector extends StatelessWidget {
                 icon: Icons.person_rounded,
                 label: AppStrings.singlePlay.tr(),
               ),
-              SizedBox(width: 4.w),
+              const SizedBox(width: AppSpacingTokens.s4),
               _buildOption(
                 context: context,
                 colors: colors,
@@ -81,7 +83,10 @@ class RoomPlayModeSelector extends StatelessWidget {
           context.read<LoungeDetailsCubit>().setRoomPlayMode(roomId, value),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSpacingTokens.s12,
+          vertical: AppSpacingTokens.s8,
+        ),
         decoration: BoxDecoration(
           color: isSelected ? color : Colors.transparent,
           borderRadius: BorderRadius.circular(9.r),
@@ -90,11 +95,11 @@ class RoomPlayModeSelector extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 14.sp, color: fgColor),
-            SizedBox(width: 5.w),
+            const SizedBox(width: AppSpacingTokens.s4),
             Flexible(
               child: AppText(
                 text: label,
-                fontSize: 11.5.sp,
+                fontSize: AppTypographyTokens.captionSize,
                 fontWeight: FontWeight.w700,
                 color: fgColor,
                 maxLines: 1,

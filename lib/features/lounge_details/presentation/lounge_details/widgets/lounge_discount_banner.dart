@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +25,7 @@ class LoungeDiscountBanner extends StatelessWidget {
       child: Row(
         children: [
           Icon(Icons.local_offer_rounded, color: colors.warning, size: 20),
-          const SizedBox(width: 10),
+          const SizedBox(width: AppSpacingTokens.s8),
           Expanded(
             child: AppText(
               text:
@@ -36,16 +38,16 @@ class LoungeDiscountBanner extends StatelessWidget {
               style: TextStyle(
                 color: colors.ink,
                 fontWeight: FontWeight.bold,
-                fontSize: 13,
+                fontSize: AppTypographyTokens.labelSize,
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSpacingTokens.s8),
           AppText(
             text: '${lounge.discountPercentage}%',
             style: TextStyle(
               color: colors.warning,
-              fontSize: 16,
+              fontSize: AppTypographyTokens.titleSize,
               fontWeight: FontWeight.w900,
             ),
           ),

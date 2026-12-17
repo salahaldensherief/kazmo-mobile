@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'base_shimmer.dart';
@@ -22,12 +23,12 @@ class LoungeCardShimmer extends StatelessWidget {
             borderRadius: 16.r,
           ),
           Padding(
-            padding: EdgeInsets.all(8.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 BaseShimmer(width: 110.w, height: 13.h),
-                SizedBox(height: 6.h),
+                const SizedBox(height: AppSpacingTokens.s4),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -35,7 +36,7 @@ class LoungeCardShimmer extends StatelessWidget {
                     BaseShimmer(width: 50.w, height: 10.h),
                   ],
                 ),
-                SizedBox(height: 6.h),
+                const SizedBox(height: AppSpacingTokens.s4),
                 BaseShimmer(width: 70.w, height: 14.h),
               ],
             ),

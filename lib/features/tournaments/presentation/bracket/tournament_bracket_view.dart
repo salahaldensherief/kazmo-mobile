@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -61,21 +63,21 @@ class TournamentBracketView extends StatelessWidget {
       children: [
         // Bracket Section Header matching Design Board Screen 02
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               AppText(
                 text: AppStrings.knockoutBracket.tr(),
-                fontSize: 15.sp,
+                fontSize: AppTypographyTokens.subtitleSize,
                 fontWeight: FontWeight.w800,
                 color: colors.ink,
               ),
               if (hasLiveMatch)
                 Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 4.h,
+                    horizontal: AppSpacingTokens.s12,
+                    vertical: AppSpacingTokens.s4,
                   ),
                   decoration: BoxDecoration(
                     color: colors.accentSoft,
@@ -94,10 +96,10 @@ class TournamentBracketView extends StatelessWidget {
                           shape: BoxShape.circle,
                         ),
                       ),
-                      SizedBox(width: 5.w),
+                      const SizedBox(width: AppSpacingTokens.s4),
                       AppText(
                         text: AppStrings.liveNow.tr(),
-                        fontSize: 11.sp,
+                        fontSize: AppTypographyTokens.overlineSize,
                         fontWeight: FontWeight.w700,
                         color: colors.isDark
                             ? colors.secondaryAccent
@@ -109,7 +111,7 @@ class TournamentBracketView extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 12.h),
+        const SizedBox(height: AppSpacingTokens.s12),
 
         // Horizontal Scrollable Knockout Bracket Columns
         LayoutBuilder(
@@ -120,7 +122,12 @@ class TournamentBracketView extends StatelessWidget {
             return SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 8.h),
+              padding: EdgeInsetsDirectional.fromSTEB(
+                AppSpacingTokens.s16,
+                0,
+                AppSpacingTokens.s16,
+                AppSpacingTokens.s8,
+              ),
               child: IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -159,14 +166,14 @@ class TournamentBracketView extends StatelessWidget {
         ),
 
         if (bronze != null) ...[
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s16),
           AppText(
             text: AppStrings.thirdPlace.tr(),
-            fontSize: 12.sp,
+            fontSize: AppTypographyTokens.captionSize,
             fontWeight: FontWeight.w700,
             color: colors.warning,
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           Builder(
             builder: (_) {
               final bronzeMatch = bronze;
@@ -199,8 +206,11 @@ class TournamentBracketView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 8.w),
-            margin: EdgeInsets.only(bottom: 10.h),
+            padding: EdgeInsets.symmetric(
+              vertical: AppSpacingTokens.s8,
+              horizontal: AppSpacingTokens.s8,
+            ),
+            margin: EdgeInsets.only(bottom: AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: isFinalRound ? colors.goldSoft : colors.surfaceSunken,
               borderRadius: BorderRadius.circular(8.r),
@@ -215,12 +225,12 @@ class TournamentBracketView extends StatelessWidget {
                     size: 13.sp,
                     color: colors.gold,
                   ),
-                  SizedBox(width: 4.w),
+                  const SizedBox(width: AppSpacingTokens.s4),
                 ],
                 Flexible(
                   child: AppText(
                     text: roundTitle,
-                    fontSize: 11.sp,
+                    fontSize: AppTypographyTokens.overlineSize,
                     fontWeight: FontWeight.w800,
                     color: isFinalRound ? colors.gold : colors.inkSecondary,
                     textAlign: TextAlign.center,
@@ -236,7 +246,7 @@ class TournamentBracketView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 for (var i = 0; i < roundMatches.length; i++) ...[
-                  if (i > 0) SizedBox(height: 12.h),
+                  if (i > 0) const SizedBox(height: AppSpacingTokens.s12),
                   BracketMatchNode(
                     match: roundMatches[i],
                     isGrandFinal: isFinalRound,

@@ -67,7 +67,7 @@ class BookingSessionSummary extends StatelessWidget {
                     text: AppStrings.bookingEditable.tr(),
                     variant: AppTextVariant.caption,
                     fontWeight: FontWeight.w600,
-                    color: tokens.accent,
+                    color: tokens.accentText,
                     maxLines: 1,
                   ),
                 ],

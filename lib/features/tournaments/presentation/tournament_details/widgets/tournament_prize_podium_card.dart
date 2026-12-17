@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,7 +31,7 @@ class TournamentPrizePodiumCard extends StatelessWidget {
     final topThree = sorted.take(3).toList();
 
     return PlaySpotSurfaceCard(
-      padding: EdgeInsets.all(14.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s12),
       borderRadius: 18,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,14 +39,14 @@ class TournamentPrizePodiumCard extends StatelessWidget {
           AppText(
             text: title ?? AppStrings.prizeDistribution.tr(),
             color: colors.ink,
-            fontSize: 14.5.sp,
+            fontSize: AppTypographyTokens.bodySize,
             fontWeight: FontWeight.w800,
           ),
-          SizedBox(height: 12.h),
+          const SizedBox(height: AppSpacingTokens.s12),
           Row(
             children: [
               for (int i = 0; i < topThree.length; i++) ...[
-                if (i > 0) SizedBox(width: 8.w),
+                if (i > 0) const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(child: _buildPodiumTile(colors, topThree[i])),
               ],
             ],
@@ -65,7 +67,10 @@ class TournamentPrizePodiumCard extends StatelessWidget {
         : '#${prize.placement}';
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 11.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s8,
+        vertical: AppSpacingTokens.s12,
+      ),
       decoration: BoxDecoration(
         color: isFirst ? colors.goldSoft : colors.surfaceSunken,
         borderRadius: BorderRadius.circular(14.r),
@@ -79,21 +84,21 @@ class TournamentPrizePodiumCard extends StatelessWidget {
             isFirst ? PlaySpotIcons.vipCrown : PlaySpotIcons.medalCrown,
             size: 24.sp,
           ),
-          SizedBox(height: 6.h),
+          const SizedBox(height: AppSpacingTokens.s4),
           AppText(
             text: rankLabel,
             color: isFirst ? colors.warning : colors.inkSecondary,
-            fontSize: 11.sp,
+            fontSize: AppTypographyTokens.overlineSize,
             fontWeight: FontWeight.w700,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: 3.h),
+          const SizedBox(height: AppSpacingTokens.s4),
           AppText(
             text: '${prize.amount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
             color: colors.ink,
-            fontSize: 13.sp,
+            fontSize: AppTypographyTokens.labelSize,
             fontWeight: FontWeight.w800,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

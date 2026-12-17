@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -19,11 +21,11 @@ class CanteenNoteField extends StatelessWidget {
       children: [
         AppText(
           text: AppStrings.orderNoteHint.tr(),
-          fontSize: 12.sp,
+          fontSize: AppTypographyTokens.captionSize,
           fontWeight: FontWeight.w600,
           color: colors.inkSecondary,
         ),
-        SizedBox(height: 6.h),
+        const SizedBox(height: AppSpacingTokens.s4),
         Container(
           decoration: BoxDecoration(
             color: colors.surfaceSubtle,
@@ -41,14 +43,20 @@ class CanteenNoteField extends StatelessWidget {
                 size: 22.sp,
               ),
               hintText: AppStrings.orderNoteHint.tr(),
-              hintStyle: TextStyle(color: colors.inkMuted, fontSize: 12.5.sp),
+              hintStyle: TextStyle(
+                color: colors.inkMuted,
+                fontSize: AppTypographyTokens.captionSize,
+              ),
               border: InputBorder.none,
               contentPadding: EdgeInsetsDirectional.symmetric(
-                horizontal: 14.w,
-                vertical: 12.h,
+                horizontal: AppSpacingTokens.s12,
+                vertical: AppSpacingTokens.s12,
               ),
             ),
-            style: TextStyle(color: colors.ink, fontSize: 13.5.sp),
+            style: TextStyle(
+              color: colors.ink,
+              fontSize: AppTypographyTokens.bodySize,
+            ),
           ),
         ),
       ],

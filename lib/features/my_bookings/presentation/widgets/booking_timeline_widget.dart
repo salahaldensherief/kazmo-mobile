@@ -84,7 +84,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Padding(
-              padding: EdgeInsetsDirectional.only(bottom: 12.h),
+              padding: EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s12),
               child: Row(
                 children: [
                   Container(
@@ -100,7 +100,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                       size: 16.sp,
                     ),
                   ),
-                  SizedBox(width: AppSpacingTokens.s8),
+                  const SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
                     child: AppText(
                       text: AppStrings.bookingTimelineTitle.tr(),
@@ -118,7 +118,8 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: state.items.length,
-              separatorBuilder: (context, index) => SizedBox(height: 2.h),
+              separatorBuilder: (context, index) =>
+                  const SizedBox(height: AppSpacingTokens.s4),
               itemBuilder: (context, index) {
                 final item = state.items[index];
                 final isLast = index == state.items.length - 1;
@@ -144,7 +145,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
         children: List.generate(
           2,
           (index) => Padding(
-            padding: EdgeInsets.symmetric(vertical: 6.h),
+            padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s8),
             child: Row(
               children: [
                 Container(
@@ -155,7 +156,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                     shape: BoxShape.circle,
                   ),
                 ),
-                SizedBox(width: AppSpacingTokens.s12),
+                const SizedBox(width: AppSpacingTokens.s12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,7 +169,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                           borderRadius: BorderRadius.circular(6.r),
                         ),
                       ),
-                      SizedBox(height: 6.h),
+                      const SizedBox(height: AppSpacingTokens.s4),
                       Container(
                         width: 90.w,
                         height: 10.h,
@@ -195,7 +196,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
     bool isArabic,
   ) {
     return Container(
-      padding: EdgeInsets.all(14.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.dangerSoft,
         borderRadius: BorderRadius.circular(14.r),
@@ -211,7 +212,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                 color: colors.danger,
                 size: 18.sp,
               ),
-              SizedBox(width: AppSpacingTokens.s8),
+              const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: AppText(
                   text: error,
@@ -222,7 +223,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
               ),
             ],
           ),
-          SizedBox(height: 10.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: SizedBox(
@@ -257,7 +258,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
 
   Widget _buildEmptyView(PlaySpotColors colors) {
     return Container(
-      padding: EdgeInsets.all(14.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.surfaceSunken,
         borderRadius: BorderRadius.circular(14.r),
@@ -270,7 +271,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
             color: colors.inkSecondary,
             size: 18.sp,
           ),
-          SizedBox(width: AppSpacingTokens.s8),
+          const SizedBox(width: AppSpacingTokens.s8),
           Expanded(
             child: AppText(
               text: AppStrings.noTimelineUpdates.tr(),
@@ -403,17 +404,20 @@ class _TimelineTileNode extends StatelessWidget {
                 Expanded(
                   child: Container(
                     width: 1.5.w,
-                    margin: EdgeInsets.symmetric(vertical: 4.h),
+                    margin: EdgeInsets.symmetric(vertical: AppSpacingTokens.s4),
                     color: colors.borderStrong,
                   ),
                 ),
             ],
           ),
-          SizedBox(width: 10.w),
+          const SizedBox(width: AppSpacingTokens.s8),
           Expanded(
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-              margin: EdgeInsets.only(bottom: isLast ? 0 : 10.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacingTokens.s12,
+                vertical: AppSpacingTokens.s12,
+              ),
+              margin: EdgeInsets.only(bottom: isLast ? 0 : AppSpacingTokens.s8),
               decoration: BoxDecoration(
                 color: colors.surfaceSunken,
                 borderRadius: BorderRadius.circular(12.r),
@@ -429,14 +433,14 @@ class _TimelineTileNode extends StatelessWidget {
                     color: colors.ink,
                     maxLines: 2,
                   ),
-                  SizedBox(height: 3.h),
+                  const SizedBox(height: AppSpacingTokens.s4),
                   AppText(
                     text: timestampText,
                     fontSize: AppTypographyTokens.captionSize,
                     color: colors.inkSecondary,
                   ),
                   if (payload != null && payload.isNotEmpty) ...[
-                    SizedBox(height: 6.h),
+                    const SizedBox(height: AppSpacingTokens.s4),
                     _buildPayloadDetails(payload, colors),
                   ],
                 ],
@@ -457,7 +461,10 @@ class _TimelineTileNode extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s8,
+        vertical: AppSpacingTokens.s8,
+      ),
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(8.r),

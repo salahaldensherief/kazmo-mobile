@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
@@ -35,13 +37,13 @@ class LoungeTournamentBanner extends StatelessWidget {
               text: tournament.title,
               style: TextStyle(fontWeight: FontWeight.bold, color: colors.ink),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacingTokens.s8),
             AppText(
               text:
                   '${tournament.game} · ${tournament.entryFee} ${AppStrings.egp.tr()}',
               style: TextStyle(color: colors.inkSecondary),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacingTokens.s8),
             AppButton(
               content: ButtonContent(label: AppStrings.tournamentDetails.tr()),
               behavior: ButtonBehavior.tap(
@@ -54,7 +56,7 @@ class LoungeTournamentBanner extends StatelessWidget {
                 height: 48 * MediaQuery.textScalerOf(context).scale(1),
                 borderColor: actionColor,
                 textStyle: TextStyle(
-                  fontSize: 14,
+                  fontSize: AppTypographyTokens.bodySize,
                   fontWeight: FontWeight.w600,
                   color: actionColor,
                 ),

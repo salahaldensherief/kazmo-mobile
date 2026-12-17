@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -91,7 +93,7 @@ class HomeLoungeList extends StatelessWidget {
 
           return SliverToBoxAdapter(
             child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 40.h),
+              padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s32),
               child: AppStateView.empty(
                 icon: Icons.search_off_rounded,
                 title: emptyTitle,
@@ -109,10 +111,11 @@ class HomeLoungeList extends StatelessWidget {
         final Widget listSliver;
         if (crossAxisCount == 1) {
           listSliver = SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
             sliver: SliverList.separated(
               itemCount: lounges.length,
-              separatorBuilder: (context, index) => SizedBox(height: 16.h),
+              separatorBuilder: (context, index) =>
+                  const SizedBox(height: AppSpacingTokens.s16),
               itemBuilder: (context, index) {
                 final lounge = lounges[index];
                 final heroTag = 'lounge_${lounge.id}_main';
@@ -132,12 +135,12 @@ class HomeLoungeList extends StatelessWidget {
           );
         } else {
           listSliver = SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
             sliver: SliverGrid(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: crossAxisCount,
-                crossAxisSpacing: 12.w,
-                mainAxisSpacing: 12.h,
+                crossAxisSpacing: AppSpacingTokens.s12,
+                mainAxisSpacing: AppSpacingTokens.s12,
                 mainAxisExtent: 236,
               ),
               delegate: SliverChildBuilderDelegate(
@@ -176,12 +179,17 @@ class HomeLoungeList extends StatelessWidget {
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 12.h),
+                padding: EdgeInsetsDirectional.fromSTEB(
+                  AppSpacingTokens.s16,
+                  0,
+                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s12,
+                ),
                 child: Container(
                   key: const Key('home_refresh_failure_banner'),
                   padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 10.h,
+                    horizontal: AppSpacingTokens.s12,
+                    vertical: AppSpacingTokens.s12,
                   ),
                   decoration: BoxDecoration(
                     color: colors.dangerSoft,
@@ -197,11 +205,11 @@ class HomeLoungeList extends StatelessWidget {
                         size: 18.sp,
                         color: colors.danger,
                       ),
-                      SizedBox(width: 8.w),
+                      const SizedBox(width: AppSpacingTokens.s8),
                       Expanded(
                         child: AppText(
                           text: AppStrings.refreshFailedBanner.tr(),
-                          fontSize: 12.sp,
+                          fontSize: AppTypographyTokens.captionSize,
                           fontWeight: FontWeight.w600,
                           color: colors.ink,
                         ),
@@ -211,12 +219,12 @@ class HomeLoungeList extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8.r),
                         child: Padding(
                           padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 6.h,
+                            horizontal: AppSpacingTokens.s8,
+                            vertical: AppSpacingTokens.s8,
                           ),
                           child: AppText(
                             text: AppStrings.retry.tr(),
-                            fontSize: 12.sp,
+                            fontSize: AppTypographyTokens.captionSize,
                             fontWeight: FontWeight.w700,
                             color: colors.danger,
                           ),

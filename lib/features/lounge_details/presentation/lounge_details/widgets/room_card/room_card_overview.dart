@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -63,7 +64,7 @@ class RoomCardOverview extends StatelessWidget {
               if (data.hasOffer(room)) RoomPromoBadge(tag: _offer(arabic)),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacingTokens.s8),
           RoomHeader(
             room: room,
             isArabic: arabic,
@@ -71,13 +72,13 @@ class RoomCardOverview extends StatelessWidget {
             isExpanded: expanded,
             themeColor: room.themeColor,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacingTokens.s8),
           RoomSpaceTypeBadge(
             room: room,
             isArabic: arabic,
             themeColor: room.themeColor,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacingTokens.s8),
           RoomQuickSpecs(room: room),
         ],
       ),

@@ -40,12 +40,12 @@ class ActionCard extends StatelessWidget {
           side: BorderSide(color: colors.border),
         ),
         child: Padding(
-          padding: EdgeInsets.all(20.w),
+          padding: EdgeInsets.all(AppSpacingTokens.s20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: EdgeInsets.all(14.w),
+                padding: EdgeInsets.all(AppSpacingTokens.s12),
                 decoration: BoxDecoration(
                   color: colors.accentSoft,
                   shape: BoxShape.circle,
@@ -56,15 +56,15 @@ class ActionCard extends StatelessWidget {
                   size: 32.sp,
                 ),
               ),
-              SizedBox(height: AppSpacingTokens.s16),
+              const SizedBox(height: AppSpacingTokens.s16),
               AppText(
                 text: AppStrings.confirmExtensionTitle.tr(),
-                fontSize: 18.sp,
+                fontSize: AppTypographyTokens.sectionHeadingSize,
                 fontWeight: FontWeight.w800,
                 color: colors.ink,
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: 10.h),
+              const SizedBox(height: AppSpacingTokens.s8),
               AppText(
                 text: AppStrings.confirmExtensionSubtitle.tr(
                   args: [label, cost.toInt().toString()],
@@ -73,7 +73,7 @@ class ActionCard extends StatelessWidget {
                 color: colors.inkSecondary,
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: AppSpacingTokens.s24),
+              const SizedBox(height: AppSpacingTokens.s24),
               Row(
                 children: [
                   Expanded(
@@ -94,7 +94,7 @@ class ActionCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(width: AppSpacingTokens.s12),
+                  const SizedBox(width: AppSpacingTokens.s12),
                   Expanded(
                     child: AppButton(
                       content: ButtonContent(label: AppStrings.next.tr()),
@@ -138,7 +138,10 @@ class ActionCard extends StatelessWidget {
                 },
           borderRadius: BorderRadius.circular(18.r),
           child: Container(
-            padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 8.w),
+            padding: EdgeInsets.symmetric(
+              vertical: AppSpacingTokens.s12,
+              horizontal: AppSpacingTokens.s8,
+            ),
             decoration: BoxDecoration(
               color: colors.surface,
               borderRadius: BorderRadius.circular(18.r),
@@ -154,9 +157,12 @@ class ActionCard extends StatelessWidget {
                   fontSize: AppTypographyTokens.bodySize,
                   color: colors.ink,
                 ),
-                SizedBox(height: 6.h),
+                const SizedBox(height: AppSpacingTokens.s4),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacingTokens.s8,
+                    vertical: AppSpacingTokens.s4,
+                  ),
                   decoration: BoxDecoration(
                     color: colors.accentSoft,
                     borderRadius: BorderRadius.circular(999),
@@ -165,7 +171,7 @@ class ActionCard extends StatelessWidget {
                     text: "${cost.toInt()} ${AppStrings.egpSymbol.tr()}",
                     fontSize: AppTypographyTokens.captionSize,
                     fontWeight: FontWeight.bold,
-                    color: colors.accent,
+                    color: colors.accentText,
                   ),
                 ),
               ],

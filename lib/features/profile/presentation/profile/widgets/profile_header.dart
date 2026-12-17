@@ -66,7 +66,7 @@ class ProfileHeader extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   if (phone.isNotEmpty) ...[
-                    const SizedBox(height: 2),
+                    const SizedBox(height: AppSpacingTokens.s4),
                     Directionality(
                       textDirection: ui.TextDirection.ltr,
                       child: AppText(

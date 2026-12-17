@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -31,7 +32,7 @@ class SocialButtons extends StatelessWidget {
                 onTap: googleOnTap,
               ),
             ),
-            SizedBox(width: 10.w),
+            const SizedBox(width: AppSpacingTokens.s8),
             Expanded(
               child: _socialMediaContainer(
                 colors: colors,
@@ -42,18 +43,18 @@ class SocialButtons extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 14.h),
+        const SizedBox(height: AppSpacingTokens.s16),
         Row(
           children: [
             Expanded(child: Container(height: 1, color: colors.border)),
-            SizedBox(width: 10.w),
+            const SizedBox(width: AppSpacingTokens.s8),
             AppText(
               text: AppStrings.or.tr(),
               color: colors.inkMuted,
               fontSize: AppTypographyTokens.overlineSize,
               fontWeight: FontWeight.w600,
             ),
-            SizedBox(width: 10.w),
+            const SizedBox(width: AppSpacingTokens.s8),
             Expanded(child: Container(height: 1, color: colors.border)),
           ],
         ),
@@ -74,7 +75,7 @@ class SocialButtons extends StatelessWidget {
         borderRadius: BorderRadius.circular(14.r),
         child: Container(
           height: 46.h,
-          padding: EdgeInsets.symmetric(horizontal: 10.w),
+          padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s12),
           decoration: BoxDecoration(
             color: colors.accentSoft,
             borderRadius: BorderRadius.circular(14.r),
@@ -90,7 +91,7 @@ class SocialButtons extends StatelessWidget {
                 matchTextDirection: false,
               ),
               if (label.isNotEmpty) ...[
-                SizedBox(width: 7.w),
+                const SizedBox(width: AppSpacingTokens.s8),
                 Flexible(
                   child: AppText(
                     text: label,

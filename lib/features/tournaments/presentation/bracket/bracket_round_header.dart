@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
@@ -56,7 +58,7 @@ class BracketRoundHeader extends StatelessWidget {
         style: TextStyle(
           color: isFinal ? colors.gold : colors.accent,
           fontWeight: FontWeight.bold,
-          fontSize: 10,
+          fontSize: AppTypographyTokens.overlineSize,
         ),
       ),
     );
@@ -74,12 +76,12 @@ class BracketEmptyState extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const PlaySpotSvgIcon(PlaySpotIcons.bracket, size: 56),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppText(
           text: AppStrings.tournamentBracket.tr(),
           style: TextStyle(
             color: colors.inkSecondary,
-            fontSize: 16,
+            fontSize: AppTypographyTokens.titleSize,
             fontWeight: FontWeight.bold,
           ),
         ),

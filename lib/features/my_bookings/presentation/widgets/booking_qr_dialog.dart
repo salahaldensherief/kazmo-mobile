@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -31,10 +33,10 @@ class BookingQrDialog extends StatelessWidget {
     final colors = PlaySpotColors.of(context);
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: EdgeInsets.symmetric(horizontal: 24.w),
+      insetPadding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s24),
       child: PlaySpotSurfaceCard(
         borderRadius: 24,
-        padding: EdgeInsets.all(24.w),
+        padding: EdgeInsets.all(AppSpacingTokens.s24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -43,7 +45,7 @@ class BookingQrDialog extends StatelessWidget {
               children: [
                 AppText(
                   text: AppStrings.bookingQrTitle.tr(),
-                  fontSize: 18.sp,
+                  fontSize: AppTypographyTokens.sectionHeadingSize,
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),
@@ -57,10 +59,10 @@ class BookingQrDialog extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 12.h),
+            const SizedBox(height: AppSpacingTokens.s12),
 
             Container(
-              padding: EdgeInsets.all(16.w),
+              padding: EdgeInsets.all(AppSpacingTokens.s16),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20.r),
@@ -73,33 +75,33 @@ class BookingQrDialog extends StatelessWidget {
                 gapless: false,
               ),
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: AppSpacingTokens.s16),
 
             AppText(
               text: booking.loungeName.isNotEmpty
                   ? booking.loungeName
                   : AppStrings.playSpot.tr(),
-              fontSize: 16.sp,
+              fontSize: AppTypographyTokens.titleSize,
               fontWeight: FontWeight.bold,
-              color: colors.accent,
+              color: colors.accentText,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 4.h),
+            const SizedBox(height: AppSpacingTokens.s4),
             AppText(
               text: '${booking.roomName} • ${booking.date.toAppDateString()}',
-              fontSize: 12.sp,
+              fontSize: AppTypographyTokens.captionSize,
               color: colors.inkSecondary,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 4.h),
+            const SizedBox(height: AppSpacingTokens.s4),
             AppText(
               text: AppStrings.bookingIdLabel.tr(
                 namedArgs: {'id': booking.id.toString()},
               ),
-              fontSize: 11.sp,
+              fontSize: AppTypographyTokens.overlineSize,
               color: colors.inkMuted,
             ),
-            SizedBox(height: 20.h),
+            const SizedBox(height: AppSpacingTokens.s20),
 
             AppButton(
               content: ButtonContent(label: AppStrings.close.tr()),
@@ -112,7 +114,7 @@ class BookingQrDialog extends StatelessWidget {
                 textStyle: TextStyle(
                   color: colors.ink,
                   fontWeight: FontWeight.w700,
-                  fontSize: 13.sp,
+                  fontSize: AppTypographyTokens.labelSize,
                 ),
               ),
               behavior: ButtonBehavior.tap(onTap: () => Navigator.pop(context)),

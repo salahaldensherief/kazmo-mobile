@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -47,11 +49,11 @@ class CanteenCombosSection extends StatelessWidget {
               color: colors.warning,
               size: 19.sp,
             ),
-            SizedBox(width: 6.w),
+            const SizedBox(width: AppSpacingTokens.s4),
             Expanded(
               child: AppText(
                 text: AppStrings.combosAndOffers.tr(),
-                fontSize: 15.sp,
+                fontSize: AppTypographyTokens.subtitleSize,
                 fontWeight: FontWeight.bold,
                 color: colors.ink,
                 maxLines: 2,
@@ -60,7 +62,7 @@ class CanteenCombosSection extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s8),
         ...combos.map((combo) {
           final qty = getQty(combo.id);
           final unavail = findUnavailable(unavailable, combo);
@@ -73,7 +75,7 @@ class CanteenCombosSection extends StatelessWidget {
             onRemove: () => onRemove(combo),
           );
         }),
-        SizedBox(height: 16.h),
+        const SizedBox(height: AppSpacingTokens.s16),
       ],
     );
   }

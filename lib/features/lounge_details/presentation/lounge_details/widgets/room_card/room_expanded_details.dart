@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import '../../room_card_presentation.dart';
 import 'room_theme_extension.dart';
 import 'package:flutter/material.dart';
@@ -54,7 +55,7 @@ class RoomExpandedDetails extends StatelessWidget {
       if (room.activityOptions.isNotEmpty)
         AppText(
           text: AppStrings.activityBaseRateNote.tr(),
-          fontSize: 12,
+          fontSize: AppTypographyTokens.captionSize,
           color: colors.inkSecondary,
         ),
       if (room.images.isNotEmpty)

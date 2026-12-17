@@ -158,7 +158,7 @@ class TournamentHistoryCard extends StatelessWidget {
                     text: AppStrings.viewBracket.tr(),
                     variant: AppTextVariant.label,
                     fontWeight: FontWeight.w700,
-                    color: tokens.accent,
+                    color: tokens.accentText,
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),
                   Icon(

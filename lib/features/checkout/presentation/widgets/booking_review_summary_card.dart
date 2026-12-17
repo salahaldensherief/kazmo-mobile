@@ -92,7 +92,7 @@ class BookingReviewSummaryCard extends StatelessWidget {
             valueWidget: PriceWidget(
               price: summary.total,
               size: KazmoMoneySize.price,
-              color: tokens.accent,
+              color: tokens.accentText,
             ),
           ),
           if (proofLabel != null) ...[

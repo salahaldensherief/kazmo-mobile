@@ -38,7 +38,7 @@ class QuickActions extends StatelessWidget {
         if (isPending) {
           return Container(
             width: double.infinity,
-            padding: EdgeInsets.all(15.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s16),
             decoration: BoxDecoration(
               color: colors.warningSoft,
               borderRadius: BorderRadius.circular(18.r),
@@ -50,7 +50,7 @@ class QuickActions extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: EdgeInsets.all(10.w),
+                  padding: EdgeInsets.all(AppSpacingTokens.s12),
                   decoration: BoxDecoration(
                     color: colors.warning.withValues(alpha: 0.15),
                     shape: BoxShape.circle,
@@ -65,7 +65,7 @@ class QuickActions extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(width: 14.w),
+                const SizedBox(width: AppSpacingTokens.s16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,7 +77,7 @@ class QuickActions extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                         color: colors.warning,
                       ),
-                      SizedBox(height: AppSpacingTokens.s4),
+                      const SizedBox(height: AppSpacingTokens.s4),
                       AppText(
                         text: AppStrings.extensionPendingSubtitle.tr(
                           args: [pendingMins.toString()],
@@ -96,7 +96,7 @@ class QuickActions extends StatelessWidget {
         if (isRejected) {
           return Container(
             width: double.infinity,
-            padding: EdgeInsets.all(15.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s16),
             decoration: BoxDecoration(
               color: colors.dangerSoft,
               borderRadius: BorderRadius.circular(18.r),
@@ -108,7 +108,7 @@ class QuickActions extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: EdgeInsets.all(10.w),
+                  padding: EdgeInsets.all(AppSpacingTokens.s12),
                   decoration: BoxDecoration(
                     color: colors.danger.withValues(alpha: 0.15),
                     shape: BoxShape.circle,
@@ -119,7 +119,7 @@ class QuickActions extends StatelessWidget {
                     size: 22.sp,
                   ),
                 ),
-                SizedBox(width: 14.w),
+                const SizedBox(width: AppSpacingTokens.s16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,7 +131,7 @@ class QuickActions extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                         color: colors.danger,
                       ),
-                      SizedBox(height: AppSpacingTokens.s4),
+                      const SizedBox(height: AppSpacingTokens.s4),
                       AppText(
                         text: AppStrings.extensionDeclinedSubtitle.tr(),
                         fontSize: AppTypographyTokens.captionSize,
@@ -155,7 +155,7 @@ class QuickActions extends StatelessWidget {
                   color: colors.accent,
                   size: 18.sp,
                 ),
-                SizedBox(width: AppSpacingTokens.s8),
+                const SizedBox(width: AppSpacingTokens.s8),
                 AppText(
                   text: AppStrings.extendTime.tr(),
                   fontSize: AppTypographyTokens.titleSize,
@@ -164,7 +164,7 @@ class QuickActions extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: AppSpacingTokens.s12),
+            const SizedBox(height: AppSpacingTokens.s12),
             Row(
               children: [
                 ActionCard(
@@ -173,14 +173,14 @@ class QuickActions extends StatelessWidget {
                   cost: cost15,
                   isLoading: isLoading,
                 ),
-                SizedBox(width: AppSpacingTokens.s8),
+                const SizedBox(width: AppSpacingTokens.s8),
                 ActionCard(
                   label: AppStrings.min30.tr(),
                   mins: 30,
                   cost: cost30,
                   isLoading: isLoading,
                 ),
-                SizedBox(width: AppSpacingTokens.s8),
+                const SizedBox(width: AppSpacingTokens.s8),
                 ActionCard(
                   label: AppStrings.hr1.tr(),
                   mins: 60,

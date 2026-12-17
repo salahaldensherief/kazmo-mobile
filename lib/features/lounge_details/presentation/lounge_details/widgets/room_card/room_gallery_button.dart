@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
@@ -26,7 +27,10 @@ class RoomGalleryButton extends StatelessWidget {
     buttonConfig: ButtonConfig.outlined(
       height: 48 * MediaQuery.textScalerOf(context).scale(1),
       borderColor: themeColor,
-      textStyle: TextStyle(fontSize: 14, color: themeColor),
+      textStyle: TextStyle(
+        fontSize: AppTypographyTokens.bodySize,
+        color: themeColor,
+      ),
     ),
     behavior: ButtonBehavior.tap(
       onTap: () => Navigator.push(

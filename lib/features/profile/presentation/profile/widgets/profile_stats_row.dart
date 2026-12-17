@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,7 +40,7 @@ class ProfileStatsRow extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: 10.w),
+            const SizedBox(width: AppSpacingTokens.s8),
             Expanded(
               child: BlocBuilder<FavoritesCubit, FavoritesState>(
                 buildWhen: (previous, current) =>
@@ -72,21 +74,24 @@ class ProfileStatsRow extends StatelessWidget {
   ) {
     return PlaySpotSurfaceCard(
       borderRadius: 18,
-      padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 8.w),
+      padding: EdgeInsets.symmetric(
+        vertical: AppSpacingTokens.s16,
+        horizontal: AppSpacingTokens.s8,
+      ),
       child: Column(
         children: [
           Icon(icon, color: color, size: 24.sp),
-          SizedBox(height: 10.h),
+          const SizedBox(height: AppSpacingTokens.s8),
           AppText(
             text: value,
-            fontSize: 20.sp,
+            fontSize: AppTypographyTokens.headingSize,
             fontWeight: FontWeight.w800,
             color: colors.ink,
           ),
-          SizedBox(height: 4.h),
+          const SizedBox(height: AppSpacingTokens.s4),
           AppText(
             text: label,
-            fontSize: 10.5.sp,
+            fontSize: AppTypographyTokens.overlineSize,
             color: colors.inkSecondary,
             textAlign: TextAlign.center,
           ),

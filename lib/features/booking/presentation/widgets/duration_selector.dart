@@ -108,7 +108,7 @@ class DurationSelector extends StatelessWidget {
                   ),
                   variant: AppTextVariant.caption,
                   fontWeight: FontWeight.w700,
-                  color: tokens.accent,
+                  color: tokens.accentText,
                 ),
                 const SizedBox(height: AppSpacingTokens.s4),
                 AppText(

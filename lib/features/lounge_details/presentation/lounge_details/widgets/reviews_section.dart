@@ -60,7 +60,7 @@ class ReviewsSection extends StatelessWidget {
     final int displayCount = shouldLimit ? 4 : (reviewsList.length + 1);
 
     return SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
       sliver: SliverList(
         delegate: SliverChildBuilderDelegate((context, index) {
           if (index == 0) {
@@ -90,8 +90,8 @@ class ReviewsSection extends StatelessWidget {
     final avatar = (review.userAvatar ?? '').trim();
     final comment = review.comment ?? '';
     return Container(
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(15.w),
+      margin: EdgeInsets.only(bottom: AppSpacingTokens.s12),
+      padding: EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(18.r),
@@ -117,7 +117,7 @@ class ReviewsSection extends StatelessWidget {
                     ? Icon(Icons.person, size: 16, color: colors.accent)
                     : null,
               ),
-              SizedBox(width: 10.w),
+              const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,11 +128,11 @@ class ReviewsSection extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                     ),
-                    SizedBox(height: 2.h),
+                    const SizedBox(height: AppSpacingTokens.s4),
                     RatingDisplayWidget(
                       rating: review.rating,
                       starSize: 12.sp,
-                      spacing: 2.w,
+                      spacing: AppSpacingTokens.s4,
                     ),
                   ],
                 ),
@@ -145,7 +145,7 @@ class ReviewsSection extends StatelessWidget {
             ],
           ),
           if (comment.isNotEmpty) ...[
-            SizedBox(height: AppSpacingTokens.s8),
+            const SizedBox(height: AppSpacingTokens.s8),
             AppText(
               text: comment,
               fontSize: AppTypographyTokens.captionSize,
@@ -165,7 +165,7 @@ class ReviewsSection extends StatelessWidget {
   ) {
     final colors = PlaySpotColors.of(context);
     return Container(
-      margin: EdgeInsets.only(bottom: 12.h),
+      margin: EdgeInsets.only(bottom: AppSpacingTokens.s12),
       child: Stack(
         children: [
           _buildReviewCard(context, review),
@@ -186,7 +186,7 @@ class ReviewsSection extends StatelessWidget {
               ),
               child: Center(
                 child: Padding(
-                  padding: EdgeInsets.only(top: 16.h),
+                  padding: EdgeInsets.only(top: AppSpacingTokens.s16),
                   child: AppButton(
                     content: ButtonContent(
                       label: "${AppStrings.seeReviews.tr()} ($totalCount)",
@@ -198,7 +198,7 @@ class ReviewsSection extends StatelessWidget {
                       width: 200.w,
                       height: 42.h,
                       textStyle: TextStyle(
-                        color: colors.accent,
+                        color: colors.accentText,
                         fontSize: AppTypographyTokens.labelSize,
                         fontWeight: FontWeight.bold,
                       ),
@@ -234,8 +234,11 @@ class ReviewsSection extends StatelessWidget {
   ) {
     final colors = PlaySpotColors.of(context);
     return Container(
-      margin: EdgeInsets.only(bottom: 16.h, top: 12.h),
-      padding: EdgeInsets.all(15.w),
+      margin: EdgeInsets.only(
+        bottom: AppSpacingTokens.s16,
+        top: AppSpacingTokens.s12,
+      ),
+      padding: EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(18.r),
@@ -245,7 +248,10 @@ class ReviewsSection extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacingTokens.s16,
+              vertical: AppSpacingTokens.s12,
+            ),
             decoration: BoxDecoration(
               color: colors.warning.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(14.r),
@@ -256,20 +262,20 @@ class ReviewsSection extends StatelessWidget {
               children: [
                 AppText(
                   text: avgRating.toStringAsFixed(1),
-                  fontSize: 22.sp,
+                  fontSize: AppTypographyTokens.headingSize,
                   fontWeight: FontWeight.bold,
                   color: colors.warning,
                 ),
-                SizedBox(height: 2.h),
+                const SizedBox(height: AppSpacingTokens.s4),
                 RatingDisplayWidget(
                   rating: avgRating,
                   starSize: 10.sp,
-                  spacing: 2.w,
+                  spacing: AppSpacingTokens.s4,
                 ),
               ],
             ),
           ),
-          SizedBox(width: AppSpacingTokens.s16),
+          const SizedBox(width: AppSpacingTokens.s16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -280,7 +286,7 @@ class ReviewsSection extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),
-                SizedBox(height: AppSpacingTokens.s4),
+                const SizedBox(height: AppSpacingTokens.s4),
                 AppText(
                   text: AppStrings.basedOnUserReviews.tr(
                     args: [totalCount.toString()],

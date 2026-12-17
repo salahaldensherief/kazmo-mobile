@@ -76,7 +76,7 @@ class _KazmoTabsState extends State<KazmoTabs> {
                                 ),
                               ),
                               if (widget.counts[index] != null) ...[
-                                const SizedBox(width: 4),
+                                const SizedBox(width: AppSpacingTokens.s4),
                                 AppText(
                                   text: '${widget.counts[index]}',
                                   variant: AppTextVariant.caption,

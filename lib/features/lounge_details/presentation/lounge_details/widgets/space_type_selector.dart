@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
 import 'package:playspot/art_core/theme/app_sizes.dart';
@@ -107,7 +108,7 @@ class SpaceTypeSelector extends StatelessWidget {
 
         return Container(
           height: 48 * MediaQuery.textScalerOf(context).scale(1),
-          margin: EdgeInsets.symmetric(vertical: 12.h),
+          margin: EdgeInsets.symmetric(vertical: AppSpacingTokens.s12),
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.symmetric(horizontal: AppSizes.screenPadding),
@@ -127,8 +128,10 @@ class SpaceTypeSelector extends StatelessWidget {
                     context.read<LoungeDetailsCubit>().setSpaceType(key),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 160),
-                  margin: EdgeInsetsDirectional.only(end: 8.w),
-                  padding: EdgeInsets.symmetric(horizontal: 14.w),
+                  margin: EdgeInsetsDirectional.only(end: AppSpacingTokens.s8),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacingTokens.s12,
+                  ),
                   decoration: BoxDecoration(
                     color: isSelected ? themeColor : colors.surface,
                     borderRadius: BorderRadius.circular(999),
@@ -152,10 +155,10 @@ class SpaceTypeSelector extends StatelessWidget {
                         size: 18,
                         color: isSelected ? colors.onAccent : themeColor,
                       ),
-                      SizedBox(width: 8.w),
+                      const SizedBox(width: AppSpacingTokens.s8),
                       AppText(
                         text: label,
-                        fontSize: 13,
+                        fontSize: AppTypographyTokens.labelSize,
                         fontWeight: isSelected
                             ? FontWeight.bold
                             : FontWeight.w500,

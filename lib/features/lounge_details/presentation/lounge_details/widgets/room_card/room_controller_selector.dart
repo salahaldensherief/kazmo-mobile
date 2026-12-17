@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -29,20 +31,20 @@ class RoomControllerSelector extends StatelessWidget {
             children: [
               AppText(
                 text: AppStrings.extraControllers.tr(),
-                fontSize: 12.sp,
+                fontSize: AppTypographyTokens.captionSize,
                 color: colors.ink,
                 fontWeight: FontWeight.bold,
               ),
               AppText(
                 text:
                     "+${room.extraControllerPrice.toInt()} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}",
-                fontSize: 10.sp,
+                fontSize: AppTypographyTokens.overlineSize,
                 color: colors.warning,
               ),
             ],
           ),
         ),
-        SizedBox(width: 8.w),
+        const SizedBox(width: AppSpacingTokens.s8),
         Row(
           children: [
             _buildStepButton(
@@ -57,7 +59,7 @@ class RoomControllerSelector extends StatelessWidget {
             8.horizontalSpace,
             AppText(
               text: count.toString(),
-              fontSize: 14.sp,
+              fontSize: AppTypographyTokens.bodySize,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
@@ -90,7 +92,7 @@ class RoomControllerSelector extends StatelessWidget {
         constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         child: Center(
           child: Container(
-            padding: EdgeInsets.all(6.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s4),
             decoration: BoxDecoration(
               border: Border.all(color: colors.border),
               shape: BoxShape.circle,

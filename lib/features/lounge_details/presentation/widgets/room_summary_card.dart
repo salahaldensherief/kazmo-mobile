@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -68,7 +69,7 @@ class RoomSummaryCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: AppSpacingTokens.s4),
                     ],
                     AppText(
                       text: room.getName(isArabic),
@@ -89,16 +90,16 @@ class RoomSummaryCard extends StatelessWidget {
                     textDirection: ui.TextDirection.ltr,
                     child: AppText(
                       text: priceNumber,
-                      fontSize: 22,
+                      fontSize: AppTypographyTokens.headingSize,
                       fontWeight: FontWeight.w700,
                       height: 1.1,
-                      color: tokens.accent,
+                      color: tokens.accentText,
                       style: const TextStyle(
                         fontFeatures: [FontFeature.tabularFigures()],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacingTokens.s4),
                   AppText(
                     text:
                         '${AppStrings.egp.tr()} / ${AppStrings.hourUnit.tr()}',
@@ -205,7 +206,7 @@ class _SpecTile extends StatelessWidget {
           Row(
             children: [
               Icon(icon, size: 13, color: tokens.inkMuted),
-              const SizedBox(width: 5),
+              const SizedBox(width: AppSpacingTokens.s4),
               Expanded(
                 child: AppText(
                   text: label,

@@ -142,7 +142,7 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                               PriceWidget(
                                 amountText: priceText,
                                 variant: KazmoMoneyVariant.amount,
-                                color: tokens.accent,
+                                color: tokens.accentText,
                               ),
                               const SizedBox(width: 2),
                               AppText(

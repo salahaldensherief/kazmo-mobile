@@ -311,12 +311,12 @@ class _AppButtonState extends State<AppButton>
       ),
       AppButtonVariant.soft => _ButtonStyle(
         background: tokenColors.accentSoft,
-        foreground: tokenColors.accent,
+        foreground: tokenColors.accentText,
         pressed: tokenColors.accentSoft,
       ),
       AppButtonVariant.ghost => _ButtonStyle(
         background: Colors.transparent,
-        foreground: tokenColors.accent,
+        foreground: tokenColors.accentText,
         pressed: tokenColors.accentSoft,
       ),
       AppButtonVariant.danger => _ButtonStyle(

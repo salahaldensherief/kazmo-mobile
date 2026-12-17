@@ -67,6 +67,11 @@ abstract final class AppTypographyTokens {
   static const FontWeight timerDisplayWeight = FontWeight.w700;
 
   // ─── Wordmark (Orbitron 30; large 34 — SHARED) ───────────────────────────
+  // Compact section headings, onboarding titles and the live session clock.
+  static const double sectionHeadingSize = 18;
+  static const double featureTitleSize = 24;
+  static const double liveClockSize = 32;
+
   static const double wordmarkSize = 30.0;
   static const double wordmarkLargeSize = 34.0;
   static const FontWeight wordmarkWeight = FontWeight.w700;

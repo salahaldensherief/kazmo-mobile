@@ -119,7 +119,7 @@ class PlaySpotStatusPill extends StatelessWidget {
         background: tokens.surfaceSubtle,
       ),
       PlaySpotStatusTone.accent => _StatusColors(
-        foreground: tokens.accent,
+        foreground: tokens.accentText,
         background: tokens.accentSoft,
       ),
       PlaySpotStatusTone.success => _StatusColors(

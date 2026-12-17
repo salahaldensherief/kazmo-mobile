@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/widgets/images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -130,7 +131,7 @@ class PromoCard extends StatelessWidget {
                       ),
                       child: AppText(
                         text: tag.toUpperCase(),
-                        fontSize: 10.sp,
+                        fontSize: AppTypographyTokens.overlineSize,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
@@ -140,7 +141,7 @@ class PromoCard extends StatelessWidget {
                   if (title.isNotEmpty)
                     AppText(
                       text: title,
-                      fontSize: 20.sp,
+                      fontSize: AppTypographyTokens.headingSize,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
                       height: 1.2,

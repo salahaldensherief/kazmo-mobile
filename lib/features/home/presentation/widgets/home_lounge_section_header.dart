@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,22 +20,25 @@ class HomeLoungeSectionHeader extends StatelessWidget {
     final colors = PlaySpotColors.of(context);
     return SliverToBoxAdapter(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSpacingTokens.s16,
+          vertical: AppSpacingTokens.s8,
+        ),
         child: Row(
           children: [
             Expanded(
               child: AppText(
                 text: AppStrings.allLounges.tr(),
-                fontSize: 16.sp,
+                fontSize: AppTypographyTokens.titleSize,
                 fontWeight: FontWeight.bold,
                 color: colors.ink,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            SizedBox(width: 8.w),
+            const SizedBox(width: AppSpacingTokens.s8),
             const _LayoutModeToggle(),
-            SizedBox(width: 6.w),
+            const SizedBox(width: AppSpacingTokens.s4),
             const _SortToggle(),
           ],
         ),
@@ -53,7 +58,7 @@ class _LayoutModeToggle extends StatelessWidget {
           previous.layoutMode != current.layoutMode,
       builder: (context, state) {
         return Container(
-          padding: EdgeInsets.all(3.w),
+          padding: EdgeInsets.all(AppSpacingTokens.s4),
           decoration: BoxDecoration(
             color: colors.surface,
             borderRadius: BorderRadius.circular(999),
@@ -103,7 +108,10 @@ class _LayoutIconItem extends StatelessWidget {
       borderRadius: BorderRadius.circular(999),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
-        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 9.w),
+        padding: EdgeInsets.symmetric(
+          vertical: AppSpacingTokens.s8,
+          horizontal: AppSpacingTokens.s8,
+        ),
         decoration: BoxDecoration(
           color: isSelected ? colors.accent : Colors.transparent,
           borderRadius: BorderRadius.circular(999),
@@ -134,7 +142,7 @@ class _SortToggle extends StatelessWidget {
         final effectiveTopRated =
             !nearestEnabled || state.sortType == LoungeSortType.topRated;
         return Container(
-          padding: EdgeInsets.all(3.w),
+          padding: EdgeInsets.all(AppSpacingTokens.s4),
           decoration: BoxDecoration(
             color: colors.surface,
             borderRadius: BorderRadius.circular(999),
@@ -190,7 +198,10 @@ class _SortItem extends StatelessWidget {
         opacity: enabled ? 1.0 : 0.55,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
-          padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 11.w),
+          padding: EdgeInsets.symmetric(
+            vertical: AppSpacingTokens.s8,
+            horizontal: AppSpacingTokens.s12,
+          ),
           decoration: BoxDecoration(
             color: isSelected ? colors.accent : Colors.transparent,
             borderRadius: BorderRadius.circular(999),
@@ -198,7 +209,7 @@ class _SortItem extends StatelessWidget {
           ),
           child: AppText(
             text: label,
-            fontSize: 11.5.sp,
+            fontSize: AppTypographyTokens.captionSize,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
             color: isSelected ? colors.onAccent : colors.inkSecondary,
           ),

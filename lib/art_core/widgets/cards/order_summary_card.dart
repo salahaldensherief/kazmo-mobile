@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -123,7 +125,12 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
         children: [
           // 1. Header Section with Title & Status Badge
           Padding(
-            padding: EdgeInsets.fromLTRB(18.w, 18.h, 18.w, 12.h),
+            padding: EdgeInsetsDirectional.fromSTEB(
+              AppSpacingTokens.s16,
+              AppSpacingTokens.s16,
+              AppSpacingTokens.s16,
+              AppSpacingTokens.s12,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -133,15 +140,15 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                     children: [
                       AppText(
                         text: widget.title,
-                        fontSize: 17.sp,
+                        fontSize: AppTypographyTokens.titleSize,
                         fontWeight: FontWeight.bold,
                         color: colors.ink,
                       ),
                       if (subtitle != null) ...[
-                        SizedBox(height: 3.h),
+                        const SizedBox(height: AppSpacingTokens.s4),
                         AppText(
                           text: subtitle,
-                          fontSize: 12.sp,
+                          fontSize: AppTypographyTokens.captionSize,
                           color: colors.inkSecondary,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -151,12 +158,12 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                   ),
                 ),
                 if (statusText != null) ...[
-                  SizedBox(width: 8.w),
+                  const SizedBox(width: AppSpacingTokens.s8),
                   Flexible(
                     child: Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 5.h,
+                        horizontal: AppSpacingTokens.s12,
+                        vertical: AppSpacingTokens.s4,
                       ),
                       decoration: BoxDecoration(
                         color: statusColor.withValues(alpha: 0.15),
@@ -167,7 +174,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                       ),
                       child: AppText(
                         text: statusText,
-                        fontSize: 11.5.sp,
+                        fontSize: AppTypographyTokens.captionSize,
                         fontWeight: FontWeight.bold,
                         color: statusColor,
                       ),
@@ -179,13 +186,13 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
           ),
 
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 18.w),
+            padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
             child: const DashedDivider(),
           ),
 
           // 2. Session / Room Section (Tile breakdown)
           Padding(
-            padding: EdgeInsets.all(18.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -196,18 +203,18 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                       size: 16.sp,
                       color: colors.accent,
                     ),
-                    SizedBox(width: 8.w),
+                    const SizedBox(width: AppSpacingTokens.s8),
                     Expanded(
                       child: AppText(
                         text: AppStrings.sessionDetails.tr(),
-                        fontSize: 13.5.sp,
+                        fontSize: AppTypographyTokens.bodySize,
                         fontWeight: FontWeight.bold,
-                        color: colors.accent,
+                        color: colors.accentText,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 12.h),
+                const SizedBox(height: AppSpacingTokens.s12),
                 // Base Cost Row
                 SizedBox(
                   height: 34.h,
@@ -216,16 +223,16 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                       Expanded(
                         child: AppText(
                           text: widget.baseCostLabel,
-                          fontSize: 13.5.sp,
+                          fontSize: AppTypographyTokens.bodySize,
                           color: colors.ink,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      SizedBox(width: 8.w),
+                      const SizedBox(width: AppSpacingTokens.s8),
                       AppText(
                         text:
                             "${widget.baseCostAmount.toStringAsFixed(2)} $currency",
-                        fontSize: 13.5.sp,
+                        fontSize: AppTypographyTokens.bodySize,
                         fontWeight: FontWeight.w600,
                         color: colors.ink,
                       ),
@@ -235,7 +242,9 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                 // Additional session info rows (responsive wrapping for long room/activity names)
                 for (var row in widget.sessionDetailsRows)
                   Padding(
-                    padding: EdgeInsets.symmetric(vertical: 6.h),
+                    padding: EdgeInsets.symmetric(
+                      vertical: AppSpacingTokens.s8,
+                    ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -243,18 +252,18 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                           flex: 2,
                           child: AppText(
                             text: row['label']?.toString() ?? '',
-                            fontSize: 13.sp,
+                            fontSize: AppTypographyTokens.labelSize,
                             color: colors.inkSecondary,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        SizedBox(width: 10.w),
+                        const SizedBox(width: AppSpacingTokens.s8),
                         Expanded(
                           flex: 3,
                           child: AppText(
                             text: row['value']?.toString() ?? '',
-                            fontSize: 13.sp,
+                            fontSize: AppTypographyTokens.labelSize,
                             fontWeight: FontWeight.w600,
                             color: row['color'] ?? colors.ink,
                             textAlign: TextAlign.end,
@@ -272,11 +281,11 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
           // 3. Canteen / Add-ons Section (if any)
           if (widget.canteenItems.isNotEmpty) ...[
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 18.w),
+              padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
               child: const DashedDivider(),
             ),
             Padding(
-              padding: EdgeInsets.all(18.w),
+              padding: EdgeInsets.all(AppSpacingTokens.s16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -291,13 +300,13 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                               size: 16.sp,
                               color: colors.warning,
                             ),
-                            SizedBox(width: 8.w),
+                            const SizedBox(width: AppSpacingTokens.s8),
                             Expanded(
                               child: AppText(
                                 text: isArabic
                                     ? "الكانتين والأصناف الإضافية"
                                     : "Canteen & Items",
-                                fontSize: 13.5.sp,
+                                fontSize: AppTypographyTokens.bodySize,
                                 fontWeight: FontWeight.bold,
                                 color: colors.ink,
                                 overflow: TextOverflow.ellipsis,
@@ -308,13 +317,13 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                       ),
                       AppText(
                         text: "${canteenSubtotal.toStringAsFixed(2)} $currency",
-                        fontSize: 13.sp,
+                        fontSize: AppTypographyTokens.labelSize,
                         fontWeight: FontWeight.w600,
                         color: colors.inkSecondary,
                       ),
                     ],
                   ),
-                  SizedBox(height: 10.h),
+                  const SizedBox(height: AppSpacingTokens.s8),
                   // Canteen item rows (approx 36px height each, with quantity chip before item name)
                   for (var item in displayedCanteenItems)
                     SizedBox(
@@ -324,8 +333,8 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                           // Quantity Chip before item name (solves Arabic RTL text direction & rapid scanning)
                           Container(
                             padding: EdgeInsets.symmetric(
-                              horizontal: 7.w,
-                              vertical: 2.5.h,
+                              horizontal: AppSpacingTokens.s8,
+                              vertical: AppSpacingTokens.s4,
                             ),
                             decoration: BoxDecoration(
                               color: colors.accentSoft,
@@ -333,16 +342,16 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                             ),
                             child: AppText(
                               text: "${item.quantity}×",
-                              fontSize: 11.sp,
+                              fontSize: AppTypographyTokens.overlineSize,
                               fontWeight: FontWeight.bold,
-                              color: colors.accent,
+                              color: colors.accentText,
                             ),
                           ),
-                          SizedBox(width: 8.w),
+                          const SizedBox(width: AppSpacingTokens.s8),
                           Expanded(
                             child: AppText(
                               text: item.name,
-                              fontSize: 12.5.sp,
+                              fontSize: AppTypographyTokens.captionSize,
                               maxLines: 1,
                               color: item.status?.toLowerCase() == 'cancelled'
                                   ? colors.inkSecondary
@@ -352,14 +361,14 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                           ),
                           if (item.status case final itemStatus?
                               when itemStatus.isNotEmpty) ...[
-                            SizedBox(width: 4.w),
+                            const SizedBox(width: AppSpacingTokens.s4),
                             _buildOrderStatusBadge(itemStatus, colors),
                           ],
-                          SizedBox(width: 6.w),
+                          const SizedBox(width: AppSpacingTokens.s4),
                           AppText(
                             text:
                                 "${item.effectiveTotal.toStringAsFixed(2)} $currency",
-                            fontSize: 12.5.sp,
+                            fontSize: AppTypographyTokens.captionSize,
                             fontWeight: FontWeight.w600,
                             color: item.status?.toLowerCase() == 'cancelled'
                                 ? colors.inkSecondary
@@ -369,13 +378,15 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                       ),
                     ),
                   if (hasMoreCanteen) ...[
-                    SizedBox(height: 6.h),
+                    const SizedBox(height: AppSpacingTokens.s4),
                     GestureDetector(
                       onTap: () => setState(
                         () => _isCanteenExpanded = !_isCanteenExpanded,
                       ),
                       child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 4.h),
+                        padding: EdgeInsets.symmetric(
+                          vertical: AppSpacingTokens.s4,
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -390,11 +401,11 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                                                 .toString(),
                                       },
                                     ),
-                              fontSize: 12.sp,
+                              fontSize: AppTypographyTokens.captionSize,
                               fontWeight: FontWeight.bold,
-                              color: colors.accent,
+                              color: colors.accentText,
                             ),
-                            SizedBox(width: 4.w),
+                            const SizedBox(width: AppSpacingTokens.s4),
                             Icon(
                               _isCanteenExpanded
                                   ? Icons.keyboard_arrow_up
@@ -415,11 +426,11 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
           // 4. Discounts & Vouchers (if any)
           if (widget.discounts.isNotEmpty) ...[
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 18.w),
+              padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
               child: const DashedDivider(),
             ),
             Padding(
-              padding: EdgeInsets.all(18.w),
+              padding: EdgeInsets.all(AppSpacingTokens.s16),
               child: Column(
                 children: [
                   for (var discount in widget.discounts)
@@ -430,17 +441,17 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                           Expanded(
                             child: AppText(
                               text: discount.label,
-                              fontSize: 13.sp,
+                              fontSize: AppTypographyTokens.labelSize,
                               fontWeight: FontWeight.w600,
                               color: colors.success,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          SizedBox(width: 8.w),
+                          const SizedBox(width: AppSpacingTokens.s8),
                           AppText(
                             text:
                                 "-${discount.amount.toStringAsFixed(2)} $currency",
-                            fontSize: 13.sp,
+                            fontSize: AppTypographyTokens.labelSize,
                             fontWeight: FontWeight.bold,
                             color: colors.success,
                           ),
@@ -455,7 +466,10 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
           // 5. Grand Total: Full-width colored banner at the bottom of the card
           Container(
             width: double.infinity,
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacingTokens.s20,
+              vertical: AppSpacingTokens.s12,
+            ),
             decoration: BoxDecoration(
               color: colors.accentSoft,
               border: Border(
@@ -471,19 +485,19 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                 Expanded(
                   child: AppText(
                     text: AppStrings.total.tr(),
-                    fontSize: 16.sp,
+                    fontSize: AppTypographyTokens.titleSize,
                     fontWeight: FontWeight.bold,
                     color: colors.ink,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                SizedBox(width: 8.w),
+                const SizedBox(width: AppSpacingTokens.s8),
                 Flexible(
                   child: AppText(
                     text: "${widget.grandTotal.toStringAsFixed(2)} $currency",
-                    fontSize: 20.sp,
+                    fontSize: AppTypographyTokens.headingSize,
                     fontWeight: FontWeight.w900,
-                    color: colors.accent,
+                    color: colors.accentText,
                   ),
                 ),
               ],
@@ -521,7 +535,10 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
         break;
     }
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s4,
+        vertical: AppSpacingTokens.s4,
+      ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(6.r),
@@ -529,7 +546,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
       ),
       child: AppText(
         text: label,
-        fontSize: 9.5.sp,
+        fontSize: AppTypographyTokens.overlineSize,
         fontWeight: FontWeight.bold,
         color: color,
       ),

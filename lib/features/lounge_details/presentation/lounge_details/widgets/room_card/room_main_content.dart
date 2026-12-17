@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -77,13 +78,13 @@ class RoomMainContent extends StatelessWidget {
                         isExpanded: expanded,
                         themeColor: accent,
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AppSpacingTokens.s4),
                       RoomSpaceTypeBadge(
                         room: room,
                         isArabic: isArabic,
                         themeColor: accent,
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AppSpacingTokens.s4),
                       RoomQuickSpecs(room: room),
                     ],
                   ),

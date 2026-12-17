@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +58,10 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: AppSpacingTokens.s8,
+      ),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeInOut,
@@ -99,7 +103,12 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
                 curve: Curves.easeInOut,
                 child: isExpanded
                     ? Padding(
-                        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          AppSpacingTokens.s16,
+                          0,
+                          AppSpacingTokens.s16,
+                          AppSpacingTokens.s16,
+                        ),
                         child: Column(
                           children: widget.items
                               .map((extra) => ExtraRow(extra: extra))

@@ -45,7 +45,7 @@ class _ExtendSessionButtonState extends State<ExtendSessionButton> {
           borderColor: colors.accent.withValues(alpha: 0.45),
           textStyle: TextStyle(
             color: colors.ink,
-            fontSize: 14,
+            fontSize: AppTypographyTokens.bodySize,
             fontWeight: FontWeight.w700,
           ),
           borderRadius: 999,

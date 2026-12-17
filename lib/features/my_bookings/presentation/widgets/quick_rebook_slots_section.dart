@@ -65,7 +65,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
             },
           ),
         ),
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s8),
         if (state.suggestedDates.length > 1) ...[
           AppText(
             text: AppStrings.suggestedAlternativeDates.tr(),
@@ -73,13 +73,14 @@ class QuickRebookSlotsSection extends StatelessWidget {
             fontWeight: FontWeight.w600,
             color: colors.inkSecondary,
           ),
-          SizedBox(height: AppSpacingTokens.s8),
+          const SizedBox(height: AppSpacingTokens.s8),
           SizedBox(
             height: 40.h,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.suggestedDates.length,
-              separatorBuilder: (_, _) => SizedBox(width: AppSpacingTokens.s8),
+              separatorBuilder: (_, _) =>
+                  const SizedBox(width: AppSpacingTokens.s8),
               itemBuilder: (context, index) {
                 final date = state.suggestedDates[index];
                 final isSelected =
@@ -94,8 +95,8 @@ class QuickRebookSlotsSection extends StatelessWidget {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     padding: EdgeInsets.symmetric(
-                      horizontal: 12.w,
-                      vertical: 6.h,
+                      horizontal: AppSpacingTokens.s12,
+                      vertical: AppSpacingTokens.s8,
                     ),
                     decoration: BoxDecoration(
                       color: isSelected
@@ -121,7 +122,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
               },
             ),
           ),
-          SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s12),
         ],
         AppText(
           text: AppStrings.quickRebookNearestSlots.tr(),
@@ -129,11 +130,11 @@ class QuickRebookSlotsSection extends StatelessWidget {
           fontWeight: FontWeight.bold,
           color: colors.ink,
         ),
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s8),
         if (state.availableSlots.isEmpty)
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(12.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s12),
             decoration: BoxDecoration(
               color: colors.surfaceSubtle,
               borderRadius: BorderRadius.circular(14.r),
@@ -145,7 +146,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                   color: colors.inkSecondary,
                   size: 16.sp,
                 ),
-                SizedBox(width: AppSpacingTokens.s8),
+                const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
                   child: AppText(
                     text: AppStrings.quickRebookNoSlots.tr(),
@@ -162,7 +163,8 @@ class QuickRebookSlotsSection extends StatelessWidget {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.availableSlots.length,
-              separatorBuilder: (_, _) => SizedBox(width: AppSpacingTokens.s8),
+              separatorBuilder: (_, _) =>
+                  const SizedBox(width: AppSpacingTokens.s8),
               itemBuilder: (context, index) {
                 final slot = state.availableSlots[index];
                 final isSelected = state.selectedSlot == slot;
@@ -173,8 +175,8 @@ class QuickRebookSlotsSection extends StatelessWidget {
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     padding: EdgeInsets.symmetric(
-                      horizontal: 14.w,
-                      vertical: 8.h,
+                      horizontal: AppSpacingTokens.s12,
+                      vertical: AppSpacingTokens.s8,
                     ),
                     decoration: BoxDecoration(
                       color: isSelected

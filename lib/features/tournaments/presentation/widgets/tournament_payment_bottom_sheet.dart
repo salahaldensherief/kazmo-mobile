@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -144,10 +146,10 @@ class _TournamentPaymentBottomSheetState
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       padding: EdgeInsetsDirectional.only(
-        start: 24.w,
-        end: 24.w,
-        top: 24.w,
-        bottom: MediaQuery.of(context).viewInsets.bottom + 24.w,
+        start: AppSpacingTokens.s24,
+        end: AppSpacingTokens.s24,
+        top: AppSpacingTokens.s24,
+        bottom: MediaQuery.of(context).viewInsets.bottom + AppSpacingTokens.s24,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -156,7 +158,7 @@ class _TournamentPaymentBottomSheetState
           Row(
             children: [
               Container(
-                padding: EdgeInsets.all(10.w),
+                padding: EdgeInsets.all(AppSpacingTokens.s12),
                 decoration: BoxDecoration(
                   color: colors.accentSoft,
                   shape: BoxShape.circle,
@@ -167,11 +169,11 @@ class _TournamentPaymentBottomSheetState
                   size: 24.sp,
                 ),
               ),
-              SizedBox(width: 12.w),
+              const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: AppText(
                   text: AppStrings.paymentInstructions.tr(),
-                  fontSize: 18.sp,
+                  fontSize: AppTypographyTokens.sectionHeadingSize,
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),
@@ -182,11 +184,11 @@ class _TournamentPaymentBottomSheetState
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s16),
 
           PlaySpotSurfaceCard(
             borderRadius: 18,
-            padding: EdgeInsets.all(15.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s16),
             backgroundColor: colors.surfaceSubtle,
             elevated: false,
             child: Column(
@@ -196,10 +198,10 @@ class _TournamentPaymentBottomSheetState
                   text: _selectedMethod == 'Vodafone Cash'
                       ? AppStrings.vodafoneCashWalletNumber.tr()
                       : AppStrings.instaPayDetails.tr(),
-                  fontSize: 12.sp,
+                  fontSize: AppTypographyTokens.captionSize,
                   color: colors.inkSecondary,
                 ),
-                SizedBox(height: 6.h),
+                const SizedBox(height: AppSpacingTokens.s4),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -208,19 +210,19 @@ class _TournamentPaymentBottomSheetState
                         text: _activeDestination.isNotEmpty
                             ? _activeDestination
                             : AppStrings.noInternetConnection.tr(),
-                        fontSize: 18.sp,
+                        fontSize: AppTypographyTokens.sectionHeadingSize,
                         fontWeight: FontWeight.bold,
-                        color: colors.accent,
+                        color: colors.accentText,
                       ),
                     ),
-                    SizedBox(width: 8.w),
+                    const SizedBox(width: AppSpacingTokens.s8),
                     if (_activeDestination.isNotEmpty)
                       GestureDetector(
                         onTap: _copyDestination,
                         child: Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: 10.w,
-                            vertical: 6.h,
+                            horizontal: AppSpacingTokens.s12,
+                            vertical: AppSpacingTokens.s8,
                           ),
                           decoration: BoxDecoration(
                             color: colors.accentSoft,
@@ -237,11 +239,11 @@ class _TournamentPaymentBottomSheetState
                                 size: 14.sp,
                                 color: colors.accent,
                               ),
-                              SizedBox(width: 4.w),
+                              const SizedBox(width: AppSpacingTokens.s4),
                               AppText(
                                 text: AppStrings.copyNumber.tr(),
-                                fontSize: 12.sp,
-                                color: colors.accent,
+                                fontSize: AppTypographyTokens.captionSize,
+                                color: colors.accentText,
                                 fontWeight: FontWeight.bold,
                               ),
                             ],
@@ -250,21 +252,21 @@ class _TournamentPaymentBottomSheetState
                       ),
                   ],
                 ),
-                SizedBox(height: 12.h),
+                const SizedBox(height: AppSpacingTokens.s12),
                 Divider(color: colors.border, height: 1.h),
-                SizedBox(height: 12.h),
+                const SizedBox(height: AppSpacingTokens.s12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     AppText(
                       text: AppStrings.entryFee.tr(),
-                      fontSize: 13.sp,
+                      fontSize: AppTypographyTokens.labelSize,
                       color: colors.inkSecondary,
                     ),
                     AppText(
                       text:
                           '${widget.entryFee.toStringAsFixed(2)} ${AppStrings.egp.tr()}',
-                      fontSize: 16.sp,
+                      fontSize: AppTypographyTokens.titleSize,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                     ),
@@ -273,16 +275,16 @@ class _TournamentPaymentBottomSheetState
               ],
             ),
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s16),
 
           if (showMethodSelector) ...[
             AppText(
               text: AppStrings.paymentMethod.tr(),
-              fontSize: 14.sp,
+              fontSize: AppTypographyTokens.bodySize,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
-            SizedBox(height: 8.h),
+            const SizedBox(height: AppSpacingTokens.s8),
             Row(
               children: [
                 if (_hasVodafoneCash)
@@ -296,7 +298,8 @@ class _TournamentPaymentBottomSheetState
                           setState(() => _selectedMethod = 'Vodafone Cash'),
                     ),
                   ),
-                if (_hasVodafoneCash && _hasInstaPay) SizedBox(width: 12.w),
+                if (_hasVodafoneCash && _hasInstaPay)
+                  const SizedBox(width: AppSpacingTokens.s12),
                 if (_hasInstaPay)
                   Expanded(
                     child: _buildMethodTile(
@@ -309,16 +312,16 @@ class _TournamentPaymentBottomSheetState
                   ),
               ],
             ),
-            SizedBox(height: 16.h),
+            const SizedBox(height: AppSpacingTokens.s16),
           ],
 
           AppText(
             text: AppStrings.uploadReceipt.tr(),
-            fontSize: 14.sp,
+            fontSize: AppTypographyTokens.bodySize,
             fontWeight: FontWeight.bold,
             color: colors.ink,
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: AppSpacingTokens.s8),
 
           if (receiptFile != null) ...[
             Stack(
@@ -358,7 +361,9 @@ class _TournamentPaymentBottomSheetState
               children: [
                 Expanded(
                   child: PlaySpotSurfaceCard(
-                    padding: EdgeInsets.symmetric(vertical: 20.h),
+                    padding: EdgeInsets.symmetric(
+                      vertical: AppSpacingTokens.s20,
+                    ),
                     borderRadius: 14,
                     backgroundColor: colors.surfaceSubtle,
                     elevated: false,
@@ -370,20 +375,22 @@ class _TournamentPaymentBottomSheetState
                           color: colors.accent,
                           size: 24.sp,
                         ),
-                        SizedBox(height: 6.h),
+                        const SizedBox(height: AppSpacingTokens.s4),
                         AppText(
                           text: AppStrings.selectReceiptImage.tr(),
-                          fontSize: 11.sp,
+                          fontSize: AppTypographyTokens.overlineSize,
                           color: colors.inkSecondary,
                         ),
                       ],
                     ),
                   ),
                 ),
-                SizedBox(width: 12.w),
+                const SizedBox(width: AppSpacingTokens.s12),
                 Expanded(
                   child: PlaySpotSurfaceCard(
-                    padding: EdgeInsets.symmetric(vertical: 20.h),
+                    padding: EdgeInsets.symmetric(
+                      vertical: AppSpacingTokens.s20,
+                    ),
                     borderRadius: 14,
                     backgroundColor: colors.surfaceSubtle,
                     elevated: false,
@@ -395,10 +402,10 @@ class _TournamentPaymentBottomSheetState
                           color: colors.accent,
                           size: 24.sp,
                         ),
-                        SizedBox(height: 6.h),
+                        const SizedBox(height: AppSpacingTokens.s4),
                         AppText(
                           text: AppStrings.camera.tr(),
-                          fontSize: 11.sp,
+                          fontSize: AppTypographyTokens.overlineSize,
                           color: colors.inkSecondary,
                         ),
                       ],
@@ -408,7 +415,7 @@ class _TournamentPaymentBottomSheetState
               ],
             ),
           ],
-          SizedBox(height: 20.h),
+          const SizedBox(height: AppSpacingTokens.s20),
 
           AppButton(
             content: ButtonContent(label: AppStrings.submitPayment.tr()),
@@ -438,7 +445,7 @@ class _TournamentPaymentBottomSheetState
               },
             ),
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s16),
         ],
       ),
     );
@@ -452,7 +459,7 @@ class _TournamentPaymentBottomSheetState
     required VoidCallback onTap,
   }) {
     return PlaySpotSurfaceCard(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s12),
       borderRadius: 14,
       backgroundColor: isSelected ? colors.accentSoft : colors.surfaceSubtle,
       borderColor: isSelected ? colors.accent : colors.border,
@@ -467,10 +474,10 @@ class _TournamentPaymentBottomSheetState
             color: isSelected ? colors.accent : colors.inkSecondary,
             size: 18.sp,
           ),
-          SizedBox(width: 8.w),
+          const SizedBox(width: AppSpacingTokens.s8),
           AppText(
             text: title,
-            fontSize: 12.sp,
+            fontSize: AppTypographyTokens.captionSize,
             fontWeight: FontWeight.bold,
             color: isSelected ? colors.accent : colors.ink,
           ),

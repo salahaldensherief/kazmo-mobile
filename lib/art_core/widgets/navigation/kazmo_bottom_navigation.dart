@@ -25,20 +25,25 @@ class KazmoBottomNavigation extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final activeBackground = isDark ? tokens.accent : tokens.live;
 
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    final stacked = MediaQuery.sizeOf(context).width < 360 || scale > 1.15;
+    final outerInset = scale > 1.5 ? AppSpacingTokens.s4 : AppSpacingTokens.s16;
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          AppSpacingTokens.s16,
+        padding: EdgeInsetsDirectional.fromSTEB(
+          outerInset,
           0,
-          AppSpacingTokens.s16,
+          outerInset,
           AppComponentTokens.bottomNavBottomOffset,
         ),
         child: Container(
-          height: AppComponentTokens.bottomNavHeight,
-          padding: const EdgeInsets.symmetric(
-            vertical: AppSpacingTokens.s8,
-            horizontal: AppSpacingTokens.s12,
+          constraints: const BoxConstraints(
+            minHeight: AppComponentTokens.bottomNavHeight,
+          ),
+          padding: EdgeInsets.symmetric(
+            vertical: AppSpacingTokens.s4,
+            horizontal: stacked ? AppSpacingTokens.s4 : AppSpacingTokens.s12,
           ),
           decoration: BoxDecoration(
             color: tokens.surface,
@@ -48,53 +53,70 @@ class KazmoBottomNavigation extends StatelessWidget {
           child: Row(
             children: [
               for (var index = 0; index < items.length; index++) ...[
-                if (index > 0) const SizedBox(width: AppSpacingTokens.s8),
+                if (index > 0)
+                  SizedBox(
+                    width: stacked ? AppSpacingTokens.s4 : AppSpacingTokens.s8,
+                  ),
                 Expanded(
-                  child: GestureDetector(
-                    onTap: () => onChanged(index),
-                    behavior: HitTestBehavior.opaque,
-                    child: AnimatedContainer(
-                      key: ValueKey('bottom-nav-$index'),
-                      duration: AppMotionTokens.resolveDuration(
-                        context,
-                        AppMotionTokens.standard,
-                      ),
-                      height: 48,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacingTokens.s12,
-                      ),
-                      decoration: BoxDecoration(
-                        color: index == selectedIndex
-                            ? activeBackground
-                            : Colors.transparent,
+                  child: Semantics(
+                    button: true,
+                    selected: index == selectedIndex,
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
                         borderRadius: AppRadiusTokens.pillBorderRadius,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            items[index].$1,
-                            size: 22,
+                        onTap: () => onChanged(index),
+                        child: AnimatedContainer(
+                          key: ValueKey('bottom-nav-$index'),
+                          duration: AppMotionTokens.resolveDuration(
+                            context,
+                            AppMotionTokens.standard,
+                          ),
+                          constraints: const BoxConstraints(
+                            minHeight: AppComponentTokens.minHitTarget,
+                          ),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: stacked ? 0 : AppSpacingTokens.s4,
+                            vertical: AppSpacingTokens.s4,
+                          ),
+                          decoration: BoxDecoration(
                             color: index == selectedIndex
-                                ? tokens.onAccent
-                                : tokens.ink2,
+                                ? activeBackground
+                                : Colors.transparent,
+                            borderRadius: AppRadiusTokens.pillBorderRadius,
                           ),
-                          const SizedBox(width: AppSpacingTokens.s8),
-                          Flexible(
-                            child: AppText(
-                              text: items[index].$2,
-                              variant: AppTextVariant.caption,
-                              fontWeight: index == selectedIndex
-                                  ? FontWeight.w600
-                                  : FontWeight.w400,
-                              color: index == selectedIndex
-                                  ? tokens.onAccent
-                                  : tokens.ink2,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                          child: Flex(
+                            direction: stacked
+                                ? Axis.vertical
+                                : Axis.horizontal,
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                items[index].$1,
+                                size: AppSpacingTokens.s20,
+                                color: index == selectedIndex
+                                    ? tokens.onAccent
+                                    : tokens.ink2,
+                              ),
+                              if (!stacked)
+                                const SizedBox(width: AppSpacingTokens.s4),
+                              Flexible(
+                                child: AppText(
+                                  text: items[index].$2,
+                                  variant: AppTextVariant.caption,
+                                  fontWeight: index == selectedIndex
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                  color: index == selectedIndex
+                                      ? tokens.onAccent
+                                      : tokens.ink2,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),

@@ -15,8 +15,13 @@ class LoungeClosedBanner extends StatelessWidget {
     final colors = PlaySpotColors.of(context);
     return Container(
       width: double.infinity,
-      margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
-      padding: EdgeInsets.symmetric(vertical: 12.h),
+      margin: EdgeInsetsDirectional.fromSTEB(
+        AppSpacingTokens.s16,
+        0,
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s16,
+      ),
+      padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.dangerSoft,
         borderRadius: BorderRadius.circular(16.r),
@@ -26,7 +31,7 @@ class LoungeClosedBanner extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.info_outline, color: colors.danger, size: 20.sp),
-          SizedBox(width: AppSpacingTokens.s8),
+          const SizedBox(width: AppSpacingTokens.s8),
           AppText(
             text: AppStrings.closed.tr().toUpperCase(),
             fontSize: AppTypographyTokens.bodySize,

@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,10 +30,10 @@ class CanteenDockBar extends StatelessWidget {
     final colors = PlaySpotColors.of(context);
     return Container(
       padding: EdgeInsetsDirectional.only(
-        start: 18.w,
-        end: 18.w,
-        top: 14.h,
-        bottom: 18.h,
+        start: AppSpacingTokens.s16,
+        end: AppSpacingTokens.s16,
+        top: AppSpacingTokens.s16,
+        bottom: AppSpacingTokens.s16,
       ),
       decoration: BoxDecoration(
         color: colors.surface,
@@ -51,22 +53,22 @@ class CanteenDockBar extends StatelessWidget {
                   text: totalCount > 0
                       ? "$totalCount ${AppStrings.cart.tr()}"
                       : AppStrings.cartEmpty.tr(),
-                  fontSize: 11.5.sp,
+                  fontSize: AppTypographyTokens.captionSize,
                   color: colors.inkSecondary,
                   maxLines: 1,
                 ),
-                SizedBox(height: 2.h),
+                const SizedBox(height: AppSpacingTokens.s4),
                 AppText(
                   text:
                       "${total.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
-                  fontSize: 17.sp,
+                  fontSize: AppTypographyTokens.titleSize,
                   fontWeight: FontWeight.bold,
-                  color: colors.accent,
+                  color: colors.accentText,
                 ),
               ],
             ),
           ),
-          SizedBox(width: 14.w),
+          const SizedBox(width: AppSpacingTokens.s16),
           Expanded(
             flex: 2,
             child: AppButton(
@@ -91,7 +93,7 @@ class CanteenDockBar extends StatelessWidget {
                 borderRadius: 999,
                 textStyle: TextStyle(
                   color: totalCount > 0 ? colors.onAccent : colors.inkMuted,
-                  fontSize: 14.sp,
+                  fontSize: AppTypographyTokens.bodySize,
                   fontWeight: FontWeight.bold,
                 ),
               ),

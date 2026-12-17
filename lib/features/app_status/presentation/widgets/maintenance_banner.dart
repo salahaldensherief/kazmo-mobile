@@ -23,7 +23,10 @@ class MaintenanceBanner extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: AppSpacingTokens.s12,
+      ),
       decoration: BoxDecoration(
         color: colors.warningSoft,
         border: Border(
@@ -48,7 +51,7 @@ class MaintenanceBanner extends StatelessWidget {
               size: 20.r,
             ),
           ),
-          SizedBox(width: AppSpacingTokens.s12),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: AppText(
               text: message,

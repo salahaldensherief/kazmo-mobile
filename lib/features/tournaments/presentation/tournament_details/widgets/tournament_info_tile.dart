@@ -29,14 +29,17 @@ class TournamentInfoTile extends StatelessWidget {
     final effectiveIconColor = iconColor ?? colors.accent;
 
     return PlaySpotSurfaceCard(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s12,
+        vertical: AppSpacingTokens.s12,
+      ),
       borderRadius: 13,
       backgroundColor: colors.surfaceSubtle,
       elevated: false,
       child: Row(
         children: [
           Container(
-            padding: EdgeInsets.all(8.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: effectiveIconColor.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10.r),
@@ -46,7 +49,7 @@ class TournamentInfoTile extends StatelessWidget {
             ),
             child: Icon(icon, color: effectiveIconColor, size: 18.sp),
           ),
-          SizedBox(width: AppSpacingTokens.s12),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,7 +59,7 @@ class TournamentInfoTile extends StatelessWidget {
                   color: colors.inkMuted,
                   fontSize: AppTypographyTokens.overlineSize,
                 ),
-                SizedBox(height: 2.h),
+                const SizedBox(height: AppSpacingTokens.s4),
                 customValueWidget ??
                     AppText(
                       text: value,

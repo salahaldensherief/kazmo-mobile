@@ -52,7 +52,12 @@ class AuthAppBar extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 6.h),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacingTokens.s16,
+            AppSpacingTokens.s12,
+            AppSpacingTokens.s16,
+            AppSpacingTokens.s4,
+          ),
           child: Column(
             children: [
               Row(
@@ -61,32 +66,34 @@ class AuthAppBar extends StatelessWidget {
                   if (canPop)
                     const BackButtonWidget()
                   else
-                    SizedBox(width: 40.w),
+                    const SizedBox(width: AppSpacingTokens.s48),
                   if (showLanguageToggle)
                     const LanguageToggleWidget(isCompact: true)
                   else
-                    SizedBox(width: 40.w),
+                    const SizedBox(width: AppSpacingTokens.s48),
                 ],
               ),
-              SizedBox(height: AppSpacingTokens.s16),
+              const SizedBox(height: AppSpacingTokens.s16),
               PlaySpotEntrance(
                 offsetY: 10,
                 child: Column(
                   children: [
                     LogoWidget(showWordmark: false, width: 62.w),
-                    SizedBox(height: AppSpacingTokens.s16),
+                    const SizedBox(height: AppSpacingTokens.s16),
                     AppText(
                       text: title ?? AppStrings.createAnAcc.tr(),
                       textAlign: TextAlign.center,
-                      fontSize: 24.sp,
+                      fontSize: AppTypographyTokens.featureTitleSize,
                       fontWeight: FontWeight.w900,
                       color: colors.ink,
                     ),
                     if (subTitle case final String resolvedSub
                         when resolvedSub.isNotEmpty) ...[
-                      SizedBox(height: AppSpacingTokens.s4),
+                      const SizedBox(height: AppSpacingTokens.s4),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSpacingTokens.s12,
+                        ),
                         child: AppText(
                           text: resolvedSub,
                           textAlign: TextAlign.center,

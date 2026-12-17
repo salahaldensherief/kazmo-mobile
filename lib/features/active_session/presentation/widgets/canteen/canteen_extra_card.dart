@@ -67,8 +67,8 @@ class CanteenExtraCard extends StatelessWidget {
     final stockIssue = unavailableItem;
 
     return Container(
-      margin: EdgeInsetsDirectional.only(bottom: 10.h),
-      padding: EdgeInsetsDirectional.all(14.w),
+      margin: EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s8),
+      padding: EdgeInsetsDirectional.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(18.r),
@@ -93,7 +93,7 @@ class CanteenExtraCard extends StatelessWidget {
                   fit: BoxFit.cover,
                   borderRadius: 12.r,
                 ),
-                SizedBox(width: AppSpacingTokens.s12),
+                const SizedBox(width: AppSpacingTokens.s12),
               ] else ...[
                 Container(
                   width: 48.w,
@@ -111,7 +111,7 @@ class CanteenExtraCard extends StatelessWidget {
                     size: 22.sp,
                   ),
                 ),
-                SizedBox(width: AppSpacingTokens.s12),
+                const SizedBox(width: AppSpacingTokens.s12),
               ],
               Expanded(
                 child: Column(
@@ -125,7 +125,7 @@ class CanteenExtraCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: 3.h),
+                    const SizedBox(height: AppSpacingTokens.s4),
                   ],
                 ),
               ),
@@ -141,10 +141,10 @@ class CanteenExtraCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: AppSpacingTokens.s8),
+          const SizedBox(height: AppSpacingTokens.s8),
           Wrap(
-            spacing: 6.w,
-            runSpacing: 4.h,
+            spacing: AppSpacingTokens.s8,
+            runSpacing: AppSpacingTokens.s4,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               AppText(
@@ -152,13 +152,13 @@ class CanteenExtraCard extends StatelessWidget {
                     "${item.price.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
                 fontSize: AppTypographyTokens.labelSize,
                 fontWeight: FontWeight.bold,
-                color: colors.accent,
+                color: colors.accentText,
               ),
               if (item.category.isNotEmpty)
                 Container(
                   padding: EdgeInsetsDirectional.symmetric(
-                    horizontal: 7.w,
-                    vertical: 2.h,
+                    horizontal: AppSpacingTokens.s8,
+                    vertical: AppSpacingTokens.s4,
                   ),
                   decoration: BoxDecoration(
                     color: colors.surfaceSubtle,
@@ -166,18 +166,18 @@ class CanteenExtraCard extends StatelessWidget {
                   ),
                   child: AppText(
                     text: _getTranslatedCategory(item.category),
-                    fontSize: 9.5.sp,
+                    fontSize: AppTypographyTokens.overlineSize,
                     color: colors.inkSecondary,
                   ),
                 ),
             ],
           ),
           if (!item.isAvailable || unavailableItem != null) ...[
-            SizedBox(height: AppSpacingTokens.s8),
+            const SizedBox(height: AppSpacingTokens.s8),
             Container(
               padding: EdgeInsetsDirectional.symmetric(
-                horizontal: 8.w,
-                vertical: 3.h,
+                horizontal: AppSpacingTokens.s8,
+                vertical: AppSpacingTokens.s4,
               ),
               decoration: BoxDecoration(
                 color: colors.dangerSoft,

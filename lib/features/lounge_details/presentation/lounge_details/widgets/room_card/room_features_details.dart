@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
@@ -18,7 +19,7 @@ class RoomFeaturesDetails extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       RoomSectionHeader(title: AppStrings.roomFeatures.tr(), themeColor: color),
-      const SizedBox(height: 8),
+      const SizedBox(height: AppSpacingTokens.s8),
       Wrap(
         spacing: 8,
         runSpacing: 8,

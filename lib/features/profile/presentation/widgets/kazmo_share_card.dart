@@ -107,7 +107,7 @@ class KazmoShareCard extends StatelessWidget {
                           text: referralCode,
                           variant: AppTextVariant.bodyStrong,
                           fontWeight: FontWeight.w700,
-                          color: tokens.accent,
+                          color: tokens.accentText,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),

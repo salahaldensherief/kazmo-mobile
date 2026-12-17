@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'dart:math' as math;
 
@@ -62,7 +64,7 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
           );
           return Column(
             children: [
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSpacingTokens.s8),
               Container(
                 width: 36,
                 height: 4,
@@ -71,10 +73,10 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                   borderRadius: BorderRadius.circular(999),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSpacingTokens.s8),
               const _OfferHeader(),
               if (categories.length > 1) ...[
-                const SizedBox(height: 14),
+                const SizedBox(height: AppSpacingTokens.s16),
                 CanteenCategoryBar(
                   selectedCategory: selectedCategory,
                   hasCombos: false,
@@ -91,7 +93,7 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                       child: AppText(
                         text: AppStrings.bookingCanteenOfferSection.tr(),
                         color: colors.ink,
-                        fontSize: 16,
+                        fontSize: AppTypographyTokens.titleSize,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -100,7 +102,7 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                         namedArgs: {'count': '${items.length}'},
                       ),
                       color: colors.inkSecondary,
-                      fontSize: 12,
+                      fontSize: AppTypographyTokens.captionSize,
                     ),
                   ],
                 ),
@@ -109,7 +111,8 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                 child: ListView.separated(
                   padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 12),
                   itemCount: visibleItems.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  separatorBuilder: (_, _) =>
+                      const SizedBox(height: AppSpacingTokens.s8),
                   itemBuilder: (context, index) => _OfferItem(
                     item: visibleItems[index],
                     quantity: state.selectedExtras[visibleItems[index].id] ?? 0,
@@ -149,7 +152,7 @@ class _OfferHeader extends StatelessWidget {
               size: 20,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -160,7 +163,7 @@ class _OfferHeader extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                   color: colors.ink,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacingTokens.s4),
                 AppText(
                   text: AppStrings.bookingCanteenOfferSubtitle.tr(),
                   variant: AppTextVariant.caption,
@@ -232,7 +235,7 @@ class _OfferItem extends StatelessWidget {
                 )
               else
                 fallback,
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,15 +245,15 @@ class _OfferItem extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       color: colors.ink,
-                      fontSize: 14,
+                      fontSize: AppTypographyTokens.bodySize,
                       fontWeight: FontWeight.w700,
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: AppSpacingTokens.s4),
                     AppText(
                       text:
                           '${item.price.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}',
-                      color: colors.accent,
-                      fontSize: 14,
+                      color: colors.accentText,
+                      fontSize: AppTypographyTokens.bodySize,
                       fontWeight: FontWeight.w800,
                     ),
                   ],
@@ -264,7 +267,7 @@ class _OfferItem extends StatelessWidget {
             return Column(
               children: [
                 details,
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacingTokens.s8),
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
                   child: selector,
@@ -307,8 +310,8 @@ class _QuantityControl extends StatelessWidget {
           borderRadius: 999,
           padding: const EdgeInsets.symmetric(horizontal: 14),
           textStyle: TextStyle(
-            color: colors.accent,
-            fontSize: 13,
+            color: colors.accentText,
+            fontSize: AppTypographyTokens.labelSize,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -392,21 +395,21 @@ class _OfferFooter extends StatelessWidget {
                   text:
                       '${total.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}',
                   color: colors.ink,
-                  fontSize: 16,
+                  fontSize: AppTypographyTokens.titleSize,
                   fontWeight: FontWeight.w800,
                 ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacingTokens.s4),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: AppText(
               text: AppStrings.bookingCanteenOfferPriceNote.tr(),
               color: colors.inkSecondary,
-              fontSize: 11,
+              fontSize: AppTypographyTokens.overlineSize,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacingTokens.s8),
           AppButton(
             content: ButtonContent(
               label: AppStrings.bookingCanteenOfferAdd.tr(),
@@ -423,12 +426,12 @@ class _OfferFooter extends StatelessWidget {
               borderRadius: 999,
               textStyle: TextStyle(
                 color: count > 0 ? colors.onAccent : colors.inkMuted,
-                fontSize: 14,
+                fontSize: AppTypographyTokens.bodySize,
                 fontWeight: FontWeight.w700,
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacingTokens.s8),
           AppButton(
             content: ButtonContent(
               label: AppStrings.bookingCanteenOfferNoThanks.tr(),
@@ -444,7 +447,7 @@ class _OfferFooter extends StatelessWidget {
               borderRadius: 999,
               textStyle: TextStyle(
                 color: colors.inkSecondary,
-                fontSize: 13,
+                fontSize: AppTypographyTokens.labelSize,
                 fontWeight: FontWeight.w700,
               ),
             ),

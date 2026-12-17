@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,7 +24,7 @@ class CanteenHeader extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s8),
         Center(
           child: Container(
             width: 44.w,
@@ -33,9 +35,11 @@ class CanteenHeader extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: 12.h),
+        const SizedBox(height: AppSpacingTokens.s12),
         Padding(
-          padding: EdgeInsetsDirectional.symmetric(horizontal: 18.w),
+          padding: EdgeInsetsDirectional.symmetric(
+            horizontal: AppSpacingTokens.s16,
+          ),
           child: Row(
             children: [
               Container(
@@ -54,7 +58,7 @@ class CanteenHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(width: 12.w),
+              const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +68,7 @@ class CanteenHeader extends StatelessWidget {
                         Expanded(
                           child: AppText(
                             text: AppStrings.canteenMenu.tr(),
-                            fontSize: 18.sp,
+                            fontSize: AppTypographyTokens.sectionHeadingSize,
                             fontWeight: FontWeight.bold,
                             color: colors.ink,
                             maxLines: 1,
@@ -73,12 +77,12 @@ class CanteenHeader extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: 2.h),
+                    const SizedBox(height: AppSpacingTokens.s4),
                     AppText(
                       text: (subtitle != null && subtitle.isNotEmpty)
                           ? subtitle
                           : AppStrings.orderExtras.tr(),
-                      fontSize: 11.5.sp,
+                      fontSize: AppTypographyTokens.captionSize,
                       color: colors.inkSecondary,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

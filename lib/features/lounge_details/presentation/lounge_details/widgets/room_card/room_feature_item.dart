@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
@@ -11,7 +13,10 @@ class RoomFeatureItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s8,
+        vertical: AppSpacingTokens.s4,
+      ),
       decoration: BoxDecoration(
         color: colors.successSoft,
         borderRadius: BorderRadius.circular(999),
@@ -24,7 +29,7 @@ class RoomFeatureItem extends StatelessWidget {
           Flexible(
             child: AppText(
               text: feature,
-              fontSize: 12,
+              fontSize: AppTypographyTokens.captionSize,
               color: colors.inkSecondary,
               fontWeight: FontWeight.w500,
             ),

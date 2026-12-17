@@ -11,6 +11,7 @@ abstract final class AppComponentTokens {
   static const double splashMarkEnd = 76;
   static const double splashWordmarkSize = 48;
 
+  static const double stepperDetailsWidth = 152;
   static const double roomArtworkWidth = 112;
   static const double roomArtworkHeight = 88;
 

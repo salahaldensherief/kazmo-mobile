@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -64,47 +66,47 @@ class FawryCodeBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
     return Container(
-      padding: EdgeInsets.all(24.w),
+      padding: EdgeInsets.all(AppSpacingTokens.s24),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: EdgeInsets.all(12.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s12),
             decoration: BoxDecoration(
               color: colors.warningSoft,
               shape: BoxShape.circle,
             ),
             child: PlaySpotSvgIcon(PlaySpotIcons.walletPay, size: 38.sp),
           ),
-          SizedBox(height: 12.h),
+          const SizedBox(height: AppSpacingTokens.s12),
           AppText(
             text: AppStrings.fawryPaymentTitle.tr(),
-            fontSize: 20.sp,
+            fontSize: AppTypographyTokens.headingSize,
             fontWeight: FontWeight.bold,
             color: colors.ink,
           ),
-          SizedBox(height: 20.h),
+          const SizedBox(height: AppSpacingTokens.s20),
           PlaySpotSurfaceCard(
             borderRadius: 20,
-            padding: EdgeInsets.all(20.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s20),
             backgroundColor: colors.surfaceSunken,
             elevated: false,
             child: Column(
               children: [
                 AppText(
                   text: AppStrings.fawryCodeLabel.tr(),
-                  fontSize: 12.sp,
+                  fontSize: AppTypographyTokens.captionSize,
                   color: colors.inkSecondary,
                 ),
-                SizedBox(height: 8.h),
+                const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
                   text: fawryCode,
-                  fontSize: 28.sp,
+                  fontSize: AppTypographyTokens.displaySize,
                   fontWeight: FontWeight.w900,
-                  color: colors.accent,
+                  color: colors.accentText,
                   letterSpacing: 3,
                 ),
-                SizedBox(height: 16.h),
+                const SizedBox(height: AppSpacingTokens.s16),
                 AppButton(
                   content: ButtonContent(
                     label: AppStrings.copyCode.tr(),
@@ -120,8 +122,8 @@ class FawryCodeBottomSheet extends StatelessWidget {
                     borderColor: colors.accent.withValues(alpha: 0.3),
                     borderRadius: 10.r,
                     textStyle: TextStyle(
-                      color: colors.accent,
-                      fontSize: 13.sp,
+                      color: colors.accentText,
+                      fontSize: AppTypographyTokens.labelSize,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -130,9 +132,9 @@ class FawryCodeBottomSheet extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s16),
           Container(
-            padding: EdgeInsets.all(12.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s12),
             decoration: BoxDecoration(
               color: colors.warningSoft,
               borderRadius: BorderRadius.circular(12.r),
@@ -141,11 +143,11 @@ class FawryCodeBottomSheet extends StatelessWidget {
             child: Row(
               children: [
                 Icon(Icons.info_outline, color: colors.warning, size: 20.sp),
-                SizedBox(width: 10.w),
+                const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
                   child: AppText(
                     text: AppStrings.fawryInstructions.tr(),
-                    fontSize: 12.sp,
+                    fontSize: AppTypographyTokens.captionSize,
                     color: colors.inkSecondary,
                     height: 1.4,
                   ),
@@ -153,7 +155,7 @@ class FawryCodeBottomSheet extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 24.h),
+          const SizedBox(height: AppSpacingTokens.s24),
           AppButton(
             content: ButtonContent(label: AppStrings.viewMyBookings.tr()),
             buttonConfig: ButtonConfig(
@@ -168,7 +170,7 @@ class FawryCodeBottomSheet extends StatelessWidget {
               },
             ),
           ),
-          SizedBox(height: 16.h),
+          const SizedBox(height: AppSpacingTokens.s16),
         ],
       ),
     );

@@ -116,7 +116,7 @@ class CheckoutSummaryCard extends StatelessWidget {
                       valueWidget: PriceWidget(
                         price: breakdown.total,
                         size: KazmoMoneySize.price,
-                        color: tokens.accent,
+                        color: tokens.accentText,
                       ),
                     ),
                     if (breakdown.depositDueNow != null)

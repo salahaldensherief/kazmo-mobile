@@ -34,9 +34,9 @@ class QuickRebookAddonsSection extends StatelessWidget {
           fontWeight: FontWeight.bold,
           color: colors.ink,
         ),
-        SizedBox(height: 10.h),
+        const SizedBox(height: AppSpacingTokens.s8),
         Container(
-          padding: EdgeInsets.all(14.w),
+          padding: EdgeInsets.all(AppSpacingTokens.s12),
           decoration: BoxDecoration(
             color: colors.surfaceSubtle,
             borderRadius: BorderRadius.circular(18.r),
@@ -48,7 +48,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
               final name = isArabic ? extra.nameAr : extra.nameEn;
 
               return Padding(
-                padding: EdgeInsets.symmetric(vertical: 4.h),
+                padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s4),
                 child: Row(
                   children: [
                     Icon(
@@ -56,7 +56,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
                       color: colors.inkSecondary,
                       size: 16.sp,
                     ),
-                    SizedBox(width: AppSpacingTokens.s8),
+                    const SizedBox(width: AppSpacingTokens.s8),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,7 +84,9 @@ class QuickRebookAddonsSection extends StatelessWidget {
                             .updateAddonQuantity(extra.id, quantity - 1),
                       ),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 6.w),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSpacingTokens.s8,
+                        ),
                         child: AppText(
                           text: quantity.toString(),
                           fontSize: AppTypographyTokens.captionSize,
@@ -124,7 +126,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
         constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         child: Center(
           child: Container(
-            padding: EdgeInsets.all(6.w),
+            padding: EdgeInsets.all(AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: isPrimary ? colors.accentSoft : colors.surface,
               borderRadius: BorderRadius.circular(999),

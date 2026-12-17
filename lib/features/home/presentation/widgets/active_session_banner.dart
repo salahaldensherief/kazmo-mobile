@@ -72,11 +72,17 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
         final colors = PlaySpotColors.of(context);
 
         return Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacingTokens.s16,
+            vertical: AppSpacingTokens.s8,
+          ),
           child: GestureDetector(
             onTap: () => context.pushNamed(RouterKeys.activeSession),
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSpacingTokens.s12,
+                vertical: AppSpacingTokens.s12,
+              ),
               decoration: BoxDecoration(
                 color: colors.isDark
                     ? colors.surfaceRaised
@@ -107,7 +113,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                       endTime: session.endTime,
                       isOpenTime: session.isOpenTime,
                     ),
-                    SizedBox(width: AppSpacingTokens.s12),
+                    const SizedBox(width: AppSpacingTokens.s12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,7 +148,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                                   );
                                 },
                               ),
-                              SizedBox(width: 6.w),
+                              const SizedBox(width: AppSpacingTokens.s4),
                               Flexible(
                                 child: AppText(
                                   text: AppStrings.liveNow.tr(),
@@ -155,7 +161,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                               ),
                             ],
                           ),
-                          SizedBox(height: 3.h),
+                          const SizedBox(height: AppSpacingTokens.s4),
                           AppText(
                             text:
                                 '${session.loungeName} - ${session.deviceName}',
@@ -165,7 +171,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          SizedBox(height: 2.h),
+                          const SizedBox(height: AppSpacingTokens.s4),
                           // Isolated Ticking Text Subtree
                           _SessionCountdownText(
                             startTime: session.startTime,
@@ -175,11 +181,11 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                         ],
                       ),
                     ),
-                    SizedBox(width: 10.w),
+                    const SizedBox(width: AppSpacingTokens.s8),
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 12.w,
-                        vertical: 8.h,
+                        horizontal: AppSpacingTokens.s12,
+                        vertical: AppSpacingTokens.s8,
                       ),
                       decoration: BoxDecoration(
                         color: colors.isDark ? colors.accent : Colors.white,
@@ -200,7 +206,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                                   : const Color(0xFF111827),
                             ),
                           ),
-                          SizedBox(width: AppSpacingTokens.s4),
+                          const SizedBox(width: AppSpacingTokens.s4),
                           Icon(
                             context.locale.languageCode == 'ar'
                                 ? TablerIcons.arrow_left
