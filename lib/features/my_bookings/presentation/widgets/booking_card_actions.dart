@@ -68,7 +68,10 @@ class BookingCardActions extends StatelessWidget {
             size: AppButtonSize.compact,
             block: true,
             loading: isCancelling,
-            content: ButtonContent(label: AppStrings.cancel.tr()),
+            content: ButtonContent(
+              label: AppStrings.cancel.tr(),
+              icon: Icon(Icons.close_rounded, size: 16, color: tokens.danger),
+            ),
             behavior: ButtonBehavior.tap(
               isEnabled: !isCancelling,
               onTap: onCancel,
@@ -128,8 +131,8 @@ class BookingCardActions extends StatelessWidget {
             content: ButtonContent(
               label: AppStrings.bookingDetailsAndReceipt.tr(),
               maxLines: 2,
-              icon: Icon(
-                Icons.receipt_long_rounded,
+              trailingIcon: Icon(
+                Icons.arrow_forward_rounded,
                 size: 16,
                 color: tokens.accent,
               ),

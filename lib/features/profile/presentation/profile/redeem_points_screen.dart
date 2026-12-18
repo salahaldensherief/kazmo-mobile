@@ -140,11 +140,25 @@ class RedeemPointsScreen extends StatelessWidget {
                           const SizedBox(height: AppSpacingTokens.s16),
                           const LoyaltyMissionsSection(),
                           const SizedBox(height: AppSpacingTokens.s24),
-                          AppText(
-                            text: AppStrings.redeemPoints.tr(),
-                            variant: AppTextVariant.heading,
-                            fontWeight: FontWeight.w700,
-                            color: tokens.ink,
+                          Row(
+                            children: [
+                              Expanded(
+                                child: AppText(
+                                  text: AppStrings.redeemPoints.tr(),
+                                  variant: AppTextVariant.heading,
+                                  fontWeight: FontWeight.w700,
+                                  color: tokens.ink,
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacingTokens.s8),
+                              AppText(
+                                text: AppStrings.pointsAvailableSuffix.tr(
+                                  args: ['${state.pointsBalance}'],
+                                ),
+                                variant: AppTextVariant.caption,
+                                color: tokens.inkMuted,
+                              ),
+                            ],
                           ),
                           const SizedBox(height: AppSpacingTokens.s12),
                           if (state.redemptionOptions.isEmpty)

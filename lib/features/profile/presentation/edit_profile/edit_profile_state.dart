@@ -13,12 +13,14 @@ enum EditProfileStatus {
 
 class EditProfileState extends Equatable {
   final EditProfileStatus status;
+  final bool isUpdatingLocation;
   final UserModel? user;
   final XFile? avatarFile;
   final String? errorMessage;
 
   const EditProfileState({
     this.status = EditProfileStatus.initial,
+    this.isUpdatingLocation = false,
     this.user,
     this.avatarFile,
     this.errorMessage,
@@ -26,6 +28,7 @@ class EditProfileState extends Equatable {
 
   EditProfileState copyWith({
     EditProfileStatus? status,
+    bool? isUpdatingLocation,
     UserModel? user,
     XFile? avatarFile,
     bool clearAvatarFile = false,
@@ -33,6 +36,7 @@ class EditProfileState extends Equatable {
   }) {
     return EditProfileState(
       status: status ?? this.status,
+      isUpdatingLocation: isUpdatingLocation ?? this.isUpdatingLocation,
       user: user ?? this.user,
       avatarFile: clearAvatarFile ? null : (avatarFile ?? this.avatarFile),
       errorMessage: errorMessage ?? this.errorMessage,
@@ -40,5 +44,11 @@ class EditProfileState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [status, user, avatarFile?.path, errorMessage];
+  List<Object?> get props => [
+    status,
+    isUpdatingLocation,
+    user,
+    avatarFile?.path,
+    errorMessage,
+  ];
 }

@@ -33,6 +33,7 @@ class EditProfileForm extends StatelessWidget {
             label: AppStrings.name.tr(),
             hint: AppStrings.name.tr(),
             isRequired: true,
+            prefixIcon: Icons.person_outline_rounded,
             validator: AppValidators.validateName,
           ),
           const SizedBox(height: AppSpacingTokens.s12),
@@ -41,6 +42,7 @@ class EditProfileForm extends StatelessWidget {
             label: AppStrings.phone.tr(),
             hint: AppStrings.phone.tr(),
             isRequired: true,
+            prefixIcon: Icons.phone_outlined,
             textInputType: TextInputType.phone,
             validator: AppValidators.validatePhone,
           ),
@@ -50,6 +52,7 @@ class EditProfileForm extends StatelessWidget {
             label: AppStrings.email.tr(),
             hint: AppStrings.email.tr(),
             isRequired: true,
+            prefixIcon: Icons.mail_outline_rounded,
             textInputType: TextInputType.emailAddress,
             validator: AppValidators.validateEmail,
           ),
@@ -64,11 +67,12 @@ class EditProfileForm extends StatelessWidget {
           BlocBuilder<EditProfileCubit, EditProfileState>(
             bloc: cubit,
             buildWhen: (prev, curr) =>
-                prev.user != curr.user || prev.status != curr.status,
+                prev.user != curr.user ||
+                prev.isUpdatingLocation != curr.isUpdatingLocation,
             builder: (context, state) {
               final isArabic =
                   Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
-              final isLoading = state.status == EditProfileStatus.loading;
+              final isUpdatingLocation = state.isUpdatingLocation;
 
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -84,7 +88,7 @@ class EditProfileForm extends StatelessWidget {
                   const SizedBox(width: AppSpacingTokens.s8),
                   AppButton(
                     variant: AppButtonVariant.soft,
-                    loading: isLoading,
+                    loading: isUpdatingLocation,
                     content: ButtonContent(
                       label: AppStrings.update.tr(),
                       icon: Icon(
@@ -94,7 +98,7 @@ class EditProfileForm extends StatelessWidget {
                       ),
                     ),
                     behavior: ButtonBehavior.tap(
-                      isEnabled: !isLoading,
+                      isEnabled: !isUpdatingLocation,
                       onTap: () => cubit.updateLocation(isArabic: isArabic),
                     ),
                   ),

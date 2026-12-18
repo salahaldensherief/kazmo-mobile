@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:playspot/art_core/utils/app_logger.dart';
+import 'package:playspot/core/cache/preference_manager.dart';
 import 'package:playspot/core/di.dart';
 import 'package:playspot/features/auth/data/services/post_auth_location_sync.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_cubit.dart';
+import 'package:playspot/features/profile/data/models/claim_referral_result.dart';
 import 'signin_state.dart';
 
 import '../../domain/repositories/auth_repository.dart';
@@ -22,14 +24,42 @@ class SignInCubit extends Cubit<LoginState> {
   SignInCubit(this._authRepository, this._profileRepository)
     : super(LoginState.init());
 
-  Future<void> _onLoginSuccess() async {
-    if (!localAcceptance) {
+  Future<void> _syncFcmToken() async {
+    try {
       final token = await PushNotificationService.instance.getToken();
-      if (token != null) {
+      if (token != null && token.isNotEmpty) {
         await _profileRepository.updateFcmToken(token);
       }
+    } on Object catch (e) {
+      AppLogger.debug('[SignInCubit] Post-login FCM sync skipped: $e');
     }
-    await sl<ProfileCubit>().claimPendingReferralCode();
+  }
+
+  Future<void> _claimPendingReferralCode() async {
+    try {
+      if (!sl.isRegistered<PreferenceManager>()) return;
+      final preferences = sl<PreferenceManager>();
+      final pendingCode = preferences.getPendingReferralCode();
+      if (pendingCode.isEmpty) return;
+
+      final result = await _profileRepository.claimReferralCode(pendingCode);
+      await result.fold((_) async {}, (claimResult) async {
+        if (claimResult.status == ClaimReferralStatus.success ||
+            claimResult.status == ClaimReferralStatus.alreadyClaimed ||
+            claimResult.status == ClaimReferralStatus.invalidCode) {
+          await preferences.clearPendingReferralCode();
+        }
+      });
+    } on Object catch (e) {
+      AppLogger.debug('[SignInCubit] Pending referral claim skipped: $e');
+    }
+  }
+
+  Future<void> _onLoginSuccess() async {
+    if (!localAcceptance) {
+      unawaited(_syncFcmToken());
+    }
+    unawaited(_claimPendingReferralCode());
     if (!localAcceptance) {
       unawaited(PostAuthLocationSync.run(_profileRepository, label: 'login'));
     }
@@ -42,118 +72,154 @@ class SignInCubit extends Cubit<LoginState> {
     if (isClosed) return;
     emit(state.copyWith(status: LoginStatus.loading));
 
-    final result = await _authRepository.signInWithEmail(
-      email: email,
-      password: password,
-    );
+    try {
+      final result = await _authRepository.signInWithEmail(
+        email: email,
+        password: password,
+      );
 
-    if (isClosed) return;
+      if (isClosed) return;
 
-    await result.fold<Future<void>>(
-      (failure) async {
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              status: LoginStatus.failure,
-              errorMessage: failure.message,
-            ),
-          );
-        }
-      },
-      (user) async {
-        if (!user.isNewUser) await _onLoginSuccess();
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              status: user.isNewUser
-                  ? LoginStatus.successSocial
-                  : LoginStatus.success,
-              params: user,
-            ),
-          );
-        }
-      },
-    );
+      await result.fold<Future<void>>(
+        (failure) async {
+          if (!isClosed) {
+            emit(
+              state.copyWith(
+                status: LoginStatus.failure,
+                errorMessage: failure.message,
+              ),
+            );
+          }
+        },
+        (user) async {
+          if (!user.isNewUser) await _onLoginSuccess();
+          if (!isClosed) {
+            emit(
+              state.copyWith(
+                status: user.isNewUser
+                    ? LoginStatus.successSocial
+                    : LoginStatus.success,
+                params: user,
+              ),
+            );
+          }
+        },
+      );
+    } on Object catch (e) {
+      AppLogger.error('SIGNIN_CUBIT_UNEXPECTED_ERROR (Email)', e);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            status: LoginStatus.failure,
+            errorMessage: e.toString(),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> signInWithGoogle() async {
     if (isClosed) return;
     emit(state.copyWith(status: LoginStatus.loading));
 
-    final result = await _authRepository.signInWithGoogle();
+    try {
+      final result = await _authRepository.signInWithGoogle();
 
-    if (isClosed) return;
+      if (isClosed) return;
 
-    await result.fold<Future<void>>(
-      (failure) async {
-        if (isClosed) return;
-        final lower = failure.message.toLowerCase();
-        if (lower.contains('cancelled') ||
-            lower.contains('canceled') ||
-            failure.message.contains('GoogleSignInCancelledException')) {
-          emit(state.copyWith(status: LoginStatus.initial));
-        } else {
-          emit(
-            state.copyWith(
-              status: LoginStatus.failure,
-              errorMessage: failure.message,
-            ),
-          );
-        }
-      },
-      (user) async {
-        if (!user.isNewUser) await _onLoginSuccess();
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              status: user.isNewUser
-                  ? LoginStatus.successSocial
-                  : LoginStatus.success,
-              params: user,
-            ),
-          );
-        }
-      },
-    );
+      await result.fold<Future<void>>(
+        (failure) async {
+          if (isClosed) return;
+          final lower = failure.message.toLowerCase();
+          if (lower.contains('cancelled') ||
+              lower.contains('canceled') ||
+              failure.message.contains('GoogleSignInCancelledException')) {
+            emit(state.copyWith(status: LoginStatus.initial));
+          } else {
+            emit(
+              state.copyWith(
+                status: LoginStatus.failure,
+                errorMessage: failure.message,
+              ),
+            );
+          }
+        },
+        (user) async {
+          if (!user.isNewUser) await _onLoginSuccess();
+          if (!isClosed) {
+            emit(
+              state.copyWith(
+                status: user.isNewUser
+                    ? LoginStatus.successSocial
+                    : LoginStatus.success,
+                params: user,
+              ),
+            );
+          }
+        },
+      );
+    } on Object catch (e) {
+      AppLogger.error('SIGNIN_CUBIT_UNEXPECTED_ERROR (Google)', e);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            status: LoginStatus.failure,
+            errorMessage: e.toString(),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> signInWithFacebook() async {
     if (isClosed) return;
     emit(state.copyWith(status: LoginStatus.loading));
 
-    final result = await _authRepository.signInWithFacebook();
+    try {
+      final result = await _authRepository.signInWithFacebook();
 
-    if (isClosed) return;
+      if (isClosed) return;
 
-    await result.fold<Future<void>>(
-      (failure) async {
-        if (isClosed) return;
-        final lower = failure.message.toLowerCase();
-        if (lower.contains('cancelled') || lower.contains('canceled')) {
-          emit(state.copyWith(status: LoginStatus.initial));
-        } else {
-          emit(
-            state.copyWith(
-              status: LoginStatus.failure,
-              errorMessage: failure.message,
-            ),
-          );
-        }
-      },
-      (user) async {
-        if (!user.isNewUser) await _onLoginSuccess();
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              status: user.isNewUser
-                  ? LoginStatus.successSocial
-                  : LoginStatus.success,
-              params: user,
-            ),
-          );
-        }
-      },
-    );
+      await result.fold<Future<void>>(
+        (failure) async {
+          if (isClosed) return;
+          final lower = failure.message.toLowerCase();
+          if (lower.contains('cancelled') || lower.contains('canceled')) {
+            emit(state.copyWith(status: LoginStatus.initial));
+          } else {
+            emit(
+              state.copyWith(
+                status: LoginStatus.failure,
+                errorMessage: failure.message,
+              ),
+            );
+          }
+        },
+        (user) async {
+          if (!user.isNewUser) await _onLoginSuccess();
+          if (!isClosed) {
+            emit(
+              state.copyWith(
+                status: user.isNewUser
+                    ? LoginStatus.successSocial
+                    : LoginStatus.success,
+                params: user,
+              ),
+            );
+          }
+        },
+      );
+    } on Object catch (e) {
+      AppLogger.error('SIGNIN_CUBIT_UNEXPECTED_ERROR (Facebook)', e);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            status: LoginStatus.failure,
+            errorMessage: e.toString(),
+          ),
+        );
+      }
+    }
   }
 
   void reset() {

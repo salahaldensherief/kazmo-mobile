@@ -105,7 +105,7 @@ class NotificationSettingsScreen extends StatelessWidget {
                               ),
                               KazmoListRow(
                                 icon: TablerIcons.credit_card,
-                                tone: KazmoListRowTone.accent,
+                                tone: KazmoListRowTone.warning,
                                 label: AppStrings.paymentMethods.tr(),
                                 subtitle: AppStrings.comingSoon.tr(),
                                 chevron: false,
@@ -181,6 +181,23 @@ class NotificationSettingsScreen extends StatelessWidget {
                                 ],
                               ],
                             ),
+                          const SizedBox(height: AppSpacingTokens.s16),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                TablerIcons.lock,
+                                size: 13,
+                                color: tokens.inkMuted,
+                              ),
+                              const SizedBox(width: AppSpacingTokens.s4),
+                              AppText(
+                                text: AppStrings.settingsSavedToAccount.tr(),
+                                variant: AppTextVariant.caption,
+                                color: tokens.inkMuted,
+                              ),
+                            ],
+                          ),
                         ],
                       );
                     },

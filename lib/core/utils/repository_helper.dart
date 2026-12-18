@@ -6,15 +6,17 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../art_core/app_strings.dart';
 import '../../art_core/exceptions/app_exceptions.dart';
+import '../constants/app_config.dart';
 import '../error/failures.dart';
 import '../error/supabase_error_mapper.dart';
 
 mixin RepositoryHelper {
   Future<Either<Failure, T>> callRepository<T>(
-    Future<T> Function() call,
-  ) async {
+    Future<T> Function() call, {
+    Duration timeout = AppConfig.apiTimeout,
+  }) async {
     try {
-      final result = await call();
+      final result = await call().timeout(timeout);
       return Right(result);
     } on PostgrestException catch (e) {
       return Left(SupabaseErrorMapper.mapPostgrestException(e));

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
@@ -49,7 +50,7 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   final Map<int, bool> _hasPendingRefresh = {};
   final Map<int, Timer?> _pendingRefreshTimers = {};
 
-  static const Duration _refreshThreshold = Duration(seconds: 10);
+  static const Duration _refreshThreshold = Duration(seconds: 60);
   static const Duration _floorWindow = Duration(milliseconds: 1500);
 
   @override
@@ -197,9 +198,9 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
           : const SizedBox.shrink(),
     ];
     final navigationItems = <(IconData, String)>[
-      (Icons.home_rounded, AppStrings.home.tr()),
-      (Icons.calendar_month_rounded, AppStrings.bookings.tr()),
-      (Icons.person_rounded, AppStrings.profile.tr()),
+      (TablerIcons.home, AppStrings.home.tr()),
+      (TablerIcons.calendar, AppStrings.bookings.tr()),
+      (TablerIcons.user, AppStrings.profile.tr()),
     ];
 
     return MultiBlocListener(

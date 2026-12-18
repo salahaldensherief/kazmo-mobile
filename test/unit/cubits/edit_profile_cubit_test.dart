@@ -9,6 +9,7 @@ import 'package:playspot/features/auth/data/models/user_model.dart';
 import 'package:playspot/features/profile/data/models/profile_params.dart';
 import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
 import 'package:playspot/features/profile/presentation/edit_profile/edit_profile_cubit.dart';
+import 'package:playspot/features/profile/presentation/edit_profile/edit_profile_state.dart';
 
 class MockProfileRepository extends Mock implements ProfileRepository {}
 
@@ -105,6 +106,28 @@ void main() {
 
         await Future<void>.delayed(const Duration(milliseconds: 150));
         verify(() => mockProfileRepository.updateProfile(any())).called(1);
+      },
+    );
+
+    test(
+      'updateLocation tracks isUpdatingLocation without blocking save status',
+      () async {
+        final locationCompleter = Completer<Either<Failure, void>>();
+        when(
+          () => mockProfileRepository.updateUserLocation(),
+        ).thenAnswer((_) => locationCompleter.future);
+        when(
+          () => mockProfileRepository.getUserProfile(),
+        ).thenAnswer((_) async => Right(testUser));
+
+        final future = cubit.updateLocation();
+        expect(cubit.state.isUpdatingLocation, isTrue);
+        expect(cubit.state.status, isNot(EditProfileStatus.loading));
+
+        locationCompleter.complete(const Right(null));
+        await future;
+        expect(cubit.state.isUpdatingLocation, isFalse);
+        expect(cubit.state.status, EditProfileStatus.locationUpdated);
       },
     );
   });

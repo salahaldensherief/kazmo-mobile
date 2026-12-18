@@ -37,28 +37,55 @@ class LoyaltyLevelCard extends StatelessWidget {
         final formattedPoints = NumberFormat.decimalPattern(
           'en',
         ).format(points);
+        final formattedNext = NumberFormat.decimalPattern(
+          'en',
+        ).format(nextPoints);
         final formattedRemaining = NumberFormat.decimalPattern(
           'en',
         ).format(remaining);
+
+        final multiplierText = multiplier == multiplier.roundToDouble()
+            ? '${multiplier.toInt()}x'
+            : '${multiplier.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '')}x';
 
         return KazmoTierCard(
           variant: compact
               ? KazmoTierCardVariant.compact
               : KazmoTierCardVariant.full,
           tier: ProfileRewardLabels.level(currentLevel),
-          multiplier: '${multiplier.toStringAsFixed(1)}x',
+          tierStyle: _resolveTierStyle(currentLevel),
+          multiplier: multiplierText,
           points: formattedPoints,
           pointsLabel: AppStrings.points.tr(),
           nextTierText: remaining > 0
               ? AppStrings.nextLevelPoints.tr(args: [formattedRemaining])
               : AppStrings.currentLevel.tr(),
           progress: progressRatio,
-          progressLabel: '${(progressRatio * 100).round()}%',
+          progressLabel: '$formattedPoints / $formattedNext',
+          progressTrailingLabel: '${(progressRatio * 100).round()}%',
+          redeemLabel: compact ? null : AppStrings.redeemPoints.tr(),
           onRedeem: compact
               ? null
               : () => context.pushNamed(RouterKeys.redeemPoints),
         );
       },
     );
+  }
+
+  KazmoLoyaltyTier _resolveTierStyle(String level) {
+    final normalized = level.trim().toLowerCase();
+    if (normalized.contains('gold') || normalized.contains('ذهب')) {
+      return KazmoLoyaltyTier.gold;
+    }
+    if (normalized.contains('silver') || normalized.contains('فض')) {
+      return KazmoLoyaltyTier.silver;
+    }
+    if (normalized.contains('plat') ||
+        normalized.contains('diam') ||
+        normalized.contains('بلات') ||
+        normalized.contains('ماس')) {
+      return KazmoLoyaltyTier.platinum;
+    }
+    return KazmoLoyaltyTier.bronze;
   }
 }

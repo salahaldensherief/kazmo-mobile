@@ -41,20 +41,27 @@ class ThemeModeSelector extends StatelessWidget {
                 padding: const EdgeInsets.all(AppSpacingTokens.s16),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.contrast_rounded,
-                      size: 18,
-                      color: tokens.accent,
-                    ),
-                    const SizedBox(width: AppSpacingTokens.s8),
                     Expanded(
-                      child: AppText(
-                        text: AppStrings.appearance.tr(),
-                        variant: AppTextVariant.subheading,
-                        fontWeight: FontWeight.w700,
-                        color: tokens.ink,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            text: AppStrings.appearance.tr(),
+                            variant: AppTextVariant.subheading,
+                            fontWeight: FontWeight.w700,
+                            color: tokens.ink,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: AppSpacingTokens.s4),
+                          AppText(
+                            text: AppStrings.settingsAppearanceSubtitle.tr(),
+                            variant: AppTextVariant.caption,
+                            color: tokens.inkMuted,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(width: AppSpacingTokens.s8),

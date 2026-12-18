@@ -28,7 +28,7 @@ class ExtensionBottomSheet extends StatefulWidget {
 }
 
 class _ExtensionBottomSheetState extends State<ExtensionBottomSheet> {
-  static const List<int> _durations = [15, 30, 60];
+  static const List<int> _durations = [30, 60, 90];
 
   int _minutes = 30;
   bool _submitted = false;

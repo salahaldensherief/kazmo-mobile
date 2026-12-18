@@ -8,7 +8,6 @@ import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/avatar/kazmo_avatar.dart';
@@ -193,14 +192,14 @@ class _AvatarSection extends StatelessWidget {
             GestureDetector(
               onTap: cubit.pickAvatar,
               child: KazmoAvatar(
-                size: AppComponentTokens.mobileAvatarXl,
+                size: 82,
                 tone: KazmoAvatarTone.purple,
                 initials: initials,
                 imageUrl: imageProvider == null ? state.user?.avatarUrl : null,
                 imageProvider: imageProvider,
                 badge: Container(
-                  width: 26,
-                  height: 26,
+                  width: 28,
+                  height: 28,
                   decoration: BoxDecoration(
                     color: tokens.accent,
                     shape: BoxShape.circle,
@@ -208,7 +207,7 @@ class _AvatarSection extends StatelessWidget {
                   ),
                   child: Icon(
                     Icons.camera_alt_rounded,
-                    size: 13,
+                    size: 14,
                     color: tokens.onAccent,
                   ),
                 ),
@@ -257,9 +256,9 @@ class _DeleteAccountCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
-        color: tokens.dangerSoft,
+        color: tokens.surface,
         borderRadius: AppRadiusTokens.cardBorderRadius,
-        border: Border.all(color: tokens.danger.withValues(alpha: 0.28)),
+        border: Border.all(color: tokens.danger.withValues(alpha: 0.22)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

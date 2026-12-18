@@ -9,12 +9,20 @@ import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/theme/app_component_tokens.dart';
 import '../../../../../art_core/theme/app_radius_tokens.dart';
 import '../../../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../../../art_core/widgets/controls/kazmo_toggle.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import '../../../../../art_core/widgets/text_field/app_text_field.dart';
 import '../signin_cubit.dart';
 
-class SignInForm extends StatelessWidget {
+class SignInForm extends StatefulWidget {
   const SignInForm({super.key});
+
+  @override
+  State<SignInForm> createState() => _SignInFormState();
+}
+
+class _SignInFormState extends State<SignInForm> {
+  bool _rememberMe = true;
 
   @override
   Widget build(BuildContext context) {
@@ -46,32 +54,60 @@ class SignInForm extends StatelessWidget {
             validator: AppValidators.validatePassword,
           ),
           const SizedBox(height: AppSpacingTokens.s4),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: InkWell(
-              borderRadius: AppRadiusTokens.pillBorderRadius,
-              onTap: () => showForgotPasswordBottomSheet(context),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: AppComponentTokens.minHitTarget,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacingTokens.s4,
+          Row(
+            children: [
+              InkWell(
+                borderRadius: AppRadiusTokens.badgeBorderRadius,
+                onTap: () => setState(() => _rememberMe = !_rememberMe),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppComponentTokens.minHitTarget,
                   ),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    widthFactor: 1,
-                    child: AppText(
-                      text: AppStrings.forgotPassword.tr(),
-                      variant: AppTextVariant.caption,
-                      color: tokens.accentText,
-                      fontWeight: FontWeight.w700,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      KazmoToggle(
+                        kind: KazmoToggleKind.checkbox,
+                        value: _rememberMe,
+                        onChanged: (value) =>
+                            setState(() => _rememberMe = value),
+                      ),
+                      const SizedBox(width: AppSpacingTokens.s4),
+                      AppText(
+                        text: AppStrings.rememberMe.tr(),
+                        variant: AppTextVariant.caption,
+                        color: tokens.ink2,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const Spacer(),
+              InkWell(
+                borderRadius: AppRadiusTokens.pillBorderRadius,
+                onTap: () => showForgotPasswordBottomSheet(context),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppComponentTokens.minHitTarget,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacingTokens.s4,
+                    ),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      widthFactor: 1,
+                      child: AppText(
+                        text: AppStrings.forgotPassword.tr(),
+                        variant: AppTextVariant.caption,
+                        color: tokens.accentText,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
         ],
       ),

@@ -44,32 +44,45 @@ class SignupCubit extends Cubit<SignupState> {
     }
   }
 
-  Future<void> _onSignupSuccess() async {
-    if (!localAcceptance) {
+  Future<void> _syncFcmToken() async {
+    try {
       final token = await PushNotificationService.instance.getToken();
-      if (token != null) {
+      if (token != null && token.isNotEmpty) {
         await _profileRepository.updateFcmToken(token);
       }
+    } on Object catch (e) {
+      AppLogger.debug('[SignupCubit] Post-signup FCM sync skipped: $e');
     }
-    await _claimPendingReferralCode();
+  }
+
+  Future<void> _onSignupSuccess() async {
+    if (!localAcceptance) {
+      unawaited(_syncFcmToken());
+    }
+    unawaited(_claimPendingReferralCode());
     if (!localAcceptance) {
       unawaited(PostAuthLocationSync.run(_profileRepository, label: 'signup'));
     }
   }
 
   Future<void> _claimPendingReferralCode() async {
-    final preferences = sl<PreferenceManager>();
-    final pendingCode = preferences.getPendingReferralCode();
-    if (pendingCode.isEmpty) return;
+    try {
+      if (!sl.isRegistered<PreferenceManager>()) return;
+      final preferences = sl<PreferenceManager>();
+      final pendingCode = preferences.getPendingReferralCode();
+      if (pendingCode.isEmpty) return;
 
-    final result = await _profileRepository.claimReferralCode(pendingCode);
-    await result.fold((_) async {}, (claimResult) async {
-      if (claimResult.status == ClaimReferralStatus.success ||
-          claimResult.status == ClaimReferralStatus.alreadyClaimed ||
-          claimResult.status == ClaimReferralStatus.invalidCode) {
-        await preferences.clearPendingReferralCode();
-      }
-    });
+      final result = await _profileRepository.claimReferralCode(pendingCode);
+      await result.fold((_) async {}, (claimResult) async {
+        if (claimResult.status == ClaimReferralStatus.success ||
+            claimResult.status == ClaimReferralStatus.alreadyClaimed ||
+            claimResult.status == ClaimReferralStatus.invalidCode) {
+          await preferences.clearPendingReferralCode();
+        }
+      });
+    } on Object catch (e) {
+      AppLogger.debug('[SignupCubit] Pending referral claim skipped: $e');
+    }
   }
 
   void setUserId(String id) {
@@ -342,35 +355,47 @@ class SignupCubit extends Cubit<SignupState> {
     AppLogger.debug("SIGNUP_CUBIT: Completing profile for user: $targetUserId");
     if (isClosed) return;
     emit(state.copyWith(status: SignupStatus.loading));
-    final result = await _authRepository.completeProfile(
-      CompleteProfileParams(
-        userId: targetUserId,
-        phone: phoneController.text.trim(),
-        avatarFile: avatarFile,
-      ),
-    );
+    try {
+      final result = await _authRepository.completeProfile(
+        CompleteProfileParams(
+          userId: targetUserId,
+          phone: phoneController.text.trim(),
+          avatarFile: avatarFile,
+        ),
+      );
 
-    if (isClosed) return;
+      if (isClosed) return;
 
-    await result.fold<Future<void>>(
-      (failure) async {
-        if (isClosed) return;
-        AppLogger.error("SIGNUP_CUBIT_ERROR (Complete): ${failure.message}");
+      await result.fold<Future<void>>(
+        (failure) async {
+          if (isClosed) return;
+          AppLogger.error("SIGNUP_CUBIT_ERROR (Complete): ${failure.message}");
+          emit(
+            state.copyWith(
+              status: SignupStatus.failure,
+              errorMessage: failure.message,
+            ),
+          );
+        },
+        (user) async {
+          AppLogger.debug("SIGNUP_CUBIT: Profile completed successfully");
+          await _onSignupSuccess();
+          if (!isClosed) {
+            emit(state.copyWith(status: SignupStatus.success, params: user));
+          }
+        },
+      );
+    } on Object catch (e) {
+      AppLogger.error('SIGNUP_CUBIT_UNEXPECTED_ERROR (Complete)', e);
+      if (!isClosed) {
         emit(
           state.copyWith(
             status: SignupStatus.failure,
-            errorMessage: failure.message,
+            errorMessage: e.toString(),
           ),
         );
-      },
-      (user) async {
-        AppLogger.debug("SIGNUP_CUBIT: Profile completed successfully");
-        await _onSignupSuccess();
-        if (!isClosed) {
-          emit(state.copyWith(status: SignupStatus.success, params: user));
-        }
-      },
-    );
+      }
+    }
   }
 
   void reset() {

@@ -259,6 +259,13 @@ class _HelpSupportScreenState extends State<HelpSupportScreen> {
                       const SizedBox(height: AppSpacingTokens.s12),
                       _FaqList(faqs: _faqs),
                     ],
+                    const SizedBox(height: AppSpacingTokens.s16),
+                    AppText(
+                      text: AppStrings.supportTypicalReplyTime.tr(),
+                      variant: AppTextVariant.caption,
+                      color: tokens.inkMuted,
+                      textAlign: TextAlign.center,
+                    ),
                     const SafeBottomSpacer(),
                   ],
                 ),

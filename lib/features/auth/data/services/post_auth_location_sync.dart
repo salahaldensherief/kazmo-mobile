@@ -12,8 +12,8 @@ class PostAuthLocationSync {
     String label = 'auth',
     SupabaseClient? client,
   }) async {
-    final supabase = client ?? Supabase.instance.client;
     try {
+      final supabase = client ?? Supabase.instance.client;
       for (int i = 0; i < 5; i++) {
         final user = supabase.auth.currentUser;
         if (user == null) return;

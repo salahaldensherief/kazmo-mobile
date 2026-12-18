@@ -58,12 +58,8 @@ class MyBookingsList extends StatelessWidget {
                       child: AppStateView.empty(
                         title: emptyTitle.tr(),
                         icon: emptyIcon,
-                        actionLabel: isUpcomingTab
-                            ? AppStrings.exploreLoungesAndBook.tr()
-                            : null,
-                        onAction: isUpcomingTab
-                            ? () => context.goNamed(RouterKeys.home)
-                            : null,
+                        actionLabel: AppStrings.findALounge.tr(),
+                        onAction: () => context.goNamed(RouterKeys.home),
                       ),
                     ),
                   ),

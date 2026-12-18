@@ -91,7 +91,6 @@ class TournamentDetailsHero extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   KazmoHeroOverlayButton(
                     icon: Icons.arrow_back_rounded,
@@ -100,6 +99,7 @@ class TournamentDetailsHero extends StatelessWidget {
                     ).backButtonTooltip,
                     onTap: onBack,
                   ),
+                  const Spacer(),
                   Flexible(
                     child: PlaySpotStatusPill(
                       label: _statusLabel(),
@@ -107,6 +107,7 @@ class TournamentDetailsHero extends StatelessWidget {
                       showDot: true,
                     ),
                   ),
+                  const SizedBox(width: AppSpacingTokens.s8),
                   KazmoHeroOverlayButton(
                     icon: Icons.share_rounded,
                     semanticLabel: AppStrings.shareLink.tr(),

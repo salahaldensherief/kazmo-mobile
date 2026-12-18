@@ -44,8 +44,8 @@ class KazmoShareCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                width: AppComponentTokens.iconButtonLarge,
-                height: AppComponentTokens.iconButtonLarge,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
                   color: tokens.accentSoft,
                   borderRadius: AppRadiusTokens.controlBorderRadius,
@@ -58,75 +58,94 @@ class KazmoShareCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
-                child: AppText(
-                  text: AppStrings.inviteFriends.tr(),
-                  variant: AppTextVariant.subheading,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.ink,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText(
+                      text: AppStrings.inviteFriends.tr(),
+                      variant: AppTextVariant.subheading,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.ink,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    AppText(
+                      text: AppStrings.referralSubtitle.tr(),
+                      variant: AppTextVariant.caption,
+                      color: tokens.ink2,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(width: AppSpacingTokens.s8),
               PlaySpotStatusPill(
                 label: '$invitedCount ${AppStrings.invitedUsers.tr()}',
-                tone: PlaySpotStatusTone.accent,
+                tone: PlaySpotStatusTone.neutral,
               ),
             ],
           ),
-          const SizedBox(height: AppSpacingTokens.s8),
-          AppText(
-            text: AppStrings.referralSubtitle.tr(),
-            variant: AppTextVariant.caption,
-            color: tokens.ink2,
-            maxLines: 3,
-          ),
           const SizedBox(height: AppSpacingTokens.s12),
-          KazmoDashedBorder(
-            color: tokens.accentBorder,
-            strokeWidth: 1.5,
-            radius: AppRadiusTokens.control,
-            backgroundColor: tokens.surfaceSubtle,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minHeight: AppComponentTokens.minHitTarget,
-              ),
-              child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
-                  AppSpacingTokens.s12,
-                  AppSpacingTokens.s4,
-                  AppSpacingTokens.s4,
-                  AppSpacingTokens.s4,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Directionality(
-                        textDirection: ui.TextDirection.ltr,
-                        child: AppText(
-                          text: referralCode,
-                          variant: AppTextVariant.bodyStrong,
-                          fontWeight: FontWeight.w700,
-                          color: tokens.accentText,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onCopyCode,
+              borderRadius: AppRadiusTokens.controlBorderRadius,
+              child: KazmoDashedBorder(
+                color: tokens.borderStrong,
+                strokeWidth: 1.2,
+                radius: AppRadiusTokens.control,
+                backgroundColor: tokens.surfaceSubtle,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppComponentTokens.minHitTarget,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacingTokens.s12,
+                      vertical: AppSpacingTokens.s8,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Directionality(
+                              textDirection: ui.TextDirection.ltr,
+                              child: AppText(
+                                text: referralCode,
+                                variant: AppTextVariant.subheading,
+                                fontWeight: FontWeight.w700,
+                                color: tokens.accentText,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
+                        const SizedBox(width: AppSpacingTokens.s8),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              TablerIcons.copy,
+                              color: tokens.inkMuted,
+                              size: 14,
+                            ),
+                            const SizedBox(width: AppSpacingTokens.s4),
+                            AppText(
+                              text: AppStrings.transferCopy.tr(),
+                              variant: AppTextVariant.caption,
+                              fontWeight: FontWeight.w600,
+                              color: tokens.inkMuted,
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                    IconButton(
-                      onPressed: onCopyCode,
-                      tooltip: AppStrings.copyCode.tr(),
-                      constraints: const BoxConstraints(
-                        minWidth: AppComponentTokens.minHitTarget,
-                        minHeight: AppComponentTokens.minHitTarget,
-                      ),
-                      icon: Icon(
-                        TablerIcons.copy,
-                        color: tokens.accent,
-                        size: 18,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -137,7 +156,7 @@ class KazmoShareCard extends StatelessWidget {
             block: true,
             content: ButtonContent(
               label: AppStrings.shareLink.tr(),
-              icon: Icon(TablerIcons.share, color: tokens.onAccent, size: 18),
+              icon: Icon(TablerIcons.share, color: tokens.onAccent, size: 16),
             ),
             behavior: ButtonBehavior.tap(onTap: onShare),
           ),

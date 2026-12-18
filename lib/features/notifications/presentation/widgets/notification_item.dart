@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
+import 'package:playspot/art_core/app_strings.dart';
 
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
@@ -63,9 +65,7 @@ class NotificationItem extends StatelessWidget {
                       Expanded(
                         child: AppText(
                           text: displayTitle,
-                          variant: isUnread
-                              ? AppTextVariant.bodyStrong
-                              : AppTextVariant.body,
+                          variant: AppTextVariant.bodyStrong,
                           color: tokens.ink,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -87,25 +87,16 @@ class NotificationItem extends StatelessWidget {
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  if (isUnread) ...[
+                    const SizedBox(height: AppSpacingTokens.s8),
+                    PlaySpotStatusPill(
+                      label: AppStrings.notificationNewBadge.tr(),
+                      tone: PlaySpotStatusTone.accent,
+                    ),
+                  ],
                 ],
               ),
             ),
-            if (isUnread) ...[
-              const SizedBox(width: AppSpacingTokens.s8),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  top: AppSpacingTokens.s4,
-                ),
-                child: Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: tokens.accent,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ),
-            ],
           ],
         ),
       ),

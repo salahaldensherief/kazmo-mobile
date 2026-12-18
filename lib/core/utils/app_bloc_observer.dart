@@ -34,7 +34,7 @@ class AppBlocObserver extends BlocObserver {
     final type = bloc.runtimeType.toString();
     _activeBlocs[bloc.hashCode] = type;
 
-    AppLogger.debug(
+    debugPrint(
       '[BLOC][CREATE] $type at ${_timestamp()} (Active: ${_activeBlocs.length})',
     );
   }
@@ -50,8 +50,8 @@ class AppBlocObserver extends BlocObserver {
     final currentType = change.currentState.runtimeType;
     final nextType = change.nextState.runtimeType;
 
-    AppLogger.debug(
-      '[BLOC][CHANGE] $type: $currentType ➔ $nextType at ${_timestamp()}',
+    debugPrint(
+      '[BLOC][CHANGE] $type: $currentType -> $nextType at ${_timestamp()}',
     );
   }
 
@@ -61,9 +61,7 @@ class AppBlocObserver extends BlocObserver {
     if (!kDebugMode) return;
 
     final type = bloc.runtimeType.toString();
-    AppLogger.debug(
-      '[BLOC][EVENT] $type: ${event.runtimeType} at ${_timestamp()}',
-    );
+    debugPrint('[BLOC][EVENT] $type: ${event.runtimeType} at ${_timestamp()}');
   }
 
   @override
@@ -76,8 +74,8 @@ class AppBlocObserver extends BlocObserver {
     final nextType = transition.nextState.runtimeType;
     final eventType = transition.event.runtimeType;
 
-    AppLogger.debug(
-      '[BLOC][TRANSITION] $type: $currentType ➔ $eventType ➔ $nextType at ${_timestamp()}',
+    debugPrint(
+      '[BLOC][TRANSITION] $type: $currentType -> $eventType -> $nextType at ${_timestamp()}',
     );
   }
 
@@ -104,7 +102,7 @@ class AppBlocObserver extends BlocObserver {
     final type = bloc.runtimeType.toString();
     _activeBlocs.remove(bloc.hashCode);
 
-    AppLogger.debug(
+    debugPrint(
       '[BLOC][CLOSE] $type at ${_timestamp()} (Active: ${_activeBlocs.length})',
     );
   }

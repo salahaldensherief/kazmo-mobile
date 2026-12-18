@@ -51,12 +51,30 @@ class NotificationsRemoteDataSourceImpl
     }
   }
 
+  bool _supportsUnreadCountRpc = true;
+
   @override
   Future<int> getUnreadCount() async {
-    final response = await _client.rpc('get_unread_notification_count');
-    if (response is int) return response;
-    if (response is num) return response.toInt();
-    return int.tryParse(response?.toString() ?? '') ?? 0;
+    if (_supportsUnreadCountRpc) {
+      try {
+        final response = await _client.rpc('get_unread_notification_count');
+        if (response is int) return response;
+        if (response is num) return response.toInt();
+        return int.tryParse(response?.toString() ?? '') ?? 0;
+      } on PostgrestException catch (e) {
+        if (e.code != 'PGRST202') rethrow;
+        _supportsUnreadCountRpc = false;
+      }
+    }
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return 0;
+    final rows = await _client
+        .from('notifications')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('is_read', false)
+        .range(0, 99);
+    return (rows as List).length;
   }
 
   @override

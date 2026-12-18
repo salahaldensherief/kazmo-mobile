@@ -24,13 +24,14 @@ class ProfileMenuSection extends StatelessWidget {
           children: [
             KazmoListRow(
               icon: TablerIcons.trophy,
-              tone: KazmoListRowTone.accent,
+              tone: KazmoListRowTone.warning,
               label: AppStrings.tournaments.tr(),
+              subtitle: AppStrings.profileMenuTournamentsSubtitle.tr(),
               onTap: () => context.pushNamed(RouterKeys.tournaments),
             ),
             KazmoListRow(
               icon: TablerIcons.history,
-              tone: KazmoListRowTone.neutral,
+              tone: KazmoListRowTone.accent,
               label: AppStrings.myTournamentHistory.tr(),
               onTap: () => context.pushNamed(RouterKeys.tournamentHistory),
             ),
@@ -38,6 +39,7 @@ class ProfileMenuSection extends StatelessWidget {
               icon: TablerIcons.heart,
               tone: KazmoListRowTone.danger,
               label: AppStrings.favorite.tr(),
+              subtitle: AppStrings.profileMenuFavoritesSubtitle.tr(),
               isLast: true,
               onTap: () => context.pushNamed(RouterKeys.favorites),
             ),
@@ -55,14 +57,16 @@ class ProfileMenuSection extends StatelessWidget {
             ),
             KazmoListRow(
               icon: TablerIcons.clock,
-              tone: KazmoListRowTone.neutral,
+              tone: KazmoListRowTone.success,
               label: AppStrings.pointsHistory.tr(),
+              subtitle: AppStrings.profileMenuPointsHistorySubtitle.tr(),
               onTap: () => context.pushNamed(RouterKeys.pointsHistory),
             ),
             KazmoListRow(
               icon: TablerIcons.ticket,
               tone: KazmoListRowTone.accent,
               label: AppStrings.myRewards.tr(),
+              subtitle: AppStrings.profileMenuVouchersSubtitle.tr(),
               isLast: true,
               onTap: () => context.pushNamed(RouterKeys.myVouchers),
             ),
@@ -74,19 +78,20 @@ class ProfileMenuSection extends StatelessWidget {
           children: [
             KazmoListRow(
               icon: TablerIcons.settings,
-              tone: KazmoListRowTone.neutral,
+              tone: KazmoListRowTone.accent,
               label: AppStrings.settings.tr(),
+              subtitle: AppStrings.profileMenuNotificationsSubtitle.tr(),
               onTap: () => context.pushNamed(RouterKeys.notificationSettings),
             ),
             KazmoListRow(
               icon: TablerIcons.help,
-              tone: KazmoListRowTone.neutral,
+              tone: KazmoListRowTone.success,
               label: AppStrings.helpSupport.tr(),
               onTap: () => context.pushNamed(RouterKeys.helpSupport),
             ),
             KazmoListRow(
               icon: TablerIcons.file_text,
-              tone: KazmoListRowTone.neutral,
+              tone: KazmoListRowTone.warning,
               label: AppStrings.termsOfService.tr(),
               isLast: true,
               onTap: () => context.pushNamed(RouterKeys.termsAndConditions),
@@ -117,9 +122,9 @@ class _MenuGroup extends StatelessWidget {
           ),
           child: AppText(
             text: title,
-            variant: AppTextVariant.overline,
+            variant: AppTextVariant.heading,
             fontWeight: FontWeight.w700,
-            color: tokens.ink2,
+            color: tokens.ink,
           ),
         ),
         PlaySpotSurfaceCard(

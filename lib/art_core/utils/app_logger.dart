@@ -9,7 +9,7 @@ class AppLogger {
 
   static final Logger _logger = Logger(
     printer: PrettyPrinter(
-      methodCount: 1,
+      methodCount: 0,
       errorMethodCount: 5,
       lineLength: 90,
       colors: true,

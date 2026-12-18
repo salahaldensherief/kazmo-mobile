@@ -312,17 +312,23 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
             'longitude': position.longitude,
             'updated_at': DateTime.now().toUtc().toIso8601String(),
           })
-          .eq('id', user.id);
+          .eq('id', user.id)
+          .timeout(const Duration(seconds: 6));
     } on Object catch (e) {
       AppLogger.debug('[Profile] Direct profiles location update error: $e');
     }
 
     // 3. Invoke update-user-location Edge Function to resolve city_id
     try {
-      await _supabase.functions.invoke(
-        'update-user-location',
-        body: {'latitude': position.latitude, 'longitude': position.longitude},
-      );
+      await _supabase.functions
+          .invoke(
+            'update-user-location',
+            body: {
+              'latitude': position.latitude,
+              'longitude': position.longitude,
+            },
+          )
+          .timeout(const Duration(seconds: 6));
     } on FunctionException catch (e) {
       if (e.status == 422) {
         AppLogger.debug('[Profile] City not in cities table yet.');
@@ -382,52 +388,87 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     }
   }
 
+  bool _supportsDeviceTokenRpc = true;
+  bool _supportsProfileLanguage = true;
+
   @override
   Future<void> updateFcmToken(String token) async {
     final user = _supabase.auth.currentUser;
-    if (user == null) return;
-    await _supabase.rpc(
-      'register_my_device_token',
-      params: {'p_token': token, 'p_platform': _devicePlatform()},
-    );
-    AppLogger.debug(
-      '[ProfileDS] FCM device token registered for user: ${user.id}',
-    );
+    if (user == null || !_supportsDeviceTokenRpc) return;
+    try {
+      await _supabase.rpc(
+        'register_my_device_token',
+        params: {'p_token': token, 'p_platform': _devicePlatform()},
+      );
+      AppLogger.debug(
+        '[ProfileDS] FCM device token registered for user: ${user.id}',
+      );
+    } on PostgrestException catch (e) {
+      if (e.code == 'PGRST202') {
+        _supportsDeviceTokenRpc = false;
+        AppLogger.debug(
+          '[ProfileDS] register_my_device_token unavailable on backend; skipping',
+        );
+        return;
+      }
+      rethrow;
+    }
   }
 
   @override
   Future<void> clearFcmToken({String? token}) async {
     final user = _supabase.auth.currentUser;
     if (user == null) return;
-    await _supabase.rpc('clear_my_fcm_token', params: {'p_token': token});
-    AppLogger.debug(
-      '[ProfileDS] FCM device token cleared for user: ${user.id}',
-    );
+    try {
+      await _supabase.rpc('clear_my_fcm_token', params: {'p_token': token});
+      AppLogger.debug(
+        '[ProfileDS] FCM device token cleared for user: ${user.id}',
+      );
+    } on PostgrestException catch (e) {
+      if (e.code == 'PGRST202') return;
+      rethrow;
+    }
   }
 
   @override
   Future<String?> getProfileLanguage() async {
     final user = _supabase.auth.currentUser;
-    if (user == null) return null;
-    final row = await _supabase
-        .from('profiles')
-        .select('language')
-        .eq('id', user.id)
-        .maybeSingle();
-    return row?['language']?.toString();
+    if (user == null || !_supportsProfileLanguage) return null;
+    try {
+      final row = await _supabase
+          .from('profiles')
+          .select('language')
+          .eq('id', user.id)
+          .maybeSingle();
+      return row?['language']?.toString();
+    } on PostgrestException catch (e) {
+      if (e.code == '42703' || e.message.contains('42703')) {
+        _supportsProfileLanguage = false;
+        return null;
+      }
+      rethrow;
+    }
   }
 
   @override
   Future<void> updateLanguage(String languageCode) async {
     final user = _supabase.auth.currentUser;
-    if (user == null) return;
-    await _supabase.rpc(
-      'set_my_language',
-      params: {'p_language': languageCode},
-    );
-    AppLogger.debug(
-      '[ProfileDS] Language synced ($languageCode) for user: ${user.id}',
-    );
+    if (user == null || !_supportsProfileLanguage) return;
+    try {
+      await _supabase.rpc(
+        'set_my_language',
+        params: {'p_language': languageCode},
+      );
+      AppLogger.debug(
+        '[ProfileDS] Language synced ($languageCode) for user: ${user.id}',
+      );
+    } on PostgrestException catch (e) {
+      if (e.code == 'PGRST202' || e.code == '42703') {
+        _supportsProfileLanguage = false;
+        return;
+      }
+      rethrow;
+    }
   }
 
   String _devicePlatform() {
@@ -601,23 +642,12 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     try {
       final referralsRes = await _supabase
           .from('referrals')
-          .select('id, reward_points, points, points_awarded')
+          .select('id')
           .eq('referrer_id', user.id)
           .range(0, 199);
 
       final list = referralsRes as List;
       count = list.length;
-      for (final item in list) {
-        if (item is Map) {
-          points +=
-              ((item['reward_points'] ??
-                          item['points'] ??
-                          item['points_awarded'])
-                      as num?)
-                  ?.toInt() ??
-              0;
-        }
-      }
     } on Object catch (e) {
       AppLogger.debug('[Profile] Error fetching referrals: $e');
     }

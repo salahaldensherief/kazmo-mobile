@@ -34,8 +34,6 @@ class LoyaltyMissionsSection extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(TablerIcons.target, color: tokens.accent, size: 20),
-                const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
                   child: AppText(
                     text: AppStrings.loyaltyMissions.tr(),
@@ -45,6 +43,12 @@ class LoyaltyMissionsSection extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
+                ),
+                const SizedBox(width: AppSpacingTokens.s8),
+                AppText(
+                  text: AppStrings.weekly.tr(),
+                  variant: AppTextVariant.caption,
+                  color: tokens.inkMuted,
                 ),
               ],
             ),
@@ -101,7 +105,6 @@ class _MissionCard extends StatelessWidget {
     final tokens = AppColorTokens.of(context);
     final isArabic = Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
     final title = mission.getDisplayTitle(isArabic);
-    final description = mission.getDisplayDescription(isArabic);
 
     final isDone =
         mission.isCompleted ||
@@ -120,36 +123,33 @@ class _MissionCard extends StatelessWidget {
         ? tokens.success
         : mission.currentProgress > 0
         ? tokens.accent
-        : tokens.ink2;
-    final statusSoft = isDone
-        ? tokens.successSoft
-        : mission.currentProgress > 0
-        ? tokens.accentSoft
-        : tokens.surfaceSubtle;
+        : tokens.accent;
+    final statusSoft = isDone ? tokens.successSoft : tokens.accentSoft;
     final statusLabel = isDone
         ? AppStrings.completed.tr()
         : mission.currentProgress > 0
         ? AppStrings.inProgress.tr()
         : AppStrings.notStarted.tr();
+    final progressMeta =
+        '${mission.currentProgress}/${mission.targetProgress} \u00B7 +${mission.pointsReward} ${AppStrings.points.tr()}';
 
     return PlaySpotSurfaceCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 40,
-                height: 40,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
                   color: statusSoft,
                   borderRadius: AppRadiusTokens.controlBorderRadius,
                 ),
                 child: Icon(
-                  isDone ? TablerIcons.circle_check : TablerIcons.trophy,
+                  isDone ? TablerIcons.circle_check : TablerIcons.flag,
                   color: statusColor,
-                  size: 20,
+                  size: 18,
                 ),
               ),
               const SizedBox(width: AppSpacingTokens.s12),
@@ -159,49 +159,29 @@ class _MissionCard extends StatelessWidget {
                   children: [
                     AppText(
                       text: title,
-                      variant: AppTextVariant.subheading,
-                      fontWeight: FontWeight.w700,
+                      variant: AppTextVariant.bodyStrong,
+                      fontWeight: FontWeight.w600,
                       color: tokens.ink,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    if (description.isNotEmpty) ...[
-                      const SizedBox(height: AppSpacingTokens.s4),
-                      AppText(
-                        text: description,
-                        variant: AppTextVariant.caption,
-                        color: tokens.ink2,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    AppText(
+                      text: progressMeta,
+                      variant: AppTextVariant.caption,
+                      color: tokens.ink2,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ],
                 ),
               ),
               const SizedBox(width: AppSpacingTokens.s8),
-              PlaySpotStatusPill(
-                label: '+${mission.pointsReward}',
-                tone: PlaySpotStatusTone.warning,
-              ),
+              PlaySpotStatusPill(label: statusLabel, tone: statusTone),
             ],
           ),
           const SizedBox(height: AppSpacingTokens.s12),
-          Row(
-            children: [
-              Expanded(
-                child: KazmoProgressBar(
-                  value: progressRatio,
-                  color: statusColor,
-                ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s12),
-              PlaySpotStatusPill(
-                label:
-                    '$statusLabel (${mission.currentProgress}/${mission.targetProgress})',
-                tone: statusTone,
-              ),
-            ],
-          ),
+          KazmoProgressBar(value: progressRatio, color: statusColor),
         ],
       ),
     );

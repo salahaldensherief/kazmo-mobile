@@ -88,4 +88,59 @@ void main() {
     expect(json['p_lat'], 0);
     expect(json['p_lng'], 0);
   });
+
+  test(
+    'discover_lounges falls back to legacy 9-param signature on PGRST202',
+    () async {
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      final client = SupabaseClient(
+        'http://127.0.0.1:${server.port}',
+        'fixture-public-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
+      final bodies = <Map<String, dynamic>>[];
+      final sub = server.listen((request) async {
+        final body = Map<String, dynamic>.from(
+          jsonDecode(await utf8.decoder.bind(request).join()) as Map,
+        );
+        bodies.add(body);
+        request.response.headers.contentType = ContentType.json;
+        if (body.containsKey('p_radius_km')) {
+          request.response.statusCode = 404;
+          request.response.write(
+            jsonEncode({
+              'code': 'PGRST202',
+              'message': 'Could not find function discover_lounges',
+            }),
+          );
+        } else {
+          request.response.statusCode = 200;
+          request.response.write(
+            jsonEncode([
+              {'id': 'legacy-lounge', 'name': 'Legacy Lounge'},
+            ]),
+          );
+        }
+        await request.response.close();
+      });
+      addTearDown(() async {
+        await sub.cancel();
+        await client.dispose();
+        await server.close(force: true);
+      });
+
+      final ds = HomeRemoteDataSourceImpl(client);
+      final first = await ds.getLounges(const GetLoungesParams());
+      expect(first.single.id, 'legacy-lounge');
+      expect(bodies.length, 2);
+      expect(bodies[0].containsKey('p_radius_km'), isTrue);
+      expect(bodies[1].containsKey('p_radius_km'), isFalse);
+
+      // Subsequent call skips the failing 10-param probe.
+      final second = await ds.getLounges(const GetLoungesParams());
+      expect(second.single.id, 'legacy-lounge');
+      expect(bodies.length, 3);
+      expect(bodies[2].containsKey('p_radius_km'), isFalse);
+    },
+  );
 }

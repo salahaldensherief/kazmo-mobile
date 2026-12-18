@@ -109,11 +109,32 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
     }
   }
 
+  bool _discoverSupportsRadius = true;
+
   @override
   Future<List<LoungeModel>> getLounges(GetLoungesParams params) async {
-    final response = await _client
-        .rpc('discover_lounges', params: params.toJson())
-        .timeout(const Duration(seconds: 12));
+    final fullParams = params.toJson();
+    final requestParams = _discoverSupportsRadius
+        ? fullParams
+        : (Map<String, dynamic>.from(fullParams)..remove('p_radius_km'));
+
+    dynamic response;
+    try {
+      response = await _client
+          .rpc('discover_lounges', params: requestParams)
+          .timeout(const Duration(seconds: 12));
+    } on PostgrestException catch (e) {
+      if (_discoverSupportsRadius && e.code == 'PGRST202') {
+        _discoverSupportsRadius = false;
+        final legacyParams = Map<String, dynamic>.from(fullParams)
+          ..remove('p_radius_km');
+        response = await _client
+            .rpc('discover_lounges', params: legacyParams)
+            .timeout(const Duration(seconds: 12));
+      } else {
+        rethrow;
+      }
+    }
 
     final list = response is List
         ? response

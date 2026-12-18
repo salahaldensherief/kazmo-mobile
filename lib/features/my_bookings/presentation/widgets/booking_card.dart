@@ -262,7 +262,7 @@ class _PaymentStatusRow extends StatelessWidget {
         PlaySpotStatusTone.warning,
         AppStrings.verificationPending.tr(),
       ),
-      _ => (PlaySpotStatusTone.warning, AppStrings.unpaid.tr()),
+      _ => (PlaySpotStatusTone.neutral, AppStrings.unpaid.tr()),
     };
 
     final method = booking.paymentMethod?.toLowerCase();
@@ -271,17 +271,21 @@ class _PaymentStatusRow extends StatelessWidget {
       'mixed' => AppStrings.mixedPayment.tr(),
       _ => AppStrings.manualTransfer.tr(),
     };
+    final methodTone = method == 'cash'
+        ? PlaySpotStatusTone.success
+        : PlaySpotStatusTone.neutral;
 
     return Wrap(
       spacing: AppSpacingTokens.s8,
       runSpacing: AppSpacingTokens.s4,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        PlaySpotStatusPill(label: payLabel, tone: payTone, showDot: true),
         PlaySpotStatusPill(
-          label: methodLabel,
-          tone: PlaySpotStatusTone.neutral,
+          label: payLabel,
+          tone: payTone,
+          showDot: paymentStatus == 'paid' || paymentStatus == 'pending',
         ),
+        PlaySpotStatusPill(label: methodLabel, tone: methodTone),
         if (booking.isFirstBooking == true)
           PlaySpotStatusPill(
             label: AppStrings.firstBooking.tr(),

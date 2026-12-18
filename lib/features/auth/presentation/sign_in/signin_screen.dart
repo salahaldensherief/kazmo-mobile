@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/language_toggle_widget.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
@@ -36,9 +37,16 @@ class SignInScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: LanguageToggleWidget(isCompact: true),
+                Row(
+                  children: [
+                    const LanguageToggleWidget(isCompact: true),
+                    const Spacer(),
+                    AppText(
+                      text: AppStrings.signInNewHere.tr(),
+                      variant: AppTextVariant.caption,
+                      color: tokens.inkMuted,
+                    ),
+                  ],
                 ),
                 const SizedBox(height: AppSpacingTokens.s16),
                 const Center(
@@ -96,12 +104,32 @@ class SignInScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacingTokens.s16),
                 Center(
-                  child: AppText(
-                    text: AppStrings.dontHaveAccount.tr(),
-                    variant: AppTextVariant.label,
-                    fontWeight: FontWeight.w600,
-                    color: tokens.accentText,
+                  child: InkWell(
                     onTap: () => context.goNamed(RouterKeys.signUp),
+                    borderRadius: AppRadiusTokens.pillBorderRadius,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacingTokens.s8,
+                        vertical: AppSpacingTokens.s8,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AppText(
+                            text: AppStrings.dontHaveAccount.tr(),
+                            variant: AppTextVariant.caption,
+                            color: tokens.ink2,
+                          ),
+                          const SizedBox(width: AppSpacingTokens.s4),
+                          AppText(
+                            text: AppStrings.signInCreateOne.tr(),
+                            variant: AppTextVariant.caption,
+                            fontWeight: FontWeight.w700,
+                            color: tokens.accentText,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacingTokens.s24),

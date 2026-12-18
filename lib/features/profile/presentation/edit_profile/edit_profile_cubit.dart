@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/core/di.dart';
 import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
 import 'package:playspot/features/profile/data/models/profile_params.dart';
 import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_cubit.dart';
 
 import 'edit_profile_state.dart';
 
@@ -58,45 +55,71 @@ class EditProfileCubit extends Cubit<EditProfileState> {
   }
 
   Future<void> updateLocation({bool isArabic = false}) async {
-    if (isClosed || state.status == EditProfileStatus.loading) return;
-    emit(state.copyWith(status: EditProfileStatus.loading));
-    final result = await _profileRepository.updateUserLocation();
-    if (isClosed) return;
-    await result.fold<Future<void>>(
-      (failure) async {
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              status: EditProfileStatus.error,
-              errorMessage: failure.message,
-            ),
-          );
-        }
-      },
-      (_) async {
-        final profileRes = await _profileRepository.getUserProfile();
-        if (isClosed) return;
-        profileRes.fold(
-          (_) {
-            if (!isClosed) {
-              emit(state.copyWith(status: EditProfileStatus.locationUpdated));
-            }
-          },
-          (user) {
-            locationController.text =
-                user.getCityName(isArabic) ?? locationController.text;
-            if (!isClosed) {
-              emit(
-                state.copyWith(
-                  status: EditProfileStatus.locationUpdated,
-                  user: user,
-                ),
-              );
-            }
-          },
-        );
-      },
+    if (isClosed || state.isUpdatingLocation) return;
+    emit(
+      state.copyWith(
+        isUpdatingLocation: true,
+        status: state.status == EditProfileStatus.locationUpdated
+            ? EditProfileStatus.initial
+            : state.status,
+      ),
     );
+    try {
+      final result = await _profileRepository.updateUserLocation();
+      if (isClosed) return;
+      await result.fold<Future<void>>(
+        (failure) async {
+          if (!isClosed) {
+            emit(
+              state.copyWith(
+                isUpdatingLocation: false,
+                status: EditProfileStatus.error,
+                errorMessage: failure.message,
+              ),
+            );
+          }
+        },
+        (_) async {
+          final profileRes = await _profileRepository.getUserProfile();
+          if (isClosed) return;
+          profileRes.fold(
+            (_) {
+              if (!isClosed) {
+                emit(
+                  state.copyWith(
+                    isUpdatingLocation: false,
+                    status: EditProfileStatus.locationUpdated,
+                  ),
+                );
+              }
+            },
+            (user) {
+              locationController.text =
+                  user.getCityName(isArabic) ?? locationController.text;
+              if (!isClosed) {
+                emit(
+                  state.copyWith(
+                    isUpdatingLocation: false,
+                    status: EditProfileStatus.locationUpdated,
+                    user: user,
+                  ),
+                );
+              }
+            },
+          );
+        },
+      );
+    } on Object catch (e) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            isUpdatingLocation: false,
+            status: EditProfileStatus.error,
+            errorMessage: e.toString(),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> pickAvatar() async {
@@ -117,33 +140,27 @@ class EditProfileCubit extends Cubit<EditProfileState> {
     if (!(formKey.currentState?.validate() ?? true)) return;
 
     emit(state.copyWith(status: EditProfileStatus.loading));
-    final result = await _profileRepository.updateProfile(
-      UpdateProfileParams(
-        name: nameController.text.trim(),
-        phone: phoneController.text.trim(),
-        email: emailController.text.trim(),
-        avatarFile: state.avatarFile,
-      ),
-    );
+    try {
+      final result = await _profileRepository.updateProfile(
+        UpdateProfileParams(
+          name: nameController.text.trim(),
+          phone: phoneController.text.trim(),
+          email: emailController.text.trim(),
+          avatarFile: state.avatarFile,
+        ),
+      );
 
-    result.fold(
-      (failure) {
-        if (!isClosed) {
+      if (isClosed) return;
+      result.fold(
+        (failure) {
           emit(
             state.copyWith(
               status: EditProfileStatus.error,
               errorMessage: failure.message,
             ),
           );
-        }
-      },
-      (user) {
-        if (!isClosed) {
-          try {
-            sl<ProfileCubit>().updateUser(user);
-          } on Object catch (e) {
-            AppLogger.debug('EditProfileCubit ProfileCubit sync skipped: $e');
-          }
+        },
+        (user) {
           emit(
             state.copyWith(
               status: EditProfileStatus.success,
@@ -151,33 +168,50 @@ class EditProfileCubit extends Cubit<EditProfileState> {
               clearAvatarFile: true,
             ),
           );
-        }
-      },
-    );
+        },
+      );
+    } on Object catch (e) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            status: EditProfileStatus.error,
+            errorMessage: e.toString(),
+          ),
+        );
+      }
+    }
   }
 
   Future<void> deleteAccount() async {
     if (isClosed || state.status == EditProfileStatus.loading) return;
     emit(state.copyWith(status: EditProfileStatus.loading));
-    final result = await _authRepository.deleteAccount();
+    try {
+      final result = await _authRepository.deleteAccount();
 
-    result.fold(
-      (failure) {
-        if (!isClosed) {
+      if (isClosed) return;
+      result.fold(
+        (failure) {
           emit(
             state.copyWith(
               status: EditProfileStatus.error,
               errorMessage: failure.message,
             ),
           );
-        }
-      },
-      (_) {
-        if (!isClosed) {
+        },
+        (_) {
           emit(state.copyWith(status: EditProfileStatus.accountDeleted));
-        }
-      },
-    );
+        },
+      );
+    } on Object catch (e) {
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            status: EditProfileStatus.error,
+            errorMessage: e.toString(),
+          ),
+        );
+      }
+    }
   }
 
   @override

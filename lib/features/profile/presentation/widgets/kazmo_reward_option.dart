@@ -60,9 +60,8 @@ class KazmoRewardOption extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: tokens.accentSoft,
+                    color: isFreeHour ? tokens.accentSoft : tokens.warningSoft,
                     borderRadius: AppRadiusTokens.controlBorderRadius,
-                    border: Border.all(color: tokens.accentBorder),
                   ),
                   child: Center(child: PlaySpotSvgIcon(rewardSvg, size: 22)),
                 ),
@@ -94,7 +93,9 @@ class KazmoRewardOption extends StatelessWidget {
                 const SizedBox(width: AppSpacingTokens.s8),
                 PlaySpotStatusPill(
                   label: '$formattedCost ${AppStrings.points.tr()}',
-                  tone: PlaySpotStatusTone.warning,
+                  tone: canAfford
+                      ? PlaySpotStatusTone.accent
+                      : PlaySpotStatusTone.neutral,
                 ),
               ],
             ),

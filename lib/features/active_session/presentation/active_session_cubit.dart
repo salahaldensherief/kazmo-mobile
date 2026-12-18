@@ -63,6 +63,9 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
   int _sessionEpoch = 0;
   String? _pendingBookingId;
   String? _requestedMenuLoungeId;
+  bool _isGeneralLoadInFlight = false;
+  DateTime? _lastGeneralLoadAt;
+  static const Duration _generalLoadCooldown = Duration(seconds: 5);
 
   ActiveSessionCubit({
     required GetActiveSessionUseCase getActiveSessionUseCase,
@@ -193,9 +196,21 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
     }
   }
 
-  Future<void> loadActiveSession({String? bookingId}) async {
+  Future<void> loadActiveSession({
+    String? bookingId,
+    bool force = false,
+  }) async {
     dev.log("[LIVESESSION_CUBIT] LOAD_ACTIVE_SESSION: bookingId=$bookingId");
     if (isClosed) return;
+    if (bookingId == null && !force) {
+      if (_isGeneralLoadInFlight) return;
+      final lastLoad = _lastGeneralLoadAt;
+      if (lastLoad != null &&
+          DateTime.now().difference(lastLoad) < _generalLoadCooldown) {
+        return;
+      }
+      _isGeneralLoadInFlight = true;
+    }
     final loadVersion = ++_sessionLoadVersion;
     if (bookingId != null && bookingId != state.session?.bookingId) {
       _resetSessionScope();
@@ -207,6 +222,10 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
     }
 
     final result = await _getActiveSessionUseCase(bookingId: bookingId);
+    if (bookingId == null) {
+      _isGeneralLoadInFlight = false;
+      _lastGeneralLoadAt = DateTime.now();
+    }
 
     if (isClosed || loadVersion != _sessionLoadVersion) return;
     _pendingBookingId = null;

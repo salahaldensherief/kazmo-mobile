@@ -119,6 +119,9 @@ class _MyVouchersScreenState extends State<MyVouchersScreen> {
                       child: AppStateView.empty(
                         title: AppStrings.noVouchers.tr(),
                         icon: Icons.confirmation_number_outlined,
+                        actionLabel: AppStrings.redeemPoints.tr(),
+                        onAction: () =>
+                            context.pushNamed(RouterKeys.redeemPoints),
                       ),
                     );
                   }
@@ -194,9 +197,7 @@ class _VoucherTicketItem extends StatelessWidget {
         : AppStrings.available.tr();
     final statusTone = isInactive
         ? PlaySpotStatusTone.neutral
-        : isFreeHour
-        ? PlaySpotStatusTone.success
-        : PlaySpotStatusTone.accent;
+        : PlaySpotStatusTone.success;
 
     final rewardTitle = isFreeHour
         ? AppStrings.freeHourReward.tr()

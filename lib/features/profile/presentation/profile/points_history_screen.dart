@@ -230,20 +230,26 @@ class _PointsBalanceBanner extends StatelessWidget {
                       color: Colors.white.withValues(alpha: 0.72),
                     ),
                     const SizedBox(height: AppSpacingTokens.s4),
-                    Directionality(
-                      textDirection: ui.TextDirection.ltr,
-                      child: AppText(
-                        text: formatted,
-                        variant: AppTextVariant.timer,
-                        color: Colors.white,
-                      ),
+                    Row(
+                      children: [
+                        Directionality(
+                          textDirection: ui.TextDirection.ltr,
+                          child: AppText(
+                            text: formatted,
+                            variant: AppTextVariant.timer,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacingTokens.s8),
+                        PlaySpotStatusPill(
+                          label: AppStrings.points.tr(),
+                          tone: PlaySpotStatusTone.darkSoft,
+                          icon: Icons.star_rounded,
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ),
-              PlaySpotStatusPill(
-                label: AppStrings.points.tr(),
-                tone: PlaySpotStatusTone.darkSoft,
               ),
             ],
           ),
@@ -294,9 +300,11 @@ class _PointsTransactionCard extends StatelessWidget {
               borderRadius: AppRadiusTokens.controlBorderRadius,
             ),
             child: Icon(
-              isPositive ? Icons.add_rounded : Icons.remove_rounded,
+              isPositive
+                  ? Icons.add_rounded
+                  : Icons.confirmation_number_outlined,
               color: statusColor,
-              size: 20,
+              size: 18,
             ),
           ),
           const SizedBox(width: AppSpacingTokens.s12),
