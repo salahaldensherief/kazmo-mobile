@@ -1,6 +1,6 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
@@ -18,13 +18,13 @@ class RoomFeatureItem extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: colors.successSoft,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.star, size: 14, color: colors.success),
-          6.horizontalSpace,
+          SizedBox(width: AppSpacingTokens.s8),
           Flexible(
             child: AppText(
               text: feature,

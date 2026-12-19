@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:playspot/art_core/app_strings.dart';
@@ -44,7 +45,7 @@ class LoungeOverviewSection extends StatelessWidget {
             }
             return const SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: EdgeInsets.all(AppSpacingTokens.s16),
                 child: RoomCardShimmer(),
               ),
             );

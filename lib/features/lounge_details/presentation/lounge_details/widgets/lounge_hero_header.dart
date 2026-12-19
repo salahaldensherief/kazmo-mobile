@@ -58,7 +58,10 @@ class LoungeHeroHeader extends StatelessWidget {
                 begin: AlignmentDirectional.topStart,
                 end: AlignmentDirectional.bottomEnd,
                 colors: colors.isDark
-                    ? const [AppArtworkColors.heroIndigo, AppArtworkColors.graphite]
+                    ? const [
+                        AppArtworkColors.heroIndigo,
+                        AppArtworkColors.graphite,
+                      ]
                     : const [
                         AppArtworkColors.indigo900,
                         AppArtworkColors.indigo950,
@@ -68,9 +71,9 @@ class LoungeHeroHeader extends StatelessWidget {
             ),
             child: Center(
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 24),
+                padding: const EdgeInsets.only(bottom: AppSpacingTokens.s24),
                 child: Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacingTokens.s16),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: colors.onDarkSurface.withValues(alpha: 0.1),
@@ -111,7 +114,10 @@ class LoungeHeroHeader extends StatelessWidget {
         Align(
           alignment: Alignment.bottomCenter,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacingTokens.s16,
+              vertical: AppSpacingTokens.s16,
+            ),
             child: SizedBox(
               width: double.infinity,
               child: Column(

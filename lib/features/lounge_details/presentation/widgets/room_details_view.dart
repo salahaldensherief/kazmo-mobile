@@ -98,7 +98,7 @@ class RoomDetailsView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 1),
+                  padding: const EdgeInsets.only(top: AppSpacingTokens.s4),
                   child: Icon(
                     Icons.info_outline_rounded,
                     size: 16,

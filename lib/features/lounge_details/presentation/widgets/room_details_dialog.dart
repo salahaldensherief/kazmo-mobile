@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -74,7 +76,7 @@ class RoomDetailsDialog extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: tokens.canvas,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
             border: Border.all(color: tokens.border),
           ),
           child: BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
@@ -168,7 +170,9 @@ class RoomDetailsDialog extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 1),
+                                  padding: const EdgeInsets.only(
+                                    top: AppSpacingTokens.s4,
+                                  ),
                                   child: Icon(
                                     Icons.info_outline_rounded,
                                     size: 16,
@@ -224,7 +228,7 @@ class RoomDetailsDialog extends StatelessWidget {
                         ),
                         const SizedBox(width: AppSpacingTokens.s12),
                         SizedBox(
-                          width: 156,
+                          width: AppComponentTokens.extent156,
                           child: AppButton(
                             variant: booked
                                 ? AppButtonVariant.secondary
@@ -299,7 +303,7 @@ class _DialogPhotoHeader extends StatelessWidget {
     final available = room.isEnabledForBooking && !booked;
 
     return SizedBox(
-      height: 168,
+      height: AppComponentTokens.extent168,
       child: Stack(
         fit: StackFit.expand,
         children: [

@@ -64,7 +64,9 @@ extension RoomThemeX on RoomModel {
       RoomArchetype.vip =>
         colors.isDark ? AppArtworkColors.amber950 : AppArtworkColors.amber100,
       RoomArchetype.billiards =>
-        colors.isDark ? AppArtworkColors.emerald900 : AppArtworkColors.mintWhite,
+        colors.isDark
+            ? AppArtworkColors.emerald900
+            : AppArtworkColors.mintWhite,
       RoomArchetype.pingPong =>
         colors.isDark ? AppArtworkColors.sky900 : AppArtworkColors.sky100,
       RoomArchetype.pc => colors.surfaceSubtle,

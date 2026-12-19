@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'room_archetype.dart';
@@ -15,12 +17,12 @@ class RoomArchetypeBanner extends StatelessWidget {
     final isDark = AppColorTokens.of(context).isDark;
     return switch (archetype) {
       RoomArchetype.billiards => SizedBox(
-        height: 54,
+        height: AppComponentTokens.extent54,
         width: double.infinity,
         child: CustomPaint(painter: _BilliardsTablePainter(isDark: isDark)),
       ),
       RoomArchetype.pingPong => SizedBox(
-        height: 54,
+        height: AppComponentTokens.extent54,
         width: double.infinity,
         child: CustomPaint(painter: _PingPongCourtPainter(isDark: isDark)),
       ),
@@ -47,9 +49,13 @@ class _BilliardsTablePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final railPaint = Paint()
-      ..color = isDark ? AppArtworkColors.emerald900 : AppArtworkColors.emerald800;
+      ..color = isDark
+          ? AppArtworkColors.emerald900
+          : AppArtworkColors.emerald800;
     final feltPaint = Paint()
-      ..color = isDark ? AppArtworkColors.emerald800 : AppArtworkColors.emerald700;
+      ..color = isDark
+          ? AppArtworkColors.emerald800
+          : AppArtworkColors.emerald700;
     final borderPaint = Paint()
       ..color = AppArtworkColors.mint.withValues(alpha: 0.35)
       ..style = PaintingStyle.stroke
@@ -60,7 +66,7 @@ class _BilliardsTablePainter extends CustomPainter {
 
     final feltRect = RRect.fromRectAndRadius(
       Rect.fromLTWH(8, 8, size.width - 16, size.height - 16),
-      const Radius.circular(6),
+      const Radius.circular(AppRadiusTokens.badge),
     );
     canvas.drawRRect(feltRect, feltPaint);
     canvas.drawRRect(feltRect, borderPaint);
@@ -154,7 +160,7 @@ class _PingPongCourtPainter extends CustomPainter {
 
     final courtRect = RRect.fromRectAndRadius(
       Rect.fromLTWH(8, 8, size.width - 16, size.height - 16),
-      const Radius.circular(4),
+      const Radius.circular(AppRadiusTokens.badge),
     );
     canvas.drawRRect(courtRect, courtPaint);
     canvas.drawRRect(courtRect, whiteStroke);
@@ -186,7 +192,7 @@ class _PingPongCourtPainter extends CustomPainter {
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(px - 2.5, cy + 7, 5, 11),
-        const Radius.circular(2),
+        const Radius.circular(AppRadiusTokens.badge),
       ),
       Paint()..color = AppArtworkColors.amber200,
     );

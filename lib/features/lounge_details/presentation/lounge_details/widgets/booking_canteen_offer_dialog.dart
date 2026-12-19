@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -40,7 +41,9 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: colors.canvas,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(AppRadiusTokens.heroBottom),
+        ),
       ),
       child: BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
         buildWhen: (a, b) =>
@@ -70,7 +73,7 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                 height: 4,
                 decoration: BoxDecoration(
                   color: colors.borderStrong,
-                  borderRadius: BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
                 ),
               ),
               const SizedBox(height: AppSpacingTokens.s8),
@@ -86,7 +89,12 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                 ),
               ],
               Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 10),
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  AppSpacingTokens.s20,
+                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s20,
+                  AppSpacingTokens.s12,
+                ),
                 child: Row(
                   children: [
                     Expanded(
@@ -109,7 +117,12 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
               ),
               Expanded(
                 child: ListView.separated(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 12),
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    AppSpacingTokens.s16,
+                    0,
+                    AppSpacingTokens.s16,
+                    AppSpacingTokens.s12,
+                  ),
                   itemCount: visibleItems.length,
                   separatorBuilder: (_, _) =>
                       const SizedBox(height: AppSpacingTokens.s8),
@@ -135,7 +148,12 @@ class _OfferHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 8, 8),
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacingTokens.s16,
+        AppSpacingTokens.s4,
+        AppSpacingTokens.s8,
+        AppSpacingTokens.s8,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -144,7 +162,7 @@ class _OfferHeader extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               color: colors.accentSoft,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.control),
             ),
             child: Icon(
               Icons.local_cafe_outlined,
@@ -201,7 +219,7 @@ class _OfferItem extends StatelessWidget {
       height: 64,
       decoration: BoxDecoration(
         color: colors.accentSoft,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.control),
       ),
       child: Icon(
         item.category == 'drinks'
@@ -211,10 +229,10 @@ class _OfferItem extends StatelessWidget {
       ),
     );
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.card),
         border: Border.all(
           color: quantity > 0 ? colors.accent : colors.border,
           width: quantity > 0 ? 1.5 : 1,
@@ -308,7 +326,7 @@ class _QuantityControl extends StatelessWidget {
           backgroundColor: colors.accentSoft,
           borderColor: colors.accent.withValues(alpha: 0.35),
           borderRadius: 999,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
           textStyle: AppTypographyTokens.label().copyWith(
             color: colors.accentText,
 
@@ -323,7 +341,7 @@ class _QuantityControl extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.accentSoft,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -365,10 +383,13 @@ class _OfferFooter extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsetsDirectional.fromSTEB(
-        20,
-        12,
-        20,
-        math.max(MediaQuery.viewPaddingOf(context).bottom, 12),
+        AppSpacingTokens.s20,
+        AppSpacingTokens.s12,
+        AppSpacingTokens.s20,
+        math.max(
+          MediaQuery.viewPaddingOf(context).bottom,
+          AppSpacingTokens.s12,
+        ),
       ),
       decoration: BoxDecoration(
         color: colors.surface,

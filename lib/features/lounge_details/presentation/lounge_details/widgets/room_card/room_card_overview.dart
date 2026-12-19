@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -33,7 +34,7 @@ class RoomCardOverview extends StatelessWidget {
     final arabic = context.locale.languageCode == 'ar';
     final colors = AppColorTokens.of(context);
     return Padding(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(AppSpacingTokens.s12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -43,21 +44,19 @@ class RoomCardOverview extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
+                  horizontal: AppSpacingTokens.s12,
+                  vertical: AppSpacingTokens.s8,
                 ),
                 decoration: BoxDecoration(
                   color: data.isAvailable
                       ? room.themeColor.withValues(alpha: 0.12)
                       : colors.surfaceSubtle,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadiusTokens.control),
                 ),
                 child: AppText(
                   text: data.availabilityKey.tr(),
                   style: TextStyle(
-                    color: data.isAvailable
-                        ? room.themeColor
-                        : colors.ink2,
+                    color: data.isAvailable ? room.themeColor : colors.ink2,
                   ),
                 ),
               ),

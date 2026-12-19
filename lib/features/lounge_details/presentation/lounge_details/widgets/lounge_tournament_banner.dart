@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -23,11 +24,14 @@ class LoungeTournamentBanner extends StatelessWidget {
     final actionColor = colors.isDark ? colors.secondaryAccent : colors.accent;
     return SliverToBoxAdapter(
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        padding: const EdgeInsets.all(16),
+        margin: const EdgeInsets.symmetric(
+          horizontal: AppSpacingTokens.s16,
+          vertical: AppSpacingTokens.s8,
+        ),
+        padding: const EdgeInsets.all(AppSpacingTokens.s16),
         decoration: BoxDecoration(
           color: colors.surfaceSubtle,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.control),
           border: Border.all(color: colors.border),
         ),
         child: Column(

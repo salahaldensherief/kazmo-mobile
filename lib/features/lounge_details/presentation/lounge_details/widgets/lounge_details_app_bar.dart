@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../lounge_details_cubit.dart';
@@ -35,7 +36,7 @@ class LoungeDetailsAppBar extends StatelessWidget {
             surfaceTintColor: Colors.transparent,
             leadingWidth: 64,
             leading: const Padding(
-              padding: EdgeInsets.all(8),
+              padding: EdgeInsets.all(AppSpacingTokens.s8),
               child: BackButtonWidget(),
             ),
             flexibleSpace: currentLounge == null

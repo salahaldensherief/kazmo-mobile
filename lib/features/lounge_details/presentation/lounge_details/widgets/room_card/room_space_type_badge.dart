@@ -1,7 +1,8 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -56,7 +57,7 @@ class RoomSpaceTypeBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: isNeutral ? colors.surfaceSubtle : room.archetypeSoftBg(colors),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
         border: Border.all(
           color: isNeutral ? colors.border : themeColor.withValues(alpha: 0.25),
         ),
@@ -64,7 +65,10 @@ class RoomSpaceTypeBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          PlaySpotSvgIcon(_archetypeIcon(room.archetype), size: 14.sp),
+          PlaySpotSvgIcon(
+            _archetypeIcon(room.archetype),
+            size: AppComponentTokens.extent14,
+          ),
           const SizedBox(width: AppSpacingTokens.s4),
           Flexible(
             child: AppText(

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -31,18 +32,14 @@ class LoungePaymentSummary extends StatelessWidget {
             text: AppStrings.loungePaymentMethods.tr(
               namedArgs: {'methods': methods.join(' · ')},
             ),
-            style: AppTypographyTokens.caption().copyWith(
-              color: colors.ink2,
-            ),
+            style: AppTypographyTokens.caption().copyWith(color: colors.ink2),
           ),
         if (lounge.requirePrepaidFirstTime)
           Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: AppSpacingTokens.s8),
             child: AppText(
               text: AppStrings.loungeFirstBookingPrepaid.tr(),
-              style: AppTypographyTokens.caption().copyWith(
-                color: colors.ink2,
-              ),
+              style: AppTypographyTokens.caption().copyWith(color: colors.ink2),
             ),
           ),
       ],

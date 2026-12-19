@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -212,23 +213,18 @@ class _HeroOfferDock extends StatelessWidget {
         color: tokens.surface,
         borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(color: isDark ? tokens.accentBorder : tokens.border),
-        boxShadow: [
-          BoxShadow(
-            color: isDark
-                ? Colors.black.withValues(alpha: 0.45)
-                : AppArtworkColors.mediaBlack.withValues(alpha: 0.10),
-            blurRadius: 26,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        boxShadow: AppElevationTokens.shadowCard,
       ),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacingTokens.s12,
+              vertical: AppSpacingTokens.s8,
+            ),
             decoration: BoxDecoration(
               color: tokens.accent,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.control),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

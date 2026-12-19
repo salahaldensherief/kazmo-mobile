@@ -26,11 +26,7 @@ class LoungeLocationSummary extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.location_on_outlined,
-                size: 20,
-                color: colors.ink2,
-              ),
+              Icon(Icons.location_on_outlined, size: 20, color: colors.ink2),
               const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: AppText(
@@ -42,21 +38,19 @@ class LoungeLocationSummary extends StatelessWidget {
           ),
         if (distance.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: AppSpacingTokens.s8),
             child: AppText(
               text:
                   (lounge.distanceIsApproximate
                           ? 'lounge_distance_estimate'
                           : 'lounge_distance_summary')
                       .tr(namedArgs: {'distance': distance}),
-              style: AppTypographyTokens.caption().copyWith(
-                color: colors.ink2,
-              ),
+              style: AppTypographyTokens.caption().copyWith(color: colors.ink2),
             ),
           ),
         if (lounge.lat != null && lounge.lng != null)
           Padding(
-            padding: const EdgeInsets.only(top: 12),
+            padding: const EdgeInsets.only(top: AppSpacingTokens.s12),
             child: DirectionsButton(
               lat: lounge.lat,
               lng: lounge.lng,

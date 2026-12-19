@@ -3,7 +3,6 @@ import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -79,7 +78,7 @@ class RoomActionArea extends StatelessWidget {
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),
-                2.verticalSpace,
+                SizedBox(height: AppSpacingTokens.s4),
               ],
               PriceWidget(price: rate.effective, color: priceColor),
               AppText(

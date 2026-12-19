@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -55,14 +56,14 @@ class RoomControllerSelector extends StatelessWidget {
                         .updateRoomExtraControllers(room.id, -1)
                   : null,
             ),
-            8.horizontalSpace,
+            SizedBox(width: AppSpacingTokens.s8),
             AppText(
               text: count.toString(),
               variant: AppTextVariant.body,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
-            8.horizontalSpace,
+            SizedBox(width: AppSpacingTokens.s8),
             _buildStepButton(
               colors,
               Icons.add,
@@ -86,7 +87,7 @@ class RoomControllerSelector extends StatelessWidget {
     final enabled = onTap != null;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(999),
+      borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         child: Center(
@@ -99,7 +100,7 @@ class RoomControllerSelector extends StatelessWidget {
             ),
             child: Icon(
               icon,
-              size: 15.sp,
+              size: AppComponentTokens.extent15,
               color: enabled ? colors.ink : colors.inkMuted,
             ),
           ),

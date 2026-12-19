@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -27,16 +28,18 @@ class LoungeDetailPanel extends StatelessWidget {
       fontWeight: FontWeight.w700,
     );
     return Container(
-      padding: collapsible ? EdgeInsets.zero : const EdgeInsets.all(15),
-      margin: const EdgeInsets.only(bottom: 10),
+      padding: collapsible
+          ? EdgeInsets.zero
+          : const EdgeInsets.all(AppSpacingTokens.s16),
+      margin: const EdgeInsets.only(bottom: AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
         border: Border.all(color: colors.border),
         boxShadow: AppElevationTokens.shadowCard,
       ),
       child: DefaultTextStyle.merge(
-        style: TextStyle(color: colors.ink, height: 1.4),
+        style: TextStyle(color: colors.ink),
         child: collapsible
             ? _buildCollapsible(context, colors, titleStyle)
             : _buildExpanded(colors, titleStyle),
@@ -52,11 +55,18 @@ class LoungeDetailPanel extends StatelessWidget {
     data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
     child: Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
-        tilePadding: const EdgeInsets.symmetric(horizontal: 12),
-        childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        tilePadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacingTokens.s12,
+        ),
+        childrenPadding: const EdgeInsets.fromLTRB(
+          AppSpacingTokens.s12,
+          0,
+          AppSpacingTokens.s12,
+          AppSpacingTokens.s12,
+        ),
         iconColor: colors.accent,
         collapsedIconColor: colors.ink2,
         leading: Container(
@@ -65,7 +75,7 @@ class LoungeDetailPanel extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: colors.accentSoft,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.control),
           ),
           child: Icon(icon, size: 18, color: colors.accent),
         ),
@@ -81,10 +91,10 @@ class LoungeDetailPanel extends StatelessWidget {
       Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(6),
+            padding: const EdgeInsets.all(AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: colors.accentSoft,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.control),
             ),
             child: Icon(icon, size: 16, color: colors.accent),
           ),

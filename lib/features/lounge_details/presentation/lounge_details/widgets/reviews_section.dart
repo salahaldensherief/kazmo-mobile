@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
@@ -5,7 +7,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
@@ -95,7 +96,7 @@ class ReviewsSection extends StatelessWidget {
       padding: EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
         border: Border.all(color: colors.border),
         boxShadow: AppElevationTokens.shadowCard,
       ),
@@ -105,7 +106,7 @@ class ReviewsSection extends StatelessWidget {
           Row(
             children: [
               CircleAvatar(
-                radius: 16.r,
+                radius: AppComponentTokens.extent16,
                 backgroundColor: colors.accentSoft,
                 backgroundImage: avatar.isNotEmpty
                     ? CachedNetworkImageProvider(
@@ -132,7 +133,7 @@ class ReviewsSection extends StatelessWidget {
                     const SizedBox(height: AppSpacingTokens.s4),
                     RatingDisplayWidget(
                       rating: review.rating,
-                      starSize: 12.sp,
+                      starSize: AppComponentTokens.extent12,
                       spacing: AppSpacingTokens.s4,
                     ),
                   ],
@@ -151,7 +152,6 @@ class ReviewsSection extends StatelessWidget {
               text: comment,
               variant: AppTextVariant.caption,
               color: colors.ink2,
-              height: 1.4,
             ),
           ],
         ],
@@ -173,7 +173,7 @@ class ReviewsSection extends StatelessWidget {
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18.r),
+                borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -196,8 +196,8 @@ class ReviewsSection extends StatelessWidget {
                       backgroundColor: colors.surface,
                       borderColor: colors.accent,
                       borderRadius: 999,
-                      width: 200.w,
-                      height: 42.h,
+                      width: AppComponentTokens.extent200,
+                      height: AppComponentTokens.extent42,
                       textStyle: AppTypographyTokens.label().copyWith(
                         color: colors.accentText,
 
@@ -242,7 +242,7 @@ class ReviewsSection extends StatelessWidget {
       padding: EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
         border: Border.all(color: colors.warning.withValues(alpha: 0.25)),
         boxShadow: AppElevationTokens.shadowCard,
       ),
@@ -255,7 +255,7 @@ class ReviewsSection extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: colors.warning.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.card),
               border: Border.all(color: colors.warning.withValues(alpha: 0.3)),
             ),
             child: Column(
@@ -270,7 +270,7 @@ class ReviewsSection extends StatelessWidget {
                 const SizedBox(height: AppSpacingTokens.s4),
                 RatingDisplayWidget(
                   rating: avgRating,
-                  starSize: 10.sp,
+                  starSize: AppComponentTokens.extent10,
                   spacing: AppSpacingTokens.s4,
                 ),
               ],

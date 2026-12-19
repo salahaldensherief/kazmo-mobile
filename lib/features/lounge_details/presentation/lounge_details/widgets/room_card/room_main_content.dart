@@ -1,7 +1,7 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
@@ -32,8 +32,10 @@ class RoomMainContent extends StatelessWidget {
     final accent = room.archetypeAccent(colors);
     final isArabic = context.locale.languageCode == 'ar';
     final hasOffer = data.hasOffer(room);
-    final verticalPadding = hasOffer ? 18.h : 12.h;
-    final horizontalPadding = 14.w;
+    final verticalPadding = hasOffer
+        ? AppComponentTokens.extent18
+        : AppComponentTokens.extent12;
+    final horizontalPadding = AppComponentTokens.extent14;
 
     final String offerText = () {
       final tag = room.hasActivePromo

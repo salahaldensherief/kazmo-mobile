@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +18,7 @@ class CategorySelector extends StatelessWidget {
     return SliverToBoxAdapter(
       child: Container(
         height: 52 * MediaQuery.textScalerOf(context).scale(1),
-        padding: const EdgeInsets.symmetric(vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacingTokens.s8),
         child: BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
           buildWhen: (previous, current) =>
               previous.status != current.status ||

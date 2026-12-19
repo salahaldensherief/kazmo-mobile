@@ -1,8 +1,8 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
@@ -66,7 +66,7 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeInOut,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(18.r),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
           border: Border.all(
             color: isExpanded ? colors.accent : colors.border,
             width: isExpanded ? 1.5 : 1,
@@ -75,7 +75,7 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
         ),
         child: Material(
           color: colors.surface,
-          borderRadius: BorderRadius.circular(18.r),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
           clipBehavior: Clip.antiAlias,
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -92,10 +92,7 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
                 trailing: AnimatedRotation(
                   duration: const Duration(milliseconds: 200),
                   turns: isExpanded ? 0.5 : 0,
-                  child: Icon(
-                    Icons.keyboard_arrow_down,
-                    color: colors.ink2,
-                  ),
+                  child: Icon(Icons.keyboard_arrow_down, color: colors.ink2),
                 ),
               ),
               AnimatedSize(

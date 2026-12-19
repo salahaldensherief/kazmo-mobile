@@ -1,6 +1,6 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
 import '../../lounge_details_cubit.dart';
 import '../../lounge_details_state.dart';
@@ -32,7 +32,7 @@ class RoomSelectionConfiguration extends StatelessWidget {
                 color: themeColor,
               ),
               if (room.requiresControllers && room.extraControllerPrice > 0)
-                12.verticalSpace,
+                SizedBox(height: AppSpacingTokens.s12),
             ],
             if (room.requiresControllers && room.extraControllerPrice > 0)
               RoomControllerSelector(

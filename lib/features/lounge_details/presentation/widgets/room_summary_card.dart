@@ -91,7 +91,6 @@ class RoomSummaryCard extends StatelessWidget {
                       text: priceNumber,
                       variant: AppTextVariant.heading,
                       fontWeight: FontWeight.w700,
-                      height: 1.1,
                       color: tokens.accentText,
                       style: const TextStyle(
                         fontFeatures: [FontFeature.tabularFigures()],

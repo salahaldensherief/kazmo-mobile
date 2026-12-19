@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -15,11 +16,14 @@ class LoungeDiscountBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      padding: const EdgeInsets.all(15),
+      margin: const EdgeInsets.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: AppSpacingTokens.s8,
+      ),
+      padding: const EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.warningSoft,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
         border: Border.all(color: colors.warning.withValues(alpha: 0.35)),
       ),
       child: Row(

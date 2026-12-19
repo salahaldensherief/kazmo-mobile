@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -55,11 +57,11 @@ class RoomCardBody extends StatelessWidget {
       onTap: onToggle,
       child: AnimatedContainer(
         duration: RoomConstants.animationDuration,
-        margin: const EdgeInsets.only(bottom: 12),
+        margin: const EdgeInsets.only(bottom: AppSpacingTokens.s12),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: cardBg,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
           border: Border.all(color: borderColor, width: isSelected ? 1.8 : 1.0),
           boxShadow: AppElevationTokens.shadowCard,
         ),

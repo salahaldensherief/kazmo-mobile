@@ -1,6 +1,6 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import '../lounge_details_cubit.dart';
@@ -24,7 +24,7 @@ class QuantitySelector extends StatelessWidget {
               icon: Icon(
                 Icons.remove_circle_outline,
                 color: colors.ink2,
-                size: 20.sp,
+                size: AppComponentTokens.extent20,
               ),
               onPressed: () => context
                   .read<LoungeDetailsCubit>()
@@ -40,7 +40,7 @@ class QuantitySelector extends StatelessWidget {
               icon: Icon(
                 Icons.add_circle_outline,
                 color: colors.accent,
-                size: 20.sp,
+                size: AppComponentTokens.extent20,
               ),
               onPressed: () => context
                   .read<LoungeDetailsCubit>()

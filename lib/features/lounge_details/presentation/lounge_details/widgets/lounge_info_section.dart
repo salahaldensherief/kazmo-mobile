@@ -49,7 +49,6 @@ class LoungeInfoSection extends StatelessWidget {
                           fontFamily: FontsManager.getFontFamily(context),
                           variant: AppTextVariant.body,
                           color: colors.ink2,
-                          height: 1.5,
                           maxLines: 3,
                           showAllTextOnTap: true,
                         ),

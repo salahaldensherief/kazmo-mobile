@@ -1,7 +1,7 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -17,7 +17,7 @@ class RoomBookedOverlay extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.black.withValues(alpha: 0.65),
-          borderRadius: BorderRadius.circular(RoomConstants.borderRadius.r),
+          borderRadius: BorderRadius.circular(RoomConstants.borderRadius),
         ),
         child: Center(
           child: Container(
@@ -27,7 +27,7 @@ class RoomBookedOverlay extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: colors.danger,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
             ),
             child: AppText(
               text: AppStrings.booked.tr().toUpperCase(),

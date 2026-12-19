@@ -1,8 +1,10 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
@@ -56,23 +58,21 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
       ),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(25.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.heroBottom),
         border: Border.all(
           color: Colors.white.withValues(alpha: 0.2),
           width: 1,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
+        boxShadow: AppElevationTokens.shadowCard,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.zoom_out_map_rounded, color: Colors.white, size: 16.sp),
+          Icon(
+            Icons.zoom_out_map_rounded,
+            color: Colors.white,
+            size: AppComponentTokens.extent16,
+          ),
           AnimatedSize(
             duration: const Duration(milliseconds: 200),
             child: Row(
@@ -94,8 +94,8 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s8),
               child: Container(
-                height: 10.h,
-                width: 1.w,
+                height: AppComponentTokens.extent10,
+                width: AppComponentTokens.extent1,
                 color: Colors.white.withValues(alpha: 0.3),
               ),
             ),

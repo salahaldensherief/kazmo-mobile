@@ -111,7 +111,7 @@ class _StarBarRow extends StatelessWidget {
     return Row(
       children: [
         SizedBox(
-          width: 16,
+          width: AppSpacingTokens.s16,
           child: AppText(
             text: '$star',
             variant: AppTextVariant.overline,
@@ -128,7 +128,7 @@ class _StarBarRow extends StatelessWidget {
         Expanded(child: KazmoProgressBar(value: fraction)),
         const SizedBox(width: AppSpacingTokens.s8),
         SizedBox(
-          width: 32,
+          width: AppSpacingTokens.s32,
           child: AppText(
             text: '$count',
             variant: AppTextVariant.caption,

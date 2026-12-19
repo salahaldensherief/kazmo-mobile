@@ -58,7 +58,7 @@ class LoungeRoomComparison extends StatelessWidget {
               ),
               if (rate != null)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: AppSpacingTokens.s8),
                   child: AppText(
                     text: AppStrings.loungeComparisonFrom.tr(
                       namedArgs: {
@@ -75,7 +75,7 @@ class LoungeRoomComparison extends StatelessWidget {
                 ),
               if (facts.activities.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(top: 12),
+                  padding: const EdgeInsets.only(top: AppSpacingTokens.s12),
                   child: Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -89,7 +89,7 @@ class LoungeRoomComparison extends StatelessWidget {
                 ),
               if (facts.features.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: AppSpacingTokens.s8),
                   child: Wrap(
                     spacing: 8,
                     runSpacing: 8,

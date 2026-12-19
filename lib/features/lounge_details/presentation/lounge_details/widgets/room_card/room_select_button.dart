@@ -1,8 +1,10 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import '../../lounge_details_cubit.dart';
 import 'room_constants.dart';
@@ -28,7 +30,7 @@ class RoomSelectButton extends StatelessWidget {
       child: InkWell(
         onTap: () =>
             context.read<LoungeDetailsCubit>().toggleRoomSelection(roomId),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
           child: Center(
@@ -39,20 +41,12 @@ class RoomSelectButton extends StatelessWidget {
                 color: selected ? color : colors.surfaceSubtle,
                 shape: BoxShape.circle,
                 border: selected ? null : Border.all(color: colors.border),
-                boxShadow: selected
-                    ? [
-                        BoxShadow(
-                          color: color.withValues(alpha: 0.3),
-                          blurRadius: 8,
-                          spreadRadius: 1,
-                        ),
-                      ]
-                    : null,
+                boxShadow: selected ? AppElevationTokens.shadowCard : null,
               ),
               child: Icon(
                 selected ? Icons.check : Icons.add,
                 color: selected ? Colors.white : colors.ink,
-                size: 16.sp,
+                size: AppComponentTokens.extent16,
               ),
             ),
           ),

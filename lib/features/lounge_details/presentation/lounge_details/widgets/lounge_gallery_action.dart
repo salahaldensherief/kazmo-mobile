@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,38 +34,36 @@ class LoungeGalleryAction extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
-        buildWhen: (a, b) => a.lounge != b.lounge,
-        builder: (context, state) {
-          final lounge = state.lounge ?? initialLounge;
-          if (lounge == null || lounge.galleryImages.isEmpty) {
-            return const SizedBox.shrink();
-          }
-          return Center(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(end: 12),
-              child: Semantics(
-                button: true,
-                label: AppStrings.viewPhotos.tr(),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(25),
-                  onTap: () => openGallery(context, lounge, heroTag),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minWidth: 48,
-                      minHeight: 48,
-                    ),
-                    child: Center(
-                      child: PhotoIndicator(
-                        totalImages: lounge.galleryImages.length,
-                      ),
-                    ),
+  Widget build(
+    BuildContext context,
+  ) => BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
+    buildWhen: (a, b) => a.lounge != b.lounge,
+    builder: (context, state) {
+      final lounge = state.lounge ?? initialLounge;
+      if (lounge == null || lounge.galleryImages.isEmpty) {
+        return const SizedBox.shrink();
+      }
+      return Center(
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(end: AppSpacingTokens.s12),
+          child: Semantics(
+            button: true,
+            label: AppStrings.viewPhotos.tr(),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(AppRadiusTokens.heroBottom),
+              onTap: () => openGallery(context, lounge, heroTag),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                child: Center(
+                  child: PhotoIndicator(
+                    totalImages: lounge.galleryImages.length,
                   ),
                 ),
               ),
             ),
-          );
-        },
+          ),
+        ),
       );
+    },
+  );
 }

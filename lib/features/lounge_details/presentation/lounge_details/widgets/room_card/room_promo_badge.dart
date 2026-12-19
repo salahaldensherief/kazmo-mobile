@@ -1,6 +1,6 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
@@ -19,8 +19,8 @@ class RoomPromoBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.warning,
         borderRadius: BorderRadiusDirectional.only(
-          topEnd: Radius.circular(18.r),
-          bottomStart: Radius.circular(10.r),
+          topEnd: Radius.circular(AppRadiusTokens.dialog),
+          bottomStart: Radius.circular(AppRadiusTokens.control),
         ),
       ),
       child: AppText(

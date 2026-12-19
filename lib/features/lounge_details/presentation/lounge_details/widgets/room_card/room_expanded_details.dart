@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import '../../room_card_presentation.dart';
 import 'room_theme_extension.dart';
 import 'package:flutter/material.dart';
@@ -64,14 +65,14 @@ class RoomExpandedDetails extends StatelessWidget {
     return AnimatedCrossFade(
       firstChild: const SizedBox.shrink(),
       secondChild: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Divider(color: colors.border),
             for (final section in sections)
               Padding(
-                padding: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.only(bottom: AppSpacingTokens.s12),
                 child: section,
               ),
           ],
