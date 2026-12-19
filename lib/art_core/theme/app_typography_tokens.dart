@@ -67,10 +67,18 @@ abstract final class AppTypographyTokens {
   static const FontWeight timerDisplayWeight = FontWeight.w700;
 
   // ─── Wordmark (Orbitron 30; large 34 — SHARED) ───────────────────────────
-  // Compact section headings, onboarding titles and the live session clock.
+  // Onboarding hero title (24 / 32 / 700 — MOBILE).
+  static const double featureTitleSize = 24.0;
+  static const double featureTitleLineHeight = 32.0;
+  static const FontWeight featureTitleWeight = FontWeight.w700;
+
+  // Live session clock (32 / 40 / 700, tabular — MOBILE).
+  static const double liveClockSize = 32.0;
+  static const double liveClockLineHeight = 40.0;
+  static const FontWeight liveClockWeight = FontWeight.w700;
+
+  // Compact section headings.
   static const double sectionHeadingSize = 18;
-  static const double featureTitleSize = 24;
-  static const double liveClockSize = 32;
 
   static const double wordmarkSize = 30.0;
   static const double wordmarkLargeSize = 34.0;
@@ -145,6 +153,25 @@ abstract final class AppTypographyTokens {
         isArabic,
         color,
       );
+
+  /// Scope: MOBILE — onboarding hero title only.
+  static TextStyle featureTitle({bool isArabic = false, Color? color}) =>
+      _uiStyle(
+        featureTitleSize,
+        featureTitleLineHeight,
+        featureTitleWeight,
+        isArabic,
+        color,
+      );
+
+  /// Scope: MOBILE — live session clock, tabular figures.
+  static TextStyle liveClock({bool isArabic = false, Color? color}) => _uiStyle(
+    liveClockSize,
+    liveClockLineHeight,
+    liveClockWeight,
+    isArabic,
+    color,
+  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
   static TextStyle wordmark({Color? color}) => TextStyle(
     fontFamily: wordmarkFontFamily,

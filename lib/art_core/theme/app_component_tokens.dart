@@ -27,6 +27,7 @@ abstract final class AppComponentTokens {
   static const double fieldRadius = AppRadiusTokens.control;
 
   static const double searchHeight = 44.0;
+  static const double searchFieldHeight = 48.0;
   static const double navItemHeight = 44.0;
 
   // Mobile platform tokens.

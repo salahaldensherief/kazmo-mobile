@@ -27,6 +27,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     required this.successSoft,
     required this.warning,
     required this.warningSoft,
+    required this.gold,
+    required this.goldSoft,
     required this.danger,
     required this.dangerSoft,
     required this.live,
@@ -70,6 +72,10 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
   final Color successSoft;
   final Color warning;
   final Color warningSoft;
+
+  // ─── Reward Gold (MOBILE — points and tournament surfaces) ──────────────
+  final Color gold;
+  final Color goldSoft;
   final Color danger;
   final Color dangerSoft;
 
@@ -153,6 +159,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     successSoft: Color(0xFFECFDF5),
     warning: lightWarningInk,
     warningSoft: Color(0xFFFFF7ED),
+    gold: Color(0xFFD97706),
+    goldSoft: Color(0xFFFEF3C7),
     danger: lightDangerInk,
     dangerSoft: Color(0xFFFEF2F2),
     live: Color(0xFF111827),
@@ -221,6 +229,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     successSoft: Color(0x1F34D399),
     warning: Color(0xFFFBBF24),
     warningSoft: Color(0x1FFBBF24),
+    gold: Color(0xFFF59E0B),
+    goldSoft: Color(0xFF35291A),
     danger: Color(0xFFFF8383),
     dangerSoft: Color(0x1FF87171),
     live: Color(0xFF080B12),
@@ -290,6 +300,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
     Color? successSoft,
     Color? warning,
     Color? warningSoft,
+    Color? gold,
+    Color? goldSoft,
     Color? danger,
     Color? dangerSoft,
     Color? live,
@@ -324,6 +336,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       successSoft: successSoft ?? this.successSoft,
       warning: warning ?? this.warning,
       warningSoft: warningSoft ?? this.warningSoft,
+      gold: gold ?? this.gold,
+      goldSoft: goldSoft ?? this.goldSoft,
       danger: danger ?? this.danger,
       dangerSoft: dangerSoft ?? this.dangerSoft,
       live: live ?? this.live,
@@ -363,6 +377,8 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       successSoft: Color.lerp(successSoft, other.successSoft, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       warningSoft: Color.lerp(warningSoft, other.warningSoft, t)!,
+      gold: Color.lerp(gold, other.gold, t)!,
+      goldSoft: Color.lerp(goldSoft, other.goldSoft, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       dangerSoft: Color.lerp(dangerSoft, other.dangerSoft, t)!,
       live: Color.lerp(live, other.live, t)!,
