@@ -1,8 +1,8 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
@@ -31,7 +31,7 @@ class MaintenanceBanner extends StatelessWidget {
         border: Border(
           bottom: BorderSide(
             color: colors.warning.withValues(alpha: 0.45),
-            width: 1.w,
+            width: AppComponentTokens.extent1,
           ),
         ),
       ),
@@ -39,7 +39,7 @@ class MaintenanceBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            padding: EdgeInsets.all(6.r),
+            padding: EdgeInsets.all(AppSpacingTokens.s8),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: colors.warning.withValues(alpha: 0.16),
@@ -47,7 +47,7 @@ class MaintenanceBanner extends StatelessWidget {
             child: Icon(
               TablerIcons.alert_triangle,
               color: colors.warning,
-              size: 20.r,
+              size: AppComponentTokens.extent20,
             ),
           ),
           const SizedBox(width: AppSpacingTokens.s12),
@@ -57,7 +57,6 @@ class MaintenanceBanner extends StatelessWidget {
               color: colors.warning,
               variant: AppTextVariant.caption,
               fontWeight: FontWeight.w600,
-              height: 1.3,
             ),
           ),
         ],
