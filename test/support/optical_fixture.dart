@@ -38,7 +38,11 @@ void setupOpticalFonts() {
 }
 
 /// Pumps the sign-in social row and the Remember-me form at 360 x 800.
-Future<void> pumpAuthSurface(WidgetTester tester, String languageCode) async {
+Future<void> pumpAuthSurface(
+  WidgetTester tester,
+  String languageCode, {
+  bool rowsOnly = false,
+}) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = const Size(360, 800);
   addTearDown(tester.view.reset);
@@ -61,7 +65,21 @@ Future<void> pumpAuthSurface(WidgetTester tester, String languageCode) async {
           home: Scaffold(
             body: BlocProvider.value(
               value: cubit,
-              child: const Column(children: [AuthSocialRow(), SignInForm()]),
+              child: rowsOnly
+                  ? RepaintBoundary(
+                      key: const Key('sign-in-rows'),
+                      child: ColoredBox(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const AuthSocialRow(),
+                            RememberMeRow(value: false, onChanged: (_) {}),
+                          ],
+                        ),
+                      ),
+                    )
+                  : const Column(children: [AuthSocialRow(), SignInForm()]),
             ),
           ),
         ),
