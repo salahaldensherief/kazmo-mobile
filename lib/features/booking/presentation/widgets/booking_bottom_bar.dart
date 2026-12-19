@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'dart:async';
 
@@ -161,9 +162,18 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
               ),
               const SizedBox(height: AppSpacingTokens.s8),
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.shield_outlined, size: 12, color: tokens.ink2),
+                  FirstLineIcon(
+                    extent: 12,
+                    variant: AppTextVariant.overline,
+                    child: Icon(
+                      Icons.shield_outlined,
+                      size: 12,
+                      color: tokens.ink2,
+                    ),
+                  ),
                   const SizedBox(width: AppSpacingTokens.s4),
                   Flexible(
                     child: AppText(

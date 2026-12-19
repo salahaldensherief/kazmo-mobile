@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -117,13 +118,15 @@ class _LocationRow extends StatelessWidget {
         ),
         const SizedBox(width: AppSpacingTokens.s4),
         Expanded(
-          child: AppText(
-            text: text,
-            variant: AppTextVariant.caption,
-            fontWeight: isActionable ? FontWeight.w600 : FontWeight.w400,
-            color: isActionable ? tokens.accent : tokens.ink2,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          child: OpticalRowLabel(
+            child: AppText(
+              text: text,
+              variant: AppTextVariant.caption,
+              fontWeight: isActionable ? FontWeight.w600 : FontWeight.w400,
+              color: isActionable ? tokens.accent : tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ],
@@ -185,11 +188,13 @@ class _PointsPill extends StatelessWidget {
                       textDirection: ui.TextDirection.ltr,
                       child: Transform.translate(
                         offset: const Offset(0, 1),
-                        child: AppText(
-                          text: '$balance',
-                          variant: AppTextVariant.label,
-                          fontWeight: FontWeight.w700,
-                          color: tokens.ink,
+                        child: OpticalRowLabel(
+                          child: AppText(
+                            text: '$balance',
+                            variant: AppTextVariant.label,
+                            fontWeight: FontWeight.w700,
+                            color: tokens.ink,
+                          ),
                         ),
                       ),
                     ),

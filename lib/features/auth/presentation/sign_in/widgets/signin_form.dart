@@ -39,12 +39,13 @@ class RememberMeRow extends StatelessWidget {
     return AppIconLabel(
       leading: KazmoToggle(
         kind: KazmoToggleKind.checkbox,
+        controlAlignment: MainAxisAlignment.end,
         value: value,
         onChanged: onChanged,
       ),
       leadingExtent: 18,
       leadingBoxExtent: AppComponentTokens.minHitTarget,
-      gap: AppSpacingTokens.s4,
+      gap: AppSpacingTokens.s8,
       label: AppStrings.rememberMe.tr(),
       variant: AppTextVariant.caption,
       color: tokens.ink2,

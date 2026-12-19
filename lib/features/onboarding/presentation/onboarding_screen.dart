@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -383,11 +384,13 @@ class _OnboardingFeatureChip extends StatelessWidget {
             color: highlighted ? tokens.accent : tokens.ink2,
           ),
           const SizedBox(width: AppSpacingTokens.s4),
-          AppText(
-            text: label,
-            variant: AppTextVariant.caption,
-            fontWeight: FontWeight.w600,
-            color: highlighted ? tokens.accent : tokens.ink2,
+          OpticalRowLabel(
+            child: AppText(
+              text: label,
+              variant: AppTextVariant.caption,
+              fontWeight: FontWeight.w600,
+              color: highlighted ? tokens.accent : tokens.ink2,
+            ),
           ),
         ],
       ),

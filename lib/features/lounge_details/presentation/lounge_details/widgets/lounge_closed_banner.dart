@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -36,11 +37,13 @@ class LoungeClosedBanner extends StatelessWidget {
             size: AppComponentTokens.extent20,
           ),
           const SizedBox(width: AppSpacingTokens.s8),
-          AppText(
-            text: AppStrings.closed.tr().toUpperCase(),
-            variant: AppTextVariant.body,
-            fontWeight: FontWeight.bold,
-            color: colors.danger,
+          OpticalRowLabel(
+            child: AppText(
+              text: AppStrings.closed.tr().toUpperCase(),
+              variant: AppTextVariant.body,
+              fontWeight: FontWeight.bold,
+              color: colors.danger,
+            ),
           ),
         ],
       ),

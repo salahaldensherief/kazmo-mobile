@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -154,11 +155,13 @@ class TournamentHistoryCard extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  AppText(
-                    text: AppStrings.viewBracket.tr(),
-                    variant: AppTextVariant.label,
-                    fontWeight: FontWeight.w700,
-                    color: tokens.accentText,
+                  OpticalRowLabel(
+                    child: AppText(
+                      text: AppStrings.viewBracket.tr(),
+                      variant: AppTextVariant.label,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.accentText,
+                    ),
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),
                   Icon(

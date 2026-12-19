@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'dart:async';
 
@@ -235,12 +236,14 @@ class _HeroOfferDock extends StatelessWidget {
                   color: tokens.onAccent,
                 ),
                 const SizedBox(width: AppSpacingTokens.s4),
-                AppText(
-                  text: '-$percentage%',
-                  variant: AppTextVariant.caption,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.onAccent,
-                  textDirection: TextDirection.ltr,
+                OpticalRowLabel(
+                  child: AppText(
+                    text: '-$percentage%',
+                    variant: AppTextVariant.caption,
+                    fontWeight: FontWeight.w700,
+                    color: tokens.onAccent,
+                    textDirection: TextDirection.ltr,
+                  ),
                 ),
               ],
             ),

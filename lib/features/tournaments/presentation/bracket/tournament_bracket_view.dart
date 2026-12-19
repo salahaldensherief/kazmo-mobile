@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -231,14 +232,16 @@ class TournamentBracketView extends StatelessWidget {
                   const SizedBox(width: AppSpacingTokens.s4),
                 ],
                 Flexible(
-                  child: AppText(
-                    text: roundTitle,
-                    variant: AppTextVariant.overline,
-                    fontWeight: FontWeight.w700,
-                    color: isFinalRound ? colors.gold : colors.ink2,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  child: OpticalRowLabel(
+                    child: AppText(
+                      text: roundTitle,
+                      variant: AppTextVariant.overline,
+                      fontWeight: FontWeight.w700,
+                      color: isFinalRound ? colors.gold : colors.ink2,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
               ],

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -95,7 +96,8 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                   AppSpacingTokens.s20,
                   AppSpacingTokens.s12,
                 ),
-                child: Row(
+                child: AppBaselineRow(
+                  mainAxisSize: MainAxisSize.max,
                   children: [
                     Expanded(
                       child: AppText(
@@ -398,7 +400,8 @@ class _OfferFooter extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
+          AppBaselineRow(
+            mainAxisSize: MainAxisSize.max,
             children: [
               Expanded(
                 child: AppText(

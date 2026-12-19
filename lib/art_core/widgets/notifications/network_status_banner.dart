@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -102,12 +103,17 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                     ),
                   ),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        isOffline ? TablerIcons.wifi_off : TablerIcons.wifi,
-                        color: colors.onAccent,
-                        size: 18,
+                      FirstLineIcon(
+                        extent: 18,
+                        variant: AppTextVariant.label,
+                        child: Icon(
+                          isOffline ? TablerIcons.wifi_off : TablerIcons.wifi,
+                          color: colors.onAccent,
+                          size: 18,
+                        ),
                       ),
                       const SizedBox(width: AppSpacingTokens.s8),
                       Flexible(

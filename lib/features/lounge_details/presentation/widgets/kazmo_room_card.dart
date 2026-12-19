@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -236,11 +237,13 @@ class _TrailingAction extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),
                   Flexible(
-                    child: AppText(
-                      text: AppStrings.roomSelect.tr(),
-                      variant: AppTextVariant.label,
-                      fontWeight: FontWeight.w700,
-                      color: tokens.onAccent,
+                    child: OpticalRowLabel(
+                      child: AppText(
+                        text: AppStrings.roomSelect.tr(),
+                        variant: AppTextVariant.label,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.onAccent,
+                      ),
                     ),
                   ),
                 ],

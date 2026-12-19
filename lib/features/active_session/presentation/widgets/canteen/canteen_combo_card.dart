@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
@@ -82,11 +83,13 @@ class CanteenComboCard extends StatelessWidget {
                       size: AppComponentTokens.extent11,
                     ),
                     const SizedBox(width: AppSpacingTokens.s4),
-                    AppText(
-                      text: AppStrings.canteenComboBadge.tr(),
-                      variant: AppTextVariant.overline,
-                      fontWeight: FontWeight.bold,
-                      color: colors.warning,
+                    OpticalRowLabel(
+                      child: AppText(
+                        text: AppStrings.canteenComboBadge.tr(),
+                        variant: AppTextVariant.overline,
+                        fontWeight: FontWeight.bold,
+                        color: colors.warning,
+                      ),
                     ),
                   ],
                 ),

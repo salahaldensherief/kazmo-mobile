@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -284,7 +285,8 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    return Row(
+    return AppBaselineRow(
+      mainAxisSize: MainAxisSize.max,
       children: [
         Expanded(
           child: AppText(
@@ -358,12 +360,14 @@ class _SelectedSlotCaption extends StatelessWidget {
         Icon(Icons.check_circle_rounded, size: 16, color: tokens.success),
         const SizedBox(width: AppSpacingTokens.s4),
         Expanded(
-          child: AppText(
-            text: label,
-            variant: AppTextVariant.caption,
-            color: tokens.ink2,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          child: OpticalRowLabel(
+            child: AppText(
+              text: label,
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ],

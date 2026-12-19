@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -103,7 +104,8 @@ class _VoucherHeader extends StatelessWidget {
           )
         : null;
 
-    return Row(
+    return AppBaselineRow(
+      mainAxisSize: MainAxisSize.max,
       children: [
         Expanded(
           child: AppText(

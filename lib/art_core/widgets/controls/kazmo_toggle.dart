@@ -15,6 +15,7 @@ class KazmoToggle extends StatefulWidget {
   final ValueChanged<bool>? onChanged;
   final String? label;
   final String? helper;
+  final MainAxisAlignment controlAlignment;
 
   const KazmoToggle({
     super.key,
@@ -23,6 +24,7 @@ class KazmoToggle extends StatefulWidget {
     this.onChanged,
     this.label,
     this.helper,
+    this.controlAlignment = MainAxisAlignment.start,
   });
 
   @override
@@ -68,6 +70,7 @@ class _KazmoToggleState extends State<KazmoToggle> {
                 vertical: AppSpacingTokens.s4,
               ),
               child: Row(
+                mainAxisAlignment: widget.controlAlignment,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   control,

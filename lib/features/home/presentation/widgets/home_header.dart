@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_optical_tokens.dart';
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
@@ -113,7 +115,12 @@ class HomeHeader extends StatelessWidget {
     );
     final location = math.max(
       AppComponentTokens.extent14,
-      _lineHeight(context, currentLocation, AppTypographyTokens.captionSize),
+      _lineHeight(context, currentLocation, AppTypographyTokens.captionSize) +
+          AppOpticalTokens.labelPadding(
+            context,
+            currentLocation,
+            AppTypographyTokens.captionSize,
+          ).vertical,
     );
     final identity = greeting + AppSpacingTokens.s4 + location;
     final points =
@@ -155,7 +162,17 @@ class HomeHeader extends StatelessWidget {
         );
     final search = math.max(
       48.0,
-      math.max(22.0, searchText.height) + AppSpacingTokens.s12 * 2 + 2,
+      math.max(
+            22.0,
+            searchText.height +
+                AppOpticalTokens.labelPadding(
+                  context,
+                  AppStrings.searchLoungesHint.tr(),
+                  AppTypographyTokens.labelSize,
+                ).vertical,
+          ) +
+          AppSpacingTokens.s12 * 2 +
+          2,
     );
     searchText.dispose();
     final content =
@@ -220,17 +237,19 @@ class HomeHeader extends StatelessWidget {
                           ),
                           const SizedBox(width: AppSpacingTokens.s4),
                           Expanded(
-                            child: AppText(
-                              text: showTurnOnLocation
-                                  ? '${AppStrings.turnOnLocation.tr()} · $currentLocation'
-                                  : currentLocation,
-                              variant: AppTextVariant.caption,
-                              color: showTurnOnLocation
-                                  ? colors.accent
-                                  : colors.ink2,
-                              fontWeight: FontWeight.w600,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                            child: OpticalRowLabel(
+                              child: AppText(
+                                text: showTurnOnLocation
+                                    ? '${AppStrings.turnOnLocation.tr()} · $currentLocation'
+                                    : currentLocation,
+                                variant: AppTextVariant.caption,
+                                color: showTurnOnLocation
+                                    ? colors.accent
+                                    : colors.ink2,
+                                fontWeight: FontWeight.w600,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
                         ],
@@ -286,13 +305,15 @@ class HomeHeader extends StatelessWidget {
                       ),
                       const SizedBox(width: AppSpacingTokens.s8),
                       Expanded(
-                        child: AppText(
-                          text: AppStrings.searchLoungesHint.tr(),
-                          fontFamily: FontsManager.getFontFamily(context),
-                          variant: AppTextVariant.label,
-                          fontWeight: FontWeight.w600,
-                          textAlign: TextAlign.start,
-                          color: colors.inkMuted,
+                        child: OpticalRowLabel(
+                          child: AppText(
+                            text: AppStrings.searchLoungesHint.tr(),
+                            fontFamily: FontsManager.getFontFamily(context),
+                            variant: AppTextVariant.label,
+                            fontWeight: FontWeight.w600,
+                            textAlign: TextAlign.start,
+                            color: colors.inkMuted,
+                          ),
                         ),
                       ),
                     ],
@@ -381,11 +402,13 @@ class HomeHeader extends StatelessWidget {
               size: AppComponentTokens.extent16,
             ),
             const SizedBox(width: AppSpacingTokens.s4),
-            AppText(
-              text: pointsBalance.toString(),
-              variant: AppTextVariant.caption,
-              fontWeight: FontWeight.w700,
-              color: colors.ink,
+            OpticalRowLabel(
+              child: AppText(
+                text: pointsBalance.toString(),
+                variant: AppTextVariant.caption,
+                fontWeight: FontWeight.w700,
+                color: colors.ink,
+              ),
             ),
           ],
         ),

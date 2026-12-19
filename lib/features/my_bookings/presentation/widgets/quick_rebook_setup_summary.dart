@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -53,11 +54,13 @@ class QuickRebookSetupSummary extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
-                    child: AppText(
-                      text: '$loungeName • $roomName',
-                      variant: AppTextVariant.label,
-                      fontWeight: FontWeight.bold,
-                      color: colors.ink,
+                    child: OpticalRowLabel(
+                      child: AppText(
+                        text: '$loungeName • $roomName',
+                        variant: AppTextVariant.label,
+                        fontWeight: FontWeight.bold,
+                        color: colors.ink,
+                      ),
                     ),
                   ),
                 ],
@@ -72,11 +75,13 @@ class QuickRebookSetupSummary extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),
                   Expanded(
-                    child: AppText(
-                      text:
-                          '$playMode • ${durationHours.toStringAsFixed(durationHours % 1 == 0 ? 0 : 1)} ${AppStrings.hour.tr()}',
-                      variant: AppTextVariant.overline,
-                      color: colors.ink2,
+                    child: OpticalRowLabel(
+                      child: AppText(
+                        text:
+                            '$playMode • ${durationHours.toStringAsFixed(durationHours % 1 == 0 ? 0 : 1)} ${AppStrings.hour.tr()}',
+                        variant: AppTextVariant.overline,
+                        color: colors.ink2,
+                      ),
                     ),
                   ),
                 ],
@@ -103,13 +108,15 @@ class QuickRebookSetupSummary extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
-                  child: AppText(
-                    text: AppStrings.quickRebookRemovedAddons.tr(
-                      args: [state.removedAddonNames.join(', ')],
+                  child: OpticalRowLabel(
+                    child: AppText(
+                      text: AppStrings.quickRebookRemovedAddons.tr(
+                        args: [state.removedAddonNames.join(', ')],
+                      ),
+                      variant: AppTextVariant.overline,
+                      color: colors.warning,
+                      overflow: TextOverflow.visible,
                     ),
-                    variant: AppTextVariant.overline,
-                    color: colors.warning,
-                    overflow: TextOverflow.visible,
                   ),
                 ),
               ],

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
@@ -58,13 +59,15 @@ class _AmenityPill extends StatelessWidget {
             color: leadingCheck ? tokens.success : tokens.success,
           ),
           const SizedBox(width: AppSpacingTokens.s4),
-          AppText(
-            text: label,
-            variant: AppTextVariant.caption,
-            fontWeight: FontWeight.w600,
-            color: tokens.ink2,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          OpticalRowLabel(
+            child: AppText(
+              text: label,
+              variant: AppTextVariant.caption,
+              fontWeight: FontWeight.w600,
+              color: tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ],
       ),

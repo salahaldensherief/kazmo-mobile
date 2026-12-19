@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -51,7 +52,8 @@ class BookingSessionSummary extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              AppBaselineRow(
+                mainAxisSize: MainAxisSize.max,
                 children: [
                   Expanded(
                     child: AppText(

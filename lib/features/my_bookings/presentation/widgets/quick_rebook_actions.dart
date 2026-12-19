@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -46,11 +47,13 @@ class QuickRebookActions extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
-                child: AppText(
-                  text: AppStrings.quickRebookPricingAtCheckout.tr(),
-                  variant: AppTextVariant.caption,
-                  color: colors.ink2,
-                  overflow: TextOverflow.visible,
+                child: OpticalRowLabel(
+                  child: AppText(
+                    text: AppStrings.quickRebookPricingAtCheckout.tr(),
+                    variant: AppTextVariant.caption,
+                    color: colors.ink2,
+                    overflow: TextOverflow.visible,
+                  ),
                 ),
               ),
             ],

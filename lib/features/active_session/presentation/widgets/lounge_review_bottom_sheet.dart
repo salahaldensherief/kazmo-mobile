@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:dartz/dartz.dart' hide State;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -159,7 +160,8 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
               const SizedBox(height: AppSpacingTokens.s24),
               _buildRatingBar(),
               const SizedBox(height: AppSpacingTokens.s12),
-              Row(
+              AppBaselineRow(
+                mainAxisSize: MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   AppText(

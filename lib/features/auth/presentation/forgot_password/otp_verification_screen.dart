@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:async';
 import 'dart:ui' as ui;
 
@@ -193,10 +194,14 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(
-                        Icons.info_outline_rounded,
-                        size: 18,
-                        color: tokens.ink2,
+                      FirstLineIcon(
+                        extent: 18,
+                        variant: AppTextVariant.caption,
+                        child: Icon(
+                          Icons.info_outline_rounded,
+                          size: 18,
+                          color: tokens.ink2,
+                        ),
                       ),
                       const SizedBox(width: AppSpacingTokens.s12),
                       Expanded(

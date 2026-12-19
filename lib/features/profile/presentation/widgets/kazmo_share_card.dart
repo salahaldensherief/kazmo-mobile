@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -135,11 +136,13 @@ class KazmoShareCard extends StatelessWidget {
                               size: 14,
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
-                            AppText(
-                              text: AppStrings.transferCopy.tr(),
-                              variant: AppTextVariant.caption,
-                              fontWeight: FontWeight.w600,
-                              color: tokens.inkMuted,
+                            OpticalRowLabel(
+                              child: AppText(
+                                text: AppStrings.transferCopy.tr(),
+                                variant: AppTextVariant.caption,
+                                fontWeight: FontWeight.w600,
+                                color: tokens.inkMuted,
+                              ),
                             ),
                           ],
                         ),

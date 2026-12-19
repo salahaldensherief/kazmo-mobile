@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
@@ -407,11 +408,13 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                       size: AppComponentTokens.extent14,
                                     ),
                                     const SizedBox(width: AppSpacingTokens.s4),
-                                    AppText(
-                                      text: AppStrings.tapToZoomReceipt.tr(),
-                                      variant: AppTextVariant.overline,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.white,
+                                    OpticalRowLabel(
+                                      child: AppText(
+                                        text: AppStrings.tapToZoomReceipt.tr(),
+                                        variant: AppTextVariant.overline,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                      ),
                                     ),
                                   ],
                                 ),

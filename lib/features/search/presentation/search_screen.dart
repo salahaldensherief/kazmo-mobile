@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -523,7 +524,8 @@ class _ResultsHeader extends StatelessWidget {
         AppSpacingTokens.s16,
         AppSpacingTokens.s12,
       ),
-      child: Row(
+      child: AppBaselineRow(
+        mainAxisSize: MainAxisSize.max,
         children: [
           Expanded(
             child: AppText(

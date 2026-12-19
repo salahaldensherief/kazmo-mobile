@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
@@ -148,12 +149,14 @@ class TournamentCard extends StatelessWidget {
                               color: AppArtworkColors.amber400,
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
-                            AppText(
-                              text: prizeText,
-                              color: AppArtworkColors.amber400,
-                              variant: AppTextVariant.overline,
-                              fontWeight: FontWeight.w700,
-                              maxLines: 1,
+                            OpticalRowLabel(
+                              child: AppText(
+                                text: prizeText,
+                                color: AppArtworkColors.amber400,
+                                variant: AppTextVariant.overline,
+                                fontWeight: FontWeight.w700,
+                                maxLines: 1,
+                              ),
                             ),
                           ],
                         ),
@@ -188,7 +191,8 @@ class TournamentCard extends StatelessWidget {
                   const SizedBox(height: AppSpacingTokens.s16),
 
                   // Capacity + Progress Track
-                  Row(
+                  AppBaselineRow(
+                    mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       AppText(
@@ -274,11 +278,13 @@ class TournamentCard extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            AppText(
-                              text: _ctaLabel(),
-                              color: Colors.white,
-                              variant: AppTextVariant.caption,
-                              fontWeight: FontWeight.w700,
+                            OpticalRowLabel(
+                              child: AppText(
+                                text: _ctaLabel(),
+                                color: Colors.white,
+                                variant: AppTextVariant.caption,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
                             Icon(
@@ -367,12 +373,14 @@ class TournamentCard extends StatelessWidget {
                         color: colors.warning,
                       ),
                       const SizedBox(width: AppSpacingTokens.s4),
-                      AppText(
-                        text: topRightText,
-                        color: colors.warning,
-                        variant: AppTextVariant.overline,
-                        fontWeight: FontWeight.w700,
-                        maxLines: 1,
+                      OpticalRowLabel(
+                        child: AppText(
+                          text: topRightText,
+                          color: colors.warning,
+                          variant: AppTextVariant.overline,
+                          fontWeight: FontWeight.w700,
+                          maxLines: 1,
+                        ),
                       ),
                     ],
                   ),

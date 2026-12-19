@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -222,11 +223,13 @@ class _ReasonOption extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
-                child: AppText(
-                  text: reasonKey.tr(),
-                  variant: AppTextVariant.body,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-                  color: tokens.ink,
+                child: OpticalRowLabel(
+                  child: AppText(
+                    text: reasonKey.tr(),
+                    variant: AppTextVariant.body,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                    color: tokens.ink,
+                  ),
                 ),
               ),
             ],

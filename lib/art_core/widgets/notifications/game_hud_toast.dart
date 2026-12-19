@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -134,8 +135,13 @@ class _GameHudToastState extends State<GameHudToast> {
           ),
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: foreground, size: 16),
+            FirstLineIcon(
+              extent: 16,
+              variant: AppTextVariant.caption,
+              child: Icon(icon, color: foreground, size: 16),
+            ),
             const SizedBox(width: AppSpacingTokens.s8),
             Expanded(
               child: AppText(

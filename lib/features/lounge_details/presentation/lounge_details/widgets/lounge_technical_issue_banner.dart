@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
@@ -53,7 +54,15 @@ class LoungeTechnicalIssueBanner extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.wifi_off_rounded, color: tokens.warning, size: 18),
+              FirstLineIcon(
+                extent: 18,
+                variant: AppTextVariant.caption,
+                child: Icon(
+                  Icons.wifi_off_rounded,
+                  color: tokens.warning,
+                  size: 18,
+                ),
+              ),
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: AppText(

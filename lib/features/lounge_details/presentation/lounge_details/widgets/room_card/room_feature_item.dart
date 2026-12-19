@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
@@ -26,11 +27,13 @@ class RoomFeatureItem extends StatelessWidget {
           Icon(Icons.star, size: 14, color: colors.success),
           SizedBox(width: AppSpacingTokens.s8),
           Flexible(
-            child: AppText(
-              text: feature,
-              variant: AppTextVariant.caption,
-              color: colors.ink2,
-              fontWeight: FontWeight.w600,
+            child: OpticalRowLabel(
+              child: AppText(
+                text: feature,
+                variant: AppTextVariant.caption,
+                color: colors.ink2,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

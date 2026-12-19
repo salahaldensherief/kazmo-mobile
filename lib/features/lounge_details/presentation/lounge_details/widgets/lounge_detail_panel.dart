@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -100,7 +101,9 @@ class LoungeDetailPanel extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacingTokens.s8),
           Expanded(
-            child: AppText(text: titleKey.tr(), style: titleStyle),
+            child: OpticalRowLabel(
+              child: AppText(text: titleKey.tr(), style: titleStyle),
+            ),
           ),
         ],
       ),

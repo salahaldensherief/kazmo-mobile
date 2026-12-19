@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
@@ -180,15 +181,17 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Flexible(
-                            child: AppText(
-                              text: AppStrings.joinNow.tr(),
-                              variant: AppTextVariant.caption,
-                              fontWeight: FontWeight.w700,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              color: colors.isDark
-                                  ? Colors.white
-                                  : AppArtworkColors.mediaBlack,
+                            child: OpticalRowLabel(
+                              child: AppText(
+                                text: AppStrings.joinNow.tr(),
+                                variant: AppTextVariant.caption,
+                                fontWeight: FontWeight.w700,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                color: colors.isDark
+                                    ? Colors.white
+                                    : AppArtworkColors.mediaBlack,
+                              ),
                             ),
                           ),
                           const SizedBox(width: AppSpacingTokens.s4),
@@ -290,12 +293,13 @@ class _SessionCircularProgress extends StatelessWidget {
         size: AppComponentTokens.extent22,
       ),
     );
-    if (isOpenTime)
+    if (isOpenTime) {
       return SizedBox(
         width: AppSpacingTokens.s48,
         height: AppComponentTokens.extent48,
         child: icon,
       );
+    }
     return AppClockBuilder(
       builder: (context, now, child) {
         final totalDuration = endTime.difference(startTime).inSeconds;

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -217,15 +218,17 @@ class _ResultOptionButtonState extends State<_ResultOptionButton> {
                       const SizedBox(width: AppSpacingTokens.s8),
                     ],
                     Flexible(
-                      child: AppText(
-                        text: widget.label,
-                        variant: AppTextVariant.label,
-                        fontWeight: widget.selected
-                            ? FontWeight.w700
-                            : FontWeight.w600,
-                        color: foreground,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      child: OpticalRowLabel(
+                        child: AppText(
+                          text: widget.label,
+                          variant: AppTextVariant.label,
+                          fontWeight: widget.selected
+                              ? FontWeight.w700
+                              : FontWeight.w600,
+                          color: foreground,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ),
                   ],

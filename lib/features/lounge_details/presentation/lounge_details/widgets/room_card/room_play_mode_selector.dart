@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -97,13 +98,15 @@ class RoomPlayModeSelector extends StatelessWidget {
             Icon(icon, size: AppComponentTokens.extent14, color: fgColor),
             const SizedBox(width: AppSpacingTokens.s4),
             Flexible(
-              child: AppText(
-                text: label,
-                variant: AppTextVariant.caption,
-                fontWeight: FontWeight.w700,
-                color: fgColor,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              child: OpticalRowLabel(
+                child: AppText(
+                  text: label,
+                  variant: AppTextVariant.caption,
+                  fontWeight: FontWeight.w700,
+                  color: fgColor,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
           ],

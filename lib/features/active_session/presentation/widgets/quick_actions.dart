@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -156,11 +157,13 @@ class QuickActions extends StatelessWidget {
                   size: AppComponentTokens.extent18,
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
-                AppText(
-                  text: AppStrings.extendTime.tr(),
-                  variant: AppTextVariant.subheading,
-                  fontWeight: FontWeight.bold,
-                  color: colors.ink,
+                OpticalRowLabel(
+                  child: AppText(
+                    text: AppStrings.extendTime.tr(),
+                    variant: AppTextVariant.subheading,
+                    fontWeight: FontWeight.bold,
+                    color: colors.ink,
+                  ),
                 ),
               ],
             ),

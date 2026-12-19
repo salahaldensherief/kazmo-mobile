@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -55,11 +56,13 @@ class CanteenQtyStepper extends StatelessWidget {
                   color: canAdd ? effectiveAccent : colors.inkMuted,
                 ),
                 const SizedBox(width: AppSpacingTokens.s4),
-                AppText(
-                  text: AppStrings.addSuggestion.tr(),
-                  variant: AppTextVariant.caption,
-                  fontWeight: FontWeight.bold,
-                  color: canAdd ? effectiveAccent : colors.inkMuted,
+                OpticalRowLabel(
+                  child: AppText(
+                    text: AppStrings.addSuggestion.tr(),
+                    variant: AppTextVariant.caption,
+                    fontWeight: FontWeight.bold,
+                    color: canAdd ? effectiveAccent : colors.inkMuted,
+                  ),
                 ),
               ],
             ),

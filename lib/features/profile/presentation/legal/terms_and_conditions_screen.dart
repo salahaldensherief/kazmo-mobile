@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
@@ -218,11 +219,13 @@ class _PolicyDocumentList extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacingTokens.s12),
                   Expanded(
-                    child: AppText(
-                      text: item['t'] ?? '',
-                      variant: AppTextVariant.subheading,
-                      fontWeight: FontWeight.w700,
-                      color: tokens.ink,
+                    child: OpticalRowLabel(
+                      child: AppText(
+                        text: item['t'] ?? '',
+                        variant: AppTextVariant.subheading,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.ink,
+                      ),
                     ),
                   ),
                 ],

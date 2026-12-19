@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -120,7 +121,8 @@ class _PaymentMethodHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    return Row(
+    return AppBaselineRow(
+      mainAxisSize: MainAxisSize.max,
       children: [
         Expanded(
           child: AppText(
@@ -155,11 +157,13 @@ class _EncryptionCaption extends StatelessWidget {
         Icon(Icons.lock_outline_rounded, size: 13, color: tokens.inkMuted),
         const SizedBox(width: AppSpacingTokens.s8),
         Flexible(
-          child: AppText(
-            text: AppStrings.checkoutEncryptionCaption.tr(),
-            variant: AppTextVariant.caption,
-            color: tokens.ink2,
-            textAlign: TextAlign.center,
+          child: OpticalRowLabel(
+            child: AppText(
+              text: AppStrings.checkoutEncryptionCaption.tr(),
+              variant: AppTextVariant.caption,
+              color: tokens.ink2,
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
       ],

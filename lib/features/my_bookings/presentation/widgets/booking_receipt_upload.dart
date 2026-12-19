@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -68,11 +69,16 @@ class BookingReceiptUpload extends StatelessWidget {
                     ),
                   ),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(
-                        Icons.error_outline_rounded,
-                        size: AppComponentTokens.extent16,
-                        color: colors.danger,
+                      FirstLineIcon(
+                        extent: AppComponentTokens.extent16,
+                        variant: AppTextVariant.caption,
+                        child: Icon(
+                          Icons.error_outline_rounded,
+                          size: AppComponentTokens.extent16,
+                          color: colors.danger,
+                        ),
                       ),
                       const SizedBox(width: AppSpacingTokens.s8),
                       Expanded(

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
@@ -148,11 +149,13 @@ class TournamentPromoCard extends StatelessWidget {
                               color: AppArtworkColors.amber400,
                             ),
                             SizedBox(width: AppSpacingTokens.s4),
-                            AppText(
-                              text: AppStrings.tournaments.tr(),
-                              variant: AppTextVariant.overline,
-                              fontWeight: FontWeight.w700,
-                              color: AppArtworkColors.amber400,
+                            OpticalRowLabel(
+                              child: AppText(
+                                text: AppStrings.tournaments.tr(),
+                                variant: AppTextVariant.overline,
+                                fontWeight: FontWeight.w700,
+                                color: AppArtworkColors.amber400,
+                              ),
                             ),
                           ],
                         ),
@@ -212,13 +215,15 @@ class TournamentPromoCard extends StatelessWidget {
                             ),
                             SizedBox(width: AppSpacingTokens.s4),
                             Expanded(
-                              child: AppText(
-                                text: tournament.game,
-                                variant: AppTextVariant.caption,
-                                fontWeight: FontWeight.w600,
-                                color: colors.onDarkMuted,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                              child: OpticalRowLabel(
+                                child: AppText(
+                                  text: tournament.game,
+                                  variant: AppTextVariant.caption,
+                                  fontWeight: FontWeight.w600,
+                                  color: colors.onDarkMuted,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
                             ),
                           ],

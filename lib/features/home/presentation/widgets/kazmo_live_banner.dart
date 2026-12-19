@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -141,12 +142,14 @@ class KazmoLiveBanner extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            AppText(
-                              text: AppStrings.joinNow.tr(),
-                              variant: AppTextVariant.overline,
-                              fontWeight: FontWeight.w700,
-                              color: tokens.live,
-                              maxLines: 1,
+                            OpticalRowLabel(
+                              child: AppText(
+                                text: AppStrings.joinNow.tr(),
+                                variant: AppTextVariant.overline,
+                                fontWeight: FontWeight.w700,
+                                color: tokens.live,
+                                maxLines: 1,
+                              ),
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
                             Icon(

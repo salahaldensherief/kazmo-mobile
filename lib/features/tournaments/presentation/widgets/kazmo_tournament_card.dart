@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -213,7 +214,8 @@ class KazmoTournamentCard extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: AppSpacingTokens.s16),
-                        Row(
+                        AppBaselineRow(
+                          mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             AppText(

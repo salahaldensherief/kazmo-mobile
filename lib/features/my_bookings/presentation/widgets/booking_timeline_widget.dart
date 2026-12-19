@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -105,13 +106,15 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                   ),
                   const SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
-                    child: AppText(
-                      text: AppStrings.bookingTimelineTitle.tr(),
-                      variant: AppTextVariant.body,
-                      fontWeight: FontWeight.w700,
-                      color: colors.ink,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    child: OpticalRowLabel(
+                      child: AppText(
+                        text: AppStrings.bookingTimelineTitle.tr(),
+                        variant: AppTextVariant.body,
+                        fontWeight: FontWeight.w700,
+                        color: colors.ink,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                 ],
@@ -213,11 +216,16 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.error_outline_rounded,
-                color: colors.danger,
-                size: AppComponentTokens.extent18,
+              FirstLineIcon(
+                extent: AppComponentTokens.extent18,
+                variant: AppTextVariant.caption,
+                child: Icon(
+                  Icons.error_outline_rounded,
+                  color: colors.danger,
+                  size: AppComponentTokens.extent18,
+                ),
               ),
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
@@ -271,11 +279,16 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
         border: Border.all(color: colors.border),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.info_outline_rounded,
-            color: colors.ink2,
-            size: AppComponentTokens.extent18,
+          FirstLineIcon(
+            extent: AppComponentTokens.extent18,
+            variant: AppTextVariant.caption,
+            child: Icon(
+              Icons.info_outline_rounded,
+              color: colors.ink2,
+              size: AppComponentTokens.extent18,
+            ),
           ),
           const SizedBox(width: AppSpacingTokens.s8),
           Expanded(

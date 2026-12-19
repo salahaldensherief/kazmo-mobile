@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -126,12 +127,14 @@ class _BookingCardState extends State<BookingCard> {
                           ),
                           const SizedBox(width: AppSpacingTokens.s4),
                           Expanded(
-                            child: AppText(
-                              text: location,
-                              variant: AppTextVariant.caption,
-                              color: tokens.ink2,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                            child: OpticalRowLabel(
+                              child: AppText(
+                                text: location,
+                                variant: AppTextVariant.caption,
+                                color: tokens.ink2,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ),
                         ],
@@ -152,11 +155,16 @@ class _BookingCardState extends State<BookingCard> {
           if (roomSpecsText.isNotEmpty) ...[
             const SizedBox(height: AppSpacingTokens.s8),
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.sports_esports_outlined,
-                  size: 15,
-                  color: tokens.inkMuted,
+                FirstLineIcon(
+                  extent: 15,
+                  variant: AppTextVariant.caption,
+                  child: Icon(
+                    Icons.sports_esports_outlined,
+                    size: 15,
+                    color: tokens.inkMuted,
+                  ),
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(

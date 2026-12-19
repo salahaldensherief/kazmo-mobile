@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
@@ -45,10 +46,12 @@ class RoomDetailChip extends StatelessWidget {
           ),
           SizedBox(width: AppSpacingTokens.s8),
           Flexible(
-            child: AppText(
-              text: label,
-              variant: AppTextVariant.caption,
-              color: colors.isDark ? Colors.white70 : colors.ink2,
+            child: OpticalRowLabel(
+              child: AppText(
+                text: label,
+                variant: AppTextVariant.caption,
+                color: colors.isDark ? Colors.white70 : colors.ink2,
+              ),
             ),
           ),
         ],

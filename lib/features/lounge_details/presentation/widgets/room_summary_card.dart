@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -206,12 +207,14 @@ class _SpecTile extends StatelessWidget {
               Icon(icon, size: 13, color: tokens.inkMuted),
               const SizedBox(width: AppSpacingTokens.s4),
               Expanded(
-                child: AppText(
-                  text: label,
-                  variant: AppTextVariant.caption,
-                  color: tokens.inkMuted,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                child: OpticalRowLabel(
+                  child: AppText(
+                    text: label,
+                    variant: AppTextVariant.caption,
+                    color: tokens.inkMuted,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ),
             ],

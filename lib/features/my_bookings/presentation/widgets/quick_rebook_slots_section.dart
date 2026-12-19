@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -149,10 +150,12 @@ class QuickRebookSlotsSection extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
-                  child: AppText(
-                    text: AppStrings.quickRebookNoSlots.tr(),
-                    variant: AppTextVariant.overline,
-                    color: colors.ink2,
+                  child: OpticalRowLabel(
+                    child: AppText(
+                      text: AppStrings.quickRebookNoSlots.tr(),
+                      variant: AppTextVariant.overline,
+                      color: colors.ink2,
+                    ),
                   ),
                 ),
               ],

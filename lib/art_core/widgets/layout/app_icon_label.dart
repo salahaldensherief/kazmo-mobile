@@ -182,3 +182,46 @@ class AppBaselineRow extends StatelessWidget {
     );
   }
 }
+
+/// Keeps the existing flex and tap wrappers intact in compound rows.
+class OpticalRowLabel extends StatelessWidget {
+  const OpticalRowLabel({super.key, required this.child});
+  final AppText child;
+  @override
+  Widget build(BuildContext context) {
+    final size =
+        child.fontSize ??
+        child.style?.fontSize ??
+        child.variant?.fontSize ??
+        AppTextVariant.body.fontSize;
+    return Padding(
+      padding: AppOpticalTokens.labelPadding(context, child.text, size),
+      child: child,
+    );
+  }
+}
+
+class FirstLineIcon extends StatelessWidget {
+  const FirstLineIcon({
+    super.key,
+    required this.child,
+    required this.variant,
+    required this.extent,
+  });
+  final Widget child;
+  final AppTextVariant variant;
+  final double extent;
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.textScalerOf(context).scale(variant.fontSize);
+    return Padding(
+      padding: EdgeInsets.only(
+        top: math.max(
+          0,
+          AppOpticalTokens.capCentreFromBoxTop(size) - extent / 2,
+        ),
+      ),
+      child: SizedBox.square(dimension: extent, child: child),
+    );
+  }
+}

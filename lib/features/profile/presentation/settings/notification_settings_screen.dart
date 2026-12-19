@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -191,10 +192,12 @@ class NotificationSettingsScreen extends StatelessWidget {
                                 color: tokens.inkMuted,
                               ),
                               const SizedBox(width: AppSpacingTokens.s4),
-                              AppText(
-                                text: AppStrings.settingsSavedToAccount.tr(),
-                                variant: AppTextVariant.caption,
-                                color: tokens.inkMuted,
+                              OpticalRowLabel(
+                                child: AppText(
+                                  text: AppStrings.settingsSavedToAccount.tr(),
+                                  variant: AppTextVariant.caption,
+                                  color: tokens.inkMuted,
+                                ),
                               ),
                             ],
                           ),

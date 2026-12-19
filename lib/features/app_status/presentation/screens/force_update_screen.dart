@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -134,10 +135,14 @@ class ForceUpdateScreen extends StatelessWidget {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(
-                              Icons.check_circle_outline_rounded,
-                              color: tokens.success,
-                              size: 16,
+                            FirstLineIcon(
+                              extent: 16,
+                              variant: AppTextVariant.caption,
+                              child: Icon(
+                                Icons.check_circle_outline_rounded,
+                                color: tokens.success,
+                                size: 16,
+                              ),
                             ),
                             const SizedBox(width: AppSpacingTokens.s8),
                             Expanded(

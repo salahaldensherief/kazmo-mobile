@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
@@ -85,17 +86,19 @@ class BracketMatchNode extends StatelessWidget {
                                       : colors.accent),
                           ),
                           const SizedBox(width: AppSpacingTokens.s4),
-                          AppText(
-                            text: isGrandFinal
-                                ? AppStrings.grandFinal.tr()
-                                : AppStrings.liveNow.tr(),
-                            variant: AppTextVariant.overline,
-                            fontWeight: FontWeight.w700,
-                            color: isGrandFinal
-                                ? colors.gold
-                                : (colors.isDark
-                                      ? colors.secondaryAccent
-                                      : colors.accent),
+                          OpticalRowLabel(
+                            child: AppText(
+                              text: isGrandFinal
+                                  ? AppStrings.grandFinal.tr()
+                                  : AppStrings.liveNow.tr(),
+                              variant: AppTextVariant.overline,
+                              fontWeight: FontWeight.w700,
+                              color: isGrandFinal
+                                  ? colors.gold
+                                  : (colors.isDark
+                                        ? colors.secondaryAccent
+                                        : colors.accent),
+                            ),
                           ),
                         ],
                       ),

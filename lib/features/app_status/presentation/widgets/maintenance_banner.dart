@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -52,11 +53,13 @@ class MaintenanceBanner extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
-            child: AppText(
-              text: message,
-              color: colors.warning,
-              variant: AppTextVariant.caption,
-              fontWeight: FontWeight.w600,
+            child: OpticalRowLabel(
+              child: AppText(
+                text: message,
+                color: colors.warning,
+                variant: AppTextVariant.caption,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

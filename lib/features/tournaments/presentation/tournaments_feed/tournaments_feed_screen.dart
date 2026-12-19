@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -346,7 +347,15 @@ class _TournamentsFeedList extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(TablerIcons.info_circle, size: 18, color: tokens.ink2),
+                FirstLineIcon(
+                  extent: 18,
+                  variant: AppTextVariant.caption,
+                  child: Icon(
+                    TablerIcons.info_circle,
+                    size: 18,
+                    color: tokens.ink2,
+                  ),
+                ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
                   child: AppText(
