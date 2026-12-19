@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -40,25 +41,19 @@ class BracketMatchNode extends StatelessWidget {
 
     return Material(
       color: colors.surface,
-      borderRadius: BorderRadius.circular(14.r),
+      borderRadius: BorderRadius.circular(AppRadiusTokens.card),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14.r),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.card),
             border: Border.all(
               color: borderColor,
               width: (isLive || isGrandFinal) ? 1.5 : 1.0,
             ),
             boxShadow: isLive
-                ? [
-                    BoxShadow(
-                      color: colors.accent.withValues(alpha: 0.16),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
+                ? AppElevationTokens.shadowCard
                 : AppElevationTokens.shadowCard,
           ),
           child: Column(
@@ -82,7 +77,7 @@ class BracketMatchNode extends StatelessWidget {
                             isGrandFinal
                                 ? Icons.emoji_events_rounded
                                 : Icons.fiber_manual_record_rounded,
-                            size: 11.sp,
+                            size: AppComponentTokens.extent11,
                             color: isGrandFinal
                                 ? colors.gold
                                 : (colors.isDark
@@ -168,7 +163,7 @@ class BracketMatchNode extends StatelessWidget {
               isGrandFinal
                   ? Icons.emoji_events_rounded
                   : Icons.check_circle_rounded,
-              size: 13.sp,
+              size: AppComponentTokens.extent13,
               color: scoreColor,
             ),
             const SizedBox(width: AppSpacingTokens.s4),

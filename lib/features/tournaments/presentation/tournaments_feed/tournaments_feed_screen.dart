@@ -119,7 +119,7 @@ class _TournamentsFeedScreenState extends State<TournamentsFeedScreen> {
               selector: (state) => state.selectedStatus,
               builder: (context, selectedStatus) {
                 return SizedBox(
-                  height: 48,
+                  height: AppSpacingTokens.s48,
                   child: ListView.separated(
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppSpacingTokens.s16,

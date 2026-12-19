@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../../art_core/app_strings.dart';
@@ -74,7 +75,7 @@ class TournamentPrizesTab extends StatelessWidget {
       padding: EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surfaceRaised,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
         border: Border.all(color: colors.gold.withValues(alpha: 0.4)),
         boxShadow: AppElevationTokens.shadowCard,
       ),
@@ -87,7 +88,10 @@ class TournamentPrizesTab extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(color: colors.gold.withValues(alpha: 0.45)),
             ),
-            child: PlaySpotSvgIcon(PlaySpotIcons.trophy, size: 32.sp),
+            child: PlaySpotSvgIcon(
+              PlaySpotIcons.trophy,
+              size: AppComponentTokens.extent32,
+            ),
           ),
           const SizedBox(width: AppSpacingTokens.s16),
           Expanded(
@@ -129,7 +133,10 @@ class TournamentPrizesTab extends StatelessWidget {
       borderRadius: 14,
       child: Row(
         children: [
-          PlaySpotSvgIcon(PlaySpotIcons.trophy, size: 22.sp),
+          PlaySpotSvgIcon(
+            PlaySpotIcons.trophy,
+            size: AppComponentTokens.extent22,
+          ),
           const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(

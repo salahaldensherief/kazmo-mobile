@@ -1,6 +1,7 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/cards/play_spot_surface_card.dart';
@@ -41,12 +42,16 @@ class TournamentInfoTile extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: effectiveIconColor.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10.r),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.control),
               border: Border.all(
                 color: effectiveIconColor.withValues(alpha: 0.25),
               ),
             ),
-            child: Icon(icon, color: effectiveIconColor, size: 18.sp),
+            child: Icon(
+              icon,
+              color: effectiveIconColor,
+              size: AppComponentTokens.extent18,
+            ),
           ),
           const SizedBox(width: AppSpacingTokens.s12),
           Expanded(

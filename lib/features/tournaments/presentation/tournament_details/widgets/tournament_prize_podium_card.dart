@@ -1,7 +1,8 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/play_spot_icons.dart';
@@ -72,7 +73,7 @@ class TournamentPrizePodiumCard extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: isFirst ? colors.goldSoft : colors.surfaceSubtle,
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.card),
         border: Border.all(
           color: isFirst ? colors.gold.withValues(alpha: 0.45) : colors.border,
         ),
@@ -81,7 +82,7 @@ class TournamentPrizePodiumCard extends StatelessWidget {
         children: [
           PlaySpotSvgIcon(
             isFirst ? PlaySpotIcons.vipCrown : PlaySpotIcons.medalCrown,
-            size: 24.sp,
+            size: AppComponentTokens.extent24,
           ),
           const SizedBox(height: AppSpacingTokens.s4),
           AppText(

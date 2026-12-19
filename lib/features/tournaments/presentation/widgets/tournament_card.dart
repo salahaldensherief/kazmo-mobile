@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/play_spot_icons.dart';
@@ -98,7 +99,7 @@ class TournamentCard extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(20.r),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
             child: Container(
               padding: EdgeInsets.all(AppSpacingTokens.s16),
               decoration: BoxDecoration(
@@ -111,7 +112,7 @@ class TournamentCard extends StatelessWidget {
                     AppArtworkColors.midnight,
                   ],
                 ),
-                borderRadius: BorderRadius.circular(20.r),
+                borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
                 border: Border.all(color: AppArtworkColors.navy),
                 boxShadow: AppElevationTokens.shadowCard,
               ),
@@ -134,14 +135,16 @@ class TournamentCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(
+                            AppRadiusTokens.pill,
+                          ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             PlaySpotSvgIcon(
                               PlaySpotIcons.trophy,
-                              size: 14.sp,
+                              size: AppComponentTokens.extent14,
                               color: AppArtworkColors.amber400,
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
@@ -209,22 +212,24 @@ class TournamentCard extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacingTokens.s4),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
                     child: Stack(
                       children: [
                         Container(
-                          height: 6.h,
+                          height: AppComponentTokens.extent6,
                           color: Colors.white.withValues(alpha: 0.14),
                         ),
                         FractionallySizedBox(
                           widthFactor: capacityProgress,
                           child: Container(
-                            height: 6.h,
+                            height: AppComponentTokens.extent6,
                             decoration: BoxDecoration(
                               color: colors.isDark
                                   ? colors.secondaryAccent
                                   : colors.accent,
-                              borderRadius: BorderRadius.circular(999),
+                              borderRadius: BorderRadius.circular(
+                                AppRadiusTokens.pill,
+                              ),
                             ),
                           ),
                         ),
@@ -262,7 +267,9 @@ class TournamentCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: colors.accent,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(
+                            AppRadiusTokens.pill,
+                          ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -277,7 +284,7 @@ class TournamentCard extends StatelessWidget {
                             Icon(
                               Icons.arrow_forward_rounded,
                               color: Colors.white,
-                              size: 14.sp,
+                              size: AppComponentTokens.extent14,
                             ),
                           ],
                         ),
@@ -349,14 +356,14 @@ class TournamentCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: colors.warningSoft,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       PlaySpotSvgIcon(
                         PlaySpotIcons.trophy,
-                        size: 12.sp,
+                        size: AppComponentTokens.extent12,
                         color: colors.warning,
                       ),
                       const SizedBox(width: AppSpacingTokens.s4),

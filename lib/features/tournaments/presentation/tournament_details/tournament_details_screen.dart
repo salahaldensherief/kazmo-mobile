@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -177,7 +178,7 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
           AppSpacingTokens.s16,
           AppSpacingTokens.s8,
           AppSpacingTokens.s16,
-          108,
+          AppComponentTokens.extent108,
         ),
         child: TournamentDetailsOverviewSection(
           tournament: tournament,
@@ -192,7 +193,7 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
           0,
           AppSpacingTokens.s8,
           0,
-          108,
+          AppComponentTokens.extent108,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -217,7 +218,7 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
         ),
       ),
       _ => Padding(
-        padding: const EdgeInsets.only(bottom: 108),
+        padding: const EdgeInsets.only(bottom: AppComponentTokens.extent108),
         child: TournamentPrizesTab(prizes: state.prizes),
       ),
     };

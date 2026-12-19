@@ -1,7 +1,8 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -80,14 +81,14 @@ class TournamentBracketView extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: colors.accentSoft,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
-                        width: 6.w,
-                        height: 6.w,
+                        width: AppComponentTokens.extent6,
+                        height: AppComponentTokens.extent6,
                         decoration: BoxDecoration(
                           color: colors.isDark
                               ? colors.secondaryAccent
@@ -116,8 +117,11 @@ class TournamentBracketView extends StatelessWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             final columnWidth = rounds.length == 1
-                ? (constraints.maxWidth - 32.w).clamp(200.w, 380.w)
-                : 196.w;
+                ? (constraints.maxWidth - AppComponentTokens.extent32).clamp(
+                    AppComponentTokens.extent200,
+                    AppComponentTokens.extent380,
+                  )
+                : AppComponentTokens.extent196;
             return SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -134,10 +138,10 @@ class TournamentBracketView extends StatelessWidget {
                     for (var rIdx = 0; rIdx < rounds.length; rIdx++) ...[
                       if (rIdx > 0)
                         SizedBox(
-                          width: 22.w,
+                          width: AppSpacingTokens.s24,
                           child: Center(
                             child: Container(
-                              height: 1.5,
+                              height: AppComponentTokens.hairlineWidth,
                               color: colors.borderStrong,
                             ),
                           ),
@@ -178,7 +182,7 @@ class TournamentBracketView extends StatelessWidget {
               final bronzeMatch = bronze;
               if (bronzeMatch == null) return const SizedBox.shrink();
               return SizedBox(
-                width: 196.w,
+                width: AppComponentTokens.extent196,
                 child: BracketMatchNode(
                   match: bronzeMatch,
                   onTap: () => onMatchTap?.call(bronzeMatch),
@@ -212,7 +216,7 @@ class TournamentBracketView extends StatelessWidget {
             margin: EdgeInsets.only(bottom: AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: isFinalRound ? colors.goldSoft : colors.surfaceSubtle,
-              borderRadius: BorderRadius.circular(8.r),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.control),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -221,7 +225,7 @@ class TournamentBracketView extends StatelessWidget {
                 if (isFinalRound) ...[
                   Icon(
                     Icons.emoji_events_rounded,
-                    size: 13.sp,
+                    size: AppComponentTokens.extent13,
                     color: colors.gold,
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),

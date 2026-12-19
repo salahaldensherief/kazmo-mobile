@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -40,10 +41,13 @@ class BracketRoundHeader extends StatelessWidget {
     final isFinal = roundsFromFinal == 0;
     return Container(
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+      padding: const EdgeInsets.symmetric(
+        vertical: AppSpacingTokens.s8,
+        horizontal: AppSpacingTokens.s8,
+      ),
       decoration: BoxDecoration(
         color: isFinal ? colors.goldSoft : colors.accentSoft,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.control),
         border: Border.all(
           color: isFinal
               ? colors.gold.withValues(alpha: 0.45)

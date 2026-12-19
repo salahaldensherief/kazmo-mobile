@@ -1,7 +1,8 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../art_core/app_strings.dart';
@@ -44,7 +45,7 @@ class MatchCountdownTimer extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: colors.warningSoft,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.card),
         border: Border.all(
           color: colors.warning.withValues(alpha: 0.4),
           width: 1.2,
@@ -53,7 +54,11 @@ class MatchCountdownTimer extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(TablerIcons.clock_hour_4, color: colors.warning, size: 20.sp),
+          Icon(
+            TablerIcons.clock_hour_4,
+            color: colors.warning,
+            size: AppComponentTokens.extent20,
+          ),
           const SizedBox(width: AppSpacingTokens.s8),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
