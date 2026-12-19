@@ -27,10 +27,7 @@ class RoomGalleryButton extends StatelessWidget {
     buttonConfig: ButtonConfig.outlined(
       height: 48 * MediaQuery.textScalerOf(context).scale(1),
       borderColor: themeColor,
-      textStyle: TextStyle(
-        fontSize: AppTypographyTokens.bodySize,
-        color: themeColor,
-      ),
+      textStyle: AppTypographyTokens.body().copyWith(color: themeColor),
     ),
     behavior: ButtonBehavior.tap(
       onTap: () => Navigator.push(

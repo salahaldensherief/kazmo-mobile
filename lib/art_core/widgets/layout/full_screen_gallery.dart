@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import '../images/app_images.dart';
 import 'package:flutter/material.dart';
@@ -99,7 +98,7 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
                     child: AppText(
                       text: "${_currentIndex + 1} / ${widget.images.length}",
                       color: Colors.white,
-                      fontSize: AppTypographyTokens.bodySize,
+                      variant: AppTextVariant.body,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

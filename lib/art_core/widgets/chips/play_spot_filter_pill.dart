@@ -97,14 +97,10 @@ class _PlaySpotFilterPillState extends State<PlaySpotFilterPill> {
                       ],
                       Flexible(
                         child: Padding(
-                          padding: EdgeInsets.only(
-                            top:
-                                2 *
-                                AppOpticalTokens.capCentreOffset(
+                          padding: AppOpticalTokens.labelPadding(context,
                                   widget.label,
                                   AppTextVariant.label.fontSize,
                                 ),
-                          ),
                           child: AppText(
                             text: widget.label,
                             variant: AppTextVariant.label,

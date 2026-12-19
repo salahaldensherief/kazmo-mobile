@@ -201,7 +201,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                       AppText(
                         text: AppStrings.receiptImageLoadError.tr(),
                         color: Colors.white70,
-                        fontSize: AppTypographyTokens.bodySize,
+                        variant: AppTextVariant.body,
                       ),
                     ],
                   ),
@@ -292,8 +292,8 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                     Expanded(
                       child: AppText(
                         text: AppStrings.bookingDetailsAndReceipt.tr(),
-                        fontSize: AppTypographyTokens.titleSize,
-                        fontWeight: FontWeight.w800,
+                        variant: AppTextVariant.subheading,
+                        fontWeight: FontWeight.w700,
                         color: colors.ink,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -372,7 +372,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                   const SizedBox(height: AppSpacingTokens.s4),
                                   AppText(
                                     text: AppStrings.receiptImageLoadError.tr(),
-                                    fontSize: AppTypographyTokens.captionSize,
+                                    variant: AppTextVariant.caption,
                                     color: colors.inkSecondary,
                                   ),
                                 ],
@@ -403,8 +403,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                     const SizedBox(width: AppSpacingTokens.s4),
                                     AppText(
                                       text: AppStrings.tapToZoomReceipt.tr(),
-                                      fontSize:
-                                          AppTypographyTokens.overlineSize,
+                                      variant: AppTextVariant.overline,
                                       fontWeight: FontWeight.w600,
                                       color: Colors.white,
                                     ),
@@ -452,7 +451,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                           text: isCash
                               ? AppStrings.cashPaymentAtLounge.tr()
                               : AppStrings.noReceiptImageAttached.tr(),
-                          fontSize: AppTypographyTokens.bodySize,
+                          variant: AppTextVariant.body,
                           fontWeight: FontWeight.w700,
                           color: colors.ink,
                           textAlign: TextAlign.center,
@@ -556,9 +555,9 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                     backgroundColor: colors.surfaceSunken,
                     borderColor: colors.border,
                     borderRadius: 14.r,
-                    textStyle: TextStyle(
+                    textStyle: AppTypographyTokens.body().copyWith(
                       color: colors.ink,
-                      fontSize: AppTypographyTokens.bodySize,
+
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -589,7 +588,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
         const SizedBox(width: AppSpacingTokens.s8),
         AppText(
           text: label,
-          fontSize: AppTypographyTokens.captionSize,
+          variant: AppTextVariant.caption,
           color: colors.inkSecondary,
         ),
         const SizedBox(width: AppSpacingTokens.s8),
@@ -597,7 +596,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
           child: AppText(
             text: value,
             fontSize: valueSize ?? AppTypographyTokens.captionSize,
-            fontWeight: isBold ? FontWeight.w800 : FontWeight.w600,
+            fontWeight: isBold ? FontWeight.w700 : FontWeight.w600,
             color: valueColor ?? colors.ink,
             textAlign: TextAlign.end,
             overflow: TextOverflow.ellipsis,

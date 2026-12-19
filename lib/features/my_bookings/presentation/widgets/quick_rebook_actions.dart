@@ -47,7 +47,7 @@ class QuickRebookActions extends StatelessWidget {
               Expanded(
                 child: AppText(
                   text: AppStrings.quickRebookPricingAtCheckout.tr(),
-                  fontSize: AppTypographyTokens.captionSize,
+                  variant: AppTextVariant.caption,
                   color: colors.inkSecondary,
                   overflow: TextOverflow.visible,
                 ),
@@ -70,9 +70,9 @@ class QuickRebookActions extends StatelessWidget {
             gradient: canCheckout ? colors.primaryGradient : null,
             backgroundColor: colors.surfaceSubtle,
             borderRadius: 999,
-            textStyle: TextStyle(
+            textStyle: AppTypographyTokens.body().copyWith(
               color: canCheckout ? colors.onAccent : colors.inkMuted,
-              fontSize: AppTypographyTokens.bodySize,
+
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -90,9 +90,9 @@ class QuickRebookActions extends StatelessWidget {
             borderColor: colors.borderStrong,
             isOutlined: true,
             borderRadius: 999,
-            textStyle: TextStyle(
+            textStyle: AppTypographyTokens.label().copyWith(
               color: colors.ink,
-              fontSize: AppTypographyTokens.labelSize,
+
               fontWeight: FontWeight.w700,
             ),
           ),

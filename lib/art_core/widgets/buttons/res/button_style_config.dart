@@ -71,10 +71,7 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.isOutlined = false,
   }) : textStyle =
            textStyle ??
-           const TextStyle(
-             fontSize: AppTypographyTokens.labelSize,
-             fontWeight: FontWeight.w600,
-           );
+           AppTypographyTokens.label().copyWith(fontWeight: FontWeight.w600);
 
   ButtonConfig.secondary({
     this.backgroundColor,
@@ -93,10 +90,7 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.isOutlined = false,
   }) : textStyle =
            textStyle ??
-           TextStyle(
-             fontSize: AppTypographyTokens.labelSize,
-             fontWeight: FontWeight.w700,
-           );
+           AppTypographyTokens.label().copyWith(fontWeight: FontWeight.w700);
 
   ButtonConfig.outlined({
     this.backgroundColor = Colors.transparent,
@@ -115,10 +109,7 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.isOutlined = true,
   }) : textStyle =
            textStyle ??
-           TextStyle(
-             fontSize: AppTypographyTokens.labelSize,
-             fontWeight: FontWeight.w700,
-           );
+           AppTypographyTokens.label().copyWith(fontWeight: FontWeight.w700);
 
   ButtonConfig.gradient({
     required Gradient this.gradient,
@@ -137,8 +128,5 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
        isOutlined = false,
        textStyle =
            textStyle ??
-           TextStyle(
-             fontSize: AppTypographyTokens.labelSize,
-             fontWeight: FontWeight.w700,
-           );
+           AppTypographyTokens.label().copyWith(fontWeight: FontWeight.w700);
 }

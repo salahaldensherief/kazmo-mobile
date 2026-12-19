@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -48,7 +47,7 @@ class RoomDetailChip extends StatelessWidget {
           Flexible(
             child: AppText(
               text: label,
-              fontSize: AppTypographyTokens.captionSize,
+              variant: AppTextVariant.caption,
               color: colors.isDark ? Colors.white70 : colors.inkSecondary,
             ),
           ),

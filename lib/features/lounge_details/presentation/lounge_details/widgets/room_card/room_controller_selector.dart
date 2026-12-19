@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -31,14 +30,14 @@ class RoomControllerSelector extends StatelessWidget {
             children: [
               AppText(
                 text: AppStrings.extraControllers.tr(),
-                fontSize: AppTypographyTokens.captionSize,
+                variant: AppTextVariant.caption,
                 color: colors.ink,
                 fontWeight: FontWeight.bold,
               ),
               AppText(
                 text:
                     "+${room.extraControllerPrice.toInt()} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}",
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 color: colors.warning,
               ),
             ],
@@ -59,7 +58,7 @@ class RoomControllerSelector extends StatelessWidget {
             8.horizontalSpace,
             AppText(
               text: count.toString(),
-              fontSize: AppTypographyTokens.bodySize,
+              variant: AppTextVariant.body,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),

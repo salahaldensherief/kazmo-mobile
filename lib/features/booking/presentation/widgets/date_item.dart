@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +56,7 @@ class DateItem extends StatelessWidget {
                 'EEE',
                 context.locale.toLanguageTag(),
               ).format(date),
-              fontSize: AppTypographyTokens.captionSize,
+              variant: AppTextVariant.caption,
               color: isSelected
                   ? (colors.isDark
                         ? colors.ink
@@ -67,7 +66,7 @@ class DateItem extends StatelessWidget {
             const SizedBox(height: AppSpacingTokens.s4),
             AppText(
               text: date.day.toString(),
-              fontSize: AppTypographyTokens.headingSize,
+              variant: AppTextVariant.heading,
               fontWeight: FontWeight.bold,
               color: isSelected
                   ? (colors.isDark ? colors.accent : colors.onAccent)
@@ -77,7 +76,7 @@ class DateItem extends StatelessWidget {
               const SizedBox(height: AppSpacingTokens.s4),
               AppText(
                 text: AppStrings.today.tr(),
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 color: isSelected
                     ? (colors.isDark ? colors.accent : colors.onAccent)
                     : colors.accent,

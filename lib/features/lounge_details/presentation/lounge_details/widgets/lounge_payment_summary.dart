@@ -31,8 +31,7 @@ class LoungePaymentSummary extends StatelessWidget {
             text: AppStrings.loungePaymentMethods.tr(
               namedArgs: {'methods': methods.join(' · ')},
             ),
-            style: TextStyle(
-              fontSize: AppTypographyTokens.captionSize,
+            style: AppTypographyTokens.caption().copyWith(
               color: colors.inkSecondary,
             ),
           ),
@@ -41,8 +40,7 @@ class LoungePaymentSummary extends StatelessWidget {
             padding: const EdgeInsets.only(top: 8),
             child: AppText(
               text: AppStrings.loungeFirstBookingPrepaid.tr(),
-              style: TextStyle(
-                fontSize: AppTypographyTokens.captionSize,
+              style: AppTypographyTokens.caption().copyWith(
                 color: colors.inkSecondary,
               ),
             ),

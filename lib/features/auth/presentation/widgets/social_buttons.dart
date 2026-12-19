@@ -1,5 +1,4 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -51,7 +50,7 @@ class SocialButtons extends StatelessWidget {
             AppText(
               text: AppStrings.or.tr(),
               color: colors.inkMuted,
-              fontSize: AppTypographyTokens.overlineSize,
+              variant: AppTextVariant.overline,
               fontWeight: FontWeight.w600,
             ),
             const SizedBox(width: AppSpacingTokens.s8),
@@ -98,7 +97,7 @@ class SocialButtons extends StatelessWidget {
                     color: colors.isDark
                         ? colors.secondaryAccent
                         : colors.accent,
-                    fontSize: AppTypographyTokens.captionSize,
+                    variant: AppTextVariant.caption,
                     fontWeight: FontWeight.w700,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

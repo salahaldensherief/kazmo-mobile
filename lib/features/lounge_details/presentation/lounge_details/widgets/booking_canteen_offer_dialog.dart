@@ -93,7 +93,7 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                       child: AppText(
                         text: AppStrings.bookingCanteenOfferSection.tr(),
                         color: colors.ink,
-                        fontSize: AppTypographyTokens.titleSize,
+                        variant: AppTextVariant.subheading,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -102,7 +102,7 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                         namedArgs: {'count': '${items.length}'},
                       ),
                       color: colors.inkSecondary,
-                      fontSize: AppTypographyTokens.captionSize,
+                      variant: AppTextVariant.caption,
                     ),
                   ],
                 ),
@@ -245,7 +245,7 @@ class _OfferItem extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       color: colors.ink,
-                      fontSize: AppTypographyTokens.bodySize,
+                      variant: AppTextVariant.body,
                       fontWeight: FontWeight.w700,
                     ),
                     const SizedBox(height: AppSpacingTokens.s4),
@@ -253,8 +253,8 @@ class _OfferItem extends StatelessWidget {
                       text:
                           '${item.price.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}',
                       color: colors.accentText,
-                      fontSize: AppTypographyTokens.bodySize,
-                      fontWeight: FontWeight.w800,
+                      variant: AppTextVariant.body,
+                      fontWeight: FontWeight.w700,
                     ),
                   ],
                 ),
@@ -309,9 +309,9 @@ class _QuantityControl extends StatelessWidget {
           borderColor: colors.accent.withValues(alpha: 0.35),
           borderRadius: 999,
           padding: const EdgeInsets.symmetric(horizontal: 14),
-          textStyle: TextStyle(
+          textStyle: AppTypographyTokens.label().copyWith(
             color: colors.accentText,
-            fontSize: AppTypographyTokens.labelSize,
+
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -337,7 +337,7 @@ class _QuantityControl extends StatelessWidget {
           AppText(
             text: '$quantity',
             color: colors.ink,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
           IconButton(
             tooltip: AppStrings.canteenAddItem.tr(),
@@ -395,8 +395,8 @@ class _OfferFooter extends StatelessWidget {
                   text:
                       '${total.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}',
                   color: colors.ink,
-                  fontSize: AppTypographyTokens.titleSize,
-                  fontWeight: FontWeight.w800,
+                  variant: AppTextVariant.subheading,
+                  fontWeight: FontWeight.w700,
                 ),
             ],
           ),
@@ -406,7 +406,7 @@ class _OfferFooter extends StatelessWidget {
             child: AppText(
               text: AppStrings.bookingCanteenOfferPriceNote.tr(),
               color: colors.inkSecondary,
-              fontSize: AppTypographyTokens.overlineSize,
+              variant: AppTextVariant.overline,
             ),
           ),
           const SizedBox(height: AppSpacingTokens.s8),
@@ -424,9 +424,9 @@ class _OfferFooter extends StatelessWidget {
               gradient: count > 0 ? colors.primaryGradient : null,
               backgroundColor: colors.surfaceSubtle,
               borderRadius: 999,
-              textStyle: TextStyle(
+              textStyle: AppTypographyTokens.body().copyWith(
                 color: count > 0 ? colors.onAccent : colors.inkMuted,
-                fontSize: AppTypographyTokens.bodySize,
+
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -445,9 +445,9 @@ class _OfferFooter extends StatelessWidget {
               backgroundColor: colors.surfaceSubtle,
               borderColor: colors.border,
               borderRadius: 999,
-              textStyle: TextStyle(
+              textStyle: AppTypographyTokens.label().copyWith(
                 color: colors.inkSecondary,
-                fontSize: AppTypographyTokens.labelSize,
+
                 fontWeight: FontWeight.w700,
               ),
             ),

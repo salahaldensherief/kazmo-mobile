@@ -1,5 +1,4 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -97,7 +96,7 @@ class TournamentPrizesTab extends StatelessWidget {
                 AppText(
                   text: AppStrings.tournamentPrizes.tr(),
                   color: colors.onDarkMuted,
-                  fontSize: AppTypographyTokens.captionSize,
+                  variant: AppTextVariant.caption,
                   fontWeight: FontWeight.w600,
                 ),
                 const SizedBox(height: AppSpacingTokens.s4),
@@ -105,8 +104,8 @@ class TournamentPrizesTab extends StatelessWidget {
                   text:
                       '${totalAmount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
                   color: const Color(0xFFFBBF24),
-                  fontSize: AppTypographyTokens.headingSize,
-                  fontWeight: FontWeight.w900,
+                  variant: AppTextVariant.heading,
+                  fontWeight: FontWeight.w700,
                 ),
               ],
             ),
@@ -138,14 +137,14 @@ class TournamentPrizesTab extends StatelessWidget {
                 AppText(
                   text: '#${prize.placement}',
                   color: colors.ink,
-                  fontSize: AppTypographyTokens.bodySize,
+                  variant: AppTextVariant.body,
                   fontWeight: FontWeight.w700,
                 ),
                 if (desc != null && desc.isNotEmpty)
                   AppText(
                     text: desc,
                     color: colors.inkSecondary,
-                    fontSize: AppTypographyTokens.captionSize,
+                    variant: AppTextVariant.caption,
                   ),
               ],
             ),
@@ -153,8 +152,8 @@ class TournamentPrizesTab extends StatelessWidget {
           AppText(
             text: '${prize.amount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
             color: colors.accentText,
-            fontSize: AppTypographyTokens.bodySize,
-            fontWeight: FontWeight.w800,
+            variant: AppTextVariant.body,
+            fontWeight: FontWeight.w700,
           ),
         ],
       ),

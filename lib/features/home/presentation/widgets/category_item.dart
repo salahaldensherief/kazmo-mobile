@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -166,8 +165,8 @@ class CategoryItem extends StatelessWidget {
                     child: AppText(
                       text: name,
                       fontFamily: FontsManager.arabicFontFamily,
-                      fontSize: AppTypographyTokens.captionSize,
-                      fontWeight: FontWeight.w800,
+                      variant: AppTextVariant.caption,
+                      fontWeight: FontWeight.w700,
                       color: Colors.white,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,

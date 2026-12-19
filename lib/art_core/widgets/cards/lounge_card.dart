@@ -312,10 +312,7 @@ class _MetaRow extends StatelessWidget {
           Icon(Icons.star_rounded, size: 12, color: tokens.warning),
           const SizedBox(width: 2),
           Padding(
-            padding: EdgeInsets.only(
-              top:
-                  2 * AppOpticalTokens.capCentreOffset(ratingText, captionSize),
-            ),
+            padding: AppOpticalTokens.labelPadding(context,ratingText, captionSize),
             child: AppText(
               text: ratingText,
               variant: AppTextVariant.caption,
@@ -325,11 +322,7 @@ class _MetaRow extends StatelessWidget {
           ),
           if (tailParts.isNotEmpty)
             Padding(
-              padding: EdgeInsets.only(
-                top:
-                    2 *
-                    AppOpticalTokens.capCentreOffset(' \u00B7 ', captionSize),
-              ),
+              padding: AppOpticalTokens.labelPadding(context,' \u00B7 ', captionSize),
               child: AppText(
                 text: ' \u00B7 ',
                 variant: AppTextVariant.caption,
@@ -340,10 +333,7 @@ class _MetaRow extends StatelessWidget {
         if (tailParts.isNotEmpty)
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(
-                top:
-                    2 * AppOpticalTokens.capCentreOffset(tailText, captionSize),
-              ),
+              padding: AppOpticalTokens.labelPadding(context,tailText, captionSize),
               child: AppText(
                 text: tailText,
                 variant: AppTextVariant.caption,

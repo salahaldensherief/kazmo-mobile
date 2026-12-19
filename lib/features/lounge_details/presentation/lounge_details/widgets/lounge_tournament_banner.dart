@@ -55,8 +55,7 @@ class LoungeTournamentBanner extends StatelessWidget {
               buttonConfig: ButtonConfig.outlined(
                 height: 48 * MediaQuery.textScalerOf(context).scale(1),
                 borderColor: actionColor,
-                textStyle: TextStyle(
-                  fontSize: AppTypographyTokens.bodySize,
+                textStyle: AppTypographyTokens.body().copyWith(
                   fontWeight: FontWeight.w600,
                   color: actionColor,
                 ),

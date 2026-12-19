@@ -1,5 +1,4 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
@@ -26,10 +25,9 @@ class RoomPromoBadge extends StatelessWidget {
       ),
       child: AppText(
         text: tag.toUpperCase(),
-        fontSize: AppTypographyTokens.overlineSize,
-        fontWeight: FontWeight.w900,
+        variant: AppTextVariant.overline,
+        fontWeight: FontWeight.w700,
         color: Colors.white,
-        letterSpacing: 0.5,
       ),
     );
   }

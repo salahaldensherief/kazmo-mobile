@@ -59,8 +59,8 @@ class ActionCard extends StatelessWidget {
               const SizedBox(height: AppSpacingTokens.s16),
               AppText(
                 text: AppStrings.confirmExtensionTitle.tr(),
-                fontSize: AppTypographyTokens.sectionHeadingSize,
-                fontWeight: FontWeight.w800,
+                variant: AppTextVariant.subheading,
+                fontWeight: FontWeight.w700,
                 color: colors.ink,
                 textAlign: TextAlign.center,
               ),
@@ -69,7 +69,7 @@ class ActionCard extends StatelessWidget {
                 text: AppStrings.confirmExtensionSubtitle.tr(
                   args: [label, cost.toInt().toString()],
                 ),
-                fontSize: AppTypographyTokens.bodySize,
+                variant: AppTextVariant.body,
                 color: colors.inkSecondary,
                 textAlign: TextAlign.center,
               ),
@@ -86,9 +86,9 @@ class ActionCard extends StatelessWidget {
                         height: 46.h,
                         backgroundColor: colors.surfaceSubtle,
                         borderRadius: 999,
-                        textStyle: TextStyle(
+                        textStyle: AppTypographyTokens.label().copyWith(
                           color: colors.ink,
-                          fontSize: AppTypographyTokens.labelSize,
+
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -154,7 +154,7 @@ class ActionCard extends StatelessWidget {
                 AppText(
                   text: label,
                   fontWeight: FontWeight.bold,
-                  fontSize: AppTypographyTokens.bodySize,
+                  variant: AppTextVariant.body,
                   color: colors.ink,
                 ),
                 const SizedBox(height: AppSpacingTokens.s4),
@@ -169,7 +169,7 @@ class ActionCard extends StatelessWidget {
                   ),
                   child: AppText(
                     text: "${cost.toInt()} ${AppStrings.egpSymbol.tr()}",
-                    fontSize: AppTypographyTokens.captionSize,
+                    variant: AppTextVariant.caption,
                     fontWeight: FontWeight.bold,
                     color: colors.accentText,
                   ),

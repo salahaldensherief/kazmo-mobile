@@ -104,7 +104,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                   Expanded(
                     child: AppText(
                       text: AppStrings.bookingTimelineTitle.tr(),
-                      fontSize: AppTypographyTokens.bodySize,
+                      variant: AppTextVariant.body,
                       fontWeight: FontWeight.w700,
                       color: colors.ink,
                       maxLines: 1,
@@ -216,7 +216,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
               Expanded(
                 child: AppText(
                   text: error,
-                  fontSize: AppTypographyTokens.captionSize,
+                  variant: AppTextVariant.caption,
                   color: colors.ink,
                   maxLines: 3,
                 ),
@@ -234,8 +234,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                   height: 36.h,
                   backgroundColor: colors.danger,
                   borderRadius: 10.r,
-                  textStyle: TextStyle(
-                    fontSize: AppTypographyTokens.captionSize,
+                  textStyle: AppTypographyTokens.caption().copyWith(
                     fontWeight: FontWeight.w700,
                     color: colors.onAccent,
                   ),
@@ -275,7 +274,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
           Expanded(
             child: AppText(
               text: AppStrings.noTimelineUpdates.tr(),
-              fontSize: AppTypographyTokens.captionSize,
+              variant: AppTextVariant.caption,
               color: colors.inkSecondary,
               maxLines: 2,
             ),
@@ -428,7 +427,7 @@ class _TimelineTileNode extends StatelessWidget {
                 children: [
                   AppText(
                     text: title,
-                    fontSize: AppTypographyTokens.bodySize,
+                    variant: AppTextVariant.body,
                     fontWeight: FontWeight.w700,
                     color: colors.ink,
                     maxLines: 2,
@@ -436,7 +435,7 @@ class _TimelineTileNode extends StatelessWidget {
                   const SizedBox(height: AppSpacingTokens.s4),
                   AppText(
                     text: timestampText,
-                    fontSize: AppTypographyTokens.captionSize,
+                    variant: AppTextVariant.caption,
                     color: colors.inkSecondary,
                   ),
                   if (payload != null && payload.isNotEmpty) ...[
@@ -477,7 +476,7 @@ class _TimelineTileNode extends StatelessWidget {
           final valStr = e.value.toString();
           return AppText(
             text: '$keyStr: $valStr',
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             color: colors.inkSecondary,
           );
         }).toList(),

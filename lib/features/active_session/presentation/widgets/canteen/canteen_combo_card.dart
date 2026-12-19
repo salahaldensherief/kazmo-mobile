@@ -82,7 +82,7 @@ class CanteenComboCard extends StatelessWidget {
                     const SizedBox(width: AppSpacingTokens.s4),
                     AppText(
                       text: AppStrings.canteenComboBadge.tr(),
-                      fontSize: AppTypographyTokens.overlineSize,
+                      variant: AppTextVariant.overline,
                       fontWeight: FontWeight.bold,
                       color: colors.warning,
                     ),
@@ -107,7 +107,7 @@ class CanteenComboCard extends StatelessWidget {
                   child: AppText(
                     text:
                         "${AppStrings.saveAmount.tr(args: [combo.savings.toStringAsFixed(0)])} ${AppStrings.egpSymbol.tr()}",
-                    fontSize: AppTypographyTokens.overlineSize,
+                    variant: AppTextVariant.overline,
                     fontWeight: FontWeight.bold,
                     color: colors.success,
                   ),
@@ -153,7 +153,7 @@ class CanteenComboCard extends StatelessWidget {
                   children: [
                     AppText(
                       text: title,
-                      fontSize: AppTypographyTokens.bodySize,
+                      variant: AppTextVariant.body,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                       maxLines: 1,
@@ -163,7 +163,7 @@ class CanteenComboCard extends StatelessWidget {
                       const SizedBox(height: AppSpacingTokens.s4),
                       AppText(
                         text: componentsSummary,
-                        fontSize: AppTypographyTokens.captionSize,
+                        variant: AppTextVariant.caption,
                         color: colors.inkSecondary,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -194,7 +194,7 @@ class CanteenComboCard extends StatelessWidget {
               AppText(
                 text:
                     "${combo.price.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
-                fontSize: AppTypographyTokens.bodySize,
+                variant: AppTextVariant.body,
                 fontWeight: FontWeight.bold,
                 color: colors.accentText,
               ),
@@ -202,8 +202,7 @@ class CanteenComboCard extends StatelessWidget {
                 AppText(
                   text:
                       "${combo.separateItemsPrice.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
-                  style: TextStyle(
-                    fontSize: AppTypographyTokens.captionSize,
+                  style: AppTypographyTokens.caption().copyWith(
                     color: colors.inkMuted,
                     decoration: TextDecoration.lineThrough,
                   ),
@@ -227,7 +226,7 @@ class CanteenComboCard extends StatelessWidget {
                     : AppStrings.remainingQuantity.tr(
                         args: [stockIssue.available.toString()],
                       ),
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 fontWeight: FontWeight.bold,
                 color: colors.danger,
               ),

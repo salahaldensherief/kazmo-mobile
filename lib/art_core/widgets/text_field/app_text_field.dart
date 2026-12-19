@@ -325,7 +325,7 @@ class _AppTextFieldState extends State<AppTextField> {
                     padding: const EdgeInsets.only(top: AppSpacingTokens.s4),
                     child: AppText(
                       text: widget.errorText ?? field.errorText ?? '',
-                      variant: AppTextVariant.overline,
+                      variant: AppTextVariant.caption,
                       color: tokens.danger,
                     ),
                   )
@@ -334,7 +334,7 @@ class _AppTextFieldState extends State<AppTextField> {
                     padding: const EdgeInsets.only(top: AppSpacingTokens.s4),
                     child: AppText(
                       text: widget.helperText ?? '',
-                      variant: AppTextVariant.overline,
+                      variant: AppTextVariant.caption,
                       color: tokens.inkMuted,
                     ),
                   ),

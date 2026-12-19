@@ -45,7 +45,7 @@ class KazmoStatTile extends StatelessWidget {
         children: [
           AppText(
             text: value,
-            variant: dark ? AppTextVariant.price : AppTextVariant.subheading,
+            variant: AppTextVariant.price,
             fontWeight: FontWeight.w700,
             color: valueColor,
             textAlign: TextAlign.center,

@@ -62,9 +62,9 @@ abstract final class AppTypographyTokens {
   static const FontWeight overlineWeight = FontWeight.w600;
 
   // ─── Timer / Points Display (28 / 36 / 700 — MOBILE) ─────────────────────
-  static const double timerDisplaySize = 28.0;
-  static const double timerDisplayLineHeight = 36.0;
-  static const FontWeight timerDisplayWeight = FontWeight.w700;
+  static const double timerDisplaySize = displaySize;
+  static const double timerDisplayLineHeight = displayLineHeight;
+  static const FontWeight timerDisplayWeight = displayWeight;
 
   // ─── Wordmark (Orbitron 30; large 34 — SHARED) ───────────────────────────
   // Onboarding hero title (24 / 32 / 700 — MOBILE).
@@ -78,7 +78,6 @@ abstract final class AppTypographyTokens {
   static const FontWeight liveClockWeight = FontWeight.w700;
 
   // Compact section headings.
-  static const double sectionHeadingSize = 18;
 
   static const double wordmarkSize = 30.0;
   static const double wordmarkLargeSize = 34.0;
@@ -97,8 +96,13 @@ abstract final class AppTypographyTokens {
     return effectivePx / fontSize;
   }
 
-  static TextStyle display({bool isArabic = false, Color? color}) =>
-      _uiStyle(displaySize, displayLineHeight, displayWeight, isArabic, color);
+  static TextStyle display({bool isArabic = false, Color? color}) => _uiStyle(
+    displaySize,
+    displayLineHeight,
+    displayWeight,
+    isArabic,
+    color,
+  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
   static TextStyle heading({bool isArabic = false, Color? color}) =>
       _uiStyle(headingSize, headingLineHeight, headingWeight, isArabic, color);
@@ -146,13 +150,7 @@ abstract final class AppTypographyTokens {
 
   /// Scope: MOBILE
   static TextStyle timerDisplay({bool isArabic = false, Color? color}) =>
-      _uiStyle(
-        timerDisplaySize,
-        timerDisplayLineHeight,
-        timerDisplayWeight,
-        isArabic,
-        color,
-      );
+      display(isArabic: isArabic, color: color);
 
   /// Scope: MOBILE — onboarding hero title only.
   static TextStyle featureTitle({bool isArabic = false, Color? color}) =>

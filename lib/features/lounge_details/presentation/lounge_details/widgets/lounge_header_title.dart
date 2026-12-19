@@ -18,8 +18,7 @@ class LoungeHeaderTitle extends StatelessWidget {
           text: (state.lounge ?? initialLounge)?.name ?? '',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontSize: AppTypographyTokens.bodySize,
+          style: AppTypographyTokens.body().copyWith(
             fontWeight: FontWeight.bold,
           ),
         ),

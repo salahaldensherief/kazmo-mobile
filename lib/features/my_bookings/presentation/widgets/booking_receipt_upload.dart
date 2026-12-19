@@ -75,7 +75,7 @@ class BookingReceiptUpload extends StatelessWidget {
                       Expanded(
                         child: AppText(
                           text: AppStrings.receiptAttachmentRetryFailed.tr(),
-                          fontSize: AppTypographyTokens.captionSize,
+                          variant: AppTextVariant.caption,
                           color: colors.danger,
                           maxLines: 3,
                         ),
@@ -97,9 +97,9 @@ class BookingReceiptUpload extends StatelessWidget {
                   height: 48.h,
                   borderRadius: 14.r,
                   gradient: colors.primaryGradient,
-                  textStyle: TextStyle(
+                  textStyle: AppTypographyTokens.body().copyWith(
                     color: colors.onAccent,
-                    fontSize: AppTypographyTokens.bodySize,
+
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -120,7 +120,7 @@ class BookingReceiptUpload extends StatelessWidget {
               const SizedBox(height: AppSpacingTokens.s8),
               AppText(
                 text: AppStrings.receiptAttachmentPendingNotice.tr(),
-                fontSize: AppTypographyTokens.captionSize,
+                variant: AppTextVariant.caption,
                 color: colors.inkMuted,
                 height: 1.4,
                 textAlign: TextAlign.center,

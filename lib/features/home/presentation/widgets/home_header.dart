@@ -59,15 +59,11 @@ class HomeHeader extends StatelessWidget {
     final painter = TextPainter(
       text: TextSpan(
         text: text,
-        style: FontsManager.getStyle(
-          context: context,
-          fontSize: size,
-          fontWeight: weight,
-        ),
+        style: (size == AppTypographyTokens.headingSize ? AppTypographyTokens.heading() : size == AppTypographyTokens.captionSize ? AppTypographyTokens.caption() : AppTypographyTokens.overline()).copyWith(fontWeight:weight),
       ),
       maxLines: 1,
       textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
+      textHeightBehavior: const TextHeightBehavior(applyHeightToFirstAscent:false,applyHeightToLastDescent:false), textScaler: MediaQuery.textScalerOf(context),
     )..layout();
     final height = painter.height;
     painter.dispose();
@@ -85,7 +81,7 @@ class HomeHeader extends StatelessWidget {
             context,
             s.toUpperCase(),
             AppTypographyTokens.overlineSize,
-            weight: FontWeight.w900,
+            weight: FontWeight.w700,
           ),
         )
         .reduce(math.max);
@@ -98,10 +94,10 @@ class HomeHeader extends StatelessWidget {
     final greeting = _lineHeight(
       context,
       AppStrings.heyUser.tr(args: [_getDisplayName(userName)]),
-      AppTypographyTokens.sectionHeadingSize,
+      AppTypographyTokens.headingSize,
     );
     final location = math.max(
-      13.sp,
+      14.sp,
       _lineHeight(context, currentLocation, AppTypographyTokens.captionSize),
     );
     final identity = greeting + AppSpacingTokens.s4 + location;
@@ -121,15 +117,12 @@ class HomeHeader extends StatelessWidget {
         TextPainter(
           text: TextSpan(
             text: AppStrings.searchLoungesHint.tr(),
-            style: FontsManager.getStyle(
-              context: context,
-              fontFamily: FontsManager.getFontFamily(context),
-              fontSize: AppTypographyTokens.labelSize,
-              fontWeight: FontWeight.w500,
+            style: AppTypographyTokens.label(
+              isArabic: Localizations.localeOf(context).languageCode == "ar",
             ),
           ),
           textDirection: Directionality.of(context),
-          textScaler: MediaQuery.textScalerOf(context),
+          textHeightBehavior: const TextHeightBehavior(applyHeightToFirstAscent:false,applyHeightToLastDescent:false), textScaler: MediaQuery.textScalerOf(context),
         )..layout(
           maxWidth: math.max(
             1.0,
@@ -180,8 +173,8 @@ class HomeHeader extends StatelessWidget {
                   children: [
                     AppText(
                       text: AppStrings.heyUser.tr(args: [displayName]),
-                      fontSize: AppTypographyTokens.sectionHeadingSize,
-                      fontWeight: FontWeight.w800,
+                      variant: AppTextVariant.heading,
+                      fontWeight: FontWeight.w700,
                       color: colors.ink,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -202,7 +195,7 @@ class HomeHeader extends StatelessWidget {
                               text: showTurnOnLocation
                                   ? '${AppStrings.turnOnLocation.tr()} · $currentLocation'
                                   : currentLocation,
-                              fontSize: AppTypographyTokens.captionSize,
+                              variant: AppTextVariant.caption,
                               color: showTurnOnLocation
                                   ? colors.accent
                                   : colors.inkSecondary,
@@ -267,8 +260,8 @@ class HomeHeader extends StatelessWidget {
                         child: AppText(
                           text: AppStrings.searchLoungesHint.tr(),
                           fontFamily: FontsManager.getFontFamily(context),
-                          fontSize: AppTypographyTokens.labelSize,
-                          fontWeight: FontWeight.w500,
+                          variant: AppTextVariant.label,
+                          fontWeight: FontWeight.w600,
                           textAlign: TextAlign.start,
                           color: colors.inkMuted,
                         ),
@@ -314,8 +307,8 @@ class HomeHeader extends StatelessWidget {
                         alignment: Alignment.center,
                         child: AppText(
                           text: AppStrings.automaticCity.tr().toUpperCase(),
-                          fontSize: AppTypographyTokens.overlineSize,
-                          fontWeight: FontWeight.w900,
+                          variant: AppTextVariant.overline,
+                          fontWeight: FontWeight.w700,
                           color: colors.accentText,
                         ),
                       ),
@@ -355,8 +348,8 @@ class HomeHeader extends StatelessWidget {
             const SizedBox(width: AppSpacingTokens.s4),
             AppText(
               text: pointsBalance.toString(),
-              fontSize: AppTypographyTokens.captionSize,
-              fontWeight: FontWeight.w800,
+              variant: AppTextVariant.caption,
+              fontWeight: FontWeight.w700,
               color: colors.ink,
             ),
           ],
@@ -473,7 +466,7 @@ class HomeHeader extends StatelessWidget {
         child: Center(
           child: AppText(
             text: label,
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             fontWeight: FontWeight.w700,
             color: isSelected ? colors.onAccent : colors.inkSecondary,
           ),

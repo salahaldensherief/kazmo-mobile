@@ -96,7 +96,7 @@ class AppIconLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = _effectiveFontSize;
+    final size = MediaQuery.textScalerOf(context).scale(_effectiveFontSize);
     final leadingWidget = _buildLeading();
     final labelWidget = _buildLabel();
 

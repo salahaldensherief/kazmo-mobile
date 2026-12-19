@@ -1,5 +1,4 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -73,7 +72,7 @@ class QuickActions extends StatelessWidget {
                     children: [
                       AppText(
                         text: AppStrings.extensionPendingTitle.tr(),
-                        fontSize: AppTypographyTokens.subtitleSize,
+                        variant: AppTextVariant.subheading,
                         fontWeight: FontWeight.bold,
                         color: colors.warning,
                       ),
@@ -82,7 +81,7 @@ class QuickActions extends StatelessWidget {
                         text: AppStrings.extensionPendingSubtitle.tr(
                           args: [pendingMins.toString()],
                         ),
-                        fontSize: AppTypographyTokens.captionSize,
+                        variant: AppTextVariant.caption,
                         color: colors.inkSecondary,
                       ),
                     ],
@@ -127,14 +126,14 @@ class QuickActions extends StatelessWidget {
                     children: [
                       AppText(
                         text: AppStrings.extensionDeclinedTitle.tr(),
-                        fontSize: AppTypographyTokens.subtitleSize,
+                        variant: AppTextVariant.subheading,
                         fontWeight: FontWeight.bold,
                         color: colors.danger,
                       ),
                       const SizedBox(height: AppSpacingTokens.s4),
                       AppText(
                         text: AppStrings.extensionDeclinedSubtitle.tr(),
-                        fontSize: AppTypographyTokens.captionSize,
+                        variant: AppTextVariant.caption,
                         color: colors.inkSecondary,
                       ),
                     ],
@@ -158,7 +157,7 @@ class QuickActions extends StatelessWidget {
                 const SizedBox(width: AppSpacingTokens.s8),
                 AppText(
                   text: AppStrings.extendTime.tr(),
-                  fontSize: AppTypographyTokens.titleSize,
+                  variant: AppTextVariant.subheading,
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),

@@ -44,14 +44,10 @@ class InfoRow extends StatelessWidget {
                 ],
                 Flexible(
                   child: Padding(
-                    padding: EdgeInsets.only(
-                      top:
-                          2 *
-                          AppOpticalTokens.capCentreOffset(
+                    padding: AppOpticalTokens.labelPadding(context,
                             label,
                             fontSize ?? AppTypographyTokens.bodySize,
                           ),
-                    ),
                     child: AppText(
                       text: label,
                       fontSize: fontSize ?? AppTypographyTokens.bodySize,

@@ -66,29 +66,25 @@ class RoomActionArea extends StatelessWidget {
               if (rate.isStartingPrice)
                 AppText(
                   text: AppStrings.from.tr(),
-                  fontSize: AppTypographyTokens.overlineSize,
+                  variant: AppTextVariant.overline,
                   color: colors.inkSecondary,
                 ),
               if (rate.hasOffer) ...[
                 AppText(
                   text: '${rate.original.toInt()} ${AppStrings.egp.tr()}',
-                  style: TextStyle(
+                  style: AppTypographyTokens.overline().copyWith(
                     color: colors.inkMuted,
-                    fontSize: AppTypographyTokens.overlineSize,
+
                     fontWeight: FontWeight.w600,
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),
                 2.verticalSpace,
               ],
-              PriceWidget(
-                price: rate.effective,
-                fontSize: AppTypographyTokens.titleSize,
-                color: priceColor,
-              ),
+              PriceWidget(price: rate.effective, color: priceColor),
               AppText(
                 text: AppStrings.perHour.tr(),
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 color: colors.inkSecondary,
                 fontWeight: FontWeight.w600,
               ),

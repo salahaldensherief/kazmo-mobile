@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -69,8 +68,8 @@ class TournamentBracketView extends StatelessWidget {
             children: [
               AppText(
                 text: AppStrings.knockoutBracket.tr(),
-                fontSize: AppTypographyTokens.subtitleSize,
-                fontWeight: FontWeight.w800,
+                variant: AppTextVariant.subheading,
+                fontWeight: FontWeight.w700,
                 color: colors.ink,
               ),
               if (hasLiveMatch)
@@ -99,7 +98,7 @@ class TournamentBracketView extends StatelessWidget {
                       const SizedBox(width: AppSpacingTokens.s4),
                       AppText(
                         text: AppStrings.liveNow.tr(),
-                        fontSize: AppTypographyTokens.overlineSize,
+                        variant: AppTextVariant.overline,
                         fontWeight: FontWeight.w700,
                         color: colors.isDark
                             ? colors.secondaryAccent
@@ -169,7 +168,7 @@ class TournamentBracketView extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.s16),
           AppText(
             text: AppStrings.thirdPlace.tr(),
-            fontSize: AppTypographyTokens.captionSize,
+            variant: AppTextVariant.caption,
             fontWeight: FontWeight.w700,
             color: colors.warning,
           ),
@@ -230,8 +229,8 @@ class TournamentBracketView extends StatelessWidget {
                 Flexible(
                   child: AppText(
                     text: roundTitle,
-                    fontSize: AppTypographyTokens.overlineSize,
-                    fontWeight: FontWeight.w800,
+                    variant: AppTextVariant.overline,
+                    fontWeight: FontWeight.w700,
                     color: isFinalRound ? colors.gold : colors.inkSecondary,
                     textAlign: TextAlign.center,
                     maxLines: 1,

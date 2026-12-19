@@ -1,5 +1,4 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -119,7 +118,7 @@ class CanteenExtraCard extends StatelessWidget {
                   children: [
                     AppText(
                       text: displayName,
-                      fontSize: AppTypographyTokens.bodySize,
+                      variant: AppTextVariant.body,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                       maxLines: 1,
@@ -150,7 +149,7 @@ class CanteenExtraCard extends StatelessWidget {
               AppText(
                 text:
                     "${item.price.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
-                fontSize: AppTypographyTokens.labelSize,
+                variant: AppTextVariant.label,
                 fontWeight: FontWeight.bold,
                 color: colors.accentText,
               ),
@@ -166,7 +165,7 @@ class CanteenExtraCard extends StatelessWidget {
                   ),
                   child: AppText(
                     text: _getTranslatedCategory(item.category),
-                    fontSize: AppTypographyTokens.overlineSize,
+                    variant: AppTextVariant.overline,
                     color: colors.inkSecondary,
                   ),
                 ),
@@ -189,7 +188,7 @@ class CanteenExtraCard extends StatelessWidget {
                     : AppStrings.remainingQuantity.tr(
                         args: [stockIssue.available.toString()],
                       ),
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 fontWeight: FontWeight.bold,
                 color: colors.danger,
               ),

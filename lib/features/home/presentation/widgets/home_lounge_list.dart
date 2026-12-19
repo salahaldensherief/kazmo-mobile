@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -209,7 +208,7 @@ class HomeLoungeList extends StatelessWidget {
                       Expanded(
                         child: AppText(
                           text: AppStrings.refreshFailedBanner.tr(),
-                          fontSize: AppTypographyTokens.captionSize,
+                          variant: AppTextVariant.caption,
                           fontWeight: FontWeight.w600,
                           color: colors.ink,
                         ),
@@ -224,7 +223,7 @@ class HomeLoungeList extends StatelessWidget {
                           ),
                           child: AppText(
                             text: AppStrings.retry.tr(),
-                            fontSize: AppTypographyTokens.captionSize,
+                            variant: AppTextVariant.caption,
                             fontWeight: FontWeight.w700,
                             color: colors.danger,
                           ),

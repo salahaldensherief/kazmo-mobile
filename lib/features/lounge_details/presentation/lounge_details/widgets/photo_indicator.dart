@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
@@ -83,7 +82,7 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
                   const SizedBox(width: AppSpacingTokens.s8),
                   AppText(
                     text: AppStrings.viewPhotos.tr(),
-                    fontSize: AppTypographyTokens.overlineSize,
+                    variant: AppTextVariant.overline,
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
@@ -102,7 +101,7 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
             ),
             AppText(
               text: "1/$count",
-              fontSize: AppTypographyTokens.overlineSize,
+              variant: AppTextVariant.overline,
               color: Colors.white,
               fontWeight: FontWeight.bold,
             ),

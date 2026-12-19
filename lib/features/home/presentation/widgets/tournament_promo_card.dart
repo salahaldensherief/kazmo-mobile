@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -143,7 +142,7 @@ class TournamentPromoCard extends StatelessWidget {
                             4.horizontalSpace,
                             AppText(
                               text: AppStrings.tournaments.tr(),
-                              fontSize: AppTypographyTokens.overlineSize,
+                              variant: AppTextVariant.overline,
                               fontWeight: FontWeight.w700,
                               color: const Color(0xFFFBBF24),
                             ),
@@ -164,7 +163,7 @@ class TournamentPromoCard extends StatelessWidget {
                           ),
                           child: AppText(
                             text: p.status.toLocalizedName(),
-                            fontSize: AppTypographyTokens.overlineSize,
+                            variant: AppTextVariant.overline,
                             fontWeight: FontWeight.w700,
                             color: const Color(0xFF34D399),
                           ),
@@ -174,8 +173,8 @@ class TournamentPromoCard extends StatelessWidget {
                   8.verticalSpace,
                   AppText(
                     text: title,
-                    fontSize: AppTypographyTokens.titleSize,
-                    fontWeight: FontWeight.w800,
+                    variant: AppTextVariant.subheading,
+                    fontWeight: FontWeight.w700,
                     color: colors.onDarkSurface,
                     height: 1.2,
                     maxLines: 1,
@@ -206,7 +205,7 @@ class TournamentPromoCard extends StatelessWidget {
                             Expanded(
                               child: AppText(
                                 text: tournament.game,
-                                fontSize: AppTypographyTokens.captionSize,
+                                variant: AppTextVariant.caption,
                                 fontWeight: FontWeight.w600,
                                 color: colors.onDarkMuted,
                                 maxLines: 1,
@@ -256,7 +255,7 @@ class _TournamentCountdownTimer extends StatelessWidget {
           child: AppText(
             text:
                 '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}',
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             fontWeight: FontWeight.w700,
             color: colors.onDarkSurface,
           ),

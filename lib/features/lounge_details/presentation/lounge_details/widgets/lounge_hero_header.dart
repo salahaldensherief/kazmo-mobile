@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -121,8 +120,8 @@ class LoungeHeroHeader extends StatelessWidget {
                 children: [
                   AppText(
                     text: lounge.name,
-                    fontSize: AppTypographyTokens.headingSize,
-                    fontWeight: FontWeight.w800,
+                    variant: AppTextVariant.heading,
+                    fontWeight: FontWeight.w700,
                     color: colors.onDarkSurface,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -131,7 +130,7 @@ class LoungeHeroHeader extends StatelessWidget {
                     const SizedBox(height: AppSpacingTokens.s4),
                     AppText(
                       text: location,
-                      fontSize: AppTypographyTokens.captionSize,
+                      variant: AppTextVariant.caption,
                       color: colors.onDarkSurface.withValues(alpha: 0.85),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -142,7 +141,7 @@ class LoungeHeroHeader extends StatelessWidget {
                     AppText(
                       text:
                           '${AppStrings.openHours.tr()} $opensStr – $closesStr',
-                      fontSize: AppTypographyTokens.captionSize,
+                      variant: AppTextVariant.caption,
                       color: colors.onDarkSurface.withValues(alpha: 0.9),
                       fontWeight: FontWeight.w600,
                       maxLines: 1,

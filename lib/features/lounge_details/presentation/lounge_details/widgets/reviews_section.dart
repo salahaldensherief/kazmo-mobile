@@ -124,7 +124,7 @@ class ReviewsSection extends StatelessWidget {
                   children: [
                     AppText(
                       text: review.userName,
-                      fontSize: AppTypographyTokens.labelSize,
+                      variant: AppTextVariant.label,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                     ),
@@ -139,7 +139,7 @@ class ReviewsSection extends StatelessWidget {
               ),
               AppText(
                 text: DateFormat('dd/MM/yyyy').format(review.createdAt),
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 color: colors.inkSecondary,
               ),
             ],
@@ -148,7 +148,7 @@ class ReviewsSection extends StatelessWidget {
             const SizedBox(height: AppSpacingTokens.s8),
             AppText(
               text: comment,
-              fontSize: AppTypographyTokens.captionSize,
+              variant: AppTextVariant.caption,
               color: colors.inkSecondary,
               height: 1.4,
             ),
@@ -197,9 +197,9 @@ class ReviewsSection extends StatelessWidget {
                       borderRadius: 999,
                       width: 200.w,
                       height: 42.h,
-                      textStyle: TextStyle(
+                      textStyle: AppTypographyTokens.label().copyWith(
                         color: colors.accentText,
-                        fontSize: AppTypographyTokens.labelSize,
+
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -262,7 +262,7 @@ class ReviewsSection extends StatelessWidget {
               children: [
                 AppText(
                   text: avgRating.toStringAsFixed(1),
-                  fontSize: AppTypographyTokens.headingSize,
+                  variant: AppTextVariant.heading,
                   fontWeight: FontWeight.bold,
                   color: colors.warning,
                 ),
@@ -282,7 +282,7 @@ class ReviewsSection extends StatelessWidget {
               children: [
                 AppText(
                   text: AppStrings.reviews.tr(),
-                  fontSize: AppTypographyTokens.titleSize,
+                  variant: AppTextVariant.subheading,
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),
@@ -291,7 +291,7 @@ class ReviewsSection extends StatelessWidget {
                   text: AppStrings.basedOnUserReviews.tr(
                     args: [totalCount.toString()],
                   ),
-                  fontSize: AppTypographyTokens.captionSize,
+                  variant: AppTextVariant.caption,
                   color: colors.inkSecondary,
                 ),
               ],

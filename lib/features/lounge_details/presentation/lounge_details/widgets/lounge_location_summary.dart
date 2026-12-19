@@ -49,8 +49,7 @@ class LoungeLocationSummary extends StatelessWidget {
                           ? 'lounge_distance_estimate'
                           : 'lounge_distance_summary')
                       .tr(namedArgs: {'distance': distance}),
-              style: TextStyle(
-                fontSize: AppTypographyTokens.captionSize,
+              style: AppTypographyTokens.caption().copyWith(
                 color: colors.inkSecondary,
               ),
             ),

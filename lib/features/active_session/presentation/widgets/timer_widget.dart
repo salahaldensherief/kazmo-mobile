@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -81,19 +80,18 @@ class TimerWidget extends StatelessWidget {
               AppText(
                 text: timeStr,
                 textDirection: TextDirection.ltr,
-                fontSize: AppTypographyTokens.liveClockSize,
+                variant: AppTextVariant.liveClock,
                 fontWeight: FontWeight.bold,
                 color: colors.ink,
               ),
               const SizedBox(height: AppSpacingTokens.s8),
               AppText(
                 text: label,
-                fontSize: AppTypographyTokens.captionSize,
+                variant: AppTextVariant.caption,
                 fontWeight: FontWeight.w600,
                 color: remaining.isNegative
                     ? colors.danger
                     : colors.inkSecondary,
-                letterSpacing: 2,
               ),
             ],
           ),

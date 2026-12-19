@@ -1,5 +1,4 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -159,7 +158,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.s16),
           AppText(
             text: AppStrings.quickRebookChecking.tr(),
-            fontSize: AppTypographyTokens.labelSize,
+            variant: AppTextVariant.label,
             color: colors.inkSecondary,
           ),
         ],
@@ -183,7 +182,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
             text: state.status == QuickRebookStatus.error
                 ? AppStrings.somethingWentWrong.tr()
                 : AppStrings.quickRebookUnavailableTitle.tr(),
-            fontSize: AppTypographyTokens.titleSize,
+            variant: AppTextVariant.subheading,
             fontWeight: FontWeight.bold,
             color: colors.ink,
           ),
@@ -192,7 +191,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
             text: state.status == QuickRebookStatus.error
                 ? AppStrings.quickRebookSlotsLoadFailed.tr()
                 : AppStrings.quickRebookUnavailableMessage.tr(),
-            fontSize: AppTypographyTokens.captionSize,
+            variant: AppTextVariant.caption,
             color: colors.inkSecondary,
             textAlign: TextAlign.center,
           ),

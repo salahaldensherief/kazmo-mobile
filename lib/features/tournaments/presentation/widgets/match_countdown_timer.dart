@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -63,14 +62,14 @@ class MatchCountdownTimer extends StatelessWidget {
               AppText(
                 text: AppStrings.autoApprovalTimer.tr(),
                 color: colors.warning,
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 fontWeight: FontWeight.w600,
               ),
               AppText(
                 text: '$minutes:$seconds',
                 color: colors.warning,
-                fontSize: AppTypographyTokens.titleSize,
-                fontWeight: FontWeight.w800,
+                variant: AppTextVariant.subheading,
+                fontWeight: FontWeight.w700,
               ),
             ],
           ),

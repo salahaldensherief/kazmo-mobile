@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -90,7 +89,7 @@ class RoomSummaryCard extends StatelessWidget {
                     textDirection: ui.TextDirection.ltr,
                     child: AppText(
                       text: priceNumber,
-                      fontSize: AppTypographyTokens.headingSize,
+                      variant: AppTextVariant.heading,
                       fontWeight: FontWeight.w700,
                       height: 1.1,
                       color: tokens.accentText,

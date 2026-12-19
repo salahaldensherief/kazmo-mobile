@@ -45,9 +45,9 @@ class QuickRebookSlotsSection extends StatelessWidget {
             backgroundColor: colors.surfaceSubtle,
             borderColor: colors.border,
             borderRadius: 999,
-            textStyle: TextStyle(
+            textStyle: AppTypographyTokens.label().copyWith(
               color: colors.ink,
-              fontSize: AppTypographyTokens.labelSize,
+
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -69,7 +69,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
         if (state.suggestedDates.length > 1) ...[
           AppText(
             text: AppStrings.suggestedAlternativeDates.tr(),
-            fontSize: AppTypographyTokens.captionSize,
+            variant: AppTextVariant.caption,
             fontWeight: FontWeight.w600,
             color: colors.inkSecondary,
           ),
@@ -110,7 +110,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                     child: Center(
                       child: AppText(
                         text: dateStr,
-                        fontSize: AppTypographyTokens.overlineSize,
+                        variant: AppTextVariant.overline,
                         fontWeight: isSelected
                             ? FontWeight.bold
                             : FontWeight.normal,
@@ -126,7 +126,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
         ],
         AppText(
           text: AppStrings.quickRebookNearestSlots.tr(),
-          fontSize: AppTypographyTokens.labelSize,
+          variant: AppTextVariant.label,
           fontWeight: FontWeight.bold,
           color: colors.ink,
         ),
@@ -150,7 +150,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                 Expanded(
                   child: AppText(
                     text: AppStrings.quickRebookNoSlots.tr(),
-                    fontSize: AppTypographyTokens.overlineSize,
+                    variant: AppTextVariant.overline,
                     color: colors.inkSecondary,
                   ),
                 ),
@@ -190,7 +190,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                     child: Center(
                       child: AppText(
                         text: slot.format(context),
-                        fontSize: AppTypographyTokens.captionSize,
+                        variant: AppTextVariant.caption,
                         fontWeight: isSelected
                             ? FontWeight.bold
                             : FontWeight.normal,

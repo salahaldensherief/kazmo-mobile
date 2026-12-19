@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
@@ -118,7 +117,7 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                               ? AppStrings.noInternetConnection.tr()
                               : AppStrings.internetRestored.tr(),
                           color: Colors.white,
-                          fontSize: AppTypographyTokens.labelSize,
+                          variant: AppTextVariant.label,
                           fontWeight: FontWeight.bold,
                           textAlign: TextAlign.center,
                           maxLines: 2,

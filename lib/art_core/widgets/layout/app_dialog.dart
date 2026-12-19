@@ -16,7 +16,7 @@ import '../text/app_text.dart';
 typedef AppConfirmDialog = AppDialog;
 typedef KazmoDialog = AppDialog;
 
-enum AppDialogType { success, error, confirm }
+enum AppDialogType { info, success, error, confirm }
 
 class AppDialog extends StatelessWidget {
   final AppDialogType type;
@@ -32,6 +32,8 @@ class AppDialog extends StatelessWidget {
   final Widget? extra;
   final String? errorText;
   final bool busy;
+  final bool localized;
+  final Widget? illustration;
 
   const AppDialog({
     super.key,
@@ -48,6 +50,8 @@ class AppDialog extends StatelessWidget {
     this.extra,
     this.errorText,
     this.busy = false,
+    this.localized = false,
+    this.illustration,
   });
 
   static Future<void> show(
@@ -93,6 +97,11 @@ class AppDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final (IconData displayIcon, Color color, Color softColor) = switch (type) {
+      AppDialogType.info => (
+        icon ?? Icons.info_outline,
+        tokens.accentText,
+        tokens.accentSoft,
+      ),
       AppDialogType.success => (
         icon ?? Icons.check_circle_rounded,
         tokens.success,
@@ -130,48 +139,53 @@ class AppDialog extends StatelessWidget {
               Theme.of(context).brightness,
             ),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: AppComponentTokens.dialogIcon,
-                height: AppComponentTokens.dialogIcon,
-                decoration: BoxDecoration(
-                  color: softColor,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(displayIcon, color: color, size: 26),
-              ),
-              const SizedBox(height: AppSpacingTokens.s12),
-              AppText(
-                text: title.tr(args: titleArgs),
-                variant: AppTextVariant.heading,
-                fontWeight: FontWeight.w700,
-                color: tokens.ink,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AppSpacingTokens.s8),
-              AppText(
-                text: description.tr(args: descriptionArgs),
-                variant: AppTextVariant.caption,
-                color: tokens.ink2,
-                textAlign: TextAlign.center,
-              ),
-              if (extra != null) ...[
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                illustration ??
+                    Container(
+                      width: AppComponentTokens.dialogIcon,
+                      height: AppComponentTokens.dialogIcon,
+                      decoration: BoxDecoration(
+                        color: softColor,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(displayIcon, color: color, size: 26),
+                    ),
                 const SizedBox(height: AppSpacingTokens.s12),
-                extra ?? const SizedBox.shrink(),
-              ],
-              if (errorText != null) ...[
-                const SizedBox(height: AppSpacingTokens.s12),
-                KazmoAlert(
-                  tone: KazmoAlertTone.danger,
-                  icon: Icons.error_outline_rounded,
-                  body: errorText ?? '',
+                AppText(
+                  text: localized ? title : title.tr(args: titleArgs),
+                  variant: AppTextVariant.heading,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
+                  textAlign: TextAlign.center,
                 ),
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppText(
+                  text: localized
+                      ? description
+                      : description.tr(args: descriptionArgs),
+                  variant: AppTextVariant.body,
+                  color: tokens.ink2,
+                  textAlign: TextAlign.center,
+                ),
+                if (extra != null) ...[
+                  const SizedBox(height: AppSpacingTokens.s12),
+                  extra ?? const SizedBox.shrink(),
+                ],
+                if (errorText != null) ...[
+                  const SizedBox(height: AppSpacingTokens.s12),
+                  KazmoAlert(
+                    tone: KazmoAlertTone.danger,
+                    icon: Icons.error_outline_rounded,
+                    body: errorText ?? '',
+                  ),
+                ],
+                const SizedBox(height: AppSpacingTokens.s12),
+                _buildActions(context),
               ],
-              const SizedBox(height: AppSpacingTokens.s16),
-              _buildActions(context),
-            ],
+            ),
           ),
         ),
       ),
@@ -179,7 +193,7 @@ class AppDialog extends StatelessWidget {
   }
 
   Widget _buildActions(BuildContext context) {
-    final isConfirm = type == AppDialogType.confirm;
+    final isConfirm = type == AppDialogType.confirm || cancelText != null;
     return Column(
       children: [
         if (isConfirm) ...[

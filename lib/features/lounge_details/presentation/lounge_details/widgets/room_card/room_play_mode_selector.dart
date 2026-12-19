@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +31,7 @@ class RoomPlayModeSelector extends StatelessWidget {
       children: [
         AppText(
           text: AppStrings.playMode.tr(),
-          fontSize: AppTypographyTokens.captionSize,
+          variant: AppTextVariant.caption,
           color: colors.inkSecondary,
           fontWeight: FontWeight.w700,
         ),
@@ -99,7 +98,7 @@ class RoomPlayModeSelector extends StatelessWidget {
             Flexible(
               child: AppText(
                 text: label,
-                fontSize: AppTypographyTokens.captionSize,
+                variant: AppTextVariant.caption,
                 fontWeight: FontWeight.w700,
                 color: fgColor,
                 maxLines: 1,

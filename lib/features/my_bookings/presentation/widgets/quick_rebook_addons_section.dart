@@ -1,5 +1,4 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,7 +29,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
       children: [
         AppText(
           text: AppStrings.previousAddons.tr(),
-          fontSize: AppTypographyTokens.labelSize,
+          variant: AppTextVariant.label,
           fontWeight: FontWeight.bold,
           color: colors.ink,
         ),
@@ -63,13 +62,13 @@ class QuickRebookAddonsSection extends StatelessWidget {
                         children: [
                           AppText(
                             text: name,
-                            fontSize: AppTypographyTokens.captionSize,
+                            variant: AppTextVariant.caption,
                             color: colors.ink,
                           ),
                           AppText(
                             text:
                                 '${extra.price.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
-                            fontSize: AppTypographyTokens.overlineSize,
+                            variant: AppTextVariant.overline,
                             color: colors.inkSecondary,
                           ),
                         ],
@@ -89,7 +88,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
                         ),
                         child: AppText(
                           text: quantity.toString(),
-                          fontSize: AppTypographyTokens.captionSize,
+                          variant: AppTextVariant.caption,
                           fontWeight: FontWeight.bold,
                           color: colors.ink,
                         ),

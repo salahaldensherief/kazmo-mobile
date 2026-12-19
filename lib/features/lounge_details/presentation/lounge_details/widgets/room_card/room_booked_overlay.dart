@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -32,10 +31,9 @@ class RoomBookedOverlay extends StatelessWidget {
             ),
             child: AppText(
               text: AppStrings.booked.tr().toUpperCase(),
-              fontSize: AppTypographyTokens.overlineSize,
-              fontWeight: FontWeight.w900,
+              variant: AppTextVariant.overline,
+              fontWeight: FontWeight.w700,
               color: Colors.white,
-              letterSpacing: 1,
             ),
           ),
         ),

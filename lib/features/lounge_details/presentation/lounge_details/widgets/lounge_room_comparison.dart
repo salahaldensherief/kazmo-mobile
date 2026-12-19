@@ -68,8 +68,7 @@ class LoungeRoomComparison extends StatelessWidget {
                         ).format(rate),
                       },
                     ),
-                    style: TextStyle(
-                      fontSize: AppTypographyTokens.captionSize,
+                    style: AppTypographyTokens.caption().copyWith(
                       color: colors.inkSecondary,
                     ),
                   ),

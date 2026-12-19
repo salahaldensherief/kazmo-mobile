@@ -135,7 +135,6 @@ class _AppOtpFieldState extends State<AppOtpField> {
                         textAlign: TextAlign.center,
                         style: AppTypographyTokens.display(color: tokens.accent)
                             .copyWith(
-                              fontSize: AppTypographyTokens.displaySize,
                               fontWeight: FontWeight.w700,
                               height: 36 / 28,
                             ),

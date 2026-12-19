@@ -1,5 +1,4 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -152,7 +151,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                               Flexible(
                                 child: AppText(
                                   text: AppStrings.liveNow.tr(),
-                                  fontSize: AppTypographyTokens.overlineSize,
+                                  variant: AppTextVariant.overline,
                                   fontWeight: FontWeight.bold,
                                   color: const Color(0xFF34D399),
                                   maxLines: 1,
@@ -165,7 +164,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                           AppText(
                             text:
                                 '${session.loungeName} - ${session.deviceName}',
-                            fontSize: AppTypographyTokens.labelSize,
+                            variant: AppTextVariant.label,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
                             maxLines: 1,
@@ -197,7 +196,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                           Flexible(
                             child: AppText(
                               text: AppStrings.joinNow.tr(),
-                              fontSize: AppTypographyTokens.captionSize,
+                              variant: AppTextVariant.caption,
                               fontWeight: FontWeight.w700,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -254,7 +253,7 @@ class _SessionCountdownText extends StatelessWidget {
           return AppText(
             text:
                 '${AppStrings.openTimeElapsed.tr()} · ${LocalizedDurationFormatter.formatPlayDuration(elapsed.isNegative ? 0 : elapsed.inMinutes, isArabic: context.locale.languageCode == 'ar')}',
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             color: subtleTextColor,
           );
         }
@@ -262,7 +261,7 @@ class _SessionCountdownText extends StatelessWidget {
         if (remaining.inSeconds <= 0) {
           return AppText(
             text: AppStrings.overtime.tr(),
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             color: subtleTextColor,
           );
         }
@@ -275,7 +274,7 @@ class _SessionCountdownText extends StatelessWidget {
 
         return AppText(
           text: timeText,
-          fontSize: AppTypographyTokens.overlineSize,
+          variant: AppTextVariant.overline,
           color: subtleTextColor,
         );
       },

@@ -35,20 +35,19 @@ class LoungeDiscountBanner extends StatelessWidget {
                   AppStrings.activeOffer.tr(),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
+              style: AppTypographyTokens.label().copyWith(
                 color: colors.ink,
                 fontWeight: FontWeight.bold,
-                fontSize: AppTypographyTokens.labelSize,
               ),
             ),
           ),
           const SizedBox(width: AppSpacingTokens.s8),
           AppText(
             text: '${lounge.discountPercentage}%',
-            style: TextStyle(
+            style: AppTypographyTokens.title().copyWith(
               color: colors.warning,
-              fontSize: AppTypographyTokens.titleSize,
-              fontWeight: FontWeight.w900,
+
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],

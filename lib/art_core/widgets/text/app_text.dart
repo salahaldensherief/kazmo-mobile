@@ -18,6 +18,8 @@ enum AppTextVariant {
   display(28, FontWeight.w700, 36),
   price(18, FontWeight.w700, 24),
   overline(11, FontWeight.w600, 14),
+  featureTitle(24, FontWeight.w700, 32),
+  liveClock(32, FontWeight.w700, 40),
   timer(28, FontWeight.w700, 36);
 
   final double fontSize;
@@ -430,6 +432,14 @@ class _AppTextState extends State<AppText> {
         color: colors.ink,
       ),
       AppTextVariant.overline => AppTypographyTokens.overline(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.featureTitle => AppTypographyTokens.featureTitle(
+        isArabic: isArabic,
+        color: colors.ink,
+      ),
+      AppTextVariant.liveClock => AppTypographyTokens.liveClock(
         isArabic: isArabic,
         color: colors.ink,
       ),

@@ -55,10 +55,9 @@ class BracketRoundHeader extends StatelessWidget {
         textAlign: TextAlign.center,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
+        style: AppTypographyTokens.overline().copyWith(
           color: isFinal ? colors.gold : colors.accent,
           fontWeight: FontWeight.bold,
-          fontSize: AppTypographyTokens.overlineSize,
         ),
       ),
     );
@@ -79,9 +78,9 @@ class BracketEmptyState extends StatelessWidget {
         const SizedBox(height: AppSpacingTokens.s16),
         AppText(
           text: AppStrings.tournamentBracket.tr(),
-          style: TextStyle(
+          style: AppTypographyTokens.title().copyWith(
             color: colors.inkSecondary,
-            fontSize: AppTypographyTokens.titleSize,
+
             fontWeight: FontWeight.bold,
           ),
         ),
