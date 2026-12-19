@@ -1,10 +1,11 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
@@ -58,11 +59,15 @@ class TournamentPromoCard extends StatelessWidget {
       child: Container(
         margin: 2.horizontalPadding,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
           gradient: const LinearGradient(
             begin: AlignmentDirectional.topStart,
             end: AlignmentDirectional.bottomEnd,
-            colors: [AppArtworkColors.mediaBlack, AppArtworkColors.slate800, AppArtworkColors.midnight],
+            colors: [
+              AppArtworkColors.mediaBlack,
+              AppArtworkColors.slate800,
+              AppArtworkColors.midnight,
+            ],
           ),
           border: Border.all(color: AppArtworkColors.navy),
           boxShadow: AppElevationTokens.shadowCard,
@@ -72,7 +77,7 @@ class TournamentPromoCard extends StatelessWidget {
             // Background Tournament Image or Metallic Gradient
             Positioned.fill(
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(19.r),
+                borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
                 child: imageUrl != null && imageUrl.isNotEmpty
                     ? AppImage(
                         borderRadius: 0,
@@ -93,7 +98,7 @@ class TournamentPromoCard extends StatelessWidget {
               Positioned.fill(
                 child: Container(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(19.r),
+                    borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
@@ -106,11 +111,11 @@ class TournamentPromoCard extends StatelessWidget {
                 ),
               ),
             PositionedDirectional(
-              end: -10.w,
-              bottom: -10.h,
+              end: -AppComponentTokens.extent10,
+              bottom: -AppComponentTokens.extent10,
               child: PlaySpotSvgIcon(
                 PlaySpotIcons.trophy,
-                size: 120.sp,
+                size: AppComponentTokens.extent120,
                 color: Colors.white.withValues(alpha: 0.08),
               ),
             ),
@@ -130,17 +135,19 @@ class TournamentPromoCard extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: colors.accent.withValues(alpha: 0.22),
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(
+                            AppRadiusTokens.pill,
+                          ),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             PlaySpotSvgIcon(
                               PlaySpotIcons.trophy,
-                              size: 12.sp,
+                              size: AppComponentTokens.extent12,
                               color: AppArtworkColors.amber400,
                             ),
-                            4.horizontalSpace,
+                            SizedBox(width: AppSpacingTokens.s4),
                             AppText(
                               text: AppStrings.tournaments.tr(),
                               variant: AppTextVariant.overline,
@@ -160,7 +167,9 @@ class TournamentPromoCard extends StatelessWidget {
                             color: const Color(
                               0xFF10B981,
                             ).withValues(alpha: 0.22),
-                            borderRadius: BorderRadius.circular(999),
+                            borderRadius: BorderRadius.circular(
+                              AppRadiusTokens.pill,
+                            ),
                           ),
                           child: AppText(
                             text: p.status.toLocalizedName(),
@@ -171,38 +180,37 @@ class TournamentPromoCard extends StatelessWidget {
                         ),
                     ],
                   ),
-                  8.verticalSpace,
+                  SizedBox(height: AppSpacingTokens.s8),
                   AppText(
                     text: title,
                     variant: AppTextVariant.subheading,
                     fontWeight: FontWeight.w700,
                     color: colors.onDarkSurface,
-                    height: 1.2,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  6.verticalSpace,
+                  SizedBox(height: AppSpacingTokens.s8),
                   Row(
                     children: [
                       if (isRegistered) ...[
                         Icon(
                           TablerIcons.clock,
-                          size: 14.sp,
+                          size: AppComponentTokens.extent14,
                           color: AppArtworkColors.indigo400,
                         ),
-                        4.horizontalSpace,
+                        SizedBox(width: AppSpacingTokens.s4),
                         _TournamentCountdownTimer(targetDate: targetDate),
-                        8.horizontalSpace,
+                        SizedBox(width: AppSpacingTokens.s8),
                       ],
                       Expanded(
                         child: Row(
                           children: [
                             Icon(
                               TablerIcons.device_gamepad_2,
-                              size: 14.sp,
+                              size: AppComponentTokens.extent14,
                               color: colors.onDarkMuted,
                             ),
-                            4.horizontalSpace,
+                            SizedBox(width: AppSpacingTokens.s4),
                             Expanded(
                               child: AppText(
                                 text: tournament.game,
@@ -251,7 +259,7 @@ class _TournamentCountdownTimer extends StatelessWidget {
           ),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.10),
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
           ),
           child: AppText(
             text:

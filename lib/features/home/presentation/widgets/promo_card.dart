@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/widgets/images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
 import 'package:playspot/art_core/theme/app_sizes.dart';
 import 'package:playspot/art_core/utils/extensions/spacing_extensions.dart';
@@ -72,11 +73,11 @@ class PromoCard extends StatelessWidget {
                       child: Stack(
                         children: [
                           Positioned(
-                            right: -20.w,
-                            bottom: -20.h,
+                            right: -AppComponentTokens.extent20,
+                            bottom: -AppComponentTokens.extent20,
                             child: Icon(
                               promo.icon,
-                              size: 150.sp,
+                              size: AppComponentTokens.extent150,
                               color: Colors.white.withValues(alpha: 0.1),
                             ),
                           ),
@@ -105,11 +106,11 @@ class PromoCard extends StatelessWidget {
             ] else ...[
               // Fallback color template with icon background when image_url is null
               Positioned(
-                right: -20.w,
-                bottom: -20.h,
+                right: -AppComponentTokens.extent20,
+                bottom: -AppComponentTokens.extent20,
                 child: Icon(
                   promo.icon,
-                  size: 150.sp,
+                  size: AppComponentTokens.extent150,
                   color: Colors.white.withValues(alpha: 0.1),
                 ),
               ),
@@ -135,7 +136,7 @@ class PromoCard extends StatelessWidget {
                         color: Colors.white,
                       ),
                     ),
-                    8.verticalSpace,
+                    SizedBox(height: AppSpacingTokens.s8),
                   ],
                   if (title.isNotEmpty)
                     AppText(
@@ -143,7 +144,6 @@ class PromoCard extends StatelessWidget {
                       variant: AppTextVariant.heading,
                       fontWeight: FontWeight.w700,
                       color: Colors.white,
-                      height: 1.2,
                     ),
                 ],
               ),

@@ -188,7 +188,6 @@ class _PointsPill extends StatelessWidget {
                         child: AppText(
                           text: '$balance',
                           variant: AppTextVariant.label,
-                          height: 1.0,
                           fontWeight: FontWeight.w700,
                           color: tokens.ink,
                         ),

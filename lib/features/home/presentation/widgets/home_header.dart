@@ -1,10 +1,11 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -60,11 +61,21 @@ class HomeHeader extends StatelessWidget {
     final painter = TextPainter(
       text: TextSpan(
         text: text,
-        style: (size == AppTypographyTokens.headingSize ? AppTypographyTokens.heading() : size == AppTypographyTokens.captionSize ? AppTypographyTokens.caption() : AppTypographyTokens.overline()).copyWith(fontWeight:weight),
+        style:
+            (size == AppTypographyTokens.headingSize
+                    ? AppTypographyTokens.heading()
+                    : size == AppTypographyTokens.captionSize
+                    ? AppTypographyTokens.caption()
+                    : AppTypographyTokens.overline())
+                .copyWith(fontWeight: weight),
       ),
       maxLines: 1,
       textDirection: Directionality.of(context),
-      textHeightBehavior: const TextHeightBehavior(applyHeightToFirstAscent:false,applyHeightToLastDescent:false), textScaler: MediaQuery.textScalerOf(context),
+      textHeightBehavior: const TextHeightBehavior(
+        applyHeightToFirstAscent: false,
+        applyHeightToLastDescent: false,
+      ),
+      textScaler: MediaQuery.textScalerOf(context),
     )..layout();
     final height = painter.height;
     painter.dispose();
@@ -86,11 +97,14 @@ class HomeHeader extends StatelessWidget {
           ),
         )
         .reduce(math.max);
-    return math.max(32.h, line + AppSpacingTokens.s8 + 3);
+    return math.max(
+      AppComponentTokens.extent32,
+      line + AppSpacingTokens.s8 + 3,
+    );
   }
 
   /// Match the actual font metrics, text scaling, padding and glass borders.
-  /// A fixed 120.h clips the search row on short Arabic phone viewports.
+  /// A fixed AppComponentTokens.extent120 clips the search row on short Arabic phone viewports.
   double expandedHeight(BuildContext context) {
     final greeting = _lineHeight(
       context,
@@ -98,7 +112,7 @@ class HomeHeader extends StatelessWidget {
       AppTypographyTokens.headingSize,
     );
     final location = math.max(
-      14.sp,
+      AppComponentTokens.extent14,
       _lineHeight(context, currentLocation, AppTypographyTokens.captionSize),
     );
     final identity = greeting + AppSpacingTokens.s4 + location;
@@ -112,7 +126,7 @@ class HomeHeader extends StatelessWidget {
         2;
     final firstRow = math.max(
       identity,
-      math.max(points, math.max(48.0, 38.w + 2)),
+      math.max(points, math.max(48.0, AppComponentTokens.extent38 + 2)),
     );
     final searchText =
         TextPainter(
@@ -123,7 +137,11 @@ class HomeHeader extends StatelessWidget {
             ),
           ),
           textDirection: Directionality.of(context),
-          textHeightBehavior: const TextHeightBehavior(applyHeightToFirstAscent:false,applyHeightToLastDescent:false), textScaler: MediaQuery.textScalerOf(context),
+          textHeightBehavior: const TextHeightBehavior(
+            applyHeightToFirstAscent: false,
+            applyHeightToLastDescent: false,
+          ),
+          textScaler: MediaQuery.textScalerOf(context),
         )..layout(
           maxWidth: math.max(
             1.0,
@@ -146,7 +164,12 @@ class HomeHeader extends StatelessWidget {
         AppSpacingTokens.s8 +
         search +
         (cities.isEmpty ? 0 : AppSpacingTokens.s8 + _cityHeight(context));
-    return math.max(cities.isEmpty ? 120.h : 165.h, content.ceilToDouble());
+    return math.max(
+      cities.isEmpty
+          ? AppComponentTokens.extent120
+          : AppComponentTokens.extent165,
+      content.ceilToDouble(),
+    );
   }
 
   @override
@@ -186,10 +209,15 @@ class HomeHeader extends StatelessWidget {
                           ? const Key('home_turn_on_location_row')
                           : null,
                       onTap: showTurnOnLocation ? onTurnOnLocation : null,
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(
+                        AppRadiusTokens.control,
+                      ),
                       child: Row(
                         children: [
-                          PlaySpotSvgIcon(PlaySpotIcons.loungePin, size: 14.sp),
+                          PlaySpotSvgIcon(
+                            PlaySpotIcons.loungePin,
+                            size: AppComponentTokens.extent14,
+                          ),
                           const SizedBox(width: AppSpacingTokens.s4),
                           Expanded(
                             child: AppText(
@@ -234,7 +262,7 @@ class HomeHeader extends StatelessWidget {
               color: Colors.transparent,
               child: InkWell(
                 onTap: () => context.pushNamed(RouterKeys.search),
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 48),
                   padding: EdgeInsets.symmetric(
@@ -243,7 +271,7 @@ class HomeHeader extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: colors.surface,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
                     border: Border.all(color: colors.border),
                     boxShadow: AppElevationTokens.shadowCard,
                   ),
@@ -294,7 +322,7 @@ class HomeHeader extends StatelessWidget {
                     return InkWell(
                       key: const Key('home_auto_city_chip'),
                       onTap: onEnableAutoCity,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
                       child: Container(
                         padding: EdgeInsets.symmetric(
                           horizontal: AppSpacingTokens.s12,
@@ -302,7 +330,9 @@ class HomeHeader extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: colors.accentSoft,
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(
+                            AppRadiusTokens.pill,
+                          ),
                           border: Border.all(color: colors.accent),
                         ),
                         alignment: Alignment.center,
@@ -334,18 +364,22 @@ class HomeHeader extends StatelessWidget {
     return GestureDetector(
       onTap: () => context.pushNamed(RouterKeys.pointsHistory),
       child: Container(
-        height: 38.w,
+        height: AppComponentTokens.extent38,
         padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s12),
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
           border: Border.all(color: colors.border),
           boxShadow: colors.isDark ? const [] : AppElevationTokens.shadowCard,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.stars_rounded, color: colors.warning, size: 16.sp),
+            Icon(
+              Icons.stars_rounded,
+              color: colors.warning,
+              size: AppComponentTokens.extent16,
+            ),
             const SizedBox(width: AppSpacingTokens.s4),
             AppText(
               text: pointsBalance.toString(),
@@ -367,23 +401,28 @@ class HomeHeader extends StatelessWidget {
       button: true,
       label: AppStrings.tournaments.tr(),
       child: SizedBox(
-        width: 48,
+        width: AppSpacingTokens.s48,
         height: 48,
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: () => context.pushNamed(RouterKeys.tournaments),
           child: Center(
             child: Container(
-              width: 38.w,
-              height: 38.w,
+              width: AppComponentTokens.extent38,
+              height: AppComponentTokens.extent38,
               decoration: BoxDecoration(
                 color: colors.surface,
                 shape: BoxShape.circle,
                 border: Border.all(color: colors.border),
-                boxShadow: colors.isDark ? const [] : AppElevationTokens.shadowCard,
+                boxShadow: colors.isDark
+                    ? const []
+                    : AppElevationTokens.shadowCard,
               ),
               child: Center(
-                child: PlaySpotSvgIcon(PlaySpotIcons.trophy, size: 19.sp),
+                child: PlaySpotSvgIcon(
+                  PlaySpotIcons.trophy,
+                  size: AppComponentTokens.extent19,
+                ),
               ),
             ),
           ),
@@ -397,20 +436,22 @@ class HomeHeader extends StatelessWidget {
       button: true,
       label: AppStrings.notifications.tr(),
       child: SizedBox(
-        width: 48,
+        width: AppSpacingTokens.s48,
         height: 48,
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: () => context.pushNamed(RouterKeys.notifications),
           child: Center(
             child: Container(
-              width: 38.w,
-              height: 38.w,
+              width: AppComponentTokens.extent38,
+              height: AppComponentTokens.extent38,
               decoration: BoxDecoration(
                 color: colors.surface,
                 shape: BoxShape.circle,
                 border: Border.all(color: colors.border),
-                boxShadow: colors.isDark ? const [] : AppElevationTokens.shadowCard,
+                boxShadow: colors.isDark
+                    ? const []
+                    : AppElevationTokens.shadowCard,
               ),
               child: BlocBuilder<NotificationsCubit, NotificationsState>(
                 buildWhen: (previous, current) =>
@@ -419,14 +460,18 @@ class HomeHeader extends StatelessWidget {
                   return Stack(
                     alignment: Alignment.center,
                     children: [
-                      Icon(TablerIcons.bell, color: colors.ink, size: 18.sp),
+                      Icon(
+                        TablerIcons.bell,
+                        color: colors.ink,
+                        size: AppComponentTokens.extent18,
+                      ),
                       if (state.unreadCount > 0)
                         PositionedDirectional(
-                          end: 8.w,
-                          top: 8.h,
+                          end: AppComponentTokens.extent8,
+                          top: AppComponentTokens.extent8,
                           child: Container(
-                            width: 7.w,
-                            height: 7.w,
+                            width: AppComponentTokens.extent7,
+                            height: AppComponentTokens.extent7,
                             decoration: BoxDecoration(
                               color: colors.danger,
                               shape: BoxShape.circle,
@@ -461,7 +506,7 @@ class HomeHeader extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: isSelected ? colors.accent : colors.surface,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
           border: Border.all(color: isSelected ? colors.accent : colors.border),
         ),
         child: Center(

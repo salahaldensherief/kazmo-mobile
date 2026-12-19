@@ -16,7 +16,8 @@ import 'package:playspot/features/notifications/presentation/notifications_state
 class KazmoHomeSearchRow extends StatelessWidget {
   final VoidCallback onSearchTap;
 
-  static const double _notificationButtonSize = AppComponentTokens.searchHeight;
+  static const double _notificationButtonSize =
+      AppComponentTokens.searchIconButton;
 
   const KazmoHomeSearchRow({super.key, required this.onSearchTap});
 

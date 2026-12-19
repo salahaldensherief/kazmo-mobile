@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
@@ -39,7 +40,7 @@ class HomeLoungeList extends StatelessWidget {
                 state.nearestLounges.isEmpty)) {
           return const SliverToBoxAdapter(
             child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
+              padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s48),
               child: Center(child: AppLoader(size: 40)),
             ),
           );
@@ -192,7 +193,9 @@ class HomeLoungeList extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: colors.dangerSoft,
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(
+                      AppRadiusTokens.control,
+                    ),
                     border: Border.all(
                       color: colors.danger.withValues(alpha: 0.35),
                     ),
@@ -201,7 +204,7 @@ class HomeLoungeList extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.wifi_off_rounded,
-                        size: 18.sp,
+                        size: AppComponentTokens.extent18,
                         color: colors.danger,
                       ),
                       const SizedBox(width: AppSpacingTokens.s8),
@@ -215,7 +218,9 @@ class HomeLoungeList extends StatelessWidget {
                       ),
                       InkWell(
                         onTap: () => context.read<HomeCubit>().getHomeData(),
-                        borderRadius: BorderRadius.circular(8.r),
+                        borderRadius: BorderRadius.circular(
+                          AppRadiusTokens.control,
+                        ),
                         child: Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: AppSpacingTokens.s8,

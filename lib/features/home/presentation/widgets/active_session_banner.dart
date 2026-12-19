@@ -1,8 +1,10 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
@@ -86,22 +88,14 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                 color: colors.isDark
                     ? colors.surfaceRaised
                     : AppArtworkColors.mediaBlack,
-                borderRadius: BorderRadius.circular(22.r),
+                borderRadius: BorderRadius.circular(AppRadiusTokens.heroBottom),
                 border: Border.all(
                   color: colors.isDark
                       ? colors.borderStrong
                       : AppArtworkColors.gray800,
                   width: 1.0,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(
-                      0xFF0F172A,
-                    ).withValues(alpha: colors.isDark ? 0.35 : 0.14),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
+                boxShadow: AppElevationTokens.shadowCard,
               ),
               child: AppClock(
                 child: Row(
@@ -122,27 +116,17 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                               AnimatedBuilder(
                                 animation: _pulseController,
                                 builder: (context, child) {
-                                  final scale =
-                                      1.0 + (_pulseController.value * 0.4);
                                   final opacity =
                                       1.0 - (_pulseController.value * 0.55);
                                   return Container(
-                                    width: 8.w,
-                                    height: 8.h,
+                                    width: AppComponentTokens.extent8,
+                                    height: AppComponentTokens.extent8,
                                     decoration: BoxDecoration(
                                       color: const Color(
                                         0xFF10B981,
                                       ).withValues(alpha: opacity),
                                       shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: const Color(
-                                            0xFF10B981,
-                                          ).withValues(alpha: opacity * 0.7),
-                                          blurRadius: 6 * scale,
-                                          spreadRadius: 2 * scale,
-                                        ),
-                                      ],
+                                      boxShadow: AppElevationTokens.shadowCard,
                                     ),
                                   );
                                 },
@@ -188,7 +172,9 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                       ),
                       decoration: BoxDecoration(
                         color: colors.isDark ? colors.accent : Colors.white,
-                        borderRadius: BorderRadius.circular(999),
+                        borderRadius: BorderRadius.circular(
+                          AppRadiusTokens.pill,
+                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -213,7 +199,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                             color: colors.isDark
                                 ? Colors.white
                                 : AppArtworkColors.mediaBlack,
-                            size: 13.sp,
+                            size: AppComponentTokens.extent13,
                           ),
                         ],
                       ),
@@ -298,9 +284,18 @@ class _SessionCircularProgress extends StatelessWidget {
     final colors = AppColorTokens.of(context);
     final ringColor = colors.isDark ? colors.accent : Colors.white;
     final icon = Center(
-      child: Icon(TablerIcons.device_gamepad_2, color: ringColor, size: 22.sp),
+      child: Icon(
+        TablerIcons.device_gamepad_2,
+        color: ringColor,
+        size: AppComponentTokens.extent22,
+      ),
     );
-    if (isOpenTime) return SizedBox(width: 48.w, height: 48.h, child: icon);
+    if (isOpenTime)
+      return SizedBox(
+        width: AppSpacingTokens.s48,
+        height: AppComponentTokens.extent48,
+        child: icon,
+      );
     return AppClockBuilder(
       builder: (context, now, child) {
         final totalDuration = endTime.difference(startTime).inSeconds;
@@ -310,8 +305,8 @@ class _SessionCircularProgress extends StatelessWidget {
             : 0.0;
 
         return SizedBox(
-          width: 48.w,
-          height: 48.h,
+          width: AppSpacingTokens.s48,
+          height: AppComponentTokens.extent48,
           child: CustomPaint(
             painter: _CircularProgressPainter(
               progress: progress,
