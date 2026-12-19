@@ -63,6 +63,15 @@ jobs:
       - name: Run tests with coverage
         run: flutter test --coverage
 
+      - name: Preserve sign-in golden diffs on test failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sign-in-golden-diffs
+          path: test/goldens/failures/*.png
+          if-no-files-found: ignore
+          retention-days: 3
+
       - name: Check checkout coverage floor
         run: dart run tool/check_coverage_floor.dart coverage/lcov.info
 

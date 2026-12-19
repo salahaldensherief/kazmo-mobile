@@ -1,47 +1,36 @@
 import 'package:flutter/widgets.dart';
+import 'app_typography_tokens.dart';
 
-/// Vertical-alignment constants for the UI font family (Tajawal).
-///
-/// The raw TTF `hhea` tables say `ascender = 643`, `descender = -357` and
-/// `OS/2.sCapHeight = 633` per 1000 units (with a 200 unit line gap). Flutter's
-/// text engine does not use those values for line boxes: because Tajawal does
-/// not set `USE_TYPO_METRICS`, Skia lays out single lines with the OS/2 win
-/// metrics (`usWinAscent = 1016`, `usWinDescent = 375` for Regular/Medium;
-/// `1065 / 411` for Bold/ExtraBold). Those are the metrics measured from the
-/// rendered `RenderParagraph` in `test/features/auth/social_row_alignment_test.dart`.
-///
-/// `AppText` disables `applyHeightToFirstAscent` / `applyHeightToLastDescent`,
-/// so a single line's box height is the font's win-metric line height and its
-/// baseline sits at [ascentRatio] * fontSize from the top of the box.
-///
-/// Re-measure these if the UI font family, font files or Flutter's text layout
-/// change.
+/// Flutter can select hhea or OS/2 metrics for the same Tajawal file.
+/// Measure the active engine instead of choosing a platform by name.
 abstract final class AppOpticalTokens {
-  /// Raw `hhea` ratios from the TTFs (not used for Flutter line boxes).
-  static const double hheaAscentRatio = 0.643;
-  static const double hheaDescentRatio = 0.357;
-
-  /// OS/2 win-metric line-box ratios used by Flutter's Skia text layout for
-  /// the regular/medium faces (body, label, caption, overline, button text).
-  static const double ascentRatio = 1.016;
-  static const double descentRatio = 0.375;
-
-  /// `OS/2.sCapHeight` ratio (633 / 1000).
-  static const double capHeightRatio = 0.633;
-
-  /// Signed distance from a single line box's centre up to its cap-height
-  /// centre, as a multiple of fontSize:
-  /// `capHeight/2 - (ascent - descent)/2 = 0.3165 - 0.3205 = -0.004`.
-  ///
-  /// Positive means the cap centre sits above the box centre (the label must
-  /// move down); negative means it sits below (the label must move up).
-  static const double capCentreOffsetRatio =
-      capHeightRatio / 2 - (ascentRatio - descentRatio) / 2;
-
-  /// Distance from the top of a line box down to its cap-height centre:
-  /// `ascent - capHeight/2 = 1.016 - 0.3165 = 0.6995`.
-  static const double capCentreFromBoxTopRatio =
-      ascentRatio - capHeightRatio / 2;
+  static const double capHeightRatio = .633;
+  static final _metrics = <double, ({double centre, double offset})>{};
+  static ({double centre, double offset}) _measure(double size) {
+    final cached = _metrics[size];
+    if (cached != null) return cached;
+    final painter = TextPainter(
+      text: TextSpan(
+        text: 'H',
+        style: TextStyle(
+          fontFamily: AppTypographyTokens.uiFontFamily,
+          fontSize: size,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      textHeightBehavior: const TextHeightBehavior(
+        applyHeightToFirstAscent: false,
+        applyHeightToLastDescent: false,
+      ),
+    )..layout();
+    final centre =
+        painter.computeDistanceToActualBaseline(TextBaseline.alphabetic) -
+        size * capHeightRatio / 2;
+    final result = (centre: centre, offset: painter.height / 2 - centre);
+    painter.dispose();
+    if (_metrics.length >= 64) _metrics.clear();
+    return _metrics[size] = result;
+  }
 
   /// Whether [rune] belongs to an Arabic Unicode block.
   static bool isArabicRune(int rune) =>
@@ -56,11 +45,11 @@ abstract final class AppOpticalTokens {
   /// lands on the row centre. Zero for Arabic (Tajawal's ink is already
   /// centred in the box).
   static double capCentreOffset(String label, double fontSize) =>
-      containsArabic(label) ? 0 : capCentreOffsetRatio * fontSize;
+      containsArabic(label) ? 0 : _measure(fontSize).offset;
 
   /// Distance from the top of a single line box to its cap-height centre.
   static double capCentreFromBoxTop(double fontSize) =>
-      capCentreFromBoxTopRatio * fontSize;
+      _measure(fontSize).centre;
   static EdgeInsets labelPadding(
     BuildContext context,
     String label,

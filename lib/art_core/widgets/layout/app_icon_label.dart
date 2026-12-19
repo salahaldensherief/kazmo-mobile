@@ -102,9 +102,12 @@ class AppIconLabel extends StatelessWidget {
 
     if (maxLines > 1) {
       final layoutExtent = leadingBoxExtent ?? leadingExtent;
-      final top = math.max(
-        0.0,
-        AppOpticalTokens.capCentreFromBoxTop(size) - layoutExtent / 2,
+      final delta =
+          AppOpticalTokens.capCentreFromBoxTop(size) - layoutExtent / 2;
+      final top = math.max(0.0, delta);
+      final alignedLabel = Padding(
+        padding: EdgeInsets.only(top: math.max(0.0, -delta)),
+        child: labelWidget,
       );
       return Row(
         mainAxisSize: MainAxisSize.min,
@@ -115,7 +118,7 @@ class AppIconLabel extends StatelessWidget {
             child: leadingWidget,
           ),
           SizedBox(width: gap),
-          if (expandLabel) Flexible(child: labelWidget) else labelWidget,
+          if (expandLabel) Flexible(child: alignedLabel) else alignedLabel,
         ],
       );
     }
