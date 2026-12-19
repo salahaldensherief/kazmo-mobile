@@ -296,8 +296,8 @@ class _FilterButton extends StatelessWidget {
             height: AppComponentTokens.minHitTarget,
             child: Center(
               child: Container(
-                width: AppComponentTokens.searchHeight,
-                height: AppComponentTokens.searchHeight,
+                width: AppComponentTokens.searchIconButton,
+                height: AppComponentTokens.searchIconButton,
                 decoration: BoxDecoration(
                   color: tokens.accent,
                   borderRadius: AppRadiusTokens.controlBorderRadius,
