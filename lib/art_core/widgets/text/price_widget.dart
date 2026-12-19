@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import '../../app_strings.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 import 'app_text.dart';
 
 enum KazmoMoneyVariant { amount, discountPair, negative, unknown }
@@ -86,7 +86,7 @@ class PriceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final ink = color ?? colors.ink;
     final isArabic = Directionality.of(context).name == 'rtl';
     final semanticColor = variant == KazmoMoneyVariant.negative

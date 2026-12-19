@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -6,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/text/font_manager.dart';
@@ -151,7 +152,7 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.watch<LocaleCubit>();
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final displayName = _getDisplayName(userName);
 
     return Padding(
@@ -198,7 +199,7 @@ class HomeHeader extends StatelessWidget {
                               variant: AppTextVariant.caption,
                               color: showTurnOnLocation
                                   ? colors.accent
-                                  : colors.inkSecondary,
+                                  : colors.ink2,
                               fontWeight: FontWeight.w600,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -244,7 +245,7 @@ class HomeHeader extends StatelessWidget {
                     color: colors.surface,
                     borderRadius: BorderRadius.circular(999),
                     border: Border.all(color: colors.border),
-                    boxShadow: colors.cardShadow,
+                    boxShadow: AppElevationTokens.shadowCard,
                   ),
                   child: Row(
                     children: [
@@ -329,7 +330,7 @@ class HomeHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildPointsBadge(BuildContext context, PlaySpotColors colors) {
+  Widget _buildPointsBadge(BuildContext context, AppColorTokens colors) {
     return GestureDetector(
       onTap: () => context.pushNamed(RouterKeys.pointsHistory),
       child: Container(
@@ -339,7 +340,7 @@ class HomeHeader extends StatelessWidget {
           color: colors.surface,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(color: colors.border),
-          boxShadow: colors.isDark ? const [] : colors.cardShadow,
+          boxShadow: colors.isDark ? const [] : AppElevationTokens.shadowCard,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -360,7 +361,7 @@ class HomeHeader extends StatelessWidget {
 
   Widget _buildTournamentsShortcut(
     BuildContext context,
-    PlaySpotColors colors,
+    AppColorTokens colors,
   ) {
     return Semantics(
       button: true,
@@ -379,7 +380,7 @@ class HomeHeader extends StatelessWidget {
                 color: colors.surface,
                 shape: BoxShape.circle,
                 border: Border.all(color: colors.border),
-                boxShadow: colors.isDark ? const [] : colors.cardShadow,
+                boxShadow: colors.isDark ? const [] : AppElevationTokens.shadowCard,
               ),
               child: Center(
                 child: PlaySpotSvgIcon(PlaySpotIcons.trophy, size: 19.sp),
@@ -391,7 +392,7 @@ class HomeHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildNotificationBell(BuildContext context, PlaySpotColors colors) {
+  Widget _buildNotificationBell(BuildContext context, AppColorTokens colors) {
     return Semantics(
       button: true,
       label: AppStrings.notifications.tr(),
@@ -409,7 +410,7 @@ class HomeHeader extends StatelessWidget {
                 color: colors.surface,
                 shape: BoxShape.circle,
                 border: Border.all(color: colors.border),
-                boxShadow: colors.isDark ? const [] : colors.cardShadow,
+                boxShadow: colors.isDark ? const [] : AppElevationTokens.shadowCard,
               ),
               child: BlocBuilder<NotificationsCubit, NotificationsState>(
                 buildWhen: (previous, current) =>
@@ -448,7 +449,7 @@ class HomeHeader extends StatelessWidget {
   }
 
   Widget _buildCityChip(BuildContext context, String? cityValue, String label) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final isSelected = selectedCity == cityValue;
     return GestureDetector(
       onTap: () => onCitySelected(cityValue),
@@ -468,7 +469,7 @@ class HomeHeader extends StatelessWidget {
             text: label,
             variant: AppTextVariant.overline,
             fontWeight: FontWeight.w700,
-            color: isSelected ? colors.onAccent : colors.inkSecondary,
+            color: isSelected ? colors.onAccent : colors.ink2,
           ),
         ),
       ),

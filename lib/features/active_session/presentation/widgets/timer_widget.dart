@@ -1,7 +1,7 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -23,7 +23,7 @@ class TimerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     // The label communicates overtime. Signed remainder components render as
     // multiple minus signs and reorder in RTL; the clock is always a magnitude.
     final displayed = remaining.abs();
@@ -70,7 +70,7 @@ class TimerWidget extends StatelessWidget {
               strokeWidth: 12.w,
               backgroundColor: colors.isDark
                   ? colors.surfaceRaised
-                  : colors.surfaceSunken,
+                  : colors.surfaceSubtle,
               valueColor: AlwaysStoppedAnimation<Color>(statusColor),
             ),
           ),
@@ -91,7 +91,7 @@ class TimerWidget extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: remaining.isNegative
                     ? colors.danger
-                    : colors.inkSecondary,
+                    : colors.ink2,
               ),
             ],
           ),

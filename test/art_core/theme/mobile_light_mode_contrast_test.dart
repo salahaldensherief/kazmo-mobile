@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:playspot/art_core/theme/app_theme.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
 
 double _contrastRatio(Color a, Color b) {
   final l1 = a.computeLuminance();
@@ -18,12 +17,12 @@ void main() {
     test(
       'primary ink and semantic tokens pass WCAG AA on canvas and surface',
       () {
-        const c = PlaySpotColors.light;
+        const c = AppColorTokens.light;
 
         expect(_contrastRatio(c.ink, c.canvas), greaterThanOrEqualTo(12.0));
         expect(_contrastRatio(c.ink, c.surface), greaterThanOrEqualTo(12.0));
         expect(
-          _contrastRatio(c.inkSecondary, c.surface),
+          _contrastRatio(c.ink2, c.surface),
           greaterThanOrEqualTo(5.9),
         );
         expect(
@@ -45,11 +44,7 @@ void main() {
         expect(_contrastRatio(c.warning, c.surface), greaterThanOrEqualTo(4.5));
         expect(_contrastRatio(c.danger, c.canvas), greaterThanOrEqualTo(4.5));
         expect(_contrastRatio(c.danger, c.surface), greaterThanOrEqualTo(4.5));
-        expect(_contrastRatio(c.coral, c.canvas), greaterThanOrEqualTo(4.5));
-        expect(_contrastRatio(c.coral, c.surface), greaterThanOrEqualTo(4.5));
-        expect(_contrastRatio(c.coral, c.coralSoft), greaterThanOrEqualTo(4.5));
-        expect(c.coral, const Color(0xFFBE123C));
-        expect(c.coralFill, const Color(0xFFF43F5E));
+        expect(_contrastRatio(c.danger, c.dangerSoft), greaterThanOrEqualTo(4.5));
         expect(
           _contrastRatio(c.accent, c.accentSoft),
           greaterThanOrEqualTo(4.5),
@@ -58,7 +53,7 @@ void main() {
     );
 
     test('dark mode contrast tokens pass WCAG AA while fills stay intact', () {
-      const d = PlaySpotColors.dark;
+      const d = AppColorTokens.dark;
 
       expect(d.inkMuted, AppColorTokens.dark.inkMuted);
       expect(_contrastRatio(d.inkMuted, d.canvas), greaterThanOrEqualTo(4.5));
@@ -118,51 +113,51 @@ void main() {
       }
     });
 
-    test('AppTheme attaches PlaySpotColors for both light and dark themes', () {
+    test('AppTheme attaches AppColorTokens for both light and dark themes', () {
       final lightTheme = AppTheme.buildLight(fontFamily: 'Tajawal');
       final darkTheme = AppTheme.buildDark(fontFamily: 'Tajawal');
 
-      expect(lightTheme.extension<PlaySpotColors>(), PlaySpotColors.light);
-      expect(darkTheme.extension<PlaySpotColors>(), PlaySpotColors.dark);
-      expect(lightTheme.scaffoldBackgroundColor, PlaySpotColors.light.canvas);
-      expect(darkTheme.scaffoldBackgroundColor, PlaySpotColors.dark.canvas);
-      expect(lightTheme.colorScheme.primary, PlaySpotColors.light.accent);
-      expect(lightTheme.colorScheme.onPrimary, PlaySpotColors.light.onAccent);
+      expect(lightTheme.extension<AppColorTokens>(), AppColorTokens.light);
+      expect(darkTheme.extension<AppColorTokens>(), AppColorTokens.dark);
+      expect(lightTheme.scaffoldBackgroundColor, AppColorTokens.light.canvas);
+      expect(darkTheme.scaffoldBackgroundColor, AppColorTokens.dark.canvas);
+      expect(lightTheme.colorScheme.primary, AppColorTokens.light.accent);
+      expect(lightTheme.colorScheme.onPrimary, AppColorTokens.light.onAccent);
     });
 
-    testWidgets('PlaySpotColors.of resolves light and dark themes cleanly', (
+    testWidgets('AppColorTokens.of resolves light and dark themes cleanly', (
       tester,
     ) async {
-      late PlaySpotColors resolvedLight;
+      late AppColorTokens resolvedLight;
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.buildLight(fontFamily: 'Roboto'),
           home: Builder(
             builder: (context) {
-              resolvedLight = PlaySpotColors.of(context);
+              resolvedLight = AppColorTokens.of(context);
               return const SizedBox.shrink();
             },
           ),
         ),
       );
       expect(resolvedLight.isDark, isFalse);
-      expect(resolvedLight.accent, PlaySpotColors.light.accent);
+      expect(resolvedLight.accent, AppColorTokens.light.accent);
 
-      late PlaySpotColors resolvedDark;
+      late AppColorTokens resolvedDark;
       await tester.pumpWidget(
         MaterialApp(
           key: const ValueKey('dark-app'),
           theme: AppTheme.buildDark(fontFamily: 'Roboto'),
           home: Builder(
             builder: (context) {
-              resolvedDark = PlaySpotColors.of(context);
+              resolvedDark = AppColorTokens.of(context);
               return const SizedBox.shrink();
             },
           ),
         ),
       );
       expect(resolvedDark.isDark, isTrue);
-      expect(resolvedDark.accent, PlaySpotColors.dark.accent);
+      expect(resolvedDark.accent, AppColorTokens.dark.accent);
     });
   });
 }

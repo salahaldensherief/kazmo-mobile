@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/utils/extensions/date_time_extensions.dart';
 import 'package:playspot/art_core/widgets/images/app_images.dart';
 import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
@@ -29,7 +29,7 @@ class LoungeHeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final hasImage = lounge.galleryImages.isNotEmpty;
     final localeCode = context.locale.languageCode;
     final opensStr = lounge.opensAt.toAppTimeString(locale: localeCode).trim();
@@ -58,11 +58,11 @@ class LoungeHeroHeader extends StatelessWidget {
                 begin: AlignmentDirectional.topStart,
                 end: AlignmentDirectional.bottomEnd,
                 colors: colors.isDark
-                    ? const [Color(0xFF191B2C), Color(0xFF0D0E14)]
+                    ? const [AppArtworkColors.heroIndigo, AppArtworkColors.graphite]
                     : const [
-                        Color(0xFF312E81),
-                        Color(0xFF1E1B4B),
-                        Color(0xFF0D0E14),
+                        AppArtworkColors.indigo900,
+                        AppArtworkColors.indigo950,
+                        AppArtworkColors.graphite,
                       ],
               ),
             ),

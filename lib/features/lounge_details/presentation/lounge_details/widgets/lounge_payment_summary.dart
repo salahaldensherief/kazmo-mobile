@@ -1,6 +1,6 @@
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +12,7 @@ class LoungePaymentSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final methods = [
       if (lounge.allowCashPayment) AppStrings.loungePaymentCash.tr(),
       if ((lounge.effectiveWalletNumber?.trim().isNotEmpty ?? false))
@@ -32,7 +32,7 @@ class LoungePaymentSummary extends StatelessWidget {
               namedArgs: {'methods': methods.join(' · ')},
             ),
             style: AppTypographyTokens.caption().copyWith(
-              color: colors.inkSecondary,
+              color: colors.ink2,
             ),
           ),
         if (lounge.requirePrepaidFirstTime)
@@ -41,7 +41,7 @@ class LoungePaymentSummary extends StatelessWidget {
             child: AppText(
               text: AppStrings.loungeFirstBookingPrepaid.tr(),
               style: AppTypographyTokens.caption().copyWith(
-                color: colors.inkSecondary,
+                color: colors.ink2,
               ),
             ),
           ),

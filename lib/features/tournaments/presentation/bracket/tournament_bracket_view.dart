@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 import '../../domain/entities/tournament_entity.dart';
@@ -29,7 +29,7 @@ class TournamentBracketView extends StatelessWidget {
   Widget build(BuildContext context) {
     if (matches.isEmpty) return const BracketEmptyState();
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final roundsMap = <int, List<TournamentMatchEntity>>{};
     TournamentMatchEntity? bronze;
     for (final match in matches) {
@@ -193,7 +193,7 @@ class TournamentBracketView extends StatelessWidget {
 
   Widget _buildRoundColumn({
     required BuildContext context,
-    required PlaySpotColors colors,
+    required AppColorTokens colors,
     required double width,
     required List<TournamentMatchEntity> roundMatches,
     required bool isFinalRound,
@@ -211,7 +211,7 @@ class TournamentBracketView extends StatelessWidget {
             ),
             margin: EdgeInsets.only(bottom: AppSpacingTokens.s8),
             decoration: BoxDecoration(
-              color: isFinalRound ? colors.goldSoft : colors.surfaceSunken,
+              color: isFinalRound ? colors.goldSoft : colors.surfaceSubtle,
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Row(
@@ -231,7 +231,7 @@ class TournamentBracketView extends StatelessWidget {
                     text: roundTitle,
                     variant: AppTextVariant.overline,
                     fontWeight: FontWeight.w700,
-                    color: isFinalRound ? colors.gold : colors.inkSecondary,
+                    color: isFinalRound ? colors.gold : colors.ink2,
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

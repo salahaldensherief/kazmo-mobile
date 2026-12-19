@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 class LoungeClosedBanner extends StatelessWidget {
@@ -11,7 +11,7 @@ class LoungeClosedBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       width: double.infinity,
       margin: EdgeInsetsDirectional.fromSTEB(

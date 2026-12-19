@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'app_color_tokens.dart';
 import 'app_radius_tokens.dart';
 import 'app_typography_tokens.dart';
-import 'play_spot_theme.dart';
 
 class AppTheme {
   static ThemeData get darkTheme => buildDark();
@@ -12,14 +11,14 @@ class AppTheme {
   static ThemeData get lightTheme => buildLight();
 
   static ThemeData buildDark({String? fontFamily}) =>
-      _build(Brightness.dark, PlaySpotColors.dark, fontFamily: fontFamily);
+      _build(Brightness.dark, AppColorTokens.dark, fontFamily: fontFamily);
 
   static ThemeData buildLight({String? fontFamily}) =>
-      _build(Brightness.light, PlaySpotColors.light, fontFamily: fontFamily);
+      _build(Brightness.light, AppColorTokens.light, fontFamily: fontFamily);
 
   static ThemeData _build(
     Brightness brightness,
-    PlaySpotColors colors, {
+    AppColorTokens colors, {
     String? fontFamily,
   }) {
     final isDark = brightness == Brightness.dark;
@@ -29,7 +28,7 @@ class AppTheme {
         ? ColorScheme.dark(
             primary: colorTokens.accent,
             secondary: colors.secondaryAccent,
-            tertiary: colors.coral,
+            tertiary: colors.danger,
             surface: colorTokens.surface,
             error: colorTokens.danger,
             onPrimary: colorTokens.onAccent,
@@ -42,7 +41,7 @@ class AppTheme {
         : ColorScheme.light(
             primary: colorTokens.accent,
             secondary: colors.secondaryAccent,
-            tertiary: colors.coral,
+            tertiary: colors.danger,
             surface: colorTokens.surface,
             error: colorTokens.danger,
             onPrimary: colorTokens.onAccent,
@@ -65,7 +64,7 @@ class AppTheme {
     );
 
     return base.copyWith(
-      extensions: [colors, colorTokens],
+      extensions: [colorTokens],
       textTheme: base.textTheme.apply(
         fontFamily: effectiveFontFamily,
         bodyColor: colorTokens.ink,

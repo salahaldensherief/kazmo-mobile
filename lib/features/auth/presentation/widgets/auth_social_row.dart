@@ -31,7 +31,7 @@ class AuthSocialRow extends StatelessWidget {
           child: _SocialButton(
             asset: AssetsManager.facebook,
             label: AppStrings.facebookLabel.tr(),
-            color: const Color(0xFF1877F2),
+            color: AppArtworkColors.facebook,
             onTap: facebookOnTap,
           ),
         ),

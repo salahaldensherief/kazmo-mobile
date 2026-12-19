@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/avatar/kazmo_avatar.dart';
 import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
@@ -48,10 +47,10 @@ void main() {
     expect(dark.cardTheme.elevation, 0);
     expect(light.scaffoldBackgroundColor, AppColorTokens.light.canvas);
     expect(dark.scaffoldBackgroundColor, AppColorTokens.dark.canvas);
-    expect(PlaySpotColors.light.cardShadow, isEmpty);
-    expect(PlaySpotColors.dark.cardShadow, isEmpty);
-    expect(PlaySpotColors.light.accentButtonShadow, isEmpty);
-    expect(PlaySpotColors.dark.accentButtonShadow, isEmpty);
+    expect(AppColorTokens.light.cardShadow, isEmpty);
+    expect(AppColorTokens.dark.cardShadow, isEmpty);
+    expect(AppColorTokens.light.accentButtonShadow, isEmpty);
+    expect(AppColorTokens.dark.accentButtonShadow, isEmpty);
     expect(light.cardTheme.shape, isA<RoundedRectangleBorder>());
     expect(
       (light.cardTheme.shape! as RoundedRectangleBorder).borderRadius,

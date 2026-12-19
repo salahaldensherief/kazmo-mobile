@@ -4,7 +4,7 @@ import 'package:playspot/art_core/app_strings.dart';
 import '../../extension/global_extensions.dart';
 import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 import 'font_manager.dart';
 
 /// KAZMO typographic roles shared by Arabic and English.
@@ -397,7 +397,7 @@ class _AppTextState extends State<AppText> {
     final isArabic =
         Directionality.of(context).name == 'rtl' ||
         FontsManager.isArabic(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     var style = switch (variant) {
       AppTextVariant.caption => AppTypographyTokens.caption(
         isArabic: isArabic,
@@ -549,7 +549,7 @@ class _AppTextState extends State<AppText> {
                     style:
                         widget.showMoreStyle ??
                         textStyle.copyWith(
-                          color: PlaySpotColors.of(context).accent,
+                          color: AppColorTokens.of(context).accent,
                           fontWeight: FontWeight.bold,
                           decoration: TextDecoration.underline,
                           decorationThickness: 0.5,

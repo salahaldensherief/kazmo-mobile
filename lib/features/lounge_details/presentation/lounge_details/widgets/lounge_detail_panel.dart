@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 
 class LoungeDetailPanel extends StatelessWidget {
   final String titleKey;
@@ -20,7 +21,7 @@ class LoungeDetailPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final titleStyle = Theme.of(context).textTheme.titleSmall?.copyWith(
       color: colors.ink,
       fontWeight: FontWeight.w700,
@@ -32,7 +33,7 @@ class LoungeDetailPanel extends StatelessWidget {
         color: colors.surface,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: colors.border),
-        boxShadow: colors.cardShadow,
+        boxShadow: AppElevationTokens.shadowCard,
       ),
       child: DefaultTextStyle.merge(
         style: TextStyle(color: colors.ink, height: 1.4),
@@ -45,7 +46,7 @@ class LoungeDetailPanel extends StatelessWidget {
 
   Widget _buildCollapsible(
     BuildContext context,
-    PlaySpotColors colors,
+    AppColorTokens colors,
     TextStyle? titleStyle,
   ) => Theme(
     data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
@@ -57,7 +58,7 @@ class LoungeDetailPanel extends StatelessWidget {
         tilePadding: const EdgeInsets.symmetric(horizontal: 12),
         childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
         iconColor: colors.accent,
-        collapsedIconColor: colors.inkSecondary,
+        collapsedIconColor: colors.ink2,
         leading: Container(
           width: 32,
           height: 32,
@@ -74,7 +75,7 @@ class LoungeDetailPanel extends StatelessWidget {
     ),
   );
 
-  Widget _buildExpanded(PlaySpotColors colors, TextStyle? titleStyle) => Column(
+  Widget _buildExpanded(AppColorTokens colors, TextStyle? titleStyle) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Row(

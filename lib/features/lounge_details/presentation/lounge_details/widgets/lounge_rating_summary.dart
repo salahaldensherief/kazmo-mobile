@@ -1,5 +1,5 @@
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +12,7 @@ class LoungeRatingSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -34,7 +34,7 @@ class LoungeRatingSummary extends StatelessWidget {
         ] else if (lounge.totalReviews == 0)
           AppText(
             text: AppStrings.loungeNoReviews.tr(),
-            style: TextStyle(color: colors.inkSecondary),
+            style: TextStyle(color: colors.ink2),
           ),
       ],
     );

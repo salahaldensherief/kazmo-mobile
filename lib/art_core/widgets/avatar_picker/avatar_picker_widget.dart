@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import '../images/app_images.dart';
@@ -30,7 +30,7 @@ class AvatarPickerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final file = avatarFile;
     final trimmedUrl = imageUrl?.trim();
     final hasRemoteImage = trimmedUrl != null && trimmedUrl.isNotEmpty;

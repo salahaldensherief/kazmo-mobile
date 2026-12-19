@@ -1,6 +1,6 @@
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
@@ -19,7 +19,7 @@ class LoungeTournamentBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final actionColor = colors.isDark ? colors.secondaryAccent : colors.accent;
     return SliverToBoxAdapter(
       child: Container(
@@ -41,7 +41,7 @@ class LoungeTournamentBanner extends StatelessWidget {
             AppText(
               text:
                   '${tournament.game} · ${tournament.entryFee} ${AppStrings.egp.tr()}',
-              style: TextStyle(color: colors.inkSecondary),
+              style: TextStyle(color: colors.ink2),
             ),
             const SizedBox(height: AppSpacingTokens.s8),
             AppButton(

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
 import 'room_archetype.dart';
 
@@ -44,35 +44,35 @@ extension RoomThemeX on RoomModel {
   }
 
   /// Theme-aware semantic accent for each room archetype (zero neon cyan).
-  Color archetypeAccent(PlaySpotColors colors) {
+  Color archetypeAccent(AppColorTokens colors) {
     return switch (archetype) {
       RoomArchetype.vip =>
-        colors.isDark ? const Color(0xFFFBBF24) : const Color(0xFFB45309),
+        colors.isDark ? AppArtworkColors.amber400 : AppArtworkColors.amber700,
       RoomArchetype.billiards =>
-        colors.isDark ? const Color(0xFF34D399) : const Color(0xFF047857),
+        colors.isDark ? AppArtworkColors.mint : AppArtworkColors.emerald700,
       RoomArchetype.pingPong =>
-        colors.isDark ? const Color(0xFF818CF8) : const Color(0xFF4F46E5),
+        colors.isDark ? AppArtworkColors.indigo400 : AppArtworkColors.indigo600,
       RoomArchetype.pc =>
-        colors.isDark ? const Color(0xFFA5B4FC) : const Color(0xFF312E81),
+        colors.isDark ? AppArtworkColors.indigo300 : AppArtworkColors.indigo900,
       RoomArchetype.standard => colors.accent,
     };
   }
 
   /// Soft surface tint for each room archetype's icon tile and badges.
-  Color archetypeSoftBg(PlaySpotColors colors) {
+  Color archetypeSoftBg(AppColorTokens colors) {
     return switch (archetype) {
       RoomArchetype.vip =>
-        colors.isDark ? const Color(0xFF451A03) : const Color(0xFFFEF3C7),
+        colors.isDark ? AppArtworkColors.amber950 : AppArtworkColors.amber100,
       RoomArchetype.billiards =>
-        colors.isDark ? const Color(0xFF064E3B) : const Color(0xFFECFDF5),
+        colors.isDark ? AppArtworkColors.emerald900 : AppArtworkColors.mintWhite,
       RoomArchetype.pingPong =>
-        colors.isDark ? const Color(0xFF0C4A6E) : const Color(0xFFE0F2FE),
-      RoomArchetype.pc => colors.surfaceSunken,
+        colors.isDark ? AppArtworkColors.sky900 : AppArtworkColors.sky100,
+      RoomArchetype.pc => colors.surfaceSubtle,
       RoomArchetype.standard => colors.accentSoft,
     };
   }
 
-  Color get themeColor => archetypeAccent(PlaySpotColors.light);
+  Color get themeColor => archetypeAccent(AppColorTokens.light);
 
   IconData get icon {
     return switch (archetype) {

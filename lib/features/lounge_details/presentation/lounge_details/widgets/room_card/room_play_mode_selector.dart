@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 import '../../lounge_details_cubit.dart';
@@ -22,7 +22,7 @@ class RoomPlayModeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Wrap(
       alignment: WrapAlignment.spaceBetween,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -32,13 +32,13 @@ class RoomPlayModeSelector extends StatelessWidget {
         AppText(
           text: AppStrings.playMode.tr(),
           variant: AppTextVariant.caption,
-          color: colors.inkSecondary,
+          color: colors.ink2,
           fontWeight: FontWeight.w700,
         ),
         Container(
           padding: EdgeInsets.all(AppSpacingTokens.s4),
           decoration: BoxDecoration(
-            color: colors.surfaceSunken,
+            color: colors.surfaceSubtle,
             borderRadius: BorderRadius.circular(12.r),
             border: Border.all(color: colors.border),
           ),
@@ -69,13 +69,13 @@ class RoomPlayModeSelector extends StatelessWidget {
 
   Widget _buildOption({
     required BuildContext context,
-    required PlaySpotColors colors,
+    required AppColorTokens colors,
     required String value,
     required IconData icon,
     required String label,
   }) {
     final isSelected = mode == value;
-    final fgColor = isSelected ? colors.onAccent : colors.inkSecondary;
+    final fgColor = isSelected ? colors.onAccent : colors.ink2;
 
     return GestureDetector(
       onTap: () =>

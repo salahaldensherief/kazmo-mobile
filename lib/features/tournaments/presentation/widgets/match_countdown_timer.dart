@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 import '../../../../art_core/widgets/time/deadline_countdown.dart';
 
@@ -27,7 +27,7 @@ class MatchCountdownTimer extends StatelessWidget {
   );
 
   Widget _buildRemaining(BuildContext context, Duration remaining) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final minutes = remaining.inMinutes
         .remainder(60)
         .toString()

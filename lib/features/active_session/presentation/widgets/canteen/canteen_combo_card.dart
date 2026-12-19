@@ -1,10 +1,11 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../art_core/app_strings.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/images/app_images.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import '../../../domain/entities/canteen_combo.dart';
@@ -31,7 +32,7 @@ class CanteenComboCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final title = combo.getName(isArabic);
     final componentsSummary = combo.items
         .map((c) => "${c.quantity}x ${c.getName(isArabic)}")
@@ -49,10 +50,10 @@ class CanteenComboCard extends StatelessWidget {
         border: Border.all(
           color: unavailableItem != null
               ? colors.danger
-              : (qty > 0 ? colors.purple : colors.border),
+              : (qty > 0 ? colors.secondaryAccent : colors.border),
           width: qty > 0 ? 1.5 : 1.0,
         ),
-        boxShadow: colors.cardShadow,
+        boxShadow: AppElevationTokens.shadowCard,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,15 +134,15 @@ class CanteenComboCard extends StatelessWidget {
                   width: 58.w,
                   height: 58.w,
                   decoration: BoxDecoration(
-                    color: colors.purpleSoft,
+                    color: colors.secondaryAccentSoft,
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
-                      color: colors.purple.withValues(alpha: 0.25),
+                      color: colors.secondaryAccent.withValues(alpha: 0.25),
                     ),
                   ),
                   child: Icon(
                     Icons.fastfood_rounded,
-                    color: colors.purple,
+                    color: colors.secondaryAccent,
                     size: 26.sp,
                   ),
                 ),
@@ -164,7 +165,7 @@ class CanteenComboCard extends StatelessWidget {
                       AppText(
                         text: componentsSummary,
                         variant: AppTextVariant.caption,
-                        color: colors.inkSecondary,
+                        color: colors.ink2,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -175,7 +176,7 @@ class CanteenComboCard extends StatelessWidget {
               ),
               CanteenQtyStepper(
                 qty: qty,
-                accentColor: colors.purple,
+                accentColor: colors.secondaryAccent,
                 onAdd:
                     combo.isAvailable &&
                         (stockIssue == null || qty < stockIssue.available)

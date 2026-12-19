@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/layout/app_loader.dart';
 
 /// Custom animated pull-to-refresh widget for PlaySpot.
@@ -153,7 +153,7 @@ class _AppRefreshIndicatorState extends State<AppRefreshIndicator> {
                         opacity: (progress * 2).clamp(0.0, 1.0),
                         child: Builder(
                           builder: (context) {
-                            final colors = PlaySpotColors.of(context);
+                            final colors = AppColorTokens.of(context);
                             return Container(
                               padding: const EdgeInsets.all(7),
                               decoration: BoxDecoration(

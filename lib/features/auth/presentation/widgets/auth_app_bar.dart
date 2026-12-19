@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/animations/play_spot_entrance.dart';
 import 'package:playspot/art_core/widgets/buttons/back_button_widget.dart';
 import 'package:playspot/art_core/widgets/buttons/language_toggle_widget.dart';
@@ -29,7 +29,7 @@ class AuthAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final canPop = showBackButton && context.canPop();
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -98,7 +98,7 @@ class AuthAppBar extends StatelessWidget {
                           textAlign: TextAlign.center,
                           variant: AppTextVariant.body,
                           fontWeight: FontWeight.w600,
-                          color: colors.inkSecondary,
+                          color: colors.ink2,
                           maxLines: 2,
                         ),
                       ),

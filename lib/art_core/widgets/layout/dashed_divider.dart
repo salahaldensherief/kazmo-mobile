@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 
 class DashedDivider extends StatelessWidget {
   final double height;
@@ -17,7 +17,7 @@ class DashedDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? PlaySpotColors.of(context).border;
+    final effectiveColor = color ?? AppColorTokens.of(context).border;
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final boxWidth = constraints.constrainWidth();

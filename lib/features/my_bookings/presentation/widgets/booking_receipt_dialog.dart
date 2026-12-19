@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
 import 'package:playspot/art_core/utils/extensions/date_time_extensions.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
@@ -172,7 +172,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
   }
 
   void _showFullScreenImage(BuildContext context, String imageUrl) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     showDialog(
       context: context,
       builder: (_) => Dialog(
@@ -228,7 +228,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final booking = widget.booking;
     final resolvedUrl = _resolvedReceiptUrl;
     final hasReceiptImage =
@@ -307,13 +307,13 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                         width: 40.w,
                         height: 40.w,
                         decoration: BoxDecoration(
-                          color: colors.surfaceSunken,
+                          color: colors.surfaceSubtle,
                           shape: BoxShape.circle,
                           border: Border.all(color: colors.border),
                         ),
                         child: Icon(
                           Icons.close_rounded,
-                          color: colors.inkSecondary,
+                          color: colors.ink2,
                           size: 18.sp,
                         ),
                       ),
@@ -366,14 +366,14 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                 children: [
                                   Icon(
                                     Icons.broken_image_outlined,
-                                    color: colors.inkSecondary,
+                                    color: colors.ink2,
                                     size: 34.sp,
                                   ),
                                   const SizedBox(height: AppSpacingTokens.s4),
                                   AppText(
                                     text: AppStrings.receiptImageLoadError.tr(),
                                     variant: AppTextVariant.caption,
-                                    color: colors.inkSecondary,
+                                    color: colors.ink2,
                                   ),
                                 ],
                               ),
@@ -552,7 +552,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                   content: ButtonContent(label: AppStrings.close.tr()),
                   buttonConfig: ButtonConfig(
                     height: 46.h,
-                    backgroundColor: colors.surfaceSunken,
+                    backgroundColor: colors.surfaceSubtle,
                     borderColor: colors.border,
                     borderRadius: 14.r,
                     textStyle: AppTypographyTokens.body().copyWith(
@@ -574,7 +574,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
   }
 
   Widget _buildDetailRow({
-    required PlaySpotColors colors,
+    required AppColorTokens colors,
     required IconData icon,
     required String label,
     required String value,
@@ -589,7 +589,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
         AppText(
           text: label,
           variant: AppTextVariant.caption,
-          color: colors.inkSecondary,
+          color: colors.ink2,
         ),
         const SizedBox(width: AppSpacingTokens.s8),
         Expanded(

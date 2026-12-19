@@ -7,7 +7,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
@@ -33,7 +33,7 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       height: math.min(MediaQuery.sizeOf(context).height * .88, 720),
       constraints: const BoxConstraints(maxWidth: 600),
@@ -101,7 +101,7 @@ class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
                       text: AppStrings.canteenItemCount.tr(
                         namedArgs: {'count': '${items.length}'},
                       ),
-                      color: colors.inkSecondary,
+                      color: colors.ink2,
                       variant: AppTextVariant.caption,
                     ),
                   ],
@@ -133,7 +133,7 @@ class _OfferHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 8, 8),
       child: Row(
@@ -167,7 +167,7 @@ class _OfferHeader extends StatelessWidget {
                 AppText(
                   text: AppStrings.bookingCanteenOfferSubtitle.tr(),
                   variant: AppTextVariant.caption,
-                  color: colors.inkSecondary,
+                  color: colors.ink2,
                 ),
               ],
             ),
@@ -176,7 +176,7 @@ class _OfferHeader extends StatelessWidget {
             tooltip: AppStrings.close.tr(),
             onPressed: () => Navigator.of(context).pop(),
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            icon: Icon(Icons.close_rounded, color: colors.inkSecondary),
+            icon: Icon(Icons.close_rounded, color: colors.ink2),
           ),
         ],
       ),
@@ -192,7 +192,7 @@ class _OfferItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final name = context.locale.languageCode == 'ar'
         ? item.nameAr
         : item.nameEn;
@@ -295,7 +295,7 @@ class _QuantityControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final cubit = context.read<LoungeDetailsCubit>();
     if (quantity == 0) {
       return AppButton(
@@ -361,7 +361,7 @@ class _OfferFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       width: double.infinity,
       padding: EdgeInsetsDirectional.fromSTEB(
@@ -386,7 +386,7 @@ class _OfferFooter extends StatelessWidget {
                       : AppStrings.canteenSelectedCount.tr(
                           namedArgs: {'count': '$count'},
                         ),
-                  color: colors.inkSecondary,
+                  color: colors.ink2,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -405,7 +405,7 @@ class _OfferFooter extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: AppText(
               text: AppStrings.bookingCanteenOfferPriceNote.tr(),
-              color: colors.inkSecondary,
+              color: colors.ink2,
               variant: AppTextVariant.overline,
             ),
           ),
@@ -446,7 +446,7 @@ class _OfferFooter extends StatelessWidget {
               borderColor: colors.border,
               borderRadius: 999,
               textStyle: AppTypographyTokens.label().copyWith(
-                color: colors.inkSecondary,
+                color: colors.ink2,
 
                 fontWeight: FontWeight.w700,
               ),

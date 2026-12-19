@@ -10,7 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:playspot/art_core/helper/screens_size_handler.dart';
 import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
@@ -56,7 +56,7 @@ void main() async {
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
       statusBarBrightness: Brightness.dark,
-      systemNavigationBarColor: PlaySpotColors.dark.canvas,
+      systemNavigationBarColor: AppColorTokens.dark.canvas,
       systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
@@ -237,14 +237,14 @@ class _MyAppState extends State<MyApp> {
                     statusBarColor: Colors.transparent,
                     statusBarIconBrightness: Brightness.light,
                     statusBarBrightness: Brightness.dark,
-                    systemNavigationBarColor: Color(0xFF0B0C10),
+                    systemNavigationBarColor: AppArtworkColors.navDark,
                     systemNavigationBarIconBrightness: Brightness.light,
                   )
                 : const SystemUiOverlayStyle(
                     statusBarColor: Colors.transparent,
                     statusBarIconBrightness: Brightness.dark,
                     statusBarBrightness: Brightness.light,
-                    systemNavigationBarColor: Color(0xFFF6F7FB),
+                    systemNavigationBarColor: AppArtworkColors.navLight,
                     systemNavigationBarIconBrightness: Brightness.dark,
                   );
 

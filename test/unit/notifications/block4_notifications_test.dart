@@ -12,7 +12,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
 import 'package:playspot/art_core/router/app_router.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/core/cache/preference_manager.dart';
 import 'package:playspot/core/models/paginated_response.dart';
 import 'package:playspot/core/notifications/notification_router.dart';
@@ -259,7 +259,7 @@ void main() {
                   supportedLocales: context.supportedLocales,
                   localizationsDelegates: context.localizationDelegates,
                   theme: ThemeData.light().copyWith(
-                    extensions: const [PlaySpotColors.light],
+                    extensions: const [AppColorTokens.light],
                   ),
                   home: MultiBlocProvider(
                     providers: [
@@ -547,7 +547,7 @@ void main() {
             designSize: const Size(390, 844),
             builder: (_, _) => MaterialApp.router(
               theme: ThemeData.light().copyWith(
-                extensions: const [PlaySpotColors.light],
+                extensions: const [AppColorTokens.light],
               ),
               routerConfig: router,
             ),

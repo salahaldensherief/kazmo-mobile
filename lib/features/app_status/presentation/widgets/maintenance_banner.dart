@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 
 class MaintenanceBanner extends StatelessWidget {
   final String? customMessage;
@@ -14,7 +14,7 @@ class MaintenanceBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final raw = customMessage;
     final message = (raw != null && raw.isNotEmpty)
         ? raw

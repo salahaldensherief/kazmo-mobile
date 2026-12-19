@@ -7,7 +7,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/time/app_clock.dart';
 import 'package:playspot/core/utils/localized_duration_formatter.dart';
@@ -68,7 +68,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
           return const SizedBox.shrink();
         }
 
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
 
         return Padding(
           padding: EdgeInsets.symmetric(
@@ -85,12 +85,12 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
               decoration: BoxDecoration(
                 color: colors.isDark
                     ? colors.surfaceRaised
-                    : const Color(0xFF111827),
+                    : AppArtworkColors.mediaBlack,
                 borderRadius: BorderRadius.circular(22.r),
                 border: Border.all(
                   color: colors.isDark
                       ? colors.borderStrong
-                      : const Color(0xFF1F2937),
+                      : AppArtworkColors.gray800,
                   width: 1.0,
                 ),
                 boxShadow: [
@@ -153,7 +153,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                                   text: AppStrings.liveNow.tr(),
                                   variant: AppTextVariant.overline,
                                   fontWeight: FontWeight.bold,
-                                  color: const Color(0xFF34D399),
+                                  color: AppArtworkColors.mint,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -202,7 +202,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                               overflow: TextOverflow.ellipsis,
                               color: colors.isDark
                                   ? Colors.white
-                                  : const Color(0xFF111827),
+                                  : AppArtworkColors.mediaBlack,
                             ),
                           ),
                           const SizedBox(width: AppSpacingTokens.s4),
@@ -212,7 +212,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                                 : TablerIcons.arrow_right,
                             color: colors.isDark
                                 ? Colors.white
-                                : const Color(0xFF111827),
+                                : AppArtworkColors.mediaBlack,
                             size: 13.sp,
                           ),
                         ],
@@ -242,9 +242,9 @@ class _SessionCountdownText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final subtleTextColor = colors.isDark
-        ? colors.inkSecondary
+        ? colors.ink2
         : Colors.white.withValues(alpha: 0.85);
     return AppClockBuilder(
       builder: (context, now, child) {
@@ -295,7 +295,7 @@ class _SessionCircularProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final ringColor = colors.isDark ? colors.accent : Colors.white;
     final icon = Center(
       child: Icon(TablerIcons.device_gamepad_2, color: ringColor, size: 22.sp),

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/play_spot_icons.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/animations/play_spot_pressable.dart';
 import '../../../../art_core/widgets/badges/play_spot_status_pill.dart';
 import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
@@ -28,7 +29,7 @@ class TournamentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     if (isFeatured) {
       return _buildFeaturedMetallicCard(context, colors);
     }
@@ -69,7 +70,7 @@ class TournamentCard extends StatelessWidget {
   /// Screen 01 Featured Championship Metallic Card — 1:1 with Design Board 51885
   Widget _buildFeaturedMetallicCard(
     BuildContext context,
-    PlaySpotColors colors,
+    AppColorTokens colors,
   ) {
     final double capacityProgress = tournament.bracketSize > 0
         ? (tournament.registeredParticipantsCount / tournament.bracketSize)
@@ -105,14 +106,14 @@ class TournamentCard extends StatelessWidget {
                   begin: AlignmentDirectional.topStart,
                   end: AlignmentDirectional.bottomEnd,
                   colors: [
-                    Color(0xFF111827),
-                    Color(0xFF1E293B),
-                    Color(0xFF0F172A),
+                    AppArtworkColors.mediaBlack,
+                    AppArtworkColors.slate800,
+                    AppArtworkColors.midnight,
                   ],
                 ),
                 borderRadius: BorderRadius.circular(20.r),
-                border: Border.all(color: const Color(0xFF242F45)),
-                boxShadow: colors.cardShadow,
+                border: Border.all(color: AppArtworkColors.navy),
+                boxShadow: AppElevationTokens.shadowCard,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,12 +142,12 @@ class TournamentCard extends StatelessWidget {
                             PlaySpotSvgIcon(
                               PlaySpotIcons.trophy,
                               size: 14.sp,
-                              color: const Color(0xFFFBBF24),
+                              color: AppArtworkColors.amber400,
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
                             AppText(
                               text: prizeText,
-                              color: const Color(0xFFFBBF24),
+                              color: AppArtworkColors.amber400,
                               variant: AppTextVariant.overline,
                               fontWeight: FontWeight.w700,
                               maxLines: 1,
@@ -295,7 +296,7 @@ class TournamentCard extends StatelessWidget {
   /// Screen 01 Clean Editorial Card — 1:1 with Design Board 51885
   Widget _buildStandardEditorialCard(
     BuildContext context,
-    PlaySpotColors colors,
+    AppColorTokens colors,
   ) {
     final feeText = tournament.entryFee > 0
         ? '${tournament.entryFee.toStringAsFixed(0)} ${AppStrings.egp.tr()}'
@@ -332,7 +333,7 @@ class TournamentCard extends StatelessWidget {
                       Flexible(
                         child: PlaySpotStatusPill(
                           label: tournament.game,
-                          foregroundColor: colors.inkSecondary,
+                          foregroundColor: colors.ink2,
                           backgroundColor: colors.surfaceSubtle,
                           borderColor: colors.border,
                         ),
@@ -386,7 +387,7 @@ class TournamentCard extends StatelessWidget {
               const SizedBox(height: AppSpacingTokens.s4),
               AppText(
                 text: sub,
-                color: colors.inkSecondary,
+                color: colors.ink2,
                 variant: AppTextVariant.caption,
                 fontWeight: FontWeight.w600,
                 maxLines: 1,

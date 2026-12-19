@@ -1,9 +1,10 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../art_core/app_strings.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/images/app_images.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import '../../../../lounge_details/data/models/extra_model.dart';
@@ -58,7 +59,7 @@ class CanteenExtraCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final displayName = isArabic
         ? (item.nameAr.isNotEmpty ? item.nameAr : item.name)
         : (item.nameEn.isNotEmpty ? item.nameEn : item.name);
@@ -77,7 +78,7 @@ class CanteenExtraCard extends StatelessWidget {
               : (qty > 0 ? colors.accent : colors.border),
           width: qty > 0 ? 1.5 : 1.0,
         ),
-        boxShadow: colors.cardShadow,
+        boxShadow: AppElevationTokens.shadowCard,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -166,7 +167,7 @@ class CanteenExtraCard extends StatelessWidget {
                   child: AppText(
                     text: _getTranslatedCategory(item.category),
                     variant: AppTextVariant.overline,
-                    color: colors.inkSecondary,
+                    color: colors.ink2,
                   ),
                 ),
             ],

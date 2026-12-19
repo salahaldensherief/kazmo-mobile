@@ -3,7 +3,7 @@ import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../app_strings.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 import '../layout/app_icon_label.dart';
 
 class CanteenCategoryBar extends StatelessWidget {
@@ -53,7 +53,7 @@ class CanteenCategoryBar extends StatelessWidget {
   }
 
   Widget _buildPill(
-    PlaySpotColors colors, {
+    AppColorTokens colors, {
     required String id,
     required String label,
     required IconData icon,
@@ -88,14 +88,14 @@ class CanteenCategoryBar extends StatelessWidget {
             leading: Icon(
               icon,
               size: 15,
-              color: isSelected ? activeColor : colors.inkSecondary,
+              color: isSelected ? activeColor : colors.ink2,
             ),
             leadingExtent: 15,
             gap: AppSpacingTokens.s4,
             label: label,
             variant: AppTextVariant.caption,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-            color: isSelected ? activeColor : colors.inkSecondary,
+            color: isSelected ? activeColor : colors.ink2,
           ),
         ),
       ),
@@ -104,7 +104,7 @@ class CanteenCategoryBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return SizedBox(
       height: 48,
       child: ListView(

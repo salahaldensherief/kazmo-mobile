@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/layout/app_loader.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import '../active_session_cubit.dart';
@@ -21,7 +21,7 @@ class QuickActions extends StatelessWidget {
           prev.extendStatus != curr.extendStatus ||
           prev.session != curr.session,
       builder: (context, state) {
-        final colors = PlaySpotColors.of(context);
+        final colors = AppColorTokens.of(context);
         final isLoading = state.extendStatus == ActionStatus.loading;
         final session = state.session;
         final cubit = context.read<ActiveSessionCubit>();
@@ -82,7 +82,7 @@ class QuickActions extends StatelessWidget {
                           args: [pendingMins.toString()],
                         ),
                         variant: AppTextVariant.caption,
-                        color: colors.inkSecondary,
+                        color: colors.ink2,
                       ),
                     ],
                   ),
@@ -134,7 +134,7 @@ class QuickActions extends StatelessWidget {
                       AppText(
                         text: AppStrings.extensionDeclinedSubtitle.tr(),
                         variant: AppTextVariant.caption,
-                        color: colors.inkSecondary,
+                        color: colors.ink2,
                       ),
                     ],
                   ),

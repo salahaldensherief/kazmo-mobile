@@ -2,7 +2,7 @@ import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'app_button.dart';
 import 'directions_button.dart';
 import 'res/button_behavior.dart';
@@ -22,7 +22,7 @@ class DirectionsButtonContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     if (button.compactInline) {
       return AppButton(
         variant: AppButtonVariant.ghost,
@@ -45,7 +45,7 @@ class DirectionsButtonContent extends StatelessWidget {
     );
   }
 
-  ButtonConfig _config(BuildContext context, PlaySpotColors colors, Color fg) =>
+  ButtonConfig _config(BuildContext context, AppColorTokens colors, Color fg) =>
       ButtonConfig(
         height:
             (button.height ?? 46).clamp(44.0, double.infinity) *

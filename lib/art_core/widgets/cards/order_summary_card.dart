@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_optical_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
@@ -5,7 +6,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
 import 'package:playspot/art_core/widgets/layout/dashed_divider.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -99,7 +100,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
       AppLogger.debug('OrderSummaryCard currency fallback to EGP: $e');
     }
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     const maxVisibleCanteenItems = 3;
     final subtitle = widget.subtitle;
     final statusText = widget.statusText;
@@ -130,7 +131,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
         color: colors.surface,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(color: colors.border, width: 1.0),
-        boxShadow: colors.cardShadow,
+        boxShadow: AppElevationTokens.shadowCard,
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -162,7 +163,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                         AppText(
                           text: subtitle,
                           variant: AppTextVariant.caption,
-                          color: colors.inkSecondary,
+                          color: colors.ink2,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -277,7 +278,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                           child: AppText(
                             text: row['label']?.toString() ?? '',
                             variant: AppTextVariant.label,
-                            color: colors.inkSecondary,
+                            color: colors.ink2,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -347,7 +348,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                         text: "${canteenSubtotal.toStringAsFixed(2)} $currency",
                         variant: AppTextVariant.label,
                         fontWeight: FontWeight.w600,
-                        color: colors.inkSecondary,
+                        color: colors.ink2,
                       ),
                     ],
                   ),
@@ -385,7 +386,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                                 variant: AppTextVariant.caption,
                                 maxLines: 1,
                                 color: item.status?.toLowerCase() == 'cancelled'
-                                    ? colors.inkSecondary
+                                    ? colors.ink2
                                     : colors.ink,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -402,7 +403,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                               variant: AppTextVariant.caption,
                               fontWeight: FontWeight.w600,
                               color: item.status?.toLowerCase() == 'cancelled'
-                                  ? colors.inkSecondary
+                                  ? colors.ink2
                                   : colors.ink,
                             ),
                           ],
@@ -543,7 +544,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
     );
   }
 
-  Widget _buildOrderStatusBadge(String status, PlaySpotColors colors) {
+  Widget _buildOrderStatusBadge(String status, AppColorTokens colors) {
     String label;
     Color color;
     switch (status.toLowerCase()) {

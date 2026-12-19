@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -8,7 +9,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/utils/extensions/spacing_extensions.dart';
 import 'package:playspot/art_core/widgets/layout/app_loader.dart';
 import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
@@ -34,7 +35,7 @@ class TournamentPromoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     context.watch<LocaleCubit>();
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final isArabic = context.locale.languageCode == 'ar';
     final title =
         (isArabic
@@ -61,10 +62,10 @@ class TournamentPromoCard extends StatelessWidget {
           gradient: const LinearGradient(
             begin: AlignmentDirectional.topStart,
             end: AlignmentDirectional.bottomEnd,
-            colors: [Color(0xFF111827), Color(0xFF1E293B), Color(0xFF0F172A)],
+            colors: [AppArtworkColors.mediaBlack, AppArtworkColors.slate800, AppArtworkColors.midnight],
           ),
-          border: Border.all(color: const Color(0xFF242F45)),
-          boxShadow: colors.cardShadow,
+          border: Border.all(color: AppArtworkColors.navy),
+          boxShadow: AppElevationTokens.shadowCard,
         ),
         child: Stack(
           children: [
@@ -78,7 +79,7 @@ class TournamentPromoCard extends StatelessWidget {
                         urlImg: imageUrl,
                         fit: BoxFit.cover,
                         placeholderWidget: Container(
-                          color: const Color(0xFF111827),
+                          color: AppArtworkColors.mediaBlack,
                           child: const Center(
                             child: AppLoader(size: 28, strokeWidth: 2),
                           ),
@@ -137,14 +138,14 @@ class TournamentPromoCard extends StatelessWidget {
                             PlaySpotSvgIcon(
                               PlaySpotIcons.trophy,
                               size: 12.sp,
-                              color: const Color(0xFFFBBF24),
+                              color: AppArtworkColors.amber400,
                             ),
                             4.horizontalSpace,
                             AppText(
                               text: AppStrings.tournaments.tr(),
                               variant: AppTextVariant.overline,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFFFBBF24),
+                              color: AppArtworkColors.amber400,
                             ),
                           ],
                         ),
@@ -165,7 +166,7 @@ class TournamentPromoCard extends StatelessWidget {
                             text: p.status.toLocalizedName(),
                             variant: AppTextVariant.overline,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF34D399),
+                            color: AppArtworkColors.mint,
                           ),
                         ),
                     ],
@@ -187,7 +188,7 @@ class TournamentPromoCard extends StatelessWidget {
                         Icon(
                           TablerIcons.clock,
                           size: 14.sp,
-                          color: const Color(0xFF818CF8),
+                          color: AppArtworkColors.indigo400,
                         ),
                         4.horizontalSpace,
                         _TournamentCountdownTimer(targetDate: targetDate),
@@ -234,7 +235,7 @@ class _TournamentCountdownTimer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return AppClockBuilder(
       builder: (context, now, child) {
         final difference = targetDate.difference(now);

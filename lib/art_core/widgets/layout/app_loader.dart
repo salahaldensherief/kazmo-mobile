@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 
 /// A custom gaming HUD neon loader widget designed specifically for PlaySpot.
 class AppLoader extends StatefulWidget {
@@ -52,7 +52,7 @@ class _AppLoaderState extends State<AppLoader>
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final loaderColor = widget.color ?? colors.accent;
 
     return Center(

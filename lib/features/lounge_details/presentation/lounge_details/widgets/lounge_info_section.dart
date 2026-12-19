@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/theme/app_sizes.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/text/font_manager.dart';
 import 'package:playspot/features/home/data/models/lounge_model.dart';
@@ -19,7 +19,7 @@ class LoungeInfoSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final description =
         (lounge.getDescription(context.locale.languageCode == 'ar') ?? '')
             .trim();
@@ -48,7 +48,7 @@ class LoungeInfoSection extends StatelessWidget {
                           text: description,
                           fontFamily: FontsManager.getFontFamily(context),
                           variant: AppTextVariant.body,
-                          color: colors.inkSecondary,
+                          color: colors.ink2,
                           height: 1.5,
                           maxLines: 3,
                           showAllTextOnTap: true,

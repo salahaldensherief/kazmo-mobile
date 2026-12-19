@@ -1,9 +1,10 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 import '../../domain/entities/tournament_entity.dart';
@@ -24,7 +25,7 @@ class BracketMatchNode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final winnerId = match.winnerId;
     final hasWinner = winnerId != null && winnerId.isNotEmpty;
     final p1IsWinner = hasWinner && winnerId == match.player1Id;
@@ -58,7 +59,7 @@ class BracketMatchNode extends StatelessWidget {
                       offset: const Offset(0, 4),
                     ),
                   ]
-                : colors.cardShadow,
+                : AppElevationTokens.shadowCard,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -108,7 +109,7 @@ class BracketMatchNode extends StatelessWidget {
                           text: AppStrings.liveNow.tr(),
                           variant: AppTextVariant.overline,
                           fontWeight: FontWeight.w700,
-                          color: colors.coral,
+                          color: colors.danger,
                         ),
                     ],
                   ),
@@ -136,7 +137,7 @@ class BracketMatchNode extends StatelessWidget {
   }
 
   Widget _buildPlayerRow({
-    required PlaySpotColors colors,
+    required AppColorTokens colors,
     required String? name,
     required int? score,
     required bool isWinner,
@@ -152,7 +153,7 @@ class BracketMatchNode extends StatelessWidget {
         : Colors.transparent;
     final scoreColor = isWinner
         ? (isGrandFinal ? colors.gold : colors.success)
-        : colors.inkSecondary;
+        : colors.ink2;
 
     return Container(
       padding: EdgeInsets.symmetric(
@@ -177,7 +178,7 @@ class BracketMatchNode extends StatelessWidget {
               text: displayName,
               variant: AppTextVariant.caption,
               fontWeight: isWinner ? FontWeight.w700 : FontWeight.w600,
-              color: isWinner ? colors.ink : colors.inkSecondary,
+              color: isWinner ? colors.ink : colors.ink2,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

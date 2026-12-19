@@ -1,6 +1,7 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
 import '../../room_card_presentation.dart';
 import 'room_archetype.dart';
@@ -24,7 +25,7 @@ class RoomCardBody extends StatelessWidget {
     required this.onToggle,
   });
 
-  Color _borderColor(PlaySpotColors colors) {
+  Color _borderColor(AppColorTokens colors) {
     final accent = room.archetypeAccent(colors);
     if (data.isSelected) return accent;
     if (!data.isAvailable) return colors.danger.withValues(alpha: 0.35);
@@ -39,7 +40,7 @@ class RoomCardBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final accent = room.archetypeAccent(colors);
     final borderColor = _borderColor(colors);
     final isSelected = data.isSelected;
@@ -48,7 +49,7 @@ class RoomCardBody extends StatelessWidget {
             accent.withValues(alpha: colors.isDark ? 0.14 : 0.05),
             colors.surface,
           )
-        : (data.isAvailable ? colors.surface : colors.surfaceSunken);
+        : (data.isAvailable ? colors.surface : colors.surfaceSubtle);
 
     return GestureDetector(
       onTap: onToggle,
@@ -60,7 +61,7 @@ class RoomCardBody extends StatelessWidget {
           color: cardBg,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: borderColor, width: isSelected ? 1.8 : 1.0),
-          boxShadow: colors.cardShadow,
+          boxShadow: AppElevationTokens.shadowCard,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

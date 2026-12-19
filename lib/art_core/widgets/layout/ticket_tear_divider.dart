@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 
 /// Perforated ticket-stub tear divider with left/right semicircular notches.
 /// Matches Screen 10 (My Vouchers & Rewards) on the PlaySpot Design Board.
@@ -11,7 +11,7 @@ class TicketTearDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return SizedBox(
       height: 18,
       child: Stack(

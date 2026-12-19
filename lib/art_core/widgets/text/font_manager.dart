@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../theme/app_typography_tokens.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 
 class FontsManager {
   /// KAZMO uses Tajawal for both Arabic and English UI text.
@@ -82,7 +82,7 @@ class FontsManager {
       letterSpacing ?? baseStyle?.letterSpacing,
     );
     final defaultColor =
-        color ?? baseStyle?.color ?? PlaySpotColors.of(context).ink;
+        color ?? baseStyle?.color ?? AppColorTokens.of(context).ink;
 
     if (baseStyle != null) {
       return baseStyle.copyWith(

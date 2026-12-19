@@ -5,21 +5,20 @@ import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_motion_tokens.dart';
 import 'package:playspot/art_core/theme/app_theme.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
 
 void main() {
   group('AppTheme Block 0 registration', () {
-    test('registers AppColorTokens without altering PlaySpotColors', () {
+    test('registers AppColorTokens without altering AppColorTokens', () {
       final light = AppTheme.lightTheme;
       final dark = AppTheme.darkTheme;
 
-      expect(light.extension<PlaySpotColors>(), same(PlaySpotColors.light));
-      expect(dark.extension<PlaySpotColors>(), same(PlaySpotColors.dark));
+      expect(light.extension<AppColorTokens>(), same(AppColorTokens.light));
+      expect(dark.extension<AppColorTokens>(), same(AppColorTokens.dark));
       expect(light.extension<AppColorTokens>(), same(AppColorTokens.light));
       expect(dark.extension<AppColorTokens>(), same(AppColorTokens.dark));
 
-      expect(light.scaffoldBackgroundColor, PlaySpotColors.light.canvas);
-      expect(dark.scaffoldBackgroundColor, PlaySpotColors.dark.canvas);
+      expect(light.scaffoldBackgroundColor, AppColorTokens.light.canvas);
+      expect(dark.scaffoldBackgroundColor, AppColorTokens.dark.canvas);
     });
 
     test('AppColorTokens lerp interpolates cleanly between light and dark', () {

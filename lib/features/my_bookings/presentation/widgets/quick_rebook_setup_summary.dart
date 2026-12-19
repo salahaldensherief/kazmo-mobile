@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/app_strings.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import '../../data/models/booking_model.dart';
 import '../quick_rebook_state.dart';
@@ -21,7 +21,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final isArabic = context.locale.languageCode == 'ar';
     final loungeName = state.lounge?.name ?? booking.loungeName;
     final roomName = state.room?.getDisplayTitle(isArabic) ?? booking.roomName;
@@ -66,7 +66,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.gamepad_outlined,
-                    color: colors.inkSecondary,
+                    color: colors.ink2,
                     size: 14.sp,
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),
@@ -75,7 +75,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                       text:
                           '$playMode • ${durationHours.toStringAsFixed(durationHours % 1 == 0 ? 0 : 1)} ${AppStrings.hour.tr()}',
                       variant: AppTextVariant.overline,
-                      color: colors.inkSecondary,
+                      color: colors.ink2,
                     ),
                   ),
                 ],

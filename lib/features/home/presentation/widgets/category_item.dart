@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/animations/play_spot_pressable.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 import '../../../../art_core/widgets/text/font_manager.dart';
@@ -70,7 +71,7 @@ class CategoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final remoteUrl = imageUrl?.trim();
     final fallbackAsset = _resolveFallbackCover(name);
     final radius = BorderRadius.circular(18.r);
@@ -94,8 +95,8 @@ class CategoryItem extends StatelessWidget {
                 width: isSelected ? 2.2 : 1,
               ),
               boxShadow: isSelected
-                  ? colors.accentButtonShadow
-                  : colors.cardShadow,
+                  ? AppElevationTokens.shadowCard
+                  : AppElevationTokens.shadowCard,
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16.r),
@@ -127,8 +128,8 @@ class CategoryItem extends StatelessWidget {
                           stops: const [0.25, 0.65, 1.0],
                           colors: [
                             Colors.transparent,
-                            const Color(0xFF0F172A).withValues(alpha: 0.35),
-                            const Color(0xFF090D16).withValues(alpha: 0.90),
+                            AppArtworkColors.midnight.withValues(alpha: 0.35),
+                            AppArtworkColors.heroNavy.withValues(alpha: 0.90),
                           ],
                         ),
                       ),

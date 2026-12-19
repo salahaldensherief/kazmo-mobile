@@ -7,7 +7,7 @@ class _ExtendSessionButtonState extends State<ExtendSessionButton> {
     final cubit = context.read<ActiveSessionCubit>();
     final session = cubit.state.session;
     if (session == null || session.isExtensionPending) return;
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     _open = true;
     try {
       await showModalBottomSheet<void>(
@@ -27,7 +27,7 @@ class _ExtendSessionButtonState extends State<ExtendSessionButton> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return BlocBuilder<ActiveSessionCubit, ActiveSessionState>(
       buildWhen: (previous, current) =>
           previous.session != current.session ||

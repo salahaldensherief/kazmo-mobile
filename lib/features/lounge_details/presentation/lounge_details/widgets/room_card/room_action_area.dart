@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/widgets/text/price_widget.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
@@ -33,7 +33,7 @@ class RoomActionArea extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!isAvailable) return const SizedBox.shrink();
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final isDistinctTable =
         room.archetype == RoomArchetype.billiards ||
         room.archetype == RoomArchetype.pingPong ||
@@ -67,7 +67,7 @@ class RoomActionArea extends StatelessWidget {
                 AppText(
                   text: AppStrings.from.tr(),
                   variant: AppTextVariant.overline,
-                  color: colors.inkSecondary,
+                  color: colors.ink2,
                 ),
               if (rate.hasOffer) ...[
                 AppText(
@@ -85,7 +85,7 @@ class RoomActionArea extends StatelessWidget {
               AppText(
                 text: AppStrings.perHour.tr(),
                 variant: AppTextVariant.overline,
-                color: colors.inkSecondary,
+                color: colors.ink2,
                 fontWeight: FontWeight.w600,
               ),
               const SizedBox(height: AppSpacingTokens.s8),

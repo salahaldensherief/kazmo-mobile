@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../art_core/app_strings.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 
 class CanteenQtyStepper extends StatelessWidget {
@@ -22,7 +22,7 @@ class CanteenQtyStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final effectiveAccent = accentColor ?? colors.accent;
     final canAdd = onAdd != null;
     if (qty == 0) {

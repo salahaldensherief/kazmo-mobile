@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 
 /// Read-only rating display widget supporting full, half, and empty stars.
 class RatingDisplayWidget extends StatelessWidget {
@@ -24,7 +24,7 @@ class RatingDisplayWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final effectiveFilledColor = filledColor ?? colors.warning;
     final effectiveUnfilledColor = unfilledColor ?? colors.borderStrong;
     final isRtl = Directionality.of(context) == TextDirection.rtl;

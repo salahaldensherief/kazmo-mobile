@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 class QuickRebookHeader extends StatelessWidget {
@@ -14,7 +14,7 @@ class QuickRebookHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Row(
       children: [
         Container(
@@ -40,7 +40,7 @@ class QuickRebookHeader extends StatelessWidget {
               AppText(
                 text: AppStrings.quickRebookSubtitle.tr(),
                 variant: AppTextVariant.caption,
-                color: colors.inkSecondary,
+                color: colors.ink2,
               ),
             ],
           ),
@@ -48,7 +48,7 @@ class QuickRebookHeader extends StatelessWidget {
         IconButton(
           icon: Icon(
             Icons.close_rounded,
-            color: colors.inkSecondary,
+            color: colors.ink2,
             size: 20.sp,
           ),
           onPressed: onClose,

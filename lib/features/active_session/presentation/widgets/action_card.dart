@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -7,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/buttons/app_button.dart';
 import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
 import '../../../../art_core/widgets/buttons/res/button_content.dart';
@@ -30,7 +31,7 @@ class ActionCard extends StatelessWidget {
   });
 
   void _showConfirmationDialog(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     showDialog(
       context: context,
       builder: (dialogContext) => Dialog(
@@ -70,7 +71,7 @@ class ActionCard extends StatelessWidget {
                   args: [label, cost.toInt().toString()],
                 ),
                 variant: AppTextVariant.body,
-                color: colors.inkSecondary,
+                color: colors.ink2,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: AppSpacingTokens.s24),
@@ -125,7 +126,7 @@ class ActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Expanded(
       child: Material(
         color: Colors.transparent,
@@ -146,7 +147,7 @@ class ActionCard extends StatelessWidget {
               color: colors.surface,
               borderRadius: BorderRadius.circular(18.r),
               border: Border.all(color: colors.border, width: 1),
-              boxShadow: colors.cardShadow,
+              boxShadow: AppElevationTokens.shadowCard,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,

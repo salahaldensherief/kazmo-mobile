@@ -1,7 +1,7 @@
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +25,7 @@ class LoungeRoomComparison extends StatelessWidget {
             state.rooms,
             isArabic: context.locale.languageCode == 'ar',
           );
-          final colors = PlaySpotColors.of(context);
+          final colors = AppColorTokens.of(context);
           final rate = facts.minimumBaseRate;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -69,7 +69,7 @@ class LoungeRoomComparison extends StatelessWidget {
                       },
                     ),
                     style: AppTypographyTokens.caption().copyWith(
-                      color: colors.inkSecondary,
+                      color: colors.ink2,
                     ),
                   ),
                 ),

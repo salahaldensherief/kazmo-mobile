@@ -4,7 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
@@ -36,7 +36,7 @@ class BracketRoundHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final isFinal = roundsFromFinal == 0;
     return Container(
       alignment: Alignment.center,
@@ -69,7 +69,7 @@ class BracketEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -79,7 +79,7 @@ class BracketEmptyState extends StatelessWidget {
         AppText(
           text: AppStrings.tournamentBracket.tr(),
           style: AppTypographyTokens.title().copyWith(
-            color: colors.inkSecondary,
+            color: colors.ink2,
 
             fontWeight: FontWeight.bold,
           ),

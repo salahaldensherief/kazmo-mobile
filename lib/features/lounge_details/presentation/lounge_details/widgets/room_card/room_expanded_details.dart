@@ -1,7 +1,7 @@
 import '../../room_card_presentation.dart';
 import 'room_theme_extension.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
 import 'room_constants.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -27,7 +27,7 @@ class RoomExpandedDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final accent = room.archetypeAccent(colors);
     final features = room.getFeatures(isArabic);
     final configuration =
@@ -55,7 +55,7 @@ class RoomExpandedDetails extends StatelessWidget {
         AppText(
           text: AppStrings.activityBaseRateNote.tr(),
           variant: AppTextVariant.caption,
-          color: colors.inkSecondary,
+          color: colors.ink2,
         ),
       if (room.images.isNotEmpty)
         RoomGalleryButton(room: room, themeColor: accent),

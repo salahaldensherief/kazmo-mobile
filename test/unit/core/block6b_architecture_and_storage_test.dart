@@ -5,7 +5,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:playspot/art_core/router/app_router.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/back_button_widget.dart';
 import 'package:playspot/core/cache/preference_manager.dart';
 import 'package:playspot/core/error/failures.dart';
@@ -135,7 +135,7 @@ void main() {
           designSize: const Size(390, 844),
           builder: (_, _) => MaterialApp(
             theme: ThemeData.light().copyWith(
-              extensions: const [PlaySpotColors.light],
+              extensions: const [AppColorTokens.light],
             ),
             home: const Scaffold(body: BackButtonWidget(semanticLabel: 'Back')),
           ),

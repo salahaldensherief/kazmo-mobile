@@ -1,6 +1,6 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 
 class AppDivider extends StatelessWidget {
   final double? verticalPadding;
@@ -10,7 +10,7 @@ class AppDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: verticalPadding ?? AppSpacingTokens.s16,

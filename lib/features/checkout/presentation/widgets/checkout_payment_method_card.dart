@@ -87,7 +87,7 @@ class _MethodBadge extends StatelessWidget {
   const _MethodBadge({required this.kind});
 
   /// Documented Vodafone Cash brand constant.
-  static const Color _vodafoneRed = Color(0xFFE60000);
+  static const Color _vodafoneRed = AppArtworkColors.vodafone;
 
   @override
   Widget build(BuildContext context) {

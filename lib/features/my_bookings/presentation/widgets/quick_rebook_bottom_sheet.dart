@@ -9,7 +9,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/router/router_keys.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/buttons/app_button.dart';
 import '../../../../../art_core/widgets/buttons/res/button_behavior.dart';
 import '../../../../../art_core/widgets/buttons/res/button_content.dart';
@@ -117,7 +117,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       padding: EdgeInsetsDirectional.only(
         start: AppSpacingTokens.s20,
@@ -148,7 +148,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
     );
   }
 
-  Widget _buildLoading(PlaySpotColors colors) {
+  Widget _buildLoading(AppColorTokens colors) {
     return SizedBox(
       height: 280.h,
       child: Column(
@@ -159,7 +159,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
           AppText(
             text: AppStrings.quickRebookChecking.tr(),
             variant: AppTextVariant.label,
-            color: colors.inkSecondary,
+            color: colors.ink2,
           ),
         ],
       ),
@@ -168,7 +168,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
 
   Widget _buildUnavailable(
     BuildContext context,
-    PlaySpotColors colors,
+    AppColorTokens colors,
     QuickRebookState state,
   ) {
     return Padding(
@@ -192,7 +192,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
                 ? AppStrings.quickRebookSlotsLoadFailed.tr()
                 : AppStrings.quickRebookUnavailableMessage.tr(),
             variant: AppTextVariant.caption,
-            color: colors.inkSecondary,
+            color: colors.ink2,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacingTokens.s20),
@@ -232,7 +232,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
 
   Widget _buildReady(
     BuildContext context,
-    PlaySpotColors colors,
+    AppColorTokens colors,
     QuickRebookState state,
   ) {
     return SingleChildScrollView(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../theme/play_spot_icons.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 
 /// Unified bespoke PlaySpot vector icon renderer.
 ///
@@ -28,7 +28,7 @@ class PlaySpotSvgIcon extends StatelessWidget {
   bool get _isPlaySpotToken =>
       assetPath.startsWith('assets/icons/playspot/ps_');
 
-  Color _defaultColor(PlaySpotColors colors) {
+  Color _defaultColor(AppColorTokens colors) {
     switch (assetPath) {
       case PlaySpotIcons.trophy:
       case PlaySpotIcons.medalCrown:
@@ -48,7 +48,7 @@ class PlaySpotSvgIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (_isPlaySpotToken) {
-      final colors = PlaySpotColors.of(context);
+      final colors = AppColorTokens.of(context);
       final effectiveTint = color ?? _defaultColor(colors);
       return SvgPicture.asset(
         assetPath,

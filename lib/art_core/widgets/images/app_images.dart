@@ -10,7 +10,7 @@ import 'package:photo_view/photo_view.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../core/cache/app_cache_manager.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 import 'image_decode_size.dart';
 
 class AppImage extends StatelessWidget {
@@ -354,7 +354,7 @@ class AppImage extends StatelessWidget {
                 ? "G"
                 : fallbackName.substring(0, 1).toUpperCase(),
             style: AppTypographyTokens.heading().copyWith(
-              color: PlaySpotColors.of(context).accent,
+              color: AppColorTokens.of(context).accent,
               fontWeight: FontWeight.w600,
             ),
           ),

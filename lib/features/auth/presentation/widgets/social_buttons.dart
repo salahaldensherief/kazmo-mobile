@@ -5,7 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/assets_manager.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/svg_icon/svg_icon_widget.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 
@@ -18,7 +18,7 @@ class SocialButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Column(
       children: [
         Row(
@@ -62,7 +62,7 @@ class SocialButtons extends StatelessWidget {
   }
 
   Widget _socialMediaContainer({
-    required PlaySpotColors colors,
+    required AppColorTokens colors,
     required String label,
     String? image,
     void Function()? onTap,

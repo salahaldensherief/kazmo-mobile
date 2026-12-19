@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
 
 import '../../app_strings.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 import '../text/app_text.dart';
 
 class LoungeStatusBadge extends StatefulWidget {
@@ -70,7 +70,7 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
   @override
   Widget build(BuildContext context) {
     context.watch<LocaleCubit>();
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final fg = widget.isOpen ? colors.success : colors.danger;
     final bg = widget.isOpen ? colors.successSoft : colors.dangerSoft;
     return Container(

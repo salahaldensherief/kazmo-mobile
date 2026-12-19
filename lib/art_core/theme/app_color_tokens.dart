@@ -115,6 +115,22 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
   final Color heroBorder;
 
   /// Alias for [surfaceSubtle] (`surface-2` in `02-tokens.md`).
+  bool get isDark => canvas.computeLuminance() < .2;
+  Color get secondaryAccent => isDark ? const Color(0xFF818CF8) : const Color(0xFF4338CA);
+ Color get secondaryAccentSoft => isDark ? const Color(0xFF202243) : const Color(0xFFE0E7FF);
+ Color get onDarkSurface => dark.ink;
+ Color get onDarkMuted => dark.ink2;
+ Color get shimmerBase => isDark ? Color(0xFF1A2233) : Color(0xFFF1F3F6);
+  Color get shimmerHighlight => isDark ? Color(0xFF223047) : Color(0xFFE9ECF1);
+
+  LinearGradient get primaryGradient => LinearGradient(
+    begin: AlignmentDirectional.centerStart,
+    end: AlignmentDirectional.centerEnd,
+    colors: isDark
+        ? const [Color(0xFF6265F1), Color(0xFF4338CA)]
+        : const [Color(0xFF4338CA), Color(0xFF4338CA)],
+  );
+
   Color get surface2 => surfaceSubtle;
 
   /// Alias for [surfaceRaised] (`surface-3` in `02-tokens.md`).
@@ -414,4 +430,63 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
       heroBorder: Color.lerp(heroBorder, other.heroBorder, t)!,
     );
   }
+}
+
+/// Fixed pigments for artwork, media overlays and native branding.
+abstract final class AppArtworkColors {
+  static const mediaScrim = Color(0xCC0F172A);
+  static const electricCyan = Color(0xFF00F2FE);
+  static const emerald950 = Color(0xFF022C22);
+  static const sky600 = Color(0xFF0284C7);
+  static const sky700 = Color(0xFF0369A1);
+  static const emerald700 = Color(0xFF047857);
+  static const emerald900 = Color(0xFF064E3B);
+  static const emerald800 = Color(0xFF065F46);
+  static const heroNavy = Color(0xFF090D16);
+  static const navDark = Color(0xFF0B0C10);
+  static const sky900 = Color(0xFF0C4A6E);
+  static const graphite = Color(0xFF0D0E14);
+  static const midnight = Color(0xFF0F172A);
+  static const slate900 = Color(0xFF11121A);
+  static const mediaBlack = Color(0xFF111827);
+  static const facebook = Color(0xFF1877F2);
+  static const heroIndigo = Color(0xFF191B2C);
+  static const indigo950 = Color(0xFF1E1B4B);
+  static const slate800 = Color(0xFF1E293B);
+  static const gray800 = Color(0xFF1F2937);
+  static const navy = Color(0xFF242F45);
+  static const indigo900 = Color(0xFF312E81);
+  static const mint = Color(0xFF34D399);
+  static const sky400 = Color(0xFF38BDF8);
+  static const indigo700 = Color(0xFF4338CA);
+  static const amber950 = Color(0xFF451A03);
+  static const indigo600 = Color(0xFF4F46E5);
+  static const electricBlue = Color(0xFF4FACFE);
+  static const mintLight = Color(0xFF6EE7B7);
+  static const indigo400 = Color(0xFF818CF8);
+  static const violet500 = Color(0xFF8B5CF6);
+  static const blue300 = Color(0xFF93C5FD);
+  static const indigo300 = Color(0xFFA5B4FC);
+  static const mintPale = Color(0xFFA7F3D0);
+  static const amber700 = Color(0xFFB45309);
+  static const slate300 = Color(0xFFCBD5E1);
+  static const bronze = Color(0xFFCD7F32);
+  static const amber600 = Color(0xFFD97706);
+  static const red600 = Color(0xFFDC2626);
+  static const sky100 = Color(0xFFE0F2FE);
+  static const vodafone = Color(0xFFE60000);
+  static const mintWhite = Color(0xFFECFDF5);
+  static const red500 = Color(0xFFEF4444);
+  static const gray100 = Color(0xFFF1F3F6);
+  static const amber500 = Color(0xFFF59E0B);
+  static const navLight = Color(0xFFF6F7FB);
+  static const slate50 = Color(0xFFF8FAFC);
+  static const orange400 = Color(0xFFFB923C);
+  static const amber400 = Color(0xFFFBBF24);
+  static const red300 = Color(0xFFFCA5A5);
+  static const amber300 = Color(0xFFFCD34D);
+  static const rose300 = Color(0xFFFDA4AF);
+  static const amber200 = Color(0xFFFDE68A);
+  static const amber100 = Color(0xFFFEF3C7);
+  static const white = Color(0xFFFFFFFF);
 }

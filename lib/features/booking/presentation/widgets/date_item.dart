@@ -1,9 +1,10 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
-import '../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 
 class DateItem extends StatelessWidget {
@@ -22,7 +23,7 @@ class DateItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -46,7 +47,7 @@ class DateItem extends StatelessWidget {
                     spreadRadius: 1,
                   ),
                 ]
-              : colors.cardShadow,
+              : AppElevationTokens.shadowCard,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -61,7 +62,7 @@ class DateItem extends StatelessWidget {
                   ? (colors.isDark
                         ? colors.ink
                         : colors.onAccent.withValues(alpha: 0.85))
-                  : colors.inkSecondary,
+                  : colors.ink2,
             ),
             const SizedBox(height: AppSpacingTokens.s4),
             AppText(

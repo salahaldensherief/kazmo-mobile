@@ -83,7 +83,7 @@ class KazmoAvatar extends StatelessWidget {
                       ? const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Color(0xFF4338CA), Color(0xFF8B5CF6)],
+                          colors: [AppArtworkColors.indigo700, AppArtworkColors.violet500],
                         )
                       : null,
                 ),

@@ -1,7 +1,7 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 class RoomDetailChip extends StatelessWidget {
@@ -15,7 +15,7 @@ class RoomDetailChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final effectiveAccent = colors.isDark ? themeColor : colors.accent;
     return Container(
       padding: EdgeInsets.symmetric(
@@ -25,7 +25,7 @@ class RoomDetailChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.isDark
             ? Colors.white.withValues(alpha: 0.03)
-            : colors.surfaceSunken,
+            : colors.surfaceSubtle,
         borderRadius: BorderRadius.circular(6.r),
         border: Border.all(
           color: colors.isDark
@@ -48,7 +48,7 @@ class RoomDetailChip extends StatelessWidget {
             child: AppText(
               text: label,
               variant: AppTextVariant.caption,
-              color: colors.isDark ? Colors.white70 : colors.inkSecondary,
+              color: colors.isDark ? Colors.white70 : colors.ink2,
             ),
           ),
         ],

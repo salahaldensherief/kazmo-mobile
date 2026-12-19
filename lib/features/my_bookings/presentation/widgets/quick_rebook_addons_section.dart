@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/app_strings.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import '../quick_rebook_cubit.dart';
 import '../quick_rebook_state.dart';
@@ -21,7 +21,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final isArabic = context.locale.languageCode == 'ar';
 
     return Column(
@@ -52,7 +52,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.local_cafe_outlined,
-                      color: colors.inkSecondary,
+                      color: colors.ink2,
                       size: 16.sp,
                     ),
                     const SizedBox(width: AppSpacingTokens.s8),
@@ -69,7 +69,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
                             text:
                                 '${extra.price.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
                             variant: AppTextVariant.overline,
-                            color: colors.inkSecondary,
+                            color: colors.ink2,
                           ),
                         ],
                       ),
@@ -113,7 +113,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
   }
 
   Widget _buildQuantityButton(
-    PlaySpotColors colors, {
+    AppColorTokens colors, {
     required IconData icon,
     required VoidCallback onTap,
     bool isPrimary = false,

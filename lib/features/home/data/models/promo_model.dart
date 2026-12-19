@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
@@ -59,8 +60,8 @@ class PromoModel extends Equatable {
     // ... existing colors getter logic ...
     if (hexColors.isEmpty) {
       return [
-        const Color(0xFF00F2FE),
-        const Color(0xFF4FACFE),
+        AppArtworkColors.electricCyan,
+        AppArtworkColors.electricBlue,
       ]; // Default gradient
     }
     final mappedColors = hexColors.map((hex) {

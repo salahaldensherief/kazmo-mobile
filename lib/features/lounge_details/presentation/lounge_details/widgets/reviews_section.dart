@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -8,7 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
@@ -86,7 +87,7 @@ class ReviewsSection extends StatelessWidget {
   }
 
   Widget _buildReviewCard(BuildContext context, ReviewModel review) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final avatar = (review.userAvatar ?? '').trim();
     final comment = review.comment ?? '';
     return Container(
@@ -96,7 +97,7 @@ class ReviewsSection extends StatelessWidget {
         color: colors.surface,
         borderRadius: BorderRadius.circular(18.r),
         border: Border.all(color: colors.border),
-        boxShadow: colors.cardShadow,
+        boxShadow: AppElevationTokens.shadowCard,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,7 +141,7 @@ class ReviewsSection extends StatelessWidget {
               AppText(
                 text: DateFormat('dd/MM/yyyy').format(review.createdAt),
                 variant: AppTextVariant.overline,
-                color: colors.inkSecondary,
+                color: colors.ink2,
               ),
             ],
           ),
@@ -149,7 +150,7 @@ class ReviewsSection extends StatelessWidget {
             AppText(
               text: comment,
               variant: AppTextVariant.caption,
-              color: colors.inkSecondary,
+              color: colors.ink2,
               height: 1.4,
             ),
           ],
@@ -163,7 +164,7 @@ class ReviewsSection extends StatelessWidget {
     ReviewModel review,
     int totalCount,
   ) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       margin: EdgeInsets.only(bottom: AppSpacingTokens.s12),
       child: Stack(
@@ -232,7 +233,7 @@ class ReviewsSection extends StatelessWidget {
     double avgRating,
     int totalCount,
   ) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Container(
       margin: EdgeInsets.only(
         bottom: AppSpacingTokens.s16,
@@ -243,7 +244,7 @@ class ReviewsSection extends StatelessWidget {
         color: colors.surface,
         borderRadius: BorderRadius.circular(18.r),
         border: Border.all(color: colors.warning.withValues(alpha: 0.25)),
-        boxShadow: colors.cardShadow,
+        boxShadow: AppElevationTokens.shadowCard,
       ),
       child: Row(
         children: [
@@ -292,7 +293,7 @@ class ReviewsSection extends StatelessWidget {
                     args: [totalCount.toString()],
                   ),
                   variant: AppTextVariant.caption,
-                  color: colors.inkSecondary,
+                  color: colors.ink2,
                 ),
               ],
             ),

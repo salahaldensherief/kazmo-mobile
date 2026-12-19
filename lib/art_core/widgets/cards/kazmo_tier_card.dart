@@ -45,10 +45,10 @@ class KazmoTierCard extends StatelessWidget {
   });
 
   Color? _tierAccentColor() => switch (tierStyle) {
-    KazmoLoyaltyTier.bronze => const Color(0xFFCD7F32),
-    KazmoLoyaltyTier.silver => const Color(0xFFCBD5E1),
-    KazmoLoyaltyTier.gold => const Color(0xFFF59E0B),
-    KazmoLoyaltyTier.platinum => const Color(0xFF38BDF8),
+    KazmoLoyaltyTier.bronze => AppArtworkColors.bronze,
+    KazmoLoyaltyTier.silver => AppArtworkColors.slate300,
+    KazmoLoyaltyTier.gold => AppArtworkColors.amber500,
+    KazmoLoyaltyTier.platinum => AppArtworkColors.sky400,
     null => null,
   };
 

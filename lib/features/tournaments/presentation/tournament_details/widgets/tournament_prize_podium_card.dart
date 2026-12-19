@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/play_spot_icons.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/cards/play_spot_surface_card.dart';
 import '../../../../../art_core/widgets/svg_icon/play_spot_svg_icon.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
@@ -24,7 +24,7 @@ class TournamentPrizePodiumCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (prizes.isEmpty) return const SizedBox.shrink();
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final sorted = [...prizes]
       ..sort((a, b) => a.placement.compareTo(b.placement));
     final topThree = sorted.take(3).toList();
@@ -55,7 +55,7 @@ class TournamentPrizePodiumCard extends StatelessWidget {
     );
   }
 
-  Widget _buildPodiumTile(PlaySpotColors colors, TournamentPrizeEntity prize) {
+  Widget _buildPodiumTile(AppColorTokens colors, TournamentPrizeEntity prize) {
     final isFirst = prize.placement == 1;
     final rankLabel = prize.placement == 1
         ? AppStrings.firstPlace.tr()
@@ -71,7 +71,7 @@ class TournamentPrizePodiumCard extends StatelessWidget {
         vertical: AppSpacingTokens.s12,
       ),
       decoration: BoxDecoration(
-        color: isFirst ? colors.goldSoft : colors.surfaceSunken,
+        color: isFirst ? colors.goldSoft : colors.surfaceSubtle,
         borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
           color: isFirst ? colors.gold.withValues(alpha: 0.45) : colors.border,
@@ -86,7 +86,7 @@ class TournamentPrizePodiumCard extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.s4),
           AppText(
             text: rankLabel,
-            color: isFirst ? colors.warning : colors.inkSecondary,
+            color: isFirst ? colors.warning : colors.ink2,
             variant: AppTextVariant.overline,
             fontWeight: FontWeight.w700,
             maxLines: 1,

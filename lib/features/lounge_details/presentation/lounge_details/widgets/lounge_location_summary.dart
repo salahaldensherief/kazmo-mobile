@@ -3,7 +3,7 @@ import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/directions_button.dart';
 import 'package:playspot/features/home/data/models/lounge_model.dart';
 
@@ -13,7 +13,7 @@ class LoungeLocationSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final address = (lounge.address ?? '').trim();
     final city = (lounge.city ?? '').trim();
     final distance = lounge.getFormattedDistance(
@@ -29,7 +29,7 @@ class LoungeLocationSummary extends StatelessWidget {
               Icon(
                 Icons.location_on_outlined,
                 size: 20,
-                color: colors.inkSecondary,
+                color: colors.ink2,
               ),
               const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
@@ -50,7 +50,7 @@ class LoungeLocationSummary extends StatelessWidget {
                           : 'lounge_distance_summary')
                       .tr(namedArgs: {'distance': distance}),
               style: AppTypographyTokens.caption().copyWith(
-                color: colors.inkSecondary,
+                color: colors.ink2,
               ),
             ),
           ),

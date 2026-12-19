@@ -16,29 +16,29 @@ chosen silently here.
 | `surface` | `#FFFFFF` | `#121826` | SHARED |
 | `surface-subtle` / `surface-2` | `#F1F3F6` | `#1A2233` | SHARED |
 | `surface-raised` / `surface-3` | `#FBFCFE` | `#202A3D` | SHARED |
-| `border` | `#C0C9D6` | `#273244` | SHARED |
-| `border-strong` | `#C0C9D6` | `#3A4A63` | MOBILE |
+| `border` | `#DCE2EC` | `#273244` | SHARED |
+| `border-strong` | `#DCE2EC` | `#3A4A63` | MOBILE |
 | `border-control` | `#868F9D` | `#626B7B` | SHARED |
 | `ink` | `#111827` | `#F8FAFC` | SHARED |
 | `ink-2` | `#5B6472` | `#94A3B8` | SHARED |
-| `ink-muted` | `#9CA3AF` | `#64748B` | SHARED |
+| `ink-muted` | `#626D7D` | `#64748B` | SHARED |
 | `accent` | `#4338CA` | `#6265F1` | SHARED |
-| `accent-press` | `#3730A3` | `#7C7FF5` | SHARED |
+| `accent-press` | `#3730A3` | `#514FCB` | SHARED |
 | `accent-soft` | `#EEF0FF` | `rgba(98,101,241,.16)` | SHARED |
 | `accent-border` | `#C7CBF7` | `rgba(98,101,241,.48)` | SHARED |
 | `on-accent` | `#FFFFFF` | `#FFFFFF` | SHARED |
-| `success` | `#059669` | `#34D399` | SHARED |
+| `success` | `#04734E` | `#34D399` | SHARED |
 | `success-soft` | `#ECFDF5` | `rgba(52,211,153,.12)` | SHARED |
-| `warning` | `#D97706` | `#FBBF24` | SHARED |
+| `warning` | `#964A0C` | `#FBBF24` | SHARED |
 | `warning-soft` | `#FFF7ED` | `rgba(251,191,36,.12)` | SHARED |
-| `danger` | `#DC2626` | `#F87171` | SHARED |
+| `danger` | `#BF2032` | `#F87171` | SHARED |
 | `danger-soft` | `#FEF2F2` | `rgba(248,113,113,.12)` | SHARED |
 | `live` | `#111827` | `#080B12` | MOBILE |
 | `scrim` (mobile) | `rgba(17,24,39,.44)` | `rgba(0,0,0,.62)` | MOBILE |
 | `scrim` (dashboard) | `rgba(17,24,39,.46)` | `rgba(0,0,0,.62)` | DASHBOARD |
 | `skeleton` | `linear-gradient(90deg,#F1F3F6,#E9ECF1,#F1F3F6)` | `linear-gradient(90deg,#1A2233,#223047,#1A2233)` | SHARED |
 | `hero-indigo` | `linear-gradient(135deg,#312E81,#4338CA 55%,#6366F1)` | `linear-gradient(135deg,#1E1B4B,#312E81 55%,#4F46E5)` | MOBILE — hero only |
-| `hero-gold` | `linear-gradient(90deg,#B45309,#F59E0B 55%,#FBBF24)` | `linear-gradient(90deg,#92400E,#D97706 55%,#FBBF24)` | MOBILE — hero only |
+| `hero-gold` | `linear-gradient(90deg,#B45309,#F59E0B 55%,#FBBF24)` | `linear-gradient(90deg,#92400E,#964A0C 55%,#FBBF24)` | MOBILE — hero only |
 | `hero-stat` | `linear-gradient(135deg,#EEF2FF,#E0E7FF)` | `linear-gradient(135deg,#1E1B4B,#312E81)` | MOBILE — hero only |
 | `hero-share` | `linear-gradient(135deg,#EEF2FF,#F5F3FF)` | `linear-gradient(135deg,#1E1B4B,#312E81)` | MOBILE — hero only |
 | `hero-pattern` | `repeating-linear-gradient(135deg,rgba(67,56,202,.10) 0 1px,transparent 1px 8px)` | `repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 1px,transparent 1px 8px)` | MOBILE — hero only |

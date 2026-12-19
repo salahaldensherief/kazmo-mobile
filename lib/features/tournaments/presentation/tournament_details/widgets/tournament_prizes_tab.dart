@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/play_spot_icons.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/cards/play_spot_surface_card.dart';
 import '../../../../../art_core/widgets/layout/app_state_view.dart';
 import '../../../../../art_core/widgets/svg_icon/play_spot_svg_icon.dart';
@@ -21,7 +22,7 @@ class TournamentPrizesTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     if (prizes.isEmpty) {
       return AppStateView.empty(
         title: AppStrings.noResults,
@@ -63,7 +64,7 @@ class TournamentPrizesTab extends StatelessWidget {
   }
 
   Widget _buildPrizePoolHeader(
-    PlaySpotColors colors,
+    AppColorTokens colors,
     List<TournamentPrizeEntity> prizes,
   ) {
     final totalAmount = prizes.fold(0.0, (sum, p) => sum + p.amount);
@@ -72,10 +73,10 @@ class TournamentPrizesTab extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
-        gradient: colors.metallicHeaderGradient,
+        color: colors.surfaceRaised,
         borderRadius: BorderRadius.circular(18.r),
         border: Border.all(color: colors.gold.withValues(alpha: 0.4)),
-        boxShadow: colors.cardShadow,
+        boxShadow: AppElevationTokens.shadowCard,
       ),
       child: Row(
         children: [
@@ -103,7 +104,7 @@ class TournamentPrizesTab extends StatelessWidget {
                 AppText(
                   text:
                       '${totalAmount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
-                  color: const Color(0xFFFBBF24),
+                  color: AppArtworkColors.amber400,
                   variant: AppTextVariant.heading,
                   fontWeight: FontWeight.w700,
                 ),
@@ -116,7 +117,7 @@ class TournamentPrizesTab extends StatelessWidget {
   }
 
   Widget _buildExtraPrizeRow(
-    PlaySpotColors colors,
+    AppColorTokens colors,
     TournamentPrizeEntity prize,
   ) {
     final desc = prize.description;
@@ -143,7 +144,7 @@ class TournamentPrizesTab extends StatelessWidget {
                 if (desc != null && desc.isNotEmpty)
                   AppText(
                     text: desc,
-                    color: colors.inkSecondary,
+                    color: colors.ink2,
                     variant: AppTextVariant.caption,
                   ),
               ],

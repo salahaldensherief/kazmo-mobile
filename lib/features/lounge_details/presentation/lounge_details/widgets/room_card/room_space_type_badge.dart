@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
@@ -36,7 +36,7 @@ class RoomSpaceTypeBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final label = switch (room.spaceTypeName) {
       'private' => AppStrings.roomPrivate.tr(),
       'open_area' => AppStrings.openArea.tr(),
@@ -55,7 +55,7 @@ class RoomSpaceTypeBadge extends StatelessWidget {
         vertical: AppSpacingTokens.s4,
       ),
       decoration: BoxDecoration(
-        color: isNeutral ? colors.surfaceSunken : room.archetypeSoftBg(colors),
+        color: isNeutral ? colors.surfaceSubtle : room.archetypeSoftBg(colors),
         borderRadius: BorderRadius.circular(999),
         border: Border.all(
           color: isNeutral ? colors.border : themeColor.withValues(alpha: 0.25),
@@ -71,7 +71,7 @@ class RoomSpaceTypeBadge extends StatelessWidget {
               text: label,
               variant: AppTextVariant.overline,
               fontWeight: FontWeight.w700,
-              color: isNeutral ? colors.inkSecondary : themeColor,
+              color: isNeutral ? colors.ink2 : themeColor,
 
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

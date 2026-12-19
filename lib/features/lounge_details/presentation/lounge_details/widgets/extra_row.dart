@@ -2,7 +2,7 @@ import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import 'package:playspot/features/lounge_details/data/models/extra_model.dart';
 import 'quantity_selector.dart';
@@ -13,7 +13,7 @@ class ExtraRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Padding(
       padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s8),
       child: Row(
@@ -31,7 +31,7 @@ class ExtraRow extends StatelessWidget {
                 AppText(
                   text: "${extra.price.toInt()} ${AppStrings.egp.tr()}",
                   variant: AppTextVariant.caption,
-                  color: colors.purple,
+                  color: colors.secondaryAccent,
                 ),
               ],
             ),

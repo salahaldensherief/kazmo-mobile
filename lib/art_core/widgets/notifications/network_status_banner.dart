@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_motion_tokens.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/core/services/network_connectivity_service.dart';
 
@@ -67,7 +67,7 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return ValueListenableBuilder<bool>(
       valueListenable: NetworkConnectivityService().isConnectedNotifier,
       builder: (context, isConnected, _) {

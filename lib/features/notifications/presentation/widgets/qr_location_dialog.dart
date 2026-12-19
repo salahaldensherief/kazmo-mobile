@@ -4,7 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -37,7 +37,7 @@ class QrLocationDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return AppDialog(
       type: AppDialogType.info,
       icon: Icons.location_on_outlined,
@@ -68,7 +68,7 @@ class QrLocationDialog extends StatelessWidget {
                   child: AppText(
                     text: AppStrings.directionsCoordinatesUnavailable.tr(),
                     variant: AppTextVariant.body,
-                    color: colors.inkSecondary,
+                    color: colors.ink2,
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -76,7 +76,7 @@ class QrLocationDialog extends StatelessWidget {
           AppText(
             text: AppStrings.scanDirections.tr(),
             variant: AppTextVariant.caption,
-            color: colors.inkSecondary,
+            color: colors.ink2,
             textAlign: TextAlign.center,
           ),
         ],

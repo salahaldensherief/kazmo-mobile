@@ -1,7 +1,7 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 
 class RoomSpec extends StatelessWidget {
   final IconData icon;
@@ -11,17 +11,17 @@ class RoomSpec extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (value.trim().isEmpty) return const SizedBox.shrink();
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: colors.inkSecondary),
+        Icon(icon, size: 16, color: colors.ink2),
         const SizedBox(width: AppSpacingTokens.s4),
         Flexible(
           child: AppText(
             text: value,
             variant: AppTextVariant.caption,
-            color: colors.inkSecondary,
+            color: colors.ink2,
           ),
         ),
       ],

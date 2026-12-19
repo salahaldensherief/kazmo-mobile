@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
@@ -37,7 +37,7 @@ class RoomHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final softBg = room.archetypeSoftBg(colors);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -46,7 +46,7 @@ class RoomHeader extends StatelessWidget {
           width: 38,
           height: 38,
           decoration: BoxDecoration(
-            color: isAvailable ? softBg : colors.surfaceSunken,
+            color: isAvailable ? softBg : colors.surfaceSubtle,
             borderRadius: BorderRadius.circular(11),
             border: Border.all(
               color: isAvailable
@@ -66,7 +66,7 @@ class RoomHeader extends StatelessWidget {
             text: room.getDisplayTitle(isArabic),
             variant: AppTextVariant.subheading,
             fontWeight: FontWeight.w700,
-            color: isAvailable ? colors.ink : colors.inkSecondary,
+            color: isAvailable ? colors.ink : colors.ink2,
             maxLines: isExpanded ? 5 : 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -74,7 +74,7 @@ class RoomHeader extends StatelessWidget {
         if (room.hasExpandableDetails)
           Icon(
             isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-            color: colors.inkSecondary,
+            color: colors.ink2,
             size: 20,
           ),
       ],

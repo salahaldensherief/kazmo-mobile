@@ -1,9 +1,10 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../app_strings.dart';
-import '../../theme/play_spot_theme.dart';
+import '../../theme/app_color_tokens.dart';
 
 class BackButtonWidget extends StatelessWidget {
   final VoidCallback? onPressed;
@@ -23,7 +24,7 @@ class BackButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Semantics(
       button: true,
       label: semanticLabel ?? AppStrings.backButtonLabel.tr(),
@@ -52,7 +53,7 @@ class BackButtonWidget extends StatelessWidget {
                     color: backgroundColor ?? colors.surface,
                     shape: BoxShape.circle,
                     border: Border.all(color: colors.border),
-                    boxShadow: colors.isDark ? const [] : colors.cardShadow,
+                    boxShadow: colors.isDark ? const [] : AppElevationTokens.shadowCard,
                   ),
                   child: Icon(
                     icon ?? Icons.arrow_back_rounded,

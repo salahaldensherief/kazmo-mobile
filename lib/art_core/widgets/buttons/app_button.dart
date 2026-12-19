@@ -11,7 +11,6 @@ import '../../theme/app_motion_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
-import '../../theme/play_spot_theme.dart';
 import '../text/app_text.dart';
 
 enum AppButtonVariant {
@@ -132,7 +131,7 @@ class _AppButtonState extends State<AppButton>
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     final tokenColors = AppColorTokens.of(context);
     final style = _resolveStyle(context, colors, tokenColors);
     final content = _buildContent(context, style.foreground);
@@ -278,7 +277,7 @@ class _AppButtonState extends State<AppButton>
 
   _ButtonStyle _resolveStyle(
     BuildContext context,
-    PlaySpotColors colors,
+    AppColorTokens colors,
     AppColorTokens tokenColors,
   ) {
     final variant = widget.variant;
@@ -331,9 +330,9 @@ class _AppButtonState extends State<AppButton>
         border: Border.all(color: tokenColors.danger.withValues(alpha: 0.45)),
       ),
       AppButtonVariant.white => _ButtonStyle(
-        background: const Color(0xFFFFFFFF),
-        foreground: const Color(0xFF111827),
-        pressed: const Color(0xFFF1F3F6),
+        background: AppArtworkColors.white,
+        foreground: AppArtworkColors.mediaBlack,
+        pressed: AppArtworkColors.gray100,
       ),
       AppButtonVariant.iconOnly => _ButtonStyle(
         background: tokenColors.surface,
@@ -344,7 +343,7 @@ class _AppButtonState extends State<AppButton>
     };
   }
 
-  _ButtonStyle _legacyStyle(BuildContext context, PlaySpotColors colors) {
+  _ButtonStyle _legacyStyle(BuildContext context, AppColorTokens colors) {
     final enabled = _canActivate;
     if (!enabled) {
       return _ButtonStyle(

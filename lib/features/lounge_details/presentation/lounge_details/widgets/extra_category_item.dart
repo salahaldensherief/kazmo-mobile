@@ -1,9 +1,10 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
-import '../../../../../art_core/theme/play_spot_theme.dart';
+import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import 'package:playspot/features/lounge_details/data/models/extra_model.dart';
 import 'extra_row.dart';
@@ -55,7 +56,7 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = PlaySpotColors.of(context);
+    final colors = AppColorTokens.of(context);
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: AppSpacingTokens.s16,
@@ -70,7 +71,7 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
             color: isExpanded ? colors.accent : colors.border,
             width: isExpanded ? 1.5 : 1,
           ),
-          boxShadow: colors.cardShadow,
+          boxShadow: AppElevationTokens.shadowCard,
         ),
         child: Material(
           color: colors.surface,
@@ -93,7 +94,7 @@ class _ExtraCategoryItemState extends State<ExtraCategoryItem> {
                   turns: isExpanded ? 0.5 : 0,
                   child: Icon(
                     Icons.keyboard_arrow_down,
-                    color: colors.inkSecondary,
+                    color: colors.ink2,
                   ),
                 ),
               ),

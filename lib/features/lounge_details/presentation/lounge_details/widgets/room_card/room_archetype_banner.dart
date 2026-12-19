@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'room_archetype.dart';
 
 /// Distinct visual top header for Billiards tables (tournament felt-green),
@@ -12,7 +12,7 @@ class RoomArchetypeBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = PlaySpotColors.of(context).isDark;
+    final isDark = AppColorTokens.of(context).isDark;
     return switch (archetype) {
       RoomArchetype.billiards => SizedBox(
         height: 54,
@@ -30,8 +30,8 @@ class RoomArchetypeBanner extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: isDark
-                ? const [Color(0xFFF59E0B), Color(0xFFFBBF24)]
-                : const [Color(0xFFB45309), Color(0xFFD97706)],
+                ? const [AppArtworkColors.amber500, AppArtworkColors.amber400]
+                : const [AppArtworkColors.amber700, AppArtworkColors.amber600],
           ),
         ),
       ),
@@ -47,14 +47,14 @@ class _BilliardsTablePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final railPaint = Paint()
-      ..color = isDark ? const Color(0xFF064E3B) : const Color(0xFF065F46);
+      ..color = isDark ? AppArtworkColors.emerald900 : AppArtworkColors.emerald800;
     final feltPaint = Paint()
-      ..color = isDark ? const Color(0xFF065F46) : const Color(0xFF047857);
+      ..color = isDark ? AppArtworkColors.emerald800 : AppArtworkColors.emerald700;
     final borderPaint = Paint()
-      ..color = const Color(0xFF34D399).withValues(alpha: 0.35)
+      ..color = AppArtworkColors.mint.withValues(alpha: 0.35)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
-    final pocketPaint = Paint()..color = const Color(0xFF022C22);
+    final pocketPaint = Paint()..color = AppArtworkColors.emerald950;
 
     canvas.drawRect(Offset.zero & size, railPaint);
 
@@ -79,7 +79,7 @@ class _BilliardsTablePainter extends CustomPainter {
 
     // Subtle baulk line
     final linePaint = Paint()
-      ..color = const Color(0xFFA7F3D0).withValues(alpha: 0.22)
+      ..color = AppArtworkColors.mintPale.withValues(alpha: 0.22)
       ..strokeWidth = 1;
     canvas.drawLine(
       Offset(size.width * 0.24, 10),
@@ -91,7 +91,7 @@ class _BilliardsTablePainter extends CustomPainter {
     final cy = size.height / 2;
     final rx = size.width - 56;
     final cuePaint = Paint()
-      ..color = const Color(0xFFFDE68A)
+      ..color = AppArtworkColors.amber200
       ..strokeWidth = 2.4
       ..strokeCap = StrokeCap.round;
     canvas.drawLine(
@@ -106,18 +106,18 @@ class _BilliardsTablePainter extends CustomPainter {
     canvas.drawCircle(
       Offset(rx - 10, cy - 7),
       5.2,
-      Paint()..color = const Color(0xFFF59E0B),
+      Paint()..color = AppArtworkColors.amber500,
     );
     canvas.drawCircle(
       Offset(rx - 10, cy + 7),
       5.2,
-      Paint()..color = const Color(0xFFEF4444),
+      Paint()..color = AppArtworkColors.red500,
     );
     // 8-ball
     canvas.drawCircle(
       Offset(rx + 6, cy),
       7.2,
-      Paint()..color = const Color(0xFF111827),
+      Paint()..color = AppArtworkColors.mediaBlack,
     );
     canvas.drawCircle(
       Offset(rx + 6, cy),
@@ -142,9 +142,9 @@ class _PingPongCourtPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final outerPaint = Paint()
-      ..color = isDark ? const Color(0xFF0C4A6E) : const Color(0xFF0369A1);
+      ..color = isDark ? AppArtworkColors.sky900 : AppArtworkColors.sky700;
     final courtPaint = Paint()
-      ..color = isDark ? const Color(0xFF0369A1) : const Color(0xFF0284C7);
+      ..color = isDark ? AppArtworkColors.sky700 : AppArtworkColors.sky600;
     final whiteStroke = Paint()
       ..color = Colors.white.withValues(alpha: 0.78)
       ..style = PaintingStyle.stroke
@@ -188,13 +188,13 @@ class _PingPongCourtPainter extends CustomPainter {
         Rect.fromLTWH(px - 2.5, cy + 7, 5, 11),
         const Radius.circular(2),
       ),
-      Paint()..color = const Color(0xFFFDE68A),
+      Paint()..color = AppArtworkColors.amber200,
     );
     // Rubber head
     canvas.drawCircle(
       Offset(px, cy - 1),
       9.5,
-      Paint()..color = const Color(0xFFDC2626),
+      Paint()..color = AppArtworkColors.red600,
     );
     canvas.drawCircle(
       Offset(px, cy - 1),
@@ -208,7 +208,7 @@ class _PingPongCourtPainter extends CustomPainter {
     canvas.drawCircle(
       Offset(px - 24, cy - 6),
       4.5,
-      Paint()..color = const Color(0xFFFB923C),
+      Paint()..color = AppArtworkColors.orange400,
     );
     canvas.drawCircle(
       Offset(px - 24, cy - 6),

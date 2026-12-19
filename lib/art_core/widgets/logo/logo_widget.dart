@@ -189,7 +189,7 @@ class _LogoWidgetState extends State<LogoWidget>
         };
     final kColor =
         widget.iconColor ??
-        (isDark ? const Color(0xFFF8FAFC) : const Color(0xFF11121A));
+        (isDark ? AppArtworkColors.slate50 : AppArtworkColors.slate900);
 
     return Directionality(
       textDirection: TextDirection.ltr,

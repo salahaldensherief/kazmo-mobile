@@ -74,7 +74,7 @@ import '../../features/app_status/presentation/cubit/app_status_cubit.dart';
 import '../../core/notifications/notification_router.dart';
 import '../../core/notifications/strategies/notification_action_strategy.dart';
 import '../presentation/locale_cubit.dart';
-import '../theme/play_spot_theme.dart';
+import '../theme/app_color_tokens.dart';
 
 class AppRouter {
   static final GlobalKey<NavigatorState> navigatorKey =
@@ -596,7 +596,7 @@ class AppRouter {
                       context: context,
                       state: state,
                       child: Scaffold(
-                        backgroundColor: PlaySpotColors.of(context).canvas,
+                        backgroundColor: AppColorTokens.of(context).canvas,
                         body: const SizedBox.shrink(),
                       ),
                     );
@@ -648,7 +648,7 @@ class AppRouter {
                       context: context,
                       state: state,
                       child: Scaffold(
-                        backgroundColor: PlaySpotColors.of(context).canvas,
+                        backgroundColor: AppColorTokens.of(context).canvas,
                         body: const SizedBox.shrink(),
                       ),
                     );
