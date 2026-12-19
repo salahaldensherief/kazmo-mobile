@@ -1,9 +1,10 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -59,7 +60,9 @@ class BookingReceiptUpload extends StatelessWidget {
                   margin: EdgeInsets.only(bottom: AppSpacingTokens.s8),
                   decoration: BoxDecoration(
                     color: colors.dangerSoft,
-                    borderRadius: BorderRadius.circular(10.r),
+                    borderRadius: BorderRadius.circular(
+                      AppRadiusTokens.control,
+                    ),
                     border: Border.all(
                       color: colors.danger.withValues(alpha: 0.3),
                     ),
@@ -68,7 +71,7 @@ class BookingReceiptUpload extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.error_outline_rounded,
-                        size: 16.sp,
+                        size: AppComponentTokens.extent16,
                         color: colors.danger,
                       ),
                       const SizedBox(width: AppSpacingTokens.s8),
@@ -89,13 +92,13 @@ class BookingReceiptUpload extends StatelessWidget {
                   label: AppStrings.uploadReceipt.tr(),
                   icon: Icon(
                     Icons.cloud_upload_outlined,
-                    size: 18.sp,
+                    size: AppComponentTokens.extent18,
                     color: colors.onAccent,
                   ),
                 ),
                 buttonConfig: ButtonConfig(
-                  height: 48.h,
-                  borderRadius: 14.r,
+                  height: AppComponentTokens.extent48,
+                  borderRadius: AppComponentTokens.extent14,
                   gradient: colors.primaryGradient,
                   textStyle: AppTypographyTokens.body().copyWith(
                     color: colors.onAccent,
@@ -122,7 +125,6 @@ class BookingReceiptUpload extends StatelessWidget {
                 text: AppStrings.receiptAttachmentPendingNotice.tr(),
                 variant: AppTextVariant.caption,
                 color: colors.inkMuted,
-                height: 1.4,
                 textAlign: TextAlign.center,
                 maxLines: 4,
               ),

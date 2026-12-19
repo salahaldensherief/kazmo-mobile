@@ -1,7 +1,8 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/app_color_tokens.dart';
@@ -37,7 +38,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacingTokens.s16),
           decoration: BoxDecoration(
             color: colors.surfaceSubtle,
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
             border: Border.all(color: colors.border),
           ),
           child: Column(
@@ -48,7 +49,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                   Icon(
                     Icons.storefront_rounded,
                     color: colors.accent,
-                    size: 16.sp,
+                    size: AppComponentTokens.extent16,
                   ),
                   const SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
@@ -67,7 +68,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                   Icon(
                     Icons.gamepad_outlined,
                     color: colors.ink2,
-                    size: 14.sp,
+                    size: AppComponentTokens.extent14,
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),
                   Expanded(
@@ -90,7 +91,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s12),
             decoration: BoxDecoration(
               color: colors.warningSoft,
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.card),
               border: Border.all(color: colors.warning.withValues(alpha: 0.35)),
             ),
             child: Row(
@@ -98,7 +99,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                 Icon(
                   Icons.info_outline_rounded,
                   color: colors.warning,
-                  size: 18.sp,
+                  size: AppComponentTokens.extent18,
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(

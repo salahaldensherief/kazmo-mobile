@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -33,7 +34,7 @@ class QuickRebookActions extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacingTokens.s12),
           decoration: BoxDecoration(
             color: colors.accentSoft,
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
             border: Border.all(color: colors.accent.withValues(alpha: 0.3)),
           ),
           child: Row(
@@ -41,7 +42,7 @@ class QuickRebookActions extends StatelessWidget {
               Icon(
                 Icons.verified_user_outlined,
                 color: colors.accent,
-                size: 18.sp,
+                size: AppComponentTokens.extent18,
               ),
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
@@ -62,11 +63,11 @@ class QuickRebookActions extends StatelessWidget {
             icon: Icon(
               Icons.flash_on_rounded,
               color: canCheckout ? colors.onAccent : colors.inkMuted,
-              size: 18.sp,
+              size: AppComponentTokens.extent18,
             ),
           ),
           buttonConfig: ButtonConfig(
-            height: 48.h,
+            height: AppComponentTokens.extent48,
             gradient: canCheckout ? colors.primaryGradient : null,
             backgroundColor: colors.surfaceSubtle,
             borderRadius: 999,
@@ -85,7 +86,7 @@ class QuickRebookActions extends StatelessWidget {
         AppButton(
           content: ButtonContent(label: AppStrings.quickRebookCustomize.tr()),
           buttonConfig: ButtonConfig(
-            height: 46.h,
+            height: AppComponentTokens.extent46,
             backgroundColor: Colors.transparent,
             borderColor: colors.borderStrong,
             isOutlined: true,

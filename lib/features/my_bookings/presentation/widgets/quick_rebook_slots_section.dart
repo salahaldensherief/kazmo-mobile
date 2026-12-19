@@ -1,9 +1,10 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -36,12 +37,12 @@ class QuickRebookSlotsSection extends StatelessWidget {
             ).format(state.selectedDate),
             icon: Icon(
               Icons.calendar_month_outlined,
-              size: 18.sp,
+              size: AppComponentTokens.extent18,
               color: colors.accent,
             ),
           ),
           buttonConfig: ButtonConfig(
-            height: 46.h,
+            height: AppComponentTokens.extent46,
             backgroundColor: colors.surfaceSubtle,
             borderColor: colors.border,
             borderRadius: 999,
@@ -75,7 +76,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacingTokens.s8),
           SizedBox(
-            height: 40.h,
+            height: AppSpacingTokens.s48,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.suggestedDates.length,
@@ -102,7 +103,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                       color: isSelected
                           ? colors.accentSoft
                           : colors.surfaceSubtle,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
                       border: Border.all(
                         color: isSelected ? colors.accent : colors.border,
                       ),
@@ -137,14 +138,14 @@ class QuickRebookSlotsSection extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s12),
             decoration: BoxDecoration(
               color: colors.surfaceSubtle,
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.card),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.schedule_rounded,
                   color: colors.ink2,
-                  size: 16.sp,
+                  size: AppComponentTokens.extent16,
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
@@ -159,7 +160,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
           )
         else
           SizedBox(
-            height: 44.h,
+            height: AppSpacingTokens.s48,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.availableSlots.length,
@@ -182,7 +183,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                       color: isSelected
                           ? colors.accentSoft
                           : colors.surfaceSubtle,
-                      borderRadius: BorderRadius.circular(14.r),
+                      borderRadius: BorderRadius.circular(AppRadiusTokens.card),
                       border: Border.all(
                         color: isSelected ? colors.accent : colors.border,
                       ),

@@ -1,10 +1,11 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../art_core/app_strings.dart';
@@ -127,7 +128,9 @@ class QuickRebookBottomSheet extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadiusTokens.heroBottom),
+        ),
         border: Border.all(color: colors.border),
       ),
       child: BlocBuilder<QuickRebookCubit, QuickRebookState>(
@@ -150,7 +153,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
 
   Widget _buildLoading(AppColorTokens colors) {
     return SizedBox(
-      height: 280.h,
+      height: AppComponentTokens.extent280,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -176,7 +179,11 @@ class QuickRebookBottomSheet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.event_busy_rounded, color: colors.warning, size: 48.sp),
+          Icon(
+            Icons.event_busy_rounded,
+            color: colors.warning,
+            size: AppComponentTokens.extent48,
+          ),
           const SizedBox(height: AppSpacingTokens.s12),
           AppText(
             text: state.status == QuickRebookStatus.error
@@ -202,7 +209,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
               buttonConfig: ButtonConfig.gradient(
                 gradient: colors.primaryGradient,
                 glowColor: colors.accent,
-                height: 48.h,
+                height: AppComponentTokens.extent48,
                 borderRadius: 999,
               ),
               behavior: ButtonBehavior.tap(
@@ -220,7 +227,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
             buttonConfig: ButtonConfig.gradient(
               gradient: colors.primaryGradient,
               glowColor: colors.accent,
-              height: 48.h,
+              height: AppComponentTokens.extent48,
               borderRadius: 999,
             ),
             behavior: ButtonBehavior.tap(onTap: () => _browseLounge(context)),
@@ -242,12 +249,12 @@ class QuickRebookBottomSheet extends StatelessWidget {
         children: [
           Center(
             child: Container(
-              width: 40.w,
-              height: 4.h,
+              width: AppComponentTokens.extent40,
+              height: AppComponentTokens.extent4,
               margin: EdgeInsets.only(bottom: AppSpacingTokens.s16),
               decoration: BoxDecoration(
                 color: colors.borderStrong,
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
               ),
             ),
           ),

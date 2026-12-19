@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/app_color_tokens.dart';
@@ -38,7 +39,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacingTokens.s12),
           decoration: BoxDecoration(
             color: colors.surfaceSubtle,
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
             border: Border.all(color: colors.border),
           ),
           child: Column(
@@ -53,7 +54,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
                     Icon(
                       Icons.local_cafe_outlined,
                       color: colors.ink2,
-                      size: 16.sp,
+                      size: AppComponentTokens.extent16,
                     ),
                     const SizedBox(width: AppSpacingTokens.s8),
                     Expanded(
@@ -120,7 +121,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(999),
+      borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         child: Center(
@@ -128,7 +129,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: isPrimary ? colors.accentSoft : colors.surface,
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
               border: Border.all(
                 color: isPrimary
                     ? colors.accent.withValues(alpha: 0.3)
@@ -138,7 +139,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
             child: Icon(
               icon,
               color: isPrimary ? colors.accent : colors.ink,
-              size: 14.sp,
+              size: AppComponentTokens.extent14,
             ),
           ),
         ),
