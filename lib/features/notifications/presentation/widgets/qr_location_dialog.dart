@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/widgets/layout/app_dialog.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -53,13 +54,13 @@ class QrLocationDialog extends StatelessWidget {
                   padding: EdgeInsets.all(AppSpacingTokens.s16),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(20.r),
+                    borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
                     border: Border.all(color: colors.border),
                   ),
                   child: QrImageView(
                     data: mapsLink.trim(),
                     version: QrVersions.auto,
-                    size: 200.w,
+                    size: AppComponentTokens.extent200,
                     gapless: false,
                   ),
                 )
