@@ -299,8 +299,8 @@ class _OrderLine extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: 6,
-              vertical: 2,
+              horizontal: AppSpacingTokens.s8,
+              vertical: AppSpacingTokens.s4,
             ),
             decoration: BoxDecoration(
               color: tokens.accentSoft,

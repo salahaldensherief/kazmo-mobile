@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/images/app_images.dart';
@@ -71,7 +72,7 @@ class CanteenExtraCard extends StatelessWidget {
       padding: EdgeInsetsDirectional.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
         border: Border.all(
           color: unavailableItem != null
               ? colors.danger
@@ -88,19 +89,21 @@ class CanteenExtraCard extends StatelessWidget {
               if (icon != null && icon.isNotEmpty) ...[
                 AppImage(
                   urlImg: icon,
-                  width: 48.w,
-                  height: 48.w,
+                  width: AppComponentTokens.extent48,
+                  height: AppComponentTokens.extent48,
                   fit: BoxFit.cover,
-                  borderRadius: 12.r,
+                  borderRadius: AppComponentTokens.extent12,
                 ),
                 const SizedBox(width: AppSpacingTokens.s12),
               ] else ...[
                 Container(
-                  width: 48.w,
-                  height: 48.w,
+                  width: AppComponentTokens.extent48,
+                  height: AppComponentTokens.extent48,
                   decoration: BoxDecoration(
                     color: colors.accentSoft,
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(
+                      AppRadiusTokens.control,
+                    ),
                     border: Border.all(
                       color: colors.accent.withValues(alpha: 0.25),
                     ),
@@ -108,7 +111,7 @@ class CanteenExtraCard extends StatelessWidget {
                   child: Icon(
                     _getCategoryIcon(item.category),
                     color: colors.accent,
-                    size: 22.sp,
+                    size: AppComponentTokens.extent22,
                   ),
                 ),
                 const SizedBox(width: AppSpacingTokens.s12),
@@ -162,7 +165,7 @@ class CanteenExtraCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: colors.surfaceSubtle,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
                   ),
                   child: AppText(
                     text: _getTranslatedCategory(item.category),
@@ -181,7 +184,7 @@ class CanteenExtraCard extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 color: colors.dangerSoft,
-                borderRadius: BorderRadius.circular(999),
+                borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
               ),
               child: AppText(
                 text: !item.isAvailable || stockIssue == null

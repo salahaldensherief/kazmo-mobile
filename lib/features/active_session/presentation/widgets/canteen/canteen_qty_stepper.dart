@@ -1,7 +1,8 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
@@ -29,7 +30,7 @@ class CanteenQtyStepper extends StatelessWidget {
       return Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
           onTap: onAdd,
           child: Container(
             constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
@@ -39,7 +40,7 @@ class CanteenQtyStepper extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: effectiveAccent.withValues(alpha: canAdd ? 0.14 : 0.06),
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
               border: Border.all(
                 color: effectiveAccent.withValues(alpha: canAdd ? 0.55 : 0.2),
                 width: 1.2,
@@ -50,7 +51,7 @@ class CanteenQtyStepper extends StatelessWidget {
               children: [
                 Icon(
                   Icons.add_rounded,
-                  size: 16.sp,
+                  size: AppComponentTokens.extent16,
                   color: canAdd ? effectiveAccent : colors.inkMuted,
                 ),
                 const SizedBox(width: AppSpacingTokens.s4),
@@ -75,7 +76,7 @@ class CanteenQtyStepper extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: colors.surfaceSubtle,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
         border: Border.all(
           color: effectiveAccent.withValues(alpha: 0.45),
           width: 1,
@@ -87,11 +88,11 @@ class CanteenQtyStepper extends StatelessWidget {
           Material(
             color: Colors.transparent,
             child: InkWell(
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
               onTap: onRemove,
               child: Container(
-                width: 34.w,
-                height: 34.w,
+                width: AppComponentTokens.extent34,
+                height: AppComponentTokens.extent34,
                 decoration: BoxDecoration(
                   color: colors.surface,
                   shape: BoxShape.circle,
@@ -121,11 +122,11 @@ class CanteenQtyStepper extends StatelessWidget {
           Material(
             color: Colors.transparent,
             child: InkWell(
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
               onTap: onAdd,
               child: Container(
-                width: 34.w,
-                height: 34.w,
+                width: AppComponentTokens.extent34,
+                height: AppComponentTokens.extent34,
                 decoration: BoxDecoration(
                   color: canAdd ? effectiveAccent : colors.inkMuted,
                   shape: BoxShape.circle,

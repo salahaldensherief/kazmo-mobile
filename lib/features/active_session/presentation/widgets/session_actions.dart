@@ -165,7 +165,7 @@ class _SessionActionTile extends StatelessWidget {
             child: Center(
               child: loading
                   ? SizedBox(
-                      width: 16,
+                      width: AppSpacingTokens.s16,
                       height: 16,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,

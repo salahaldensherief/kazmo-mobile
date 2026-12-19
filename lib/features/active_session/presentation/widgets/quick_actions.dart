@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/widgets/layout/app_loader.dart';
@@ -40,7 +41,7 @@ class QuickActions extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s16),
             decoration: BoxDecoration(
               color: colors.warningSoft,
-              borderRadius: BorderRadius.circular(18.r),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
               border: Border.all(
                 color: colors.warning.withValues(alpha: 0.4),
                 width: 1.5,
@@ -55,8 +56,8 @@ class QuickActions extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: SizedBox(
-                    width: 20.w,
-                    height: 20.w,
+                    width: AppSpacingTokens.s20,
+                    height: AppComponentTokens.extent20,
                     child: AppLoader(
                       size: 20,
                       strokeWidth: 2.5,
@@ -98,7 +99,7 @@ class QuickActions extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s16),
             decoration: BoxDecoration(
               color: colors.dangerSoft,
-              borderRadius: BorderRadius.circular(18.r),
+              borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
               border: Border.all(
                 color: colors.danger.withValues(alpha: 0.4),
                 width: 1.5,
@@ -115,7 +116,7 @@ class QuickActions extends StatelessWidget {
                   child: Icon(
                     Icons.cancel_rounded,
                     color: colors.danger,
-                    size: 22.sp,
+                    size: AppComponentTokens.extent22,
                   ),
                 ),
                 const SizedBox(width: AppSpacingTokens.s16),
@@ -152,7 +153,7 @@ class QuickActions extends StatelessWidget {
                 Icon(
                   Icons.add_alarm_rounded,
                   color: colors.accent,
-                  size: 18.sp,
+                  size: AppComponentTokens.extent18,
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 AppText(

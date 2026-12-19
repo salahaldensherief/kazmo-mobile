@@ -1,6 +1,7 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 
@@ -46,28 +47,20 @@ class TimerWidget extends StatelessWidget {
         children: [
           // Decorative glow behind indicator
           Container(
-            width: 210.w,
-            height: 210.w,
+            width: AppComponentTokens.extent210,
+            height: AppComponentTokens.extent210,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: colors.isDark ? Colors.transparent : colors.surface,
-              boxShadow: [
-                BoxShadow(
-                  color: statusColor.withValues(
-                    alpha: colors.isDark ? 0.15 : 0.12,
-                  ),
-                  blurRadius: 28,
-                  spreadRadius: 4,
-                ),
-              ],
+              boxShadow: AppElevationTokens.shadowCard,
             ),
           ),
           SizedBox(
-            width: 220.w,
-            height: 220.w,
+            width: AppComponentTokens.extent220,
+            height: AppComponentTokens.extent220,
             child: CircularProgressIndicator(
               value: progress,
-              strokeWidth: 12.w,
+              strokeWidth: AppComponentTokens.extent12,
               backgroundColor: colors.isDark
                   ? colors.surfaceRaised
                   : colors.surfaceSubtle,
@@ -89,9 +82,7 @@ class TimerWidget extends StatelessWidget {
                 text: label,
                 variant: AppTextVariant.caption,
                 fontWeight: FontWeight.w600,
-                color: remaining.isNegative
-                    ? colors.danger
-                    : colors.ink2,
+                color: remaining.isNegative ? colors.danger : colors.ink2,
               ),
             ],
           ),
