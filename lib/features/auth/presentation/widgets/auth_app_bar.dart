@@ -1,8 +1,8 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -77,7 +77,10 @@ class AuthAppBar extends StatelessWidget {
                 offsetY: 10,
                 child: Column(
                   children: [
-                    LogoWidget(showWordmark: false, width: 62.w),
+                    LogoWidget(
+                      showWordmark: false,
+                      width: AppComponentTokens.extent62,
+                    ),
                     const SizedBox(height: AppSpacingTokens.s16),
                     AppText(
                       text: title ?? AppStrings.createAnAcc.tr(),

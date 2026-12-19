@@ -1,6 +1,7 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../art_core/app_strings.dart';
@@ -71,13 +72,13 @@ class SocialButtons extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.card),
         child: Container(
-          height: 46.h,
+          height: AppComponentTokens.extent46,
           padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s12),
           decoration: BoxDecoration(
             color: colors.accentSoft,
-            borderRadius: BorderRadius.circular(14.r),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.card),
             border: Border.all(color: colors.border),
           ),
           child: Row(
@@ -85,8 +86,8 @@ class SocialButtons extends StatelessWidget {
             children: [
               SvgIconWidget(
                 path: image ?? '',
-                height: 18.w,
-                width: 18.w,
+                height: AppComponentTokens.extent18,
+                width: AppComponentTokens.extent18,
                 matchTextDirection: false,
               ),
               if (label.isNotEmpty) ...[
