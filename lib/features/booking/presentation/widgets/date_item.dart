@@ -1,8 +1,8 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
@@ -32,21 +32,13 @@ class DateItem extends StatelessWidget {
           color: isSelected
               ? (colors.isDark ? Colors.transparent : colors.accent)
               : colors.surface,
-          borderRadius: BorderRadius.circular(15.r),
+          borderRadius: BorderRadius.circular(AppRadiusTokens.card),
           border: Border.all(
             color: isSelected ? colors.accent : colors.border,
             width: isSelected ? 1.5 : 1,
           ),
           boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: colors.accent.withValues(
-                      alpha: colors.isDark ? 0.12 : 0.25,
-                    ),
-                    blurRadius: 10,
-                    spreadRadius: 1,
-                  ),
-                ]
+              ? AppElevationTokens.shadowCard
               : AppElevationTokens.shadowCard,
         ),
         child: Column(

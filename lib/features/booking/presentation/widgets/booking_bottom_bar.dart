@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -125,7 +126,7 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                   ),
                   const SizedBox(width: AppSpacingTokens.s12),
                   SizedBox(
-                    width: 150,
+                    width: AppComponentTokens.extent150,
                     child: AppButton(
                       variant: AppButtonVariant.primary,
                       block: true,
