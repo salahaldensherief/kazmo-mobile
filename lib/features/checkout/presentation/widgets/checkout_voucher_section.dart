@@ -149,7 +149,7 @@ class _VoucherField extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacingTokens.s8),
             SizedBox(
-              width: 96,
+              width: AppComponentTokens.extent96,
               height: AppComponentTokens.fieldHeight,
               child: Center(
                 child: AppButton(
