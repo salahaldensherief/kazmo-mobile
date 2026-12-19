@@ -75,7 +75,9 @@ class HomeSearchBar extends StatelessWidget {
             ),
           if (onFilterTap != null) ...[
             Padding(
-              padding: const EdgeInsetsDirectional.only(end: 6),
+              padding: const EdgeInsetsDirectional.only(
+                end: AppSpacingTokens.s8,
+              ),
               child: Semantics(
                 button: true,
                 label: MaterialLocalizations.of(context).searchFieldLabel,
@@ -83,7 +85,7 @@ class HomeSearchBar extends StatelessWidget {
                   onTap: onFilterTap,
                   radius: 24,
                   child: SizedBox(
-                    width: 48,
+                    width: AppSpacingTokens.s48,
                     height: 48,
                     child: Center(
                       child: Container(

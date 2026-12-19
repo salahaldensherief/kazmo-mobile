@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -47,10 +48,7 @@ void main() {
     expect(dark.cardTheme.elevation, 0);
     expect(light.scaffoldBackgroundColor, AppColorTokens.light.canvas);
     expect(dark.scaffoldBackgroundColor, AppColorTokens.dark.canvas);
-    expect(AppColorTokens.light.cardShadow, isEmpty);
-    expect(AppColorTokens.dark.cardShadow, isEmpty);
-    expect(AppColorTokens.light.accentButtonShadow, isEmpty);
-    expect(AppColorTokens.dark.accentButtonShadow, isEmpty);
+    expect(AppElevationTokens.shadowCard, isEmpty);
     expect(light.cardTheme.shape, isA<RoundedRectangleBorder>());
     expect(
       (light.cardTheme.shape! as RoundedRectangleBorder).borderRadius,

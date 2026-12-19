@@ -116,11 +116,13 @@ class AppColorTokens extends ThemeExtension<AppColorTokens> {
 
   /// Alias for [surfaceSubtle] (`surface-2` in `02-tokens.md`).
   bool get isDark => canvas.computeLuminance() < .2;
-  Color get secondaryAccent => isDark ? const Color(0xFF818CF8) : const Color(0xFF4338CA);
- Color get secondaryAccentSoft => isDark ? const Color(0xFF202243) : const Color(0xFFE0E7FF);
- Color get onDarkSurface => dark.ink;
- Color get onDarkMuted => dark.ink2;
- Color get shimmerBase => isDark ? Color(0xFF1A2233) : Color(0xFFF1F3F6);
+  Color get secondaryAccent =>
+      isDark ? const Color(0xFF818CF8) : const Color(0xFF4338CA);
+  Color get secondaryAccentSoft =>
+      isDark ? const Color(0xFF202243) : const Color(0xFFE0E7FF);
+  Color get onDarkSurface => dark.ink;
+  Color get onDarkMuted => dark.ink2;
+  Color get shimmerBase => isDark ? Color(0xFF1A2233) : Color(0xFFF1F3F6);
   Color get shimmerHighlight => isDark ? Color(0xFF223047) : Color(0xFFE9ECF1);
 
   LinearGradient get primaryGradient => LinearGradient(

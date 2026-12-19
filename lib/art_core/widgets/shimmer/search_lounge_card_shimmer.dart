@@ -1,6 +1,7 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'base_shimmer.dart';
 
 class SearchLoungeCardShimmer extends StatelessWidget {
@@ -12,29 +13,49 @@ class SearchLoungeCardShimmer extends StatelessWidget {
       padding: EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          BaseShimmer(width: 100.w, height: 100.h, borderRadius: 15.r),
+          BaseShimmer(
+            width: AppComponentTokens.extent100,
+            height: AppComponentTokens.extent100,
+            borderRadius: AppComponentTokens.extent15,
+          ),
           const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                BaseShimmer(width: 140.w, height: 18.h),
+                BaseShimmer(
+                  width: AppComponentTokens.extent140,
+                  height: AppComponentTokens.extent18,
+                ),
                 const SizedBox(height: AppSpacingTokens.s8),
-                BaseShimmer(width: 100.w, height: 12.h),
+                BaseShimmer(
+                  width: AppComponentTokens.extent100,
+                  height: AppComponentTokens.extent12,
+                ),
                 const SizedBox(height: AppSpacingTokens.s12),
-                BaseShimmer(width: 80.w, height: 12.h),
+                BaseShimmer(
+                  width: AppComponentTokens.extent80,
+                  height: AppComponentTokens.extent12,
+                ),
                 const SizedBox(height: AppSpacingTokens.s12),
-                BaseShimmer(width: 90.w, height: 20.h),
+                BaseShimmer(
+                  width: AppComponentTokens.extent90,
+                  height: AppComponentTokens.extent20,
+                ),
               ],
             ),
           ),
           const SizedBox(width: AppSpacingTokens.s8),
-          BaseShimmer(width: 80.w, height: 50.h, borderRadius: 15.r),
+          BaseShimmer(
+            width: AppComponentTokens.extent80,
+            height: AppComponentTokens.extent50,
+            borderRadius: AppComponentTokens.extent15,
+          ),
         ],
       ),
     );

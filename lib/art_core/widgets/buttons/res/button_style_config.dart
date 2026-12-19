@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 
@@ -64,7 +65,7 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.borderRadius = AppRadiusTokens.pill,
     this.width,
     this.height = 48.0,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16.0),
+    this.padding = const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
     this.margin = EdgeInsets.zero,
     this.loadingColor,
     this.animationDuration = AppMotionTokens.emphasized,
@@ -83,7 +84,7 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.borderRadius = AppRadiusTokens.pill,
     this.width,
     this.height = 48.0,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16.0),
+    this.padding = const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
     this.margin = EdgeInsets.zero,
     this.loadingColor,
     this.animationDuration = AppMotionTokens.emphasized,
@@ -102,7 +103,7 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.borderRadius = AppRadiusTokens.pill,
     this.width,
     this.height = 48.0,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16.0),
+    this.padding = const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
     this.margin = EdgeInsets.zero,
     this.loadingColor,
     this.animationDuration = AppMotionTokens.emphasized,
@@ -120,7 +121,7 @@ class ButtonConfig implements ButtonStyleConfig, ButtonAnimationConfig {
     this.width,
     this.height = 48.0,
     this.borderColor,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16.0),
+    this.padding = const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
     this.margin = EdgeInsets.zero,
     this.loadingColor,
     this.animationDuration = AppMotionTokens.emphasized,

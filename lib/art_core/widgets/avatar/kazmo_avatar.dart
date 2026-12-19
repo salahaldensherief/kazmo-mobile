@@ -56,7 +56,7 @@ class KazmoAvatar extends StatelessWidget {
           overflow: TextOverflow.clip,
           fontFamily: AppTypographyTokens.uiFontFamily,
           fontSize: fontSize,
-          height: 1.0,
+          height: AppTypographyTokens.monogramHeight,
           fontWeight: FontWeight.w700,
           color: foreground,
         ),
@@ -83,7 +83,10 @@ class KazmoAvatar extends StatelessWidget {
                       ? const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [AppArtworkColors.indigo700, AppArtworkColors.violet500],
+                          colors: [
+                            AppArtworkColors.indigo700,
+                            AppArtworkColors.violet500,
+                          ],
                         )
                       : null,
                 ),

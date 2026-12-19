@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +52,7 @@ class DirectionsButtonContent extends StatelessWidget {
             (button.height ?? 46).clamp(44.0, double.infinity) *
             MediaQuery.textScalerOf(context).scale(1),
         width: button.isFullWidth ? double.infinity : button.width,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s12),
         backgroundColor: button.isPrimary ? colors.accent : colors.accentSoft,
         borderColor: button.isPrimary
             ? null

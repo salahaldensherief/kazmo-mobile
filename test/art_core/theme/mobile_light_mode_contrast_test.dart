@@ -21,10 +21,7 @@ void main() {
 
         expect(_contrastRatio(c.ink, c.canvas), greaterThanOrEqualTo(12.0));
         expect(_contrastRatio(c.ink, c.surface), greaterThanOrEqualTo(12.0));
-        expect(
-          _contrastRatio(c.ink2, c.surface),
-          greaterThanOrEqualTo(5.9),
-        );
+        expect(_contrastRatio(c.ink2, c.surface), greaterThanOrEqualTo(5.9));
         expect(
           _contrastRatio(c.inkMuted, c.surface),
           greaterThanOrEqualTo(4.5),
@@ -44,7 +41,10 @@ void main() {
         expect(_contrastRatio(c.warning, c.surface), greaterThanOrEqualTo(4.5));
         expect(_contrastRatio(c.danger, c.canvas), greaterThanOrEqualTo(4.5));
         expect(_contrastRatio(c.danger, c.surface), greaterThanOrEqualTo(4.5));
-        expect(_contrastRatio(c.danger, c.dangerSoft), greaterThanOrEqualTo(4.5));
+        expect(
+          _contrastRatio(c.danger, c.dangerSoft),
+          greaterThanOrEqualTo(4.5),
+        );
         expect(
           _contrastRatio(c.accent, c.accentSoft),
           greaterThanOrEqualTo(4.5),

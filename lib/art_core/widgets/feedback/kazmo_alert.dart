@@ -58,7 +58,7 @@ class KazmoAlert extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: strong,
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSpacingTokens.s4),
                 ],
                 AppText(
                   text: body,

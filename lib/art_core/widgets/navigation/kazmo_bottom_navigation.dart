@@ -104,10 +104,11 @@ class KazmoBottomNavigation extends StatelessWidget {
                                 const SizedBox(width: AppSpacingTokens.s4),
                               Flexible(
                                 child: Padding(
-                                  padding: AppOpticalTokens.labelPadding(context,
-                                          items[index].$2,
-                                          AppTextVariant.caption.fontSize,
-                                        ),
+                                  padding: AppOpticalTokens.labelPadding(
+                                    context,
+                                    items[index].$2,
+                                    AppTextVariant.caption.fontSize,
+                                  ),
                                   child: AppText(
                                     text: items[index].$2,
                                     variant: AppTextVariant.caption,

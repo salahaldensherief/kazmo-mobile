@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../theme/app_color_tokens.dart';
 
 /// A custom gaming HUD neon loader widget designed specifically for PlaySpot.
@@ -57,8 +56,8 @@ class _AppLoaderState extends State<AppLoader>
 
     return Center(
       child: SizedBox(
-        width: widget.size.w,
-        height: widget.size.w,
+        width: widget.size,
+        height: widget.size,
         child: AnimatedBuilder(
           animation: _controller,
           builder: (context, child) {

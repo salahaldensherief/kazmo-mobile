@@ -84,10 +84,11 @@ class PlaySpotStatusPill extends StatelessWidget {
           ],
           Flexible(
             child: Padding(
-              padding: AppOpticalTokens.labelPadding(context,
-                      label,
-                      fontSize ?? AppTextVariant.overline.fontSize,
-                    ),
+              padding: AppOpticalTokens.labelPadding(
+                context,
+                label,
+                fontSize ?? AppTextVariant.overline.fontSize,
+              ),
               child: AppText(
                 text: label,
                 variant: AppTextVariant.overline,

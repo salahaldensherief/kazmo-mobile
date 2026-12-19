@@ -183,7 +183,7 @@ class _Switch extends StatelessWidget {
         child: Container(
           width: 16,
           height: 16,
-          margin: const EdgeInsets.all(3),
+          margin: const EdgeInsets.all(AppSpacingTokens.s4),
           decoration: BoxDecoration(
             color: Colors.white,
             shape: BoxShape.circle,

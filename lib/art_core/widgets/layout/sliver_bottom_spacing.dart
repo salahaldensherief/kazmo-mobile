@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SliverBottomSpacing extends StatelessWidget {
   final double height;
@@ -8,6 +7,6 @@ class SliverBottomSpacing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverToBoxAdapter(child: SizedBox(height: height.h));
+    return SliverToBoxAdapter(child: SizedBox(height: height));
   }
 }

@@ -160,7 +160,7 @@ class _LogoWidgetState extends State<LogoWidget>
                 ),
               )
             else ...[
-              const SizedBox(width: 2),
+              const SizedBox(width: AppSpacingTokens.s4),
               Transform.translate(offset: const Offset(0, 1), child: wordmark),
             ],
           ],
@@ -219,7 +219,7 @@ class _LogoWidgetState extends State<LogoWidget>
         text: text,
         fontFamily: AppTypographyTokens.wordmarkFontFamily,
         fontSize: fontSize,
-        height: 1.05,
+        height: AppTypographyTokens.wordmarkHeight,
         letterSpacing: fontSize * 0.05,
         fontWeight: FontWeight.w700,
         color: ink,

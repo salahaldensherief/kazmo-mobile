@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -65,7 +66,7 @@ class CanteenCategoryBar extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
         onTap: () => onSelectCategory(id),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 160),
@@ -78,7 +79,7 @@ class CanteenCategoryBar extends StatelessWidget {
             color: isSelected
                 ? activeColor.withValues(alpha: 0.14)
                 : colors.surfaceSubtle,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
             border: Border.all(
               color: isSelected ? activeColor : colors.border,
               width: isSelected ? 1.4 : 1,
@@ -106,7 +107,7 @@ class CanteenCategoryBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
     return SizedBox(
-      height: 48,
+      height: AppSpacingTokens.s48,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: EdgeInsetsDirectional.symmetric(

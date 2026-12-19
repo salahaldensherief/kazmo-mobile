@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -101,7 +102,7 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                           color: tokens.warning,
                         ),
                         leadingExtent: 12,
-                        gap: 2,
+                        gap: AppSpacingTokens.s4,
                         label: meta,
                         variant: AppTextVariant.caption,
                         color: tokens.ink2,
@@ -141,7 +142,7 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                           fit: BoxFit.scaleDown,
                           alignment: AlignmentDirectional.centerStart,
                           child: AppBaselineRow(
-                            gap: 2,
+                            gap: AppSpacingTokens.s4,
                             children: [
                               PriceWidget(
                                 amountText: priceText,
@@ -254,7 +255,7 @@ class _Thumb extends StatelessWidget {
     final tokens = AppColorTokens.of(context);
     final url = imageUrl?.trim();
     final image = SizedBox(
-      width: 92,
+      width: AppComponentTokens.extent92,
       height: 92,
       child: ClipRRect(
         borderRadius: AppRadiusTokens.controlBorderRadius,

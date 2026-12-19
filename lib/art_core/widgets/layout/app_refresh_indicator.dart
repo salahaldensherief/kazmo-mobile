@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -155,7 +157,9 @@ class _AppRefreshIndicatorState extends State<AppRefreshIndicator> {
                           builder: (context) {
                             final colors = AppColorTokens.of(context);
                             return Container(
-                              padding: const EdgeInsets.all(7),
+                              padding: const EdgeInsets.all(
+                                AppSpacingTokens.s8,
+                              ),
                               decoration: BoxDecoration(
                                 color: colors.surface,
                                 shape: BoxShape.circle,
@@ -165,15 +169,7 @@ class _AppRefreshIndicatorState extends State<AppRefreshIndicator> {
                                   ),
                                   width: 1.2,
                                 ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: colors.accent.withValues(
-                                      alpha: ready ? 0.45 : 0.3 * progress,
-                                    ),
-                                    blurRadius: 10,
-                                    spreadRadius: 1.5,
-                                  ),
-                                ],
+                                boxShadow: AppElevationTokens.shadowCard,
                               ),
                               child: const AppLoader(
                                 size: 22,

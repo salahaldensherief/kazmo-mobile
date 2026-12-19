@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 
 import '../../theme/app_color_tokens.dart';
@@ -25,7 +26,7 @@ class KazmoProgressBar extends StatelessWidget {
     return ClipRRect(
       borderRadius: AppRadiusTokens.pillBorderRadius,
       child: SizedBox(
-        height: 6,
+        height: AppSpacingTokens.s8,
         child: Stack(
           fit: StackFit.expand,
           children: [

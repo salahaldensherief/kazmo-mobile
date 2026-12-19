@@ -35,19 +35,16 @@ class InfoRow extends StatelessWidget {
             child: Row(
               children: [
                 if (prefixIcon != null) ...[
-                  Icon(
-                    prefixIcon,
-                    size: 16,
-                    color: labelColor ?? colors.ink2,
-                  ),
+                  Icon(prefixIcon, size: 16, color: labelColor ?? colors.ink2),
                   const SizedBox(width: AppSpacingTokens.s8),
                 ],
                 Flexible(
                   child: Padding(
-                    padding: AppOpticalTokens.labelPadding(context,
-                            label,
-                            fontSize ?? AppTypographyTokens.bodySize,
-                          ),
+                    padding: AppOpticalTokens.labelPadding(
+                      context,
+                      label,
+                      fontSize ?? AppTypographyTokens.bodySize,
+                    ),
                     child: AppText(
                       text: label,
                       fontSize: fontSize ?? AppTypographyTokens.bodySize,

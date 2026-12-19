@@ -1,10 +1,11 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:playspot/art_core/theme/app_optical_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
@@ -129,7 +130,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
     return Container(
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.dialog),
         border: Border.all(color: colors.border, width: 1.0),
         boxShadow: AppElevationTokens.shadowCard,
       ),
@@ -181,7 +182,9 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                       ),
                       decoration: BoxDecoration(
                         color: statusColor.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(8.r),
+                        borderRadius: BorderRadius.circular(
+                          AppRadiusTokens.control,
+                        ),
                         border: Border.all(
                           color: statusColor.withValues(alpha: 0.4),
                         ),
@@ -214,16 +217,17 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                   children: [
                     Icon(
                       Icons.videogame_asset_rounded,
-                      size: 16.sp,
+                      size: AppComponentTokens.extent16,
                       color: colors.accent,
                     ),
                     const SizedBox(width: AppSpacingTokens.s8),
                     Expanded(
                       child: Padding(
-                        padding: AppOpticalTokens.labelPadding(context,
-                                sessionDetailsTitle,
-                                AppTypographyTokens.bodySize,
-                              ),
+                        padding: AppOpticalTokens.labelPadding(
+                          context,
+                          sessionDetailsTitle,
+                          AppTypographyTokens.bodySize,
+                        ),
                         child: AppText(
                           text: sessionDetailsTitle,
                           variant: AppTextVariant.body,
@@ -237,7 +241,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                 const SizedBox(height: AppSpacingTokens.s12),
                 // Base Cost Row
                 SizedBox(
-                  height: 34.h,
+                  height: AppSpacingTokens.s32,
                   child: Center(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -322,16 +326,17 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                           children: [
                             Icon(
                               Icons.fastfood_outlined,
-                              size: 16.sp,
+                              size: AppComponentTokens.extent16,
                               color: colors.warning,
                             ),
                             const SizedBox(width: AppSpacingTokens.s8),
                             Expanded(
                               child: Padding(
-                                padding: AppOpticalTokens.labelPadding(context,
-                                        canteenTitle,
-                                        AppTypographyTokens.bodySize,
-                                      ),
+                                padding: AppOpticalTokens.labelPadding(
+                                  context,
+                                  canteenTitle,
+                                  AppTypographyTokens.bodySize,
+                                ),
                                 child: AppText(
                                   text: canteenTitle,
                                   variant: AppTextVariant.body,
@@ -356,7 +361,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                   // Canteen item rows (approx 36px height each, with quantity chip before item name)
                   for (var item in displayedCanteenItems)
                     SizedBox(
-                      height: 36.h,
+                      height: AppSpacingTokens.s32,
                       child: Center(
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -370,7 +375,9 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                               ),
                               decoration: BoxDecoration(
                                 color: colors.accentSoft,
-                                borderRadius: BorderRadius.circular(6.r),
+                                borderRadius: BorderRadius.circular(
+                                  AppRadiusTokens.badge,
+                                ),
                               ),
                               child: AppText(
                                 text: "${item.quantity}×",
@@ -424,10 +431,11 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Padding(
-                              padding: AppOpticalTokens.labelPadding(context,
-                                      canteenToggleLabel,
-                                      AppTypographyTokens.captionSize,
-                                    ),
+                              padding: AppOpticalTokens.labelPadding(
+                                context,
+                                canteenToggleLabel,
+                                AppTypographyTokens.captionSize,
+                              ),
                               child: AppText(
                                 text: canteenToggleLabel,
                                 variant: AppTextVariant.caption,
@@ -440,7 +448,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                               _isCanteenExpanded
                                   ? Icons.keyboard_arrow_up
                                   : Icons.keyboard_arrow_down,
-                              size: 16.sp,
+                              size: AppComponentTokens.extent16,
                               color: colors.accent,
                             ),
                           ],
@@ -465,7 +473,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                 children: [
                   for (var discount in widget.discounts)
                     SizedBox(
-                      height: 32.h,
+                      height: AppSpacingTokens.s32,
                       child: Center(
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -577,7 +585,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
       ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(6.r),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.badge),
         border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
       child: AppText(

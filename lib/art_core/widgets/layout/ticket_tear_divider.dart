@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 
 import '../../theme/app_color_tokens.dart';
@@ -13,7 +15,7 @@ class TicketTearDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
     return SizedBox(
-      height: 18,
+      height: AppSpacingTokens.s20,
       child: Stack(
         clipBehavior: Clip.none,
         alignment: Alignment.center,
@@ -30,7 +32,7 @@ class TicketTearDivider extends StatelessWidget {
                   dashCount,
                   (_) => Container(
                     width: 5,
-                    height: 1.4,
+                    height: AppComponentTokens.hairlineWidth,
                     color: colors.borderStrong,
                   ),
                 ),

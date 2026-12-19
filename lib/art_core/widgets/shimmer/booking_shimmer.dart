@@ -1,5 +1,5 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../theme/app_sizes.dart';
 import 'base_shimmer.dart';
 
@@ -15,8 +15,8 @@ class BookingShimmer extends StatelessWidget {
       itemBuilder: (context, index) {
         return BaseShimmer(
           width: double.infinity,
-          height: 180.h,
-          borderRadius: 20.r,
+          height: AppComponentTokens.extent180,
+          borderRadius: AppComponentTokens.extent20,
         );
       },
     );

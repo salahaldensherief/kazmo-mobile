@@ -5,10 +5,8 @@ import 'core/constants/app_config.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:playspot/art_core/helper/screens_size_handler.dart';
 import 'package:playspot/art_core/theme/app_theme.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 
@@ -218,68 +216,60 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: DeviceTypeHelper.getSize(context),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (context, child) {
-        return AnimatedBuilder(
-          animation: ThemeModeController.instance,
-          builder: (context, _) {
-            final mode = ThemeModeController.instance.mode;
-            final platformBrightness = MediaQuery.platformBrightnessOf(context);
-            final isDark =
-                mode == ThemeMode.dark ||
-                (mode == ThemeMode.system &&
-                    platformBrightness == Brightness.dark);
-            final overlayStyle = isDark
-                ? const SystemUiOverlayStyle(
-                    statusBarColor: Colors.transparent,
-                    statusBarIconBrightness: Brightness.light,
-                    statusBarBrightness: Brightness.dark,
-                    systemNavigationBarColor: AppArtworkColors.navDark,
-                    systemNavigationBarIconBrightness: Brightness.light,
-                  )
-                : const SystemUiOverlayStyle(
-                    statusBarColor: Colors.transparent,
-                    statusBarIconBrightness: Brightness.dark,
-                    statusBarBrightness: Brightness.light,
-                    systemNavigationBarColor: AppArtworkColors.navLight,
-                    systemNavigationBarIconBrightness: Brightness.dark,
-                  );
+    return AnimatedBuilder(
+      animation: ThemeModeController.instance,
+      builder: (context, _) {
+        final mode = ThemeModeController.instance.mode;
+        final platformBrightness = MediaQuery.platformBrightnessOf(context);
+        final isDark =
+            mode == ThemeMode.dark ||
+            (mode == ThemeMode.system && platformBrightness == Brightness.dark);
+        final overlayStyle = isDark
+            ? const SystemUiOverlayStyle(
+                statusBarColor: Colors.transparent,
+                statusBarIconBrightness: Brightness.light,
+                statusBarBrightness: Brightness.dark,
+                systemNavigationBarColor: AppArtworkColors.navDark,
+                systemNavigationBarIconBrightness: Brightness.light,
+              )
+            : const SystemUiOverlayStyle(
+                statusBarColor: Colors.transparent,
+                statusBarIconBrightness: Brightness.dark,
+                statusBarBrightness: Brightness.light,
+                systemNavigationBarColor: AppArtworkColors.navLight,
+                systemNavigationBarIconBrightness: Brightness.dark,
+              );
 
-            return AnnotatedRegion<SystemUiOverlayStyle>(
-              value: overlayStyle,
-              child: MaterialApp.router(
-                debugShowCheckedModeBanner: false,
-                title: 'KAZMO',
-                locale: context.locale,
-                supportedLocales: context.supportedLocales,
-                localizationsDelegates: [
-                  ...context.localizationDelegates,
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                ],
-                theme: context.locale.languageCode == 'ar'
-                    ? _arLightTheme
-                    : _enLightTheme,
-                darkTheme: context.locale.languageCode == 'ar'
-                    ? _arTheme
-                    : _enTheme,
-                themeMode: mode,
-                scrollBehavior: const MaterialScrollBehavior().copyWith(
-                  physics: const BouncingScrollPhysics(),
-                ),
-                routerConfig: _appRouter.router,
-                builder: (context, child) {
-                  return NetworkStatusWrapper(
-                    child: child ?? const SizedBox.shrink(),
-                  );
-                },
-              ),
-            );
-          },
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: overlayStyle,
+          child: MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            title: 'KAZMO',
+            locale: context.locale,
+            supportedLocales: context.supportedLocales,
+            localizationsDelegates: [
+              ...context.localizationDelegates,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            theme: context.locale.languageCode == 'ar'
+                ? _arLightTheme
+                : _enLightTheme,
+            darkTheme: context.locale.languageCode == 'ar'
+                ? _arTheme
+                : _enTheme,
+            themeMode: mode,
+            scrollBehavior: const MaterialScrollBehavior().copyWith(
+              physics: const BouncingScrollPhysics(),
+            ),
+            routerConfig: _appRouter.router,
+            builder: (context, child) {
+              return NetworkStatusWrapper(
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
+          ),
         );
       },
     );

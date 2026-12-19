@@ -100,7 +100,7 @@ class _AppOtpFieldState extends State<AppOtpField> {
           for (var index = 0; index < widget.length; index++) ...[
             if (index > 0) const SizedBox(width: AppSpacingTokens.s8),
             SizedBox(
-              width: 48,
+              width: AppSpacingTokens.s48,
               height: 56,
               child: Focus(
                 onKeyEvent: (_, event) {

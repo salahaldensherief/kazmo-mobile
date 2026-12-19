@@ -61,8 +61,17 @@ abstract final class AppOpticalTokens {
   /// Distance from the top of a single line box to its cap-height centre.
   static double capCentreFromBoxTop(double fontSize) =>
       capCentreFromBoxTopRatio * fontSize;
-  static EdgeInsets labelPadding(BuildContext context, String label, double size) {
- final dy = capCentreOffset(label, MediaQuery.textScalerOf(context).scale(size));
- return dy < 0 ? EdgeInsets.only(bottom: -2 * dy) : EdgeInsets.only(top: 2 * dy);
- }
+  static EdgeInsets labelPadding(
+    BuildContext context,
+    String label,
+    double size,
+  ) {
+    final dy = capCentreOffset(
+      label,
+      MediaQuery.textScalerOf(context).scale(size),
+    );
+    return dy < 0
+        ? EdgeInsets.only(bottom: -2 * dy)
+        : EdgeInsets.only(top: 2 * dy);
+  }
 }

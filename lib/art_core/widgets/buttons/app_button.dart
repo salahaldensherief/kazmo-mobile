@@ -214,7 +214,7 @@ class _AppButtonState extends State<AppButton>
   Widget _buildContent(BuildContext context, Color foreground) {
     if (_isLoading) {
       return SizedBox(
-        width: 16,
+        width: AppSpacingTokens.s16,
         height: 16,
         child: CircularProgressIndicator(
           key: const ValueKey('loading'),

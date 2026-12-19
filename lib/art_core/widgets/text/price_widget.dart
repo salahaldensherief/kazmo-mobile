@@ -11,7 +11,7 @@ import 'app_text.dart';
 
 enum KazmoMoneyVariant { amount, discountPair, negative, unknown }
 
-enum KazmoMoneySize { price, compact, display }
+enum KazmoMoneySize { price, compact }
 
 /// Renders supplied money figures. It never calculates, rounds or derives a total.
 class PriceWidget extends StatelessWidget {
@@ -63,10 +63,6 @@ class PriceWidget extends StatelessWidget {
     final isArabic = Directionality.of(context).name == 'rtl';
     final base = switch (size) {
       KazmoMoneySize.compact => AppTypographyTokens.label(
-        isArabic: isArabic,
-        color: ink,
-      ),
-      KazmoMoneySize.display => AppTypographyTokens.display(
         isArabic: isArabic,
         color: ink,
       ),
@@ -152,7 +148,7 @@ class PriceWidget extends StatelessWidget {
                       fontFeatures: const [ui.FontFeature.tabularFigures()],
                     ),
               ),
-              const WidgetSpan(child: SizedBox(width: 6)),
+              const WidgetSpan(child: SizedBox(width: AppSpacingTokens.s8)),
             ],
             TextSpan(text: _amount, style: mainStyle),
             if (showCurrency)

@@ -2,7 +2,6 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SafeBottomSpacer extends StatelessWidget {
   final double extraPadding;
@@ -28,7 +27,7 @@ class SafeBottomSpacer extends StatelessWidget {
 
     final effectiveInset = bottomInset > 0 ? bottomInset : 0.0;
 
-    return SizedBox(height: effectiveInset + extraPadding.h);
+    return SizedBox(height: effectiveInset + extraPadding);
   }
 }
 

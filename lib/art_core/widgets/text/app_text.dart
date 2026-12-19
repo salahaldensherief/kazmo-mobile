@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
 
@@ -539,7 +540,7 @@ class _AppTextState extends State<AppText> {
               ),
 
               if (isOverflowing) ...[
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSpacingTokens.s4),
                 GestureDetector(
                   onTap: _handleTap,
                   child: Text(

@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
 
 import '../../app_strings.dart';
@@ -80,7 +81,7 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
       ),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
         border: Border.all(color: fg.withValues(alpha: 0.3)),
       ),
       child: Row(
@@ -91,8 +92,8 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
                 ? ScaleTransition(
                     scale: _scaleAnimation,
                     child: Container(
-                      width: 6.w,
-                      height: 6.w,
+                      width: AppComponentTokens.extent6,
+                      height: AppComponentTokens.extent6,
                       decoration: BoxDecoration(
                         color: fg,
                         shape: BoxShape.circle,
@@ -100,8 +101,8 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
                     ),
                   )
                 : Container(
-                    width: 6.w,
-                    height: 6.w,
+                    width: AppComponentTokens.extent6,
+                    height: AppComponentTokens.extent6,
                     decoration: BoxDecoration(
                       color: fg,
                       shape: BoxShape.circle,

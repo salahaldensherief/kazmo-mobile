@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -72,7 +73,7 @@ class KazmoLoungeCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(
-              height: 115,
+              height: AppComponentTokens.extent115,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -310,9 +311,13 @@ class _MetaRow extends StatelessWidget {
       children: [
         if (rating > 0) ...[
           Icon(Icons.star_rounded, size: 12, color: tokens.warning),
-          const SizedBox(width: 2),
+          const SizedBox(width: AppSpacingTokens.s4),
           Padding(
-            padding: AppOpticalTokens.labelPadding(context,ratingText, captionSize),
+            padding: AppOpticalTokens.labelPadding(
+              context,
+              ratingText,
+              captionSize,
+            ),
             child: AppText(
               text: ratingText,
               variant: AppTextVariant.caption,
@@ -322,7 +327,11 @@ class _MetaRow extends StatelessWidget {
           ),
           if (tailParts.isNotEmpty)
             Padding(
-              padding: AppOpticalTokens.labelPadding(context,' \u00B7 ', captionSize),
+              padding: AppOpticalTokens.labelPadding(
+                context,
+                ' \u00B7 ',
+                captionSize,
+              ),
               child: AppText(
                 text: ' \u00B7 ',
                 variant: AppTextVariant.caption,
@@ -333,7 +342,11 @@ class _MetaRow extends StatelessWidget {
         if (tailParts.isNotEmpty)
           Expanded(
             child: Padding(
-              padding: AppOpticalTokens.labelPadding(context,tailText, captionSize),
+              padding: AppOpticalTokens.labelPadding(
+                context,
+                tailText,
+                captionSize,
+              ),
               child: AppText(
                 text: tailText,
                 variant: AppTextVariant.caption,

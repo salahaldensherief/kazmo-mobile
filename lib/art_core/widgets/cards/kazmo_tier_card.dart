@@ -149,10 +149,11 @@ class KazmoTierCard extends StatelessWidget {
                               children: [
                                 if (redeemLabel != null) ...[
                                   Padding(
-                                    padding: AppOpticalTokens.labelPadding(context,
-                                            redeemLabel ?? '',
-                                            AppTextVariant.caption.fontSize,
-                                          ),
+                                    padding: AppOpticalTokens.labelPadding(
+                                      context,
+                                      redeemLabel ?? '',
+                                      AppTextVariant.caption.fontSize,
+                                    ),
                                     child: AppText(
                                       text: redeemLabel ?? '',
                                       variant: AppTextVariant.caption,
@@ -285,10 +286,11 @@ class _Pill extends StatelessWidget {
             const SizedBox(width: AppSpacingTokens.s4),
           ],
           Padding(
-            padding: AppOpticalTokens.labelPadding(context,
-                    text,
-                    AppTextVariant.overline.fontSize,
-                  ),
+            padding: AppOpticalTokens.labelPadding(
+              context,
+              text,
+              AppTextVariant.overline.fontSize,
+            ),
             child: AppText(
               text: text,
               variant: AppTextVariant.overline,

@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -189,13 +190,7 @@ class _AppTextFieldState extends State<AppTextField> {
                   decoration: BoxDecoration(
                     borderRadius: borderRadius,
                     boxShadow: _focused
-                        ? [
-                            BoxShadow(
-                              color: tokens.accentSoft,
-                              spreadRadius: 3,
-                              blurRadius: 0,
-                            ),
-                          ]
+                        ? AppElevationTokens.focusRing(tokens)
                         : const [],
                   ),
                   child: ConstrainedBox(

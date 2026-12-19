@@ -1,7 +1,8 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
@@ -43,8 +44,8 @@ class AvatarPickerWidget extends StatelessWidget {
           GestureDetector(
             onTap: onTap,
             child: Container(
-              width: radius * 2.r,
-              height: radius * 2.r,
+              width: radius * AppComponentTokens.extent2,
+              height: radius * AppComponentTokens.extent2,
               decoration: BoxDecoration(
                 color: colors.accent,
                 shape: BoxShape.circle,
@@ -54,16 +55,16 @@ class AvatarPickerWidget extends StatelessWidget {
                   ? ClipOval(
                       child: XFileImage(
                         file: file,
-                        width: radius * 2.r,
-                        height: radius * 2.r,
+                        width: radius * AppComponentTokens.extent2,
+                        height: radius * AppComponentTokens.extent2,
                         fit: BoxFit.cover,
                       ),
                     )
                   : hasRemoteImage
                   ? AppImage(
                       urlImg: trimmedUrl,
-                      width: radius * 2.r,
-                      height: radius * 2.r,
+                      width: radius * AppComponentTokens.extent2,
+                      height: radius * AppComponentTokens.extent2,
                       fit: BoxFit.cover,
                       boxShape: BoxShape.circle,
                     )
@@ -76,7 +77,7 @@ class AvatarPickerWidget extends StatelessWidget {
                     )
                   : Icon(
                       Icons.person_rounded,
-                      size: (radius * 0.92).sp,
+                      size: (radius * 0.92),
                       color: colors.onAccent,
                     ),
             ),
@@ -84,7 +85,7 @@ class AvatarPickerWidget extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.s8),
           InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppRadiusTokens.pill),
             child: PlaySpotStatusPill(
               label: AppStrings.changePhoto.tr(),
               foregroundColor: colors.isDark
@@ -104,8 +105,8 @@ class AvatarPickerWidget extends StatelessWidget {
         alignment: AlignmentDirectional.bottomEnd,
         children: [
           Container(
-            width: radius * 2.r,
-            height: radius * 2.r,
+            width: radius * AppComponentTokens.extent2,
+            height: radius * AppComponentTokens.extent2,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: colors.accentSoft,
@@ -118,33 +119,33 @@ class AvatarPickerWidget extends StatelessWidget {
                 ? ClipOval(
                     child: XFileImage(
                       file: file,
-                      width: radius * 2.r,
-                      height: radius * 2.r,
+                      width: radius * AppComponentTokens.extent2,
+                      height: radius * AppComponentTokens.extent2,
                       fit: BoxFit.cover,
                     ),
                   )
                 : hasRemoteImage
                 ? AppImage(
                     urlImg: trimmedUrl,
-                    width: radius * 2.r,
-                    height: radius * 2.r,
+                    width: radius * AppComponentTokens.extent2,
+                    height: radius * AppComponentTokens.extent2,
                     fit: BoxFit.cover,
                     boxShape: BoxShape.circle,
                   )
                 : Icon(
                     Icons.add_rounded,
-                    size: 24.sp,
+                    size: AppComponentTokens.extent24,
                     color: colors.isDark
                         ? colors.secondaryAccent
                         : colors.accent,
                   ),
           ),
           PositionedDirectional(
-            bottom: -2.h,
-            end: -2.w,
+            bottom: -AppComponentTokens.extent2,
+            end: -AppComponentTokens.extent2,
             child: Container(
-              width: 24.w,
-              height: 24.w,
+              width: AppComponentTokens.extent24,
+              height: AppComponentTokens.extent24,
               decoration: BoxDecoration(
                 color: colors.accent,
                 shape: BoxShape.circle,
@@ -153,7 +154,7 @@ class AvatarPickerWidget extends StatelessWidget {
               child: Icon(
                 Icons.camera_alt_rounded,
                 color: colors.onAccent,
-                size: 12.sp,
+                size: AppComponentTokens.extent12,
               ),
             ),
           ),

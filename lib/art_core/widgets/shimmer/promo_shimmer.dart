@@ -1,6 +1,6 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'base_shimmer.dart';
 
 class PromoShimmer extends StatelessWidget {
@@ -9,7 +9,7 @@ class PromoShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 160.h,
+      height: AppComponentTokens.extent160,
       child: ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
         scrollDirection: Axis.horizontal,
@@ -18,7 +18,11 @@ class PromoShimmer extends StatelessWidget {
         separatorBuilder: (context, index) =>
             const SizedBox(width: AppSpacingTokens.s16),
         itemBuilder: (context, index) {
-          return BaseShimmer(width: 320.w, height: 160.h, borderRadius: 24.r);
+          return BaseShimmer(
+            width: AppComponentTokens.extent320,
+            height: AppComponentTokens.extent160,
+            borderRadius: AppComponentTokens.extent24,
+          );
         },
       ),
     );

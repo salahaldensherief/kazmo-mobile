@@ -1,7 +1,7 @@
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import '../images/app_images.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/widgets/layout/app_loader.dart';
 import '../text/app_text.dart';
 
@@ -93,7 +93,9 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
                     ),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.5),
-                      borderRadius: BorderRadius.circular(20.r),
+                      borderRadius: BorderRadius.circular(
+                        AppRadiusTokens.dialog,
+                      ),
                     ),
                     child: AppText(
                       text: "${_currentIndex + 1} / ${widget.images.length}",
@@ -102,7 +104,9 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(width: 40), // Spacer for balance
+                  const SizedBox(
+                    width: AppSpacingTokens.s48,
+                  ), // Spacer for balance
                 ],
               ),
             ),

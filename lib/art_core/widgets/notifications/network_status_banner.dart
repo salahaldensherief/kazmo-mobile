@@ -1,8 +1,9 @@
+import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_motion_tokens.dart';
@@ -87,20 +88,18 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                     AppMotionTokens.standard,
                   ),
                   padding: EdgeInsets.only(
-                    top: MediaQuery.of(context).padding.top + 6.h,
-                    bottom: 8.h,
-                    left: 16.w,
-                    right: 16.w,
+                    top:
+                        MediaQuery.of(context).padding.top +
+                        AppComponentTokens.extent6,
+                    bottom: AppSpacingTokens.s8,
+                    left: AppSpacingTokens.s16,
+                    right: AppSpacingTokens.s16,
                   ),
                   decoration: BoxDecoration(
                     color: bannerColor.withAlpha((255 * 0.92).round()),
-                    boxShadow: [
-                      BoxShadow(
-                        color: bannerColor.withAlpha((255 * 0.4).round()),
-                        blurRadius: 10,
-                        spreadRadius: 2,
-                      ),
-                    ],
+                    boxShadow: AppElevationTokens.shadowBar(
+                      Theme.of(context).brightness,
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,

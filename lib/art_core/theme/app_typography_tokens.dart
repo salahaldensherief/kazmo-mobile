@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 /// Tajawal is the UI font family; Orbitron is reserved for the wordmark only.
 /// Arabic line heights add 2 px and use 0 letter spacing.
 abstract final class AppTypographyTokens {
+  static const double wordmarkHeight = 1.05;
+  static const double monogramHeight = 1.0;
   static const String uiFontFamily = 'Tajawal';
   static const String wordmarkFontFamily = 'Orbitron';
 
