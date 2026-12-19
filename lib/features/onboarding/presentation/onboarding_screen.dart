@@ -149,7 +149,9 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxHeight: 318),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(22),
+                        borderRadius: BorderRadius.circular(
+                          AppRadiusTokens.heroBottom,
+                        ),
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
@@ -294,7 +296,9 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                             context,
                             AppMotionTokens.fast,
                           ),
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: AppSpacingTokens.s4,
+                          ),
                           width: index == _currentIndex ? 24 : 6,
                           height: 6,
                           decoration: BoxDecoration(
