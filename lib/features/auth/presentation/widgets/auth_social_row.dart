@@ -5,6 +5,7 @@ import 'package:playspot/art_core/assets_manager.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/widgets/svg_icon/svg_icon_widget.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
@@ -68,27 +69,22 @@ class _SocialButton extends StatelessWidget {
             borderRadius: AppRadiusTokens.controlBorderRadius,
             border: Border.all(color: tokens.borderControl),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SvgIconWidget(
+          child: Center(
+            child: AppIconLabel(
+              leading: SvgIconWidget(
                 path: asset,
                 height: 18,
                 width: 18,
                 matchTextDirection: false,
               ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              Flexible(
-                child: AppText(
-                  text: label,
-                  variant: AppTextVariant.label,
-                  fontWeight: FontWeight.w600,
-                  color: color ?? tokens.ink,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
+              leadingExtent: 18,
+              gap: AppSpacingTokens.s8,
+              label: label,
+              variant: AppTextVariant.label,
+              fontWeight: FontWeight.w600,
+              color: color ?? tokens.ink,
+              expandLabel: true,
+            ),
           ),
         ),
       ),

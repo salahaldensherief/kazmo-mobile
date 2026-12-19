@@ -10,6 +10,7 @@ import '../../../../../art_core/theme/app_component_tokens.dart';
 import '../../../../../art_core/theme/app_radius_tokens.dart';
 import '../../../../../art_core/theme/app_spacing_tokens.dart';
 import '../../../../../art_core/widgets/controls/kazmo_toggle.dart';
+import '../../../../../art_core/widgets/layout/app_icon_label.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import '../../../../../art_core/widgets/text_field/app_text_field.dart';
 import '../signin_cubit.dart';
@@ -19,6 +20,36 @@ class SignInForm extends StatefulWidget {
 
   @override
   State<SignInForm> createState() => _SignInFormState();
+}
+
+/// Checkbox + "Remember me" caption row anchored on the caption cap line.
+class RememberMeRow extends StatelessWidget {
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  const RememberMeRow({
+    super.key,
+    required this.value,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return AppIconLabel(
+      leading: KazmoToggle(
+        kind: KazmoToggleKind.checkbox,
+        value: value,
+        onChanged: onChanged,
+      ),
+      leadingExtent: 18,
+      leadingBoxExtent: AppComponentTokens.minHitTarget,
+      gap: AppSpacingTokens.s4,
+      label: AppStrings.rememberMe.tr(),
+      variant: AppTextVariant.caption,
+      color: tokens.ink2,
+    );
+  }
 }
 
 class _SignInFormState extends State<SignInForm> {
@@ -63,22 +94,9 @@ class _SignInFormState extends State<SignInForm> {
                   constraints: const BoxConstraints(
                     minHeight: AppComponentTokens.minHitTarget,
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      KazmoToggle(
-                        kind: KazmoToggleKind.checkbox,
-                        value: _rememberMe,
-                        onChanged: (value) =>
-                            setState(() => _rememberMe = value),
-                      ),
-                      const SizedBox(width: AppSpacingTokens.s4),
-                      AppText(
-                        text: AppStrings.rememberMe.tr(),
-                        variant: AppTextVariant.caption,
-                        color: tokens.ink2,
-                      ),
-                    ],
+                  child: RememberMeRow(
+                    value: _rememberMe,
+                    onChanged: (value) => setState(() => _rememberMe = value),
                   ),
                 ),
               ),
