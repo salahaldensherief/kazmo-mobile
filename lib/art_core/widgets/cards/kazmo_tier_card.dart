@@ -3,9 +3,11 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../../theme/app_color_tokens.dart';
+import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../feedback/kazmo_progress_bar.dart';
+import '../layout/app_icon_label.dart';
 import '../text/app_text.dart';
 
 enum KazmoTierCardVariant { full, compact }
@@ -146,10 +148,22 @@ class KazmoTierCard extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 if (redeemLabel != null) ...[
-                                  AppText(
-                                    text: redeemLabel ?? '',
-                                    variant: AppTextVariant.caption,
-                                    color: Colors.white.withValues(alpha: 0.65),
+                                  Padding(
+                                    padding: EdgeInsets.only(
+                                      top:
+                                          2 *
+                                          AppOpticalTokens.capCentreOffset(
+                                            redeemLabel ?? '',
+                                            AppTextVariant.caption.fontSize,
+                                          ),
+                                    ),
+                                    child: AppText(
+                                      text: redeemLabel ?? '',
+                                      variant: AppTextVariant.caption,
+                                      color: Colors.white.withValues(
+                                        alpha: 0.65,
+                                      ),
+                                    ),
                                   ),
                                   const SizedBox(width: AppSpacingTokens.s4),
                                 ],
@@ -211,7 +225,7 @@ class KazmoTierCard extends StatelessWidget {
                   const SizedBox(height: AppSpacingTokens.s8),
                   Directionality(
                     textDirection: ui.TextDirection.ltr,
-                    child: Row(
+                    child: AppBaselineRow(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         AppText(
@@ -274,11 +288,21 @@ class _Pill extends StatelessWidget {
             Icon(icon, size: 12, color: iconColor ?? Colors.white),
             const SizedBox(width: AppSpacingTokens.s4),
           ],
-          AppText(
-            text: text,
-            variant: AppTextVariant.overline,
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
+          Padding(
+            padding: EdgeInsets.only(
+              top:
+                  2 *
+                  AppOpticalTokens.capCentreOffset(
+                    text,
+                    AppTextVariant.overline.fontSize,
+                  ),
+            ),
+            child: AppText(
+              text: text,
+              variant: AppTextVariant.overline,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
           ),
         ],
       ),

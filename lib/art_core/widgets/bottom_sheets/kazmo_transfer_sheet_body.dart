@@ -125,6 +125,8 @@ class KazmoTransferSheetBody extends StatelessWidget {
                 DashedDivider(color: tokens.borderStrong),
                 const SizedBox(height: AppSpacingTokens.s12),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
                   children: [
                     Expanded(
                       child: AppText(

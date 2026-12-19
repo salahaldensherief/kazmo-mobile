@@ -4,6 +4,7 @@ import '../../theme/app_color_tokens.dart';
 import '../../theme/app_component_tokens.dart';
 import '../../theme/app_elevation_tokens.dart';
 import '../../theme/app_motion_tokens.dart';
+import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
@@ -95,16 +96,26 @@ class _PlaySpotFilterPillState extends State<PlaySpotFilterPill> {
                         const SizedBox(width: AppSpacingTokens.s4),
                       ],
                       Flexible(
-                        child: AppText(
-                          text: widget.label,
-                          variant: AppTextVariant.label,
-                          color: appearance.foreground,
-                          fontWeight:
-                              _variant == PlaySpotFilterPillVariant.selected
-                              ? FontWeight.w700
-                              : AppTypographyTokens.labelWeight,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            top:
+                                2 *
+                                AppOpticalTokens.capCentreOffset(
+                                  widget.label,
+                                  AppTextVariant.label.fontSize,
+                                ),
+                          ),
+                          child: AppText(
+                            text: widget.label,
+                            variant: AppTextVariant.label,
+                            color: appearance.foreground,
+                            fontWeight:
+                                _variant == PlaySpotFilterPillVariant.selected
+                                ? FontWeight.w700
+                                : AppTypographyTokens.labelWeight,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
                     ],

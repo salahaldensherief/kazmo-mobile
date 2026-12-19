@@ -1,7 +1,7 @@
+import 'package:playspot/art_core/theme/app_optical_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../theme/play_spot_theme.dart';
 import '../text/app_text.dart';
 
@@ -37,16 +37,26 @@ class InfoRow extends StatelessWidget {
                 if (prefixIcon != null) ...[
                   Icon(
                     prefixIcon,
-                    size: 16.sp,
+                    size: 16,
                     color: labelColor ?? colors.inkSecondary,
                   ),
                   const SizedBox(width: AppSpacingTokens.s8),
                 ],
                 Flexible(
-                  child: AppText(
-                    text: label,
-                    fontSize: fontSize ?? AppTypographyTokens.bodySize,
-                    color: labelColor ?? colors.inkSecondary,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      top:
+                          2 *
+                          AppOpticalTokens.capCentreOffset(
+                            label,
+                            fontSize ?? AppTypographyTokens.bodySize,
+                          ),
+                    ),
+                    child: AppText(
+                      text: label,
+                      fontSize: fontSize ?? AppTypographyTokens.bodySize,
+                      color: labelColor ?? colors.inkSecondary,
+                    ),
                   ),
                 ),
               ],

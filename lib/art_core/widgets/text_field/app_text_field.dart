@@ -146,6 +146,8 @@ class _AppTextFieldState extends State<AppTextField> {
         if (labelText != null) ...[
           Row(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
             children: [
               Flexible(
                 child: AppText(

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../features/home/data/models/lounge_model.dart';
 import '../../app_strings.dart';
 import '../../theme/app_color_tokens.dart';
+import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../cards/play_spot_surface_card.dart';
@@ -302,32 +303,54 @@ class _MetaRow extends StatelessWidget {
       if (distanceText != null && distanceText.isNotEmpty) distanceText,
     ];
     if (rating <= 0 && tailParts.isEmpty) return const SizedBox.shrink();
+    final tailText = tailParts.join(' \u00B7 ');
+    final ratingText = rating.toStringAsFixed(1);
+    final captionSize = AppTextVariant.caption.fontSize;
     return Row(
       children: [
         if (rating > 0) ...[
           Icon(Icons.star_rounded, size: 12, color: tokens.warning),
           const SizedBox(width: 2),
-          AppText(
-            text: rating.toStringAsFixed(1),
-            variant: AppTextVariant.caption,
-            fontWeight: FontWeight.w700,
-            color: tokens.warning,
+          Padding(
+            padding: EdgeInsets.only(
+              top:
+                  2 * AppOpticalTokens.capCentreOffset(ratingText, captionSize),
+            ),
+            child: AppText(
+              text: ratingText,
+              variant: AppTextVariant.caption,
+              fontWeight: FontWeight.w700,
+              color: tokens.warning,
+            ),
           ),
           if (tailParts.isNotEmpty)
-            AppText(
-              text: ' \u00B7 ',
-              variant: AppTextVariant.caption,
-              color: tokens.ink2,
+            Padding(
+              padding: EdgeInsets.only(
+                top:
+                    2 *
+                    AppOpticalTokens.capCentreOffset(' \u00B7 ', captionSize),
+              ),
+              child: AppText(
+                text: ' \u00B7 ',
+                variant: AppTextVariant.caption,
+                color: tokens.ink2,
+              ),
             ),
         ],
         if (tailParts.isNotEmpty)
           Expanded(
-            child: AppText(
-              text: tailParts.join(' \u00B7 '),
-              variant: AppTextVariant.caption,
-              color: tokens.ink2,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            child: Padding(
+              padding: EdgeInsets.only(
+                top:
+                    2 * AppOpticalTokens.capCentreOffset(tailText, captionSize),
+              ),
+              child: AppText(
+                text: tailText,
+                variant: AppTextVariant.caption,
+                color: tokens.ink2,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ),
       ],

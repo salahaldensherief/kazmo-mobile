@@ -59,7 +59,8 @@ class _KazmoTabsState extends State<KazmoTabs> {
                       children: [
                         Center(
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
                             children: [
                               Flexible(
                                 child: AppText(

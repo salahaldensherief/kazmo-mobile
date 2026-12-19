@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_component_tokens.dart';
+import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../text/app_text.dart';
@@ -82,8 +83,15 @@ class PlaySpotStatusPill extends StatelessWidget {
             const SizedBox(width: AppSpacingTokens.s4),
           ],
           Flexible(
-            child: Transform.translate(
-              offset: const Offset(0, 0.5),
+            child: Padding(
+              padding: EdgeInsets.only(
+                top:
+                    2 *
+                    AppOpticalTokens.capCentreOffset(
+                      label,
+                      fontSize ?? AppTextVariant.overline.fontSize,
+                    ),
+              ),
               child: AppText(
                 text: label,
                 variant: AppTextVariant.overline,

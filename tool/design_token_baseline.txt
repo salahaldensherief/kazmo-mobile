@@ -16,13 +16,11 @@ no-hex	lib/features/tournaments/presentation/widgets/tournament_status_badge.dar
 no-hex	lib/main.dart	2
 no-screenutil-tokens	lib/art_core/widgets/avatar_picker/avatar_picker_widget.dart	18
 no-screenutil-tokens	lib/art_core/widgets/buttons/back_button_widget.dart	3
-no-screenutil-tokens	lib/art_core/widgets/canteen/canteen_category_bar.dart	1
 no-screenutil-tokens	lib/art_core/widgets/cards/order_summary_card.dart	10
 no-screenutil-tokens	lib/art_core/widgets/layout/full_screen_gallery.dart	1
-no-screenutil-tokens	lib/art_core/widgets/layout/info_row.dart	1
 no-screenutil-tokens	lib/art_core/widgets/lounge/lounge_category_icon.dart	2
 no-screenutil-tokens	lib/art_core/widgets/lounge/lounge_status_badge.dart	4
-no-screenutil-tokens	lib/art_core/widgets/notifications/network_status_banner.dart	5
+no-screenutil-tokens	lib/art_core/widgets/notifications/network_status_banner.dart	4
 no-screenutil-tokens	lib/art_core/widgets/shimmer/booking_shimmer.dart	2
 no-screenutil-tokens	lib/art_core/widgets/shimmer/category_shimmer.dart	4
 no-screenutil-tokens	lib/art_core/widgets/shimmer/circle_category_shimmer.dart	3

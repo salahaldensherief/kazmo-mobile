@@ -11,6 +11,7 @@ import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../badges/play_spot_status_pill.dart';
 import '../cards/play_spot_surface_card.dart';
+import '../layout/app_icon_label.dart';
 import '../text/app_text.dart';
 import '../text/price_widget.dart';
 
@@ -92,27 +93,32 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                   ),
                   if (meta.isNotEmpty) ...[
                     const SizedBox(height: AppSpacingTokens.s4),
-                    Row(
-                      children: [
-                        if (rating > 0) ...[
-                          Icon(
-                            Icons.star_rounded,
-                            size: 12,
-                            color: tokens.warning,
-                          ),
-                          const SizedBox(width: 2),
-                        ],
-                        Expanded(
-                          child: AppText(
-                            text: meta,
-                            variant: AppTextVariant.caption,
-                            color: tokens.ink2,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                    if (rating > 0)
+                      AppIconLabel(
+                        leading: Icon(
+                          Icons.star_rounded,
+                          size: 12,
+                          color: tokens.warning,
                         ),
-                      ],
-                    ),
+                        leadingExtent: 12,
+                        gap: 2,
+                        label: meta,
+                        variant: AppTextVariant.caption,
+                        color: tokens.ink2,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        expandLabel: true,
+                      )
+                    else
+                      Expanded(
+                        child: AppText(
+                          text: meta,
+                          variant: AppTextVariant.caption,
+                          color: tokens.ink2,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                   ],
                   if (activityIcons.isNotEmpty) ...[
                     const SizedBox(height: AppSpacingTokens.s8),
@@ -134,17 +140,14 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: AlignmentDirectional.centerStart,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.baseline,
-                            textBaseline: TextBaseline.alphabetic,
+                          child: AppBaselineRow(
+                            gap: 2,
                             children: [
                               PriceWidget(
                                 amountText: priceText,
                                 variant: KazmoMoneyVariant.amount,
                                 color: tokens.accentText,
                               ),
-                              const SizedBox(width: 2),
                               AppText(
                                 text: '/${AppStrings.hourUnit.tr()}',
                                 variant: AppTextVariant.caption,

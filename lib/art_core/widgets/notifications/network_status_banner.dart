@@ -109,7 +109,7 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                       Icon(
                         isOffline ? TablerIcons.wifi_off : TablerIcons.wifi,
                         color: colors.onAccent,
-                        size: 18.sp,
+                        size: 18,
                       ),
                       const SizedBox(width: AppSpacingTokens.s8),
                       Flexible(

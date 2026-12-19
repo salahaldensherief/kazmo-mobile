@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_component_tokens.dart';
 import '../../theme/app_motion_tokens.dart';
+import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../text/app_text.dart';
@@ -102,16 +103,26 @@ class KazmoBottomNavigation extends StatelessWidget {
                               if (!stacked)
                                 const SizedBox(width: AppSpacingTokens.s4),
                               Flexible(
-                                child: AppText(
-                                  text: items[index].$2,
-                                  variant: AppTextVariant.caption,
-                                  fontWeight: index == selectedIndex
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
-                                  color: index == selectedIndex
-                                      ? tokens.onAccent
-                                      : tokens.ink2,
-                                  textAlign: TextAlign.center,
+                                child: Padding(
+                                  padding: EdgeInsets.only(
+                                    top:
+                                        2 *
+                                        AppOpticalTokens.capCentreOffset(
+                                          items[index].$2,
+                                          AppTextVariant.caption.fontSize,
+                                        ),
+                                  ),
+                                  child: AppText(
+                                    text: items[index].$2,
+                                    variant: AppTextVariant.caption,
+                                    fontWeight: index == selectedIndex
+                                        ? FontWeight.w600
+                                        : FontWeight.w400,
+                                    color: index == selectedIndex
+                                        ? tokens.onAccent
+                                        : tokens.ink2,
+                                    textAlign: TextAlign.center,
+                                  ),
                                 ),
                               ),
                             ],

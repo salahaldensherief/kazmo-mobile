@@ -5,6 +5,7 @@ import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
 class LanguageToggleWidget extends StatelessWidget {
@@ -52,23 +53,18 @@ class LanguageToggleWidget extends StatelessWidget {
                       color: tokens.surfaceSubtle,
                       borderRadius: AppRadiusTokens.pillBorderRadius,
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.language_rounded,
-                          size: 16,
-                          color: tokens.ink,
-                        ),
-                        const SizedBox(width: AppSpacingTokens.s4),
-                        AppText(
-                          text: targetLanguageLabel,
-                          variant: AppTextVariant.label,
-                          fontWeight: FontWeight.w600,
-                          color: tokens.ink,
-                        ),
-                      ],
+                    child: AppIconLabel(
+                      leading: Icon(
+                        Icons.language_rounded,
+                        size: 16,
+                        color: tokens.ink,
+                      ),
+                      leadingExtent: 16,
+                      gap: AppSpacingTokens.s4,
+                      label: targetLanguageLabel,
+                      variant: AppTextVariant.label,
+                      fontWeight: FontWeight.w600,
+                      color: tokens.ink,
                     ),
                   ),
                 ),

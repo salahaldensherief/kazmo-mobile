@@ -2,10 +2,9 @@ import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../app_strings.dart';
 import '../../theme/play_spot_theme.dart';
-import '../text/app_text.dart';
+import '../layout/app_icon_label.dart';
 
 class CanteenCategoryBar extends StatelessWidget {
   final String selectedCategory;
@@ -85,22 +84,18 @@ class CanteenCategoryBar extends StatelessWidget {
               width: isSelected ? 1.4 : 1,
             ),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icon,
-                size: 15.sp,
-                color: isSelected ? activeColor : colors.inkSecondary,
-              ),
-              const SizedBox(width: AppSpacingTokens.s4),
-              AppText(
-                text: label,
-                fontSize: AppTypographyTokens.captionSize,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected ? activeColor : colors.inkSecondary,
-              ),
-            ],
+          child: AppIconLabel(
+            leading: Icon(
+              icon,
+              size: 15,
+              color: isSelected ? activeColor : colors.inkSecondary,
+            ),
+            leadingExtent: 15,
+            gap: AppSpacingTokens.s4,
+            label: label,
+            fontSize: AppTypographyTokens.captionSize,
+            fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+            color: isSelected ? activeColor : colors.inkSecondary,
           ),
         ),
       ),

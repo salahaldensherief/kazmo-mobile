@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_optical_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -107,6 +108,18 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
     final displayedCanteenItems = (_isCanteenExpanded || !hasMoreCanteen)
         ? widget.canteenItems
         : widget.canteenItems.take(maxVisibleCanteenItems).toList();
+    final sessionDetailsTitle = AppStrings.sessionDetails.tr();
+    final canteenTitle = isArabic
+        ? "الكانتين والأصناف الإضافية"
+        : "Canteen & Items";
+    final canteenToggleLabel = _isCanteenExpanded
+        ? AppStrings.showLess.tr()
+        : AppStrings.moreCanteenItems.tr(
+            namedArgs: {
+              'count': (widget.canteenItems.length - maxVisibleCanteenItems)
+                  .toString(),
+            },
+          );
 
     final canteenSubtotal = widget.canteenItems
         .where((item) => item.status?.toLowerCase() != 'cancelled')
@@ -205,11 +218,21 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                     ),
                     const SizedBox(width: AppSpacingTokens.s8),
                     Expanded(
-                      child: AppText(
-                        text: AppStrings.sessionDetails.tr(),
-                        fontSize: AppTypographyTokens.bodySize,
-                        fontWeight: FontWeight.bold,
-                        color: colors.accentText,
+                      child: Padding(
+                        padding: EdgeInsets.only(
+                          top:
+                              2 *
+                              AppOpticalTokens.capCentreOffset(
+                                sessionDetailsTitle,
+                                AppTypographyTokens.bodySize,
+                              ),
+                        ),
+                        child: AppText(
+                          text: sessionDetailsTitle,
+                          fontSize: AppTypographyTokens.bodySize,
+                          fontWeight: FontWeight.bold,
+                          color: colors.accentText,
+                        ),
                       ),
                     ),
                   ],
@@ -218,25 +241,29 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                 // Base Cost Row
                 SizedBox(
                   height: 34.h,
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: AppText(
-                          text: widget.baseCostLabel,
-                          fontSize: AppTypographyTokens.bodySize,
-                          color: colors.ink,
-                          overflow: TextOverflow.ellipsis,
+                  child: Center(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Expanded(
+                          child: AppText(
+                            text: widget.baseCostLabel,
+                            fontSize: AppTypographyTokens.bodySize,
+                            color: colors.ink,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: AppSpacingTokens.s8),
-                      AppText(
-                        text:
-                            "${widget.baseCostAmount.toStringAsFixed(2)} $currency",
-                        fontSize: AppTypographyTokens.bodySize,
-                        fontWeight: FontWeight.w600,
-                        color: colors.ink,
-                      ),
-                    ],
+                        const SizedBox(width: AppSpacingTokens.s8),
+                        AppText(
+                          text:
+                              "${widget.baseCostAmount.toStringAsFixed(2)} $currency",
+                          fontSize: AppTypographyTokens.bodySize,
+                          fontWeight: FontWeight.w600,
+                          color: colors.ink,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 // Additional session info rows (responsive wrapping for long room/activity names)
@@ -246,7 +273,8 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                       vertical: AppSpacingTokens.s8,
                     ),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
                       children: [
                         Expanded(
                           flex: 2,
@@ -302,14 +330,22 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                             ),
                             const SizedBox(width: AppSpacingTokens.s8),
                             Expanded(
-                              child: AppText(
-                                text: isArabic
-                                    ? "الكانتين والأصناف الإضافية"
-                                    : "Canteen & Items",
-                                fontSize: AppTypographyTokens.bodySize,
-                                fontWeight: FontWeight.bold,
-                                color: colors.ink,
-                                overflow: TextOverflow.ellipsis,
+                              child: Padding(
+                                padding: EdgeInsets.only(
+                                  top:
+                                      2 *
+                                      AppOpticalTokens.capCentreOffset(
+                                        canteenTitle,
+                                        AppTypographyTokens.bodySize,
+                                      ),
+                                ),
+                                child: AppText(
+                                  text: canteenTitle,
+                                  fontSize: AppTypographyTokens.bodySize,
+                                  fontWeight: FontWeight.bold,
+                                  color: colors.ink,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
                             ),
                           ],
@@ -328,53 +364,57 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                   for (var item in displayedCanteenItems)
                     SizedBox(
                       height: 36.h,
-                      child: Row(
-                        children: [
-                          // Quantity Chip before item name (solves Arabic RTL text direction & rapid scanning)
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSpacingTokens.s8,
-                              vertical: AppSpacingTokens.s4,
+                      child: Center(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            // Quantity Chip before item name (solves Arabic RTL text direction & rapid scanning)
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: AppSpacingTokens.s8,
+                                vertical: AppSpacingTokens.s4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.accentSoft,
+                                borderRadius: BorderRadius.circular(6.r),
+                              ),
+                              child: AppText(
+                                text: "${item.quantity}×",
+                                fontSize: AppTypographyTokens.overlineSize,
+                                fontWeight: FontWeight.bold,
+                                color: colors.accentText,
+                              ),
                             ),
-                            decoration: BoxDecoration(
-                              color: colors.accentSoft,
-                              borderRadius: BorderRadius.circular(6.r),
+                            const SizedBox(width: AppSpacingTokens.s8),
+                            Expanded(
+                              child: AppText(
+                                text: item.name,
+                                fontSize: AppTypographyTokens.captionSize,
+                                maxLines: 1,
+                                color: item.status?.toLowerCase() == 'cancelled'
+                                    ? colors.inkSecondary
+                                    : colors.ink,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                            child: AppText(
-                              text: "${item.quantity}×",
-                              fontSize: AppTypographyTokens.overlineSize,
-                              fontWeight: FontWeight.bold,
-                              color: colors.accentText,
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacingTokens.s8),
-                          Expanded(
-                            child: AppText(
-                              text: item.name,
+                            if (item.status case final itemStatus?
+                                when itemStatus.isNotEmpty) ...[
+                              const SizedBox(width: AppSpacingTokens.s4),
+                              _buildOrderStatusBadge(itemStatus, colors),
+                            ],
+                            const SizedBox(width: AppSpacingTokens.s4),
+                            AppText(
+                              text:
+                                  "${item.effectiveTotal.toStringAsFixed(2)} $currency",
                               fontSize: AppTypographyTokens.captionSize,
-                              maxLines: 1,
+                              fontWeight: FontWeight.w600,
                               color: item.status?.toLowerCase() == 'cancelled'
                                   ? colors.inkSecondary
                                   : colors.ink,
-                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
-                          if (item.status case final itemStatus?
-                              when itemStatus.isNotEmpty) ...[
-                            const SizedBox(width: AppSpacingTokens.s4),
-                            _buildOrderStatusBadge(itemStatus, colors),
                           ],
-                          const SizedBox(width: AppSpacingTokens.s4),
-                          AppText(
-                            text:
-                                "${item.effectiveTotal.toStringAsFixed(2)} $currency",
-                            fontSize: AppTypographyTokens.captionSize,
-                            fontWeight: FontWeight.w600,
-                            color: item.status?.toLowerCase() == 'cancelled'
-                                ? colors.inkSecondary
-                                : colors.ink,
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   if (hasMoreCanteen) ...[
@@ -390,20 +430,21 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            AppText(
-                              text: _isCanteenExpanded
-                                  ? AppStrings.showLess.tr()
-                                  : AppStrings.moreCanteenItems.tr(
-                                      namedArgs: {
-                                        'count':
-                                            (widget.canteenItems.length -
-                                                    maxVisibleCanteenItems)
-                                                .toString(),
-                                      },
+                            Padding(
+                              padding: EdgeInsets.only(
+                                top:
+                                    2 *
+                                    AppOpticalTokens.capCentreOffset(
+                                      canteenToggleLabel,
+                                      AppTypographyTokens.captionSize,
                                     ),
-                              fontSize: AppTypographyTokens.captionSize,
-                              fontWeight: FontWeight.bold,
-                              color: colors.accentText,
+                              ),
+                              child: AppText(
+                                text: canteenToggleLabel,
+                                fontSize: AppTypographyTokens.captionSize,
+                                fontWeight: FontWeight.bold,
+                                color: colors.accentText,
+                              ),
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
                             Icon(
@@ -436,26 +477,30 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                   for (var discount in widget.discounts)
                     SizedBox(
                       height: 32.h,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: AppText(
-                              text: discount.label,
-                              fontSize: AppTypographyTokens.labelSize,
-                              fontWeight: FontWeight.w600,
-                              color: colors.success,
-                              overflow: TextOverflow.ellipsis,
+                      child: Center(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Expanded(
+                              child: AppText(
+                                text: discount.label,
+                                fontSize: AppTypographyTokens.labelSize,
+                                fontWeight: FontWeight.w600,
+                                color: colors.success,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: AppSpacingTokens.s8),
-                          AppText(
-                            text:
-                                "-${discount.amount.toStringAsFixed(2)} $currency",
-                            fontSize: AppTypographyTokens.labelSize,
-                            fontWeight: FontWeight.bold,
-                            color: colors.success,
-                          ),
-                        ],
+                            const SizedBox(width: AppSpacingTokens.s8),
+                            AppText(
+                              text:
+                                  "-${discount.amount.toStringAsFixed(2)} $currency",
+                              fontSize: AppTypographyTokens.labelSize,
+                              fontWeight: FontWeight.bold,
+                              color: colors.success,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                 ],
@@ -481,6 +526,8 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
               children: [
                 Expanded(
                   child: AppText(

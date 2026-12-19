@@ -46,6 +46,8 @@ class KazmoSummaryRow extends StatelessWidget {
             )
           : null,
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
         children: [
           Expanded(
             child: AppText(
