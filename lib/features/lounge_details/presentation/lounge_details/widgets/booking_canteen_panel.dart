@@ -1,3 +1,5 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -63,70 +65,103 @@ class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
                   (sum, item) =>
                       sum + item.price * (state.selectedExtras[item.id] ?? 0),
                 );
+                final footer = _OfferFooter(
+                  count: count,
+                  total: total,
+                  onClose: widget.onClose,
+                );
+                final scrollFooter =
+                    MediaQuery.textScalerOf(
+                          context,
+                        ).scale(AppTypographyTokens.bodySize) >
+                        AppTypographyTokens.headingSize ||
+                    MediaQuery.sizeOf(context).height < 600;
                 return Column(
                   children: [
-                    const SizedBox(height: AppSpacingTokens.s12),
-                    _OfferHeader(onClose: () => widget.onClose(true)),
-                    if (categories.length > 1) ...[
-                      const SizedBox(height: AppSpacingTokens.s16),
-                      CanteenCategoryBar(
-                        selectedCategory: selectedCategory,
-                        hasCombos: false,
-                        categories: categories,
-                        onSelectCategory: (value) =>
-                            setState(() => selectedCategory = value),
-                      ),
-                    ],
-                    Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        20,
-                        16,
-                        20,
-                        10,
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: AppText(
-                              text: AppStrings.bookingCanteenOfferSection.tr(),
-                              color: colors.ink,
-                              variant: AppTextVariant.subheading,
-                              fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: CustomScrollView(
+                        slivers: [
+                          SliverToBoxAdapter(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                const SizedBox(height: AppSpacingTokens.s12),
+                                _OfferHeader(
+                                  onClose: () => widget.onClose(true),
+                                ),
+                                if (categories.length > 1) ...[
+                                  const SizedBox(height: AppSpacingTokens.s16),
+                                  CanteenCategoryBar(
+                                    selectedCategory: selectedCategory,
+                                    hasCombos: false,
+                                    categories: categories,
+                                    onSelectCategory: (value) => setState(
+                                      () => selectedCategory = value,
+                                    ),
+                                  ),
+                                ],
+                                Padding(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
+                                    20,
+                                    16,
+                                    20,
+                                    AppSpacingTokens.s12,
+                                  ),
+                                  child: Wrap(
+                                    alignment: WrapAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
+                                    spacing: AppSpacingTokens.s8,
+                                    runSpacing: AppSpacingTokens.s4,
+                                    children: [
+                                      AppText(
+                                        text: AppStrings
+                                            .bookingCanteenOfferSection
+                                            .tr(),
+                                        color: colors.ink,
+                                        variant: AppTextVariant.subheading,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                      AppText(
+                                        text: AppStrings.canteenItemCount.tr(
+                                          namedArgs: {
+                                            'count': '${items.length}',
+                                          },
+                                        ),
+                                        color: colors.inkSecondary,
+                                        variant: AppTextVariant.caption,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          AppText(
-                            text: AppStrings.canteenItemCount.tr(
-                              namedArgs: {'count': '${items.length}'},
+                          SliverPadding(
+                            padding: const EdgeInsetsDirectional.fromSTEB(
+                              AppSpacingTokens.s16,
+                              0,
+                              AppSpacingTokens.s16,
+                              AppSpacingTokens.s12,
                             ),
-                            color: colors.inkSecondary,
-                            variant: AppTextVariant.caption,
+                            sliver: SliverList.separated(
+                              itemCount: visibleItems.length,
+                              separatorBuilder: (_, _) =>
+                                  const SizedBox(height: AppSpacingTokens.s8),
+                              itemBuilder: (context, index) {
+                                final item = visibleItems[index];
+                                return _OfferItem(
+                                  item: item,
+                                  quantity: state.selectedExtras[item.id] ?? 0,
+                                );
+                              },
+                            ),
                           ),
+                          if (scrollFooter) SliverToBoxAdapter(child: footer),
                         ],
                       ),
                     ),
-                    Expanded(
-                      child: ListView.separated(
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          16,
-                          0,
-                          16,
-                          12,
-                        ),
-                        itemCount: visibleItems.length,
-                        separatorBuilder: (_, _) =>
-                            const SizedBox(height: AppSpacingTokens.s8),
-                        itemBuilder: (context, index) => _OfferItem(
-                          item: visibleItems[index],
-                          quantity:
-                              state.selectedExtras[visibleItems[index].id] ?? 0,
-                        ),
-                      ),
-                    ),
-                    _OfferFooter(
-                      count: count,
-                      total: total,
-                      onClose: widget.onClose,
-                    ),
+                    if (!scrollFooter) footer,
                   ],
                 );
               },
@@ -186,7 +221,10 @@ class _OfferHeader extends StatelessWidget {
           IconButton(
             tooltip: AppStrings.close.tr(),
             onPressed: onClose,
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            constraints: const BoxConstraints(
+              minWidth: AppComponentTokens.minHitTarget,
+              minHeight: AppComponentTokens.minHitTarget,
+            ),
             icon: Icon(Icons.close_rounded, color: colors.inkSecondary),
           ),
         ],
@@ -274,7 +312,10 @@ class _OfferItem extends StatelessWidget {
           );
           final selector = _QuantityControl(item: item, quantity: quantity);
           if (constraints.maxWidth < 350 ||
-              MediaQuery.textScalerOf(context).scale(14) > 19) {
+              MediaQuery.textScalerOf(
+                    context,
+                  ).scale(AppTypographyTokens.bodySize) >
+                  19) {
             return Column(
               children: [
                 details,
@@ -315,16 +356,15 @@ class _QuantityControl extends StatelessWidget {
           icon: Icon(Icons.add_rounded, size: 16, color: colors.accent),
         ),
         buttonConfig: ButtonConfig(
-          height: 44,
+          height: AppComponentTokens.buttonHeight,
           backgroundColor: colors.accentSoft,
           borderColor: colors.accent.withValues(alpha: 0.35),
-          borderRadius: 999,
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          textStyle: TextStyle(
+          borderRadius: AppRadiusTokens.pill,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
+          textStyle: AppTypographyTokens.label(
             color: colors.accentText,
-            fontSize: AppTypographyTokens.labelSize,
-            fontWeight: FontWeight.w700,
-          ),
+            isArabic: context.locale.languageCode == 'ar',
+          ).copyWith(fontWeight: FontWeight.w700),
         ),
         behavior: ButtonBehavior.tap(
           onTap: () => cubit.updateExtraQuantity(item.id, 1),
@@ -334,7 +374,7 @@ class _QuantityControl extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.accentSoft,
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: AppRadiusTokens.pillBorderRadius,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -342,11 +382,15 @@ class _QuantityControl extends StatelessWidget {
           IconButton(
             tooltip: AppStrings.canteenRemoveItem.tr(),
             onPressed: () => cubit.updateExtraQuantity(item.id, -1),
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            constraints: const BoxConstraints(
+              minWidth: AppComponentTokens.minHitTarget,
+              minHeight: AppComponentTokens.minHitTarget,
+            ),
             icon: Icon(Icons.remove_rounded, color: colors.accent),
           ),
           AppText(
             text: '$quantity',
+            variant: AppTextVariant.bodyStrong,
             color: colors.ink,
             fontWeight: FontWeight.w700,
           ),
@@ -355,7 +399,10 @@ class _QuantityControl extends StatelessWidget {
             onPressed: quantity < 99
                 ? () => cubit.updateExtraQuantity(item.id, 1)
                 : null,
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            constraints: const BoxConstraints(
+              minWidth: AppComponentTokens.minHitTarget,
+              minHeight: AppComponentTokens.minHitTarget,
+            ),
             icon: Icon(Icons.add_rounded, color: colors.accent),
           ),
         ],
@@ -392,19 +439,23 @@ class _OfferFooter extends StatelessWidget {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacingTokens.s8,
+            runSpacing: AppSpacingTokens.s4,
             children: [
-              Expanded(
-                child: AppText(
-                  text: count == 0
-                      ? AppStrings.bookingCanteenOfferNothingSelected.tr()
-                      : AppStrings.canteenSelectedCount.tr(
-                          namedArgs: {'count': '$count'},
-                        ),
-                  color: colors.inkSecondary,
-                  fontWeight: FontWeight.w600,
-                ),
+              AppText(
+                variant: AppTextVariant.label,
+                text: count == 0
+                    ? AppStrings.bookingCanteenOfferNothingSelected.tr()
+                    : AppStrings.canteenSelectedCount.tr(
+                        namedArgs: {'count': '$count'},
+                      ),
+                color: colors.inkSecondary,
+                fontWeight: FontWeight.w600,
               ),
               if (count > 0)
                 AppText(
@@ -436,15 +487,14 @@ class _OfferFooter extends StatelessWidget {
             ),
             buttonConfig: ButtonConfig(
               width: double.infinity,
-              height: 48,
+              height: AppComponentTokens.buttonHeight,
               gradient: count > 0 ? colors.primaryGradient : null,
               backgroundColor: colors.surfaceSubtle,
-              borderRadius: 999,
-              textStyle: TextStyle(
+              borderRadius: AppRadiusTokens.pill,
+              textStyle: AppTypographyTokens.body(
                 color: count > 0 ? colors.onAccent : colors.inkMuted,
-                fontSize: AppTypographyTokens.bodySize,
-                fontWeight: FontWeight.w700,
-              ),
+                isArabic: context.locale.languageCode == 'ar',
+              ).copyWith(fontWeight: FontWeight.w700),
             ),
           ),
           const SizedBox(height: AppSpacingTokens.s8),
@@ -455,15 +505,14 @@ class _OfferFooter extends StatelessWidget {
             behavior: ButtonBehavior.tap(onTap: () => onClose(false)),
             buttonConfig: ButtonConfig(
               width: double.infinity,
-              height: 48,
+              height: AppComponentTokens.buttonHeight,
               backgroundColor: colors.surfaceSubtle,
               borderColor: colors.border,
-              borderRadius: 999,
-              textStyle: TextStyle(
+              borderRadius: AppRadiusTokens.pill,
+              textStyle: AppTypographyTokens.label(
                 color: colors.inkSecondary,
-                fontSize: AppTypographyTokens.labelSize,
-                fontWeight: FontWeight.w700,
-              ),
+                isArabic: context.locale.languageCode == 'ar',
+              ).copyWith(fontWeight: FontWeight.w700),
             ),
           ),
         ],

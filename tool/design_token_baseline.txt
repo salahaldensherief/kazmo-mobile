@@ -41,8 +41,6 @@ role-only-type	lib/features/active_session/presentation/widgets/timer_widget.dar
 role-only-type	lib/features/app_status/presentation/widgets/announcement_dialog.dart	1
 role-only-type	lib/features/app_status/presentation/widgets/soft_update_dialog.dart	1
 role-only-type	lib/features/auth/presentation/widgets/auth_app_bar.dart	1
-role-only-type	lib/features/home/presentation/widgets/home_header.dart	1
-role-only-type	lib/features/lounge_details/presentation/lounge_details/widgets/booking_canteen_panel.dart	3
 role-only-type	lib/features/lounge_details/presentation/lounge_details/widgets/lounge_discount_banner.dart	2
 role-only-type	lib/features/lounge_details/presentation/lounge_details/widgets/lounge_header_title.dart	1
 role-only-type	lib/features/lounge_details/presentation/lounge_details/widgets/lounge_location_summary.dart	1

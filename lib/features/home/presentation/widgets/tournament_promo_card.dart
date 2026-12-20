@@ -178,7 +178,7 @@ class TournamentPromoCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: 6),
+                  SizedBox(height: AppSpacingTokens.s8),
                   Row(
                     children: [
                       if (isRegistered) ...[

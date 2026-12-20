@@ -76,15 +76,13 @@ class _KazmoToggleState extends State<KazmoToggle> {
                     const SizedBox(width: AppSpacingTokens.s12),
                     Flexible(
                       child: Padding(
-                        padding: EdgeInsets.only(
-                          top: widget.helper == null
-                              ? 2 *
-                                    AppOpticalTokens.capCentreOffset(
-                                      widget.label ?? '',
-                                      AppTextVariant.label.fontSize,
-                                    )
-                              : 0,
-                        ),
+                        padding: widget.helper == null
+                            ? AppOpticalTokens.labelPadding(
+                                context,
+                                widget.label ?? '',
+                                AppTextVariant.label.fontSize,
+                              )
+                            : EdgeInsets.zero,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,

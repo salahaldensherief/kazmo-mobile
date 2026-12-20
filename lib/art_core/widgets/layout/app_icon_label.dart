@@ -11,10 +11,10 @@ export 'app_baseline_row.dart';
 /// Optically aligned graphic + label row implementing Rules A, C, and D.
 ///
 /// - **Rule A (`maxLines == 1`):** keeps the row centre-aligned and nudges the
-///   label down by `AppOpticalTokens.capCentreOffset(label, fontSize)` so the
+///   label using the active font metrics and system scale so the
 ///   cap-height centre lands on the leading graphic's centre.
 /// - **Rule C (`maxLines > 1`):** aligns to `CrossAxisAlignment.start` and
-///   pushes the leading graphic down to centre on the first line's cap line.
+///   offsets the graphic or label to align the first line with the graphic.
 /// - **Rule D:** constrains the leading graphic with `IconTheme(size: ...)` and
 ///   a fixed square box using raw logical doubles (never ScreenUtil).
 class AppIconLabel extends StatelessWidget {
@@ -71,12 +71,17 @@ class AppIconLabel extends StatelessWidget {
     );
 
     if (maxLines > 1) {
-      final topOffset = math.max(
-        0.0,
-        AppOpticalTokens.capCentreFromBoxTop(effectiveFontSize) -
-            leadingExtent / 2,
+      final delta =
+          AppOpticalTokens.renderedCapCentre(
+            MediaQuery.textScalerOf(context).scale(effectiveFontSize),
+          ) -
+          leadingExtent / 2;
+      final topOffset = math.max(0.0, delta);
+      final aligned = Padding(
+        padding: EdgeInsets.only(top: math.max(0.0, -delta)),
+        child: text,
       );
-      final labelWidget = expandLabel ? Flexible(child: text) : text;
+      final labelWidget = expandLabel ? Flexible(child: aligned) : aligned;
       return Row(
         mainAxisSize: mainAxisSize,
         mainAxisAlignment: mainAxisAlignment,
@@ -92,13 +97,10 @@ class AppIconLabel extends StatelessWidget {
       );
     }
 
-    final nudge = AppOpticalTokens.capCentreOffset(label, effectiveFontSize);
-    final nudgedText = nudge == 0
-        ? text
-        : Padding(
-            padding: EdgeInsets.only(top: 2 * nudge),
-            child: text,
-          );
+    final nudgedText = Padding(
+      padding: AppOpticalTokens.labelPadding(context, label, effectiveFontSize),
+      child: text,
+    );
     final labelWidget = expandLabel ? Flexible(child: nudgedText) : nudgedText;
 
     return Row(

@@ -49,23 +49,15 @@ class HomeHeader extends StatelessWidget {
     return clean.split(' ').first;
   }
 
-  double _lineHeight(
-    BuildContext context,
-    String text,
-    double size, {
-    FontWeight weight = FontWeight.bold,
-  }) {
+  double _lineHeight(BuildContext context, String text, TextStyle style) {
     final painter = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: FontsManager.getStyle(
-          context: context,
-          fontSize: size,
-          fontWeight: weight,
-        ),
-      ),
+      text: TextSpan(text: text, style: style),
       maxLines: 1,
       textDirection: Directionality.of(context),
+      textHeightBehavior: const TextHeightBehavior(
+        applyHeightToFirstAscent: false,
+        applyHeightToLastDescent: false,
+      ),
       textScaler: MediaQuery.textScalerOf(context),
     )..layout();
     final height = painter.height;
@@ -83,8 +75,9 @@ class HomeHeader extends StatelessWidget {
           (s) => _lineHeight(
             context,
             s.toUpperCase(),
-            AppTypographyTokens.overlineSize,
-            weight: FontWeight.w700,
+            AppTypographyTokens.overline(
+              isArabic: context.locale.languageCode == 'ar',
+            ).copyWith(fontWeight: FontWeight.w700),
           ),
         )
         .reduce(math.max);
@@ -97,18 +90,26 @@ class HomeHeader extends StatelessWidget {
     final greeting = _lineHeight(
       context,
       AppStrings.heyUser.tr(args: [_getDisplayName(userName)]),
-      AppTypographyTokens.sectionHeadingSize,
+      AppTypographyTokens.heading(
+        isArabic: context.locale.languageCode == 'ar',
+      ),
     );
     final location = math.max(
-      13,
-      _lineHeight(context, currentLocation, AppTypographyTokens.captionSize),
+      14.0,
+      _lineHeight(
+        context,
+        currentLocation,
+        AppTypographyTokens.caption(
+          isArabic: context.locale.languageCode == 'ar',
+        ).copyWith(fontWeight: FontWeight.w600),
+      ),
     );
     final identity = greeting + AppSpacingTokens.s4 + location;
     final points =
         _lineHeight(
           context,
           '$pointsBalance',
-          AppTypographyTokens.captionSize,
+          AppTypographyTokens.caption().copyWith(fontWeight: FontWeight.w700),
         ) +
         AppSpacingTokens.s16 +
         2;
@@ -120,14 +121,15 @@ class HomeHeader extends StatelessWidget {
         TextPainter(
           text: TextSpan(
             text: AppStrings.searchLoungesHint.tr(),
-            style: FontsManager.getStyle(
-              context: context,
-              fontFamily: FontsManager.getFontFamily(context),
-              fontSize: AppTypographyTokens.labelSize,
-              fontWeight: FontWeight.w600,
+            style: AppTypographyTokens.label(
+              isArabic: context.locale.languageCode == 'ar',
             ),
           ),
           textDirection: Directionality.of(context),
+          textHeightBehavior: const TextHeightBehavior(
+            applyHeightToFirstAscent: false,
+            applyHeightToLastDescent: false,
+          ),
           textScaler: MediaQuery.textScalerOf(context),
         )..layout(
           maxWidth: math.max(

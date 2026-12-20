@@ -1,3 +1,4 @@
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -52,6 +53,17 @@ void main() {
 
       await tester.tap(find.byTooltip(AppStrings.filterTournaments.tr()));
       await tester.pumpAndSettle();
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Container &&
+              widget.constraints?.maxWidth ==
+                  AppComponentTokens.sheetGrabberWidth &&
+              widget.constraints?.maxHeight ==
+                  AppComponentTokens.sheetGrabberHeight,
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.text(AppStrings.registrationOpen.tr()).last);
       await tester.pumpAndSettle();
 

@@ -59,26 +59,7 @@ class NotificationItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: AppText(
-                          text: displayTitle,
-                          variant: AppTextVariant.bodyStrong,
-                          color: tokens.ink,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacingTokens.s8),
-                      AppText(
-                        text: relativeTime,
-                        variant: AppTextVariant.overline,
-                        color: tokens.inkMuted,
-                      ),
-                    ],
-                  ),
+                  _NotificationHeading(title: displayTitle, time: relativeTime),
                   const SizedBox(height: AppSpacingTokens.s4),
                   AppText(
                     text: displayBody,
@@ -138,5 +119,54 @@ class NotificationItem extends StatelessWidget {
       NotificationType.system => (TablerIcons.info_circle, tokens.ink2),
       NotificationType.kyc => (Icons.verified_user_rounded, tokens.accent),
     };
+  }
+}
+
+class _NotificationHeading extends StatelessWidget {
+  const _NotificationHeading({required this.title, required this.time});
+  final String title;
+  final String time;
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColorTokens.of(context);
+    final heading = AppText(
+      text: title,
+      variant: AppTextVariant.bodyStrong,
+      color: colors.ink,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+    );
+    final timestamp = AppText(
+      text: time,
+      variant: AppTextVariant.overline,
+      color: colors.inkMuted,
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (box.maxWidth <
+            MediaQuery.textScalerOf(
+                  context,
+                ).scale(AppTextVariant.bodyStrong.fontSize) *
+                16) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              heading,
+              const SizedBox(height: AppSpacingTokens.s4),
+              timestamp,
+            ],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Expanded(child: heading),
+            const SizedBox(width: AppSpacingTokens.s8),
+            timestamp,
+          ],
+        );
+      },
+    );
   }
 }

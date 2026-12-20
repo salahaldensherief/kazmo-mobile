@@ -140,6 +140,7 @@ void main() {
     WidgetTester tester,
     String language, {
     Size size = const Size(390, 844),
+    double scale = 1,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -157,6 +158,12 @@ void main() {
             designSize: const Size(390, 844),
             builder: (_, _) => MaterialApp.router(
               routerConfig: router,
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(textScaler: TextScaler.linear(scale)),
+                child: child ?? const SizedBox.shrink(),
+              ),
               locale: context.locale,
               supportedLocales: context.supportedLocales,
               localizationsDelegates: context.localizationDelegates,
@@ -333,4 +340,29 @@ void main() {
     expect(find.byType(BookingCanteenPanel), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+  for (final lang in ['en', 'ar']) {
+    testWidgets('extras remain usable at 200% on narrow $lang', (tester) async {
+      await mount(tester, lang, size: const Size(320, 640), scale: 2);
+      await tester.tap(extrasButton);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(BookingCanteenPanel), findsOneWidget);
+      final add = find.descendant(
+        of: find.byType(BookingCanteenPanel),
+        matching: find.byIcon(Icons.add_rounded),
+      );
+      await tester.scrollUntilVisible(
+        add,
+        150,
+        scrollable: find
+            .descendant(
+              of: find.byType(BookingCanteenPanel),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      expect(add.hitTestable(), findsWidgets);
+    });
+  }
 }

@@ -117,7 +117,7 @@ class AnnouncementDialog extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                     color: colors.ink,
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: AppSpacingTokens.s12),
                   AppText(
                     text: body,
                     textAlign: TextAlign.center,

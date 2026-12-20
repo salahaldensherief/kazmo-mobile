@@ -1,3 +1,6 @@
+import 'package:flutter/widgets.dart';
+import 'app_typography_tokens.dart';
+
 /// Vertical-alignment constants measured from the Tajawal TTFs
 /// (`unitsPerEm = 1000`, `hhea.ascender = 643`, `hhea.descender = -357`,
 /// `OS/2.sCapHeight = 633`).
@@ -55,5 +58,47 @@ abstract final class AppOpticalTokens {
       }
     }
     return arabicCount > 0;
+  }
+
+  // The TTF ratios above are not interchangeable with rendered line metrics.
+  static final _metrics = <double, ({double centre, double offset})>{};
+  static ({double centre, double offset}) _measure(double size) {
+    final cached = _metrics[size];
+    if (cached != null) return cached;
+    final painter = TextPainter(
+      text: TextSpan(
+        text: 'H',
+        style: TextStyle(
+          fontFamily: AppTypographyTokens.uiFontFamily,
+          fontSize: size,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      textHeightBehavior: const TextHeightBehavior(
+        applyHeightToFirstAscent: false,
+        applyHeightToLastDescent: false,
+      ),
+    )..layout();
+    final centre =
+        painter.computeDistanceToActualBaseline(TextBaseline.alphabetic) -
+        size * capHeightRatio / 2;
+    final result = (centre: centre, offset: painter.height / 2 - centre);
+    painter.dispose();
+    if (_metrics.length >= 64) _metrics.clear();
+    return _metrics[size] = result;
+  }
+
+  static double renderedCapCentre(double size) => _measure(size).centre;
+  static EdgeInsets labelPadding(
+    BuildContext context,
+    String label,
+    double size,
+  ) {
+    final dy = containsArabic(label)
+        ? 0.0
+        : _measure(MediaQuery.textScalerOf(context).scale(size)).offset;
+    return dy < 0
+        ? EdgeInsets.only(bottom: -2 * dy)
+        : EdgeInsets.only(top: 2 * dy);
   }
 }

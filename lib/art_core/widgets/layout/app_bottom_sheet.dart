@@ -54,7 +54,7 @@ class AppBottomSheet {
                     ),
                   ),
                   const SizedBox(height: AppSpacingTokens.s12),
-                  Flexible(child: child),
+                  Flexible(child: _SheetFrame(child: child)),
                   const SizedBox(height: AppSpacingTokens.s16),
                 ],
               ),
@@ -64,6 +64,13 @@ class AppBottomSheet {
       },
     );
   }
+}
+
+/// Marks content that already has a drag handle and outer insets.
+class _SheetFrame extends InheritedWidget {
+  const _SheetFrame({required super.child});
+  @override
+  bool updateShouldNotify(_SheetFrame oldWidget) => false;
 }
 
 class KazmoSheet extends StatelessWidget {
@@ -85,12 +92,14 @@ class KazmoSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
+    final framed =
+        context.dependOnInheritedWidgetOfExactType<_SheetFrame>() != null;
     return Container(
-      padding: const EdgeInsetsDirectional.fromSTEB(
+      padding: EdgeInsetsDirectional.fromSTEB(
         AppSpacingTokens.s16,
-        AppSpacingTokens.s8,
+        framed ? 0 : AppSpacingTokens.s8,
         AppSpacingTokens.s16,
-        AppSpacingTokens.s16,
+        framed ? 0 : AppSpacingTokens.s16,
       ),
       decoration: BoxDecoration(
         color: colors.surface,
@@ -102,17 +111,18 @@ class KazmoSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(
-            child: Container(
-              width: AppComponentTokens.sheetGrabberWidth,
-              height: AppComponentTokens.sheetGrabberHeight,
-              margin: const EdgeInsets.only(bottom: AppSpacingTokens.s12),
-              decoration: BoxDecoration(
-                color: colors.borderStrong,
-                borderRadius: AppRadiusTokens.pillBorderRadius,
+          if (!framed)
+            Center(
+              child: Container(
+                width: AppComponentTokens.sheetGrabberWidth,
+                height: AppComponentTokens.sheetGrabberHeight,
+                margin: const EdgeInsets.only(bottom: AppSpacingTokens.s12),
+                decoration: BoxDecoration(
+                  color: colors.borderStrong,
+                  borderRadius: AppRadiusTokens.pillBorderRadius,
+                ),
               ),
             ),
-          ),
           if (title != null)
             Row(
               children: [
@@ -137,6 +147,9 @@ class KazmoSheet extends StatelessWidget {
                 ),
                 if (onClose != null)
                   IconButton(
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     onPressed: onClose,
                     icon: Icon(Icons.close_rounded, color: colors.ink2),
                   ),

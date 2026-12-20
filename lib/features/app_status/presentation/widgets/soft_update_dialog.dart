@@ -104,7 +104,7 @@ class SoftUpdateDialog extends StatelessWidget {
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
-            SizedBox(height: 10),
+            SizedBox(height: AppSpacingTokens.s12),
             AppText(
               text: message,
               textAlign: TextAlign.center,

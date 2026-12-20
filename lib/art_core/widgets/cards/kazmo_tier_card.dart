@@ -211,21 +211,26 @@ class KazmoTierCard extends StatelessWidget {
                   const SizedBox(height: AppSpacingTokens.s8),
                   Directionality(
                     textDirection: ui.TextDirection.ltr,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        AppText(
-                          text: progressLabel ?? '',
-                          variant: AppTextVariant.caption,
-                          color: Colors.white.withValues(alpha: 0.55),
-                        ),
-                        if (progressTrailingLabel != null)
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        spacing: AppSpacingTokens.s12,
+                        runSpacing: AppSpacingTokens.s4,
+                        children: [
                           AppText(
-                            text: progressTrailingLabel ?? '',
+                            text: progressLabel ?? '',
                             variant: AppTextVariant.caption,
-                            color: Colors.white.withValues(alpha: 0.55),
+                            color: Colors.white.withValues(alpha: 0.78),
                           ),
-                      ],
+                          if (progressTrailingLabel != null)
+                            AppText(
+                              text: progressTrailingLabel ?? '',
+                              variant: AppTextVariant.caption,
+                              color: Colors.white.withValues(alpha: 0.78),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

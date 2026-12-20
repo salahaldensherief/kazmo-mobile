@@ -119,6 +119,9 @@ void main() {
     await tester.pump();
     expect(find.text('Salah Sherief'), findsOneWidget);
     expect(find.byType(KazmoTierCard), findsOneWidget);
+    final progress = tester.getRect(find.text('350 / 100'));
+    final percent = tester.getRect(find.text('100%'));
+    expect(percent.left, greaterThan(progress.right));
     expect(find.byType(KazmoShareCard), findsOneWidget);
     expect(find.byType(KazmoListRow), findsAtLeastNWidgets(6));
     expect(tester.takeException(), isNull);

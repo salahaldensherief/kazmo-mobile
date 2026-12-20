@@ -42,7 +42,7 @@ class RoomDetailChip extends StatelessWidget {
                 ? effectiveAccent.withValues(alpha: 0.6)
                 : effectiveAccent,
           ),
-          SizedBox(width: 6),
+          SizedBox(width: AppSpacingTokens.s8),
           Flexible(
             child: AppText(
               text: label,
