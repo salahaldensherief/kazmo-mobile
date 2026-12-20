@@ -266,6 +266,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                   ),
                   const SizedBox(height: AppSpacingTokens.s16),
                   Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: AppSpacingTokens.s8,
                     runSpacing: AppSpacingTokens.s8,
                     children: [

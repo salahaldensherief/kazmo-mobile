@@ -156,12 +156,19 @@ class _LogoWidgetState extends State<LogoWidget>
                 child: Align(
                   widthFactor: progress,
                   alignment: Alignment.centerLeft,
-                  child: Opacity(opacity: progress, child: wordmark),
+                  child: Opacity(
+                    opacity: progress,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [const SizedBox(width: 4), wordmark],
+                    ),
+                  ),
                 ),
               )
             else ...[
               const SizedBox(width: 4),
-              Transform.translate(offset: const Offset(0, 1), child: wordmark),
+              wordmark,
             ],
           ],
         ),

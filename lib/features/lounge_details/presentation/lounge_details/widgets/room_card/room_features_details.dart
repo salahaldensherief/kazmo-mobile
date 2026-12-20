@@ -21,6 +21,7 @@ class RoomFeaturesDetails extends StatelessWidget {
       RoomSectionHeader(title: AppStrings.roomFeatures.tr(), themeColor: color),
       const SizedBox(height: AppSpacingTokens.s8),
       Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
         spacing: 8,
         runSpacing: 8,
         children: features.map((f) => RoomFeatureItem(feature: f)).toList(),

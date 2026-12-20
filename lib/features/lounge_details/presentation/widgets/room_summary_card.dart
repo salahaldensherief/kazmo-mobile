@@ -111,6 +111,7 @@ class RoomSummaryCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacingTokens.s12),
           Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
             spacing: AppSpacingTokens.s8,
             runSpacing: AppSpacingTokens.s8,
             children: [

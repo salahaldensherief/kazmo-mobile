@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:playspot/art_core/app_strings.dart';
 
 import '../../extension/global_extensions.dart';
+import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
 import '../../theme/play_spot_theme.dart';
 import 'font_manager.dart';
@@ -564,8 +565,29 @@ class _AppTextState extends State<AppText> {
       textAlign: widget.textAlign ?? TextAlign.start,
       textDirection: widget.textDirection,
     );
-    if (widget.onTap == null) return textWidget;
-    return InkWell(onTap: widget.onTap, child: textWidget);
+    final effectiveFontFamily =
+        textStyle.fontFamily ?? AppTypographyTokens.uiFontFamily;
+    final effectiveFontSize =
+        textStyle.fontSize ?? AppTypographyTokens.bodySize;
+    final opticalOffsetY =
+        effectiveFontFamily == AppTypographyTokens.uiFontFamily &&
+            displayText.isNotEmpty
+        ? AppOpticalTokens.renderedCapCentreOffset(
+            context: context,
+            label: displayText,
+            fontSize: effectiveFontSize,
+            fontWeight: textStyle.fontWeight ?? FontWeight.w400,
+            height: textStyle.height,
+          )
+        : 0.0;
+    final alignedText = opticalOffsetY > 0
+        ? Transform.translate(
+            offset: Offset(0, opticalOffsetY),
+            child: textWidget,
+          )
+        : textWidget;
+    if (widget.onTap == null) return alignedText;
+    return InkWell(onTap: widget.onTap, child: alignedText);
   }
 
   TextDirection _getTextDirection() {

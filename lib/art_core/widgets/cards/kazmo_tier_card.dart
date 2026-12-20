@@ -214,6 +214,7 @@ class KazmoTierCard extends StatelessWidget {
                     child: SizedBox(
                       width: double.infinity,
                       child: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         alignment: WrapAlignment.spaceBetween,
                         spacing: AppSpacingTokens.s12,
                         runSpacing: AppSpacingTokens.s4,

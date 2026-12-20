@@ -20,6 +20,7 @@ class LoungeAmenities extends StatelessWidget {
   Widget build(BuildContext context) {
     if (amenities.isEmpty) return const SizedBox.shrink();
     return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
       spacing: AppSpacingTokens.s8,
       runSpacing: AppSpacingTokens.s8,
       children: [

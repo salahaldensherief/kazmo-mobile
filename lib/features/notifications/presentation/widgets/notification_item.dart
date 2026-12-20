@@ -38,7 +38,7 @@ class NotificationItem extends StatelessWidget {
         onTap: onTap,
         borderColor: isUnread ? tokens.accentBorder : null,
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
               width: 38,
@@ -158,8 +158,7 @@ class _NotificationHeading extends StatelessWidget {
           );
         }
         return Row(
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(child: heading),
             const SizedBox(width: AppSpacingTokens.s8),

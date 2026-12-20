@@ -82,16 +82,13 @@ class PlaySpotStatusPill extends StatelessWidget {
             const SizedBox(width: AppSpacingTokens.s4),
           ],
           Flexible(
-            child: Transform.translate(
-              offset: const Offset(0, 0.5),
-              child: AppText(
-                text: label,
-                variant: AppTextVariant.overline,
-                fontSize: fontSize,
-                color: resolved.foreground,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+            child: AppText(
+              text: label,
+              variant: AppTextVariant.overline,
+              fontSize: fontSize,
+              color: resolved.foreground,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           if (trailingIcon != null) ...[

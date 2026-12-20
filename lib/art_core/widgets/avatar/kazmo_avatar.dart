@@ -48,18 +48,15 @@ class KazmoAvatar extends StatelessWidget {
         ? 13.0
         : 12.0;
     final initialsWidget = Center(
-      child: Transform.translate(
-        offset: const Offset(0, 1),
-        child: AppText(
-          text: initials,
-          maxLines: 1,
-          overflow: TextOverflow.clip,
-          fontFamily: AppTypographyTokens.uiFontFamily,
-          fontSize: fontSize,
-          height: 1.0,
-          fontWeight: FontWeight.w700,
-          color: foreground,
-        ),
+      child: AppText(
+        text: initials,
+        maxLines: 1,
+        overflow: TextOverflow.clip,
+        fontFamily: AppTypographyTokens.uiFontFamily,
+        fontSize: fontSize,
+        height: 1.0,
+        fontWeight: FontWeight.w700,
+        color: foreground,
       ),
     );
     final url = imageUrl;

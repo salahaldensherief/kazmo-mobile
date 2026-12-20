@@ -14,7 +14,7 @@ class SearchLoungeCardShimmer extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           BaseShimmer(width: 100, height: 100, borderRadius: 15),
           const SizedBox(width: AppSpacingTokens.s12),

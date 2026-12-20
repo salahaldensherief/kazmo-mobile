@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_component_tokens.dart';
 import '../../theme/app_elevation_tokens.dart';
-import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../text/app_text.dart';
@@ -75,31 +74,22 @@ class _KazmoToggleState extends State<KazmoToggle> {
                   if (widget.label != null) ...[
                     const SizedBox(width: AppSpacingTokens.s12),
                     Flexible(
-                      child: Padding(
-                        padding: widget.helper == null
-                            ? AppOpticalTokens.labelPadding(
-                                context,
-                                widget.label ?? '',
-                                AppTextVariant.label.fontSize,
-                              )
-                            : EdgeInsets.zero,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AppText(
+                            text: widget.label ?? '',
+                            variant: AppTextVariant.label,
+                            color: enabled ? tokens.ink : tokens.inkMuted,
+                          ),
+                          if (widget.helper != null)
                             AppText(
-                              text: widget.label ?? '',
-                              variant: AppTextVariant.label,
-                              color: enabled ? tokens.ink : tokens.inkMuted,
+                              text: widget.helper ?? '',
+                              variant: AppTextVariant.caption,
+                              color: tokens.ink2,
                             ),
-                            if (widget.helper != null)
-                              AppText(
-                                text: widget.helper ?? '',
-                                variant: AppTextVariant.caption,
-                                color: tokens.ink2,
-                              ),
-                          ],
-                        ),
+                        ],
                       ),
                     ),
                   ],

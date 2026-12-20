@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_strings.dart';
 import '../../theme/app_color_tokens.dart';
+import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
@@ -44,21 +45,32 @@ class HomeSearchBar extends StatelessWidget {
           Icon(Icons.search_rounded, size: 18, color: tokens.ink2),
           const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
-            child: TextField(
-              controller: controller,
-              onChanged: onChanged,
-              readOnly: readOnly,
-              onTap: onTap,
-              style: AppTypographyTokens.label(color: tokens.ink),
-              cursorColor: tokens.accent,
-              decoration: InputDecoration(
-                isDense: true,
-                border: InputBorder.none,
-                enabledBorder: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                contentPadding: EdgeInsets.zero,
-                hintText: hint ?? AppStrings.search.tr(),
-                hintStyle: AppTypographyTokens.label(color: tokens.inkMuted),
+            child: Transform.translate(
+              offset: Offset(
+                0,
+                AppOpticalTokens.renderedCapCentreOffset(
+                  context: context,
+                  label: hint ?? AppStrings.search.tr(),
+                  fontSize: AppTypographyTokens.labelSize,
+                  fontWeight: AppTypographyTokens.labelWeight,
+                ),
+              ),
+              child: TextField(
+                controller: controller,
+                onChanged: onChanged,
+                readOnly: readOnly,
+                onTap: onTap,
+                style: AppTypographyTokens.label(color: tokens.ink),
+                cursorColor: tokens.accent,
+                decoration: InputDecoration(
+                  isDense: true,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  contentPadding: EdgeInsets.zero,
+                  hintText: hint ?? AppStrings.search.tr(),
+                  hintStyle: AppTypographyTokens.label(color: tokens.inkMuted),
+                ),
               ),
             ),
           ),

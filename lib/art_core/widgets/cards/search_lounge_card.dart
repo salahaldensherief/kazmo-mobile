@@ -11,7 +11,6 @@ import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../badges/play_spot_status_pill.dart';
 import '../cards/play_spot_surface_card.dart';
-import '../layout/app_baseline_row.dart';
 import '../text/app_text.dart';
 import '../text/price_widget.dart';
 
@@ -62,7 +61,7 @@ class KazmoSearchLoungeCard extends StatelessWidget {
         tone: PlaySpotCardTone.tight,
         onTap: onTap,
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _Thumb(imageUrl: imageUrl, heroTag: heroTag),
             const SizedBox(width: AppSpacingTokens.s12),
@@ -135,8 +134,9 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: AlignmentDirectional.centerStart,
-                          child: AppBaselineRow(
-                            gap: AppSpacingTokens.s4,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: AppSpacingTokens.s4,
                             children: [
                               PriceWidget(
                                 amountText: priceText,

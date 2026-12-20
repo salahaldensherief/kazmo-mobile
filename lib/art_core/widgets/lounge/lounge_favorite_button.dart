@@ -27,13 +27,14 @@ class LoungeFavoriteButton extends StatelessWidget {
                   context.read<FavoritesCubit>().toggleFavorite(loungeId),
               child: Center(
                 child: Container(
-                  width: 28,
-                  height: 28,
+                  width: 32,
+                  height: 32,
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.black.withValues(alpha: 0.48)
-                        : Colors.white.withValues(alpha: 0.92),
+                    color: tokens.surface,
                     shape: BoxShape.circle,
+                    border: Border.all(
+                      color: isFavorite ? tokens.accentBorder : tokens.border,
+                    ),
                   ),
                   child: Icon(
                     isFavorite
@@ -41,8 +42,8 @@ class LoungeFavoriteButton extends StatelessWidget {
                         : Icons.favorite_border_rounded,
                     color: isFavorite
                         ? tokens.danger
-                        : (isDark ? Colors.white : tokens.ink2),
-                    size: 15,
+                        : (isDark ? tokens.ink : tokens.ink2),
+                    size: 16,
                   ),
                 ),
               ),

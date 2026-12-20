@@ -70,6 +70,7 @@ class DurationSelector extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacingTokens.s8),
               Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: AppSpacingTokens.s8,
                 runSpacing: AppSpacingTokens.s8,
                 children: [

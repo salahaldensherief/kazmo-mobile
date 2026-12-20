@@ -145,6 +145,7 @@ class _ActivityRoomChips extends StatelessWidget {
             const SizedBox(height: AppSpacingTokens.s4),
           ],
           Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
             spacing: AppSpacingTokens.s8,
             runSpacing: AppSpacingTokens.s8,
             children: [
@@ -191,6 +192,7 @@ class _PlayModeRow extends StatelessWidget {
         ? AppStrings.singlePlay.tr()
         : AppStrings.multiPlay.tr();
     return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
       spacing: AppSpacingTokens.s8,
       runSpacing: AppSpacingTokens.s4,
       children: [

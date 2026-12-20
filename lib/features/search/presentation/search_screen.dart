@@ -746,6 +746,7 @@ class _SheetChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
       spacing: AppSpacingTokens.s8,
       runSpacing: AppSpacingTokens.s8,
       children: [

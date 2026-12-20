@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import 'app_typography_tokens.dart';
 
 /// Vertical-alignment constants measured from the Tajawal TTFs
@@ -25,15 +26,68 @@ abstract final class AppOpticalTokens {
   static const double capCentreFromBoxTopRatio =
       ascentRatio - capHeightRatio / 2;
 
-  /// How far a single-line label must move down so its cap-height centre
-  /// lands on the row centre. Zero for Arabic (Tajawal's ink is already
-  /// centred in the box); `0.1735 em` for Latin and digits.
+  /// Theoretical TTF offset (`0.1735 em` on `hhea` platforms like Android/iOS).
   static double capCentreOffset(String label, double fontSize) =>
       containsArabic(label) ? 0 : capCentreOffsetRatio * fontSize;
 
   /// Distance from the top of a line box down to its cap-height centre.
   static double capCentreFromBoxTop(double fontSize) =>
       capCentreFromBoxTopRatio * fontSize;
+
+  static final Map<(double, FontWeight, double?), double> _runtimeCache = {};
+
+  /// Measures the actual runtime vertical offset between the active platform's
+  /// rendered `Tajawal` line-box centre and its Latin cap-height centre.
+  ///
+  /// Because Android/iOS use `hhea` metrics (`+643 / -357`, shifting Latin ~2.2 px
+  /// upward) while Windows DirectWrite uses `OS/2.usWinAscent` (`+1016 / -375`),
+  /// measuring the live `TextPainter` yields exact visual centring on every
+  /// platform without overshooting.
+  static double renderedCapCentreOffset({
+    required BuildContext context,
+    required String label,
+    required double fontSize,
+    FontWeight fontWeight = FontWeight.w400,
+    double? height,
+  }) {
+    if (label.isEmpty || containsArabic(label)) return 0.0;
+    final scaledSize = MediaQuery.textScalerOf(context).scale(fontSize);
+    final key = (scaledSize, fontWeight, height);
+    final cached = _runtimeCache[key];
+    if (cached != null) return cached;
+
+    final painter = TextPainter(
+      text: TextSpan(
+        text: 'H',
+        style: TextStyle(
+          fontFamily: AppTypographyTokens.uiFontFamily,
+          fontSize: scaledSize,
+          fontWeight: fontWeight,
+          height: height,
+          leadingDistribution: TextLeadingDistribution.even,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      textHeightBehavior: const TextHeightBehavior(
+        applyHeightToFirstAscent: false,
+        applyHeightToLastDescent: false,
+        leadingDistribution: TextLeadingDistribution.even,
+      ),
+    )..layout();
+
+    final baseline = painter.computeDistanceToActualBaseline(
+      TextBaseline.alphabetic,
+    );
+    final capCentre = baseline - scaledSize * capHeightRatio / 2;
+    final boxCentre = painter.height / 2;
+    final delta = boxCentre - capCentre;
+    painter.dispose();
+
+    // Clamp tiny sub-pixel noise to 0 and never shift upward.
+    final result = delta > 0.25 ? delta : 0.0;
+    if (_runtimeCache.length >= 128) _runtimeCache.clear();
+    return _runtimeCache[key] = result;
+  }
 
   /// Returns `true` if [text] contains any Arabic character within the first
   /// three letter runes (`0x0600-0x06FF`, `0xFB50-0xFDFF`, `0xFE70-0xFEFF`).
@@ -58,47 +112,5 @@ abstract final class AppOpticalTokens {
       }
     }
     return arabicCount > 0;
-  }
-
-  // The TTF ratios above are not interchangeable with rendered line metrics.
-  static final _metrics = <double, ({double centre, double offset})>{};
-  static ({double centre, double offset}) _measure(double size) {
-    final cached = _metrics[size];
-    if (cached != null) return cached;
-    final painter = TextPainter(
-      text: TextSpan(
-        text: 'H',
-        style: TextStyle(
-          fontFamily: AppTypographyTokens.uiFontFamily,
-          fontSize: size,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-      textHeightBehavior: const TextHeightBehavior(
-        applyHeightToFirstAscent: false,
-        applyHeightToLastDescent: false,
-      ),
-    )..layout();
-    final centre =
-        painter.computeDistanceToActualBaseline(TextBaseline.alphabetic) -
-        size * capHeightRatio / 2;
-    final result = (centre: centre, offset: painter.height / 2 - centre);
-    painter.dispose();
-    if (_metrics.length >= 64) _metrics.clear();
-    return _metrics[size] = result;
-  }
-
-  static double renderedCapCentre(double size) => _measure(size).centre;
-  static EdgeInsets labelPadding(
-    BuildContext context,
-    String label,
-    double size,
-  ) {
-    final dy = containsArabic(label)
-        ? 0.0
-        : _measure(MediaQuery.textScalerOf(context).scale(size)).offset;
-    return dy < 0
-        ? EdgeInsets.only(bottom: -2 * dy)
-        : EdgeInsets.only(top: 2 * dy);
   }
 }

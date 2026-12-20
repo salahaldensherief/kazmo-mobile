@@ -59,7 +59,6 @@ role-only-type	lib/features/my_bookings/presentation/widgets/quick_rebook_slots_
 role-only-type	lib/features/notifications/presentation/widgets/qr_location_dialog.dart	1
 role-only-type	lib/features/tournaments/presentation/bracket/bracket_round_header.dart	2
 role-only-type	lib/features/tournaments/presentation/widgets/tournament_card.dart	2
-spacing-scale	lib/art_core/widgets/cards/lounge_card.dart	1
 spacing-scale	lib/art_core/widgets/cards/order_summary_card.dart	2
 spacing-scale	lib/art_core/widgets/cards/search_lounge_card.dart	1
 spacing-scale	lib/art_core/widgets/layout/full_screen_gallery.dart	1

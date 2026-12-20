@@ -1,22 +1,11 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
-import '../../theme/app_optical_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../text/app_text.dart';
 
 export 'app_baseline_row.dart';
 
-/// Optically aligned graphic + label row implementing Rules A, C, and D.
-///
-/// - **Rule A (`maxLines == 1`):** keeps the row centre-aligned and nudges the
-///   label using the active font metrics and system scale so the
-///   cap-height centre lands on the leading graphic's centre.
-/// - **Rule C (`maxLines > 1`):** aligns to `CrossAxisAlignment.start` and
-///   offsets the graphic or label to align the first line with the graphic.
-/// - **Rule D:** constrains the leading graphic with `IconTheme(size: ...)` and
-///   a fixed square box using raw logical doubles (never ScreenUtil).
+/// Centres both child boxes on the same horizontal axis, including wrapped labels.
 class AppIconLabel extends StatelessWidget {
   final Widget leading;
   final double leadingExtent;
@@ -51,7 +40,6 @@ class AppIconLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveFontSize = fontSize ?? variant.fontSize;
     final text = AppText(
       text: label,
       variant: variant,
@@ -70,38 +58,7 @@ class AppIconLabel extends StatelessWidget {
       ),
     );
 
-    if (maxLines > 1) {
-      final delta =
-          AppOpticalTokens.renderedCapCentre(
-            MediaQuery.textScalerOf(context).scale(effectiveFontSize),
-          ) -
-          leadingExtent / 2;
-      final topOffset = math.max(0.0, delta);
-      final aligned = Padding(
-        padding: EdgeInsets.only(top: math.max(0.0, -delta)),
-        child: text,
-      );
-      final labelWidget = expandLabel ? Flexible(child: aligned) : aligned;
-      return Row(
-        mainAxisSize: mainAxisSize,
-        mainAxisAlignment: mainAxisAlignment,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.only(top: topOffset),
-            child: themedLeading,
-          ),
-          SizedBox(width: gap),
-          labelWidget,
-        ],
-      );
-    }
-
-    final nudgedText = Padding(
-      padding: AppOpticalTokens.labelPadding(context, label, effectiveFontSize),
-      child: text,
-    );
-    final labelWidget = expandLabel ? Flexible(child: nudgedText) : nudgedText;
+    final labelWidget = expandLabel ? Flexible(child: text) : text;
 
     return Row(
       mainAxisSize: mainAxisSize,

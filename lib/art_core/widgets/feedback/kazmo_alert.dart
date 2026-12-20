@@ -43,7 +43,7 @@ class KazmoAlert extends StatelessWidget {
         border: Border.all(color: strong.withValues(alpha: 0.24)),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Icon(icon, color: strong, size: 18),
           const SizedBox(width: AppSpacingTokens.s8),

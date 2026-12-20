@@ -183,14 +183,11 @@ class _PointsPill extends StatelessWidget {
                     const SizedBox(width: AppSpacingTokens.s4),
                     Directionality(
                       textDirection: ui.TextDirection.ltr,
-                      child: Transform.translate(
-                        offset: const Offset(0, 1),
-                        child: AppText(
-                          text: '$balance',
-                          variant: AppTextVariant.label,
-                          fontWeight: FontWeight.w700,
-                          color: tokens.ink,
-                        ),
+                      child: AppText(
+                        text: '$balance',
+                        variant: AppTextVariant.label,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.ink,
                       ),
                     ),
                   ],

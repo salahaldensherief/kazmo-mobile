@@ -101,6 +101,7 @@ class TournamentsFeedFilterSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacingTokens.s8),
                 Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   spacing: AppSpacingTokens.s8,
                   runSpacing: AppSpacingTokens.s4,
                   children: [
@@ -123,6 +124,7 @@ class TournamentsFeedFilterSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacingTokens.s8),
                   Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     spacing: AppSpacingTokens.s8,
                     runSpacing: AppSpacingTokens.s4,
                     children: [

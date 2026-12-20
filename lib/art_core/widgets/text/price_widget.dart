@@ -136,31 +136,40 @@ class PriceWidget extends StatelessWidget {
 
     return Directionality(
       textDirection: ui.TextDirection.ltr,
-      child: RichText(
-        text: TextSpan(
-          children: [
-            if (variant == KazmoMoneyVariant.discountPair &&
-                originalText != null) ...[
-              TextSpan(
-                text: originalText,
-                style:
-                    AppTypographyTokens.caption(
-                      isArabic: isArabic,
-                      color: colors.inkMuted,
-                    ).copyWith(
-                      decoration: TextDecoration.lineThrough,
-                      fontFeatures: const [ui.FontFeature.tabularFigures()],
-                    ),
-              ),
-              const WidgetSpan(child: SizedBox(width: 4)),
-            ],
-            TextSpan(text: _amount, style: mainStyle),
-            if (showCurrency)
-              TextSpan(text: ' ${AppStrings.egp.tr()}', style: currencyStyle),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          if (variant == KazmoMoneyVariant.discountPair &&
+              originalText != null) ...[
+            AppText(
+              text: originalText,
+              style:
+                  AppTypographyTokens.caption(
+                    isArabic: isArabic,
+                    color: colors.inkMuted,
+                  ).copyWith(
+                    decoration: TextDecoration.lineThrough,
+                    fontFeatures: const [ui.FontFeature.tabularFigures()],
+                  ),
+              textDirection: ui.TextDirection.ltr,
+            ),
+            const SizedBox(width: AppSpacingTokens.s4),
           ],
-        ),
-        textDirection: ui.TextDirection.ltr,
-        textScaler: MediaQuery.textScalerOf(context),
+          AppText(
+            text: _amount,
+            style: mainStyle,
+            textDirection: ui.TextDirection.ltr,
+          ),
+          if (showCurrency) ...[
+            const SizedBox(width: AppSpacingTokens.s4),
+            AppText(
+              text: AppStrings.egp.tr(),
+              style: currencyStyle,
+              textDirection: ui.TextDirection.ltr,
+            ),
+          ],
+        ],
       ),
     );
   }
