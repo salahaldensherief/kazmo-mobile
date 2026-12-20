@@ -17,7 +17,7 @@ import 'package:playspot/features/lounge_details/domain/entities/lounge_operatin
 import 'package:playspot/features/lounge_details/domain/repositories/lounge_details_repository.dart';
 import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
 import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/booking_canteen_offer_dialog.dart';
+import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/booking_canteen_panel.dart';
 import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_details_bottom_bar.dart';
 import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/room_card/room_play_mode_selector.dart';
 import 'package:playspot/art_core/theme/app_colors.dart';
@@ -175,7 +175,7 @@ void main() {
     (w) => w is AppButton && w.variant == AppButtonVariant.secondary,
   );
   Future<void> continueBooking(WidgetTester tester) async {
-    expect(find.byType(BookingCanteenOfferDialog), findsNothing);
+    expect(find.byType(BookingCanteenPanel), findsNothing);
     expect(destination, isNull);
     await tester.tap(bookingButton);
     await tester.pumpAndSettle();
@@ -189,7 +189,7 @@ void main() {
       await mount(tester, language);
       await tester.tap(extrasButton);
       await tester.pumpAndSettle();
-      expect(find.byType(BookingCanteenOfferDialog), findsOneWidget);
+      expect(find.byType(BookingCanteenPanel), findsOneWidget);
       expect(find.text(language == 'ar' ? 'مياه' : 'Water'), findsOneWidget);
       await tester.tap(
         find.text(language == 'ar' ? 'إزالة الإضافات' : 'Remove extras'),
@@ -209,6 +209,8 @@ void main() {
     await mount(tester, 'en');
     await tester.tap(extrasButton);
     await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(find.byType(Dialog), findsNothing);
     await tester.tap(find.text('Add'));
     await tester.pumpAndSettle();
     expect(cubit.state.selectedExtras['water'], 1);
@@ -271,7 +273,7 @@ void main() {
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();
     expect(destination, isNull);
-    expect(find.byType(BookingCanteenOfferDialog), findsNothing);
+    expect(find.byType(BookingCanteenPanel), findsNothing);
   });
 
   testWidgets('lounge without live canteen items skips the offer', (
@@ -285,7 +287,7 @@ void main() {
     await tester.tap(bookingButton);
     await tester.pumpAndSettle();
 
-    expect(find.byType(BookingCanteenOfferDialog), findsNothing);
+    expect(find.byType(BookingCanteenPanel), findsNothing);
     expect(destination?.extras, isEmpty);
     expect(cubit.state.selectedExtras, isEmpty);
     expect(find.text('booking destination'), findsOneWidget);
@@ -301,7 +303,7 @@ void main() {
     await tester.tap(extrasButton);
     await tester.pumpAndSettle();
 
-    expect(find.byType(BookingCanteenOfferDialog), findsNothing);
+    expect(find.byType(BookingCanteenPanel), findsNothing);
     expect(destination, isNull);
     expect(
       find.text('Could not refresh the details. Please try again.'),
@@ -309,11 +311,26 @@ void main() {
     );
   });
 
+  testWidgets('system back closes inline extras and preserves the room', (
+    tester,
+  ) async {
+    await mount(tester, 'en');
+    final rooms = cubit.state.selectedRoomIds;
+    await tester.tap(extrasButton);
+    await tester.pumpAndSettle();
+    expect(find.byType(BookingCanteenPanel), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(BookingCanteenPanel), findsNothing);
+    expect(cubit.state.selectedRoomIds, rooms);
+    expect(bookingButton, findsOneWidget);
+    expect(destination, isNull);
+  });
   testWidgets('offer fits a narrow phone in Arabic', (tester) async {
     await mount(tester, 'ar', size: const Size(320, 640));
     await tester.tap(extrasButton);
     await tester.pumpAndSettle();
-    expect(find.byType(BookingCanteenOfferDialog), findsOneWidget);
+    expect(find.byType(BookingCanteenPanel), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

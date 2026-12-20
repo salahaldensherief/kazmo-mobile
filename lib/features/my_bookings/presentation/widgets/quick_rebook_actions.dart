@@ -2,7 +2,6 @@ import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
@@ -33,7 +32,7 @@ class QuickRebookActions extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacingTokens.s12),
           decoration: BoxDecoration(
             color: colors.accentSoft,
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: colors.accent.withValues(alpha: 0.3)),
           ),
           child: Row(
@@ -41,13 +40,13 @@ class QuickRebookActions extends StatelessWidget {
               Icon(
                 Icons.verified_user_outlined,
                 color: colors.accent,
-                size: 18.sp,
+                size: 18,
               ),
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: AppText(
                   text: AppStrings.quickRebookPricingAtCheckout.tr(),
-                  fontSize: AppTypographyTokens.captionSize,
+                  variant: AppTextVariant.caption,
                   color: colors.inkSecondary,
                   overflow: TextOverflow.visible,
                 ),
@@ -62,11 +61,11 @@ class QuickRebookActions extends StatelessWidget {
             icon: Icon(
               Icons.flash_on_rounded,
               color: canCheckout ? colors.onAccent : colors.inkMuted,
-              size: 18.sp,
+              size: 18,
             ),
           ),
           buttonConfig: ButtonConfig(
-            height: 48.h,
+            height: 48,
             gradient: canCheckout ? colors.primaryGradient : null,
             backgroundColor: colors.surfaceSubtle,
             borderRadius: 999,
@@ -85,7 +84,7 @@ class QuickRebookActions extends StatelessWidget {
         AppButton(
           content: ButtonContent(label: AppStrings.quickRebookCustomize.tr()),
           buttonConfig: ButtonConfig(
-            height: 46.h,
+            height: 46,
             backgroundColor: Colors.transparent,
             borderColor: colors.borderStrong,
             isOutlined: true,

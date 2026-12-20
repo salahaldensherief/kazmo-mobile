@@ -344,7 +344,7 @@ class _TournamentsFeedList extends StatelessWidget {
           PlaySpotSurfaceCard(
             tone: PlaySpotCardTone.subtle,
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Icon(TablerIcons.info_circle, size: 18, color: tokens.ink2),
                 const SizedBox(width: AppSpacingTokens.s8),

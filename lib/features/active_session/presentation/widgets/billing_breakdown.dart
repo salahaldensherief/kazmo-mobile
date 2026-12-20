@@ -228,8 +228,6 @@ class _BillingHeader extends StatelessWidget {
             variant: AppTextVariant.heading,
             fontWeight: FontWeight.w700,
             color: tokens.ink,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
         ),
         const SizedBox(width: AppSpacingTokens.s8),

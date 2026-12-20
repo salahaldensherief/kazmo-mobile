@@ -24,7 +24,7 @@ class LoungeLocationSummary extends StatelessWidget {
       children: [
         if (address.isNotEmpty || city.isNotEmpty)
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Icon(
                 Icons.location_on_outlined,

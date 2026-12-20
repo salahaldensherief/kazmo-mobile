@@ -1,6 +1,5 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'base_shimmer.dart';
 
 class RedemptionOptionShimmer extends StatelessWidget {
@@ -15,8 +14,8 @@ class RedemptionOptionShimmer extends StatelessWidget {
       ),
       child: BaseShimmer(
         width: double.infinity,
-        height: 100.h,
-        borderRadius: 20.r,
+        height: 100,
+        borderRadius: 20,
       ),
     );
   }

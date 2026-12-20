@@ -2,7 +2,6 @@ import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
@@ -53,24 +52,24 @@ class QrLocationDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 50.w,
-              height: 5.h,
+              width: 50,
+              height: 5,
               decoration: BoxDecoration(
                 color: colors.borderStrong,
-                borderRadius: BorderRadius.circular(10.r),
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
             const SizedBox(height: AppSpacingTokens.s24),
             AppText(
               text: AppStrings.loungeLocation.tr(),
-              fontSize: AppTypographyTokens.sectionHeadingSize,
+              variant: AppTextVariant.heading,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
             const SizedBox(height: AppSpacingTokens.s8),
             AppText(
               text: loungeName,
-              fontSize: AppTypographyTokens.bodySize,
+              variant: AppTextVariant.body,
               fontWeight: FontWeight.w600,
               color: colors.accentText,
               textAlign: TextAlign.center,
@@ -81,13 +80,13 @@ class QrLocationDialog extends StatelessWidget {
                     padding: EdgeInsets.all(AppSpacingTokens.s16),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(20.r),
+                      borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: colors.border),
                     ),
                     child: QrImageView(
                       data: mapsLink.trim(),
                       version: QrVersions.auto,
-                      size: 200.w,
+                      size: 200,
                       gapless: false,
                     ),
                   )
@@ -97,7 +96,7 @@ class QrLocationDialog extends StatelessWidget {
                     ),
                     child: AppText(
                       text: AppStrings.directionsCoordinatesUnavailable.tr(),
-                      fontSize: AppTypographyTokens.bodySize,
+                      variant: AppTextVariant.body,
                       color: colors.inkSecondary,
                       textAlign: TextAlign.center,
                     ),
@@ -105,7 +104,7 @@ class QrLocationDialog extends StatelessWidget {
             const SizedBox(height: AppSpacingTokens.s24),
             AppText(
               text: AppStrings.scanDirections.tr(),
-              fontSize: AppTypographyTokens.captionSize,
+              variant: AppTextVariant.caption,
               color: colors.inkSecondary,
               textAlign: TextAlign.center,
             ),
@@ -116,7 +115,7 @@ class QrLocationDialog extends StatelessWidget {
               ),
               behavior: ButtonBehavior.tap(onTap: () => Navigator.pop(context)),
               buttonConfig: ButtonConfig(
-                height: 46.h,
+                height: 46,
                 backgroundColor: colors.surfaceSubtle,
                 borderColor: colors.border,
                 isOutlined: true,

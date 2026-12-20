@@ -83,11 +83,14 @@ class KazmoProgressRing extends StatelessWidget {
                           const SizedBox(height: AppSpacingTokens.s4),
                           Directionality(
                             textDirection: TextDirection.ltr,
-                            child: AppText.timer(
-                              text: timeText,
-                              color: tokens.ink,
-                              textAlign: TextAlign.center,
-                              maxLines: 1,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: AppText.timer(
+                                text: timeText,
+                                color: tokens.ink,
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                              ),
                             ),
                           ),
                           const SizedBox(height: AppSpacingTokens.s4),

@@ -3,7 +3,6 @@ import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
@@ -78,13 +77,13 @@ class AuthAppBar extends StatelessWidget {
                 offsetY: 10,
                 child: Column(
                   children: [
-                    LogoWidget(showWordmark: false, width: 62.w),
+                    LogoWidget(showWordmark: false, width: 62),
                     const SizedBox(height: AppSpacingTokens.s16),
                     AppText(
                       text: title ?? AppStrings.createAnAcc.tr(),
                       textAlign: TextAlign.center,
                       fontSize: AppTypographyTokens.featureTitleSize,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       color: colors.ink,
                     ),
                     if (subTitle case final String resolvedSub
@@ -97,8 +96,8 @@ class AuthAppBar extends StatelessWidget {
                         child: AppText(
                           text: resolvedSub,
                           textAlign: TextAlign.center,
-                          fontSize: AppTypographyTokens.bodySize,
-                          fontWeight: FontWeight.w500,
+                          variant: AppTextVariant.body,
+                          fontWeight: FontWeight.w600,
                           color: colors.inkSecondary,
                           maxLines: 2,
                         ),

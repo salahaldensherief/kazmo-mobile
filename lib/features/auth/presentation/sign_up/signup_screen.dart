@@ -117,7 +117,6 @@ class SignUpScreen extends StatelessWidget {
                     onTap: () => context.goNamed(RouterKeys.signIn),
                   ),
                 ),
-                const SizedBox(height: AppSpacingTokens.s24),
               ],
             ),
           ),

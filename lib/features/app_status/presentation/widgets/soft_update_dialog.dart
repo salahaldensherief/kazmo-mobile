@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -80,43 +79,43 @@ class SoftUpdateDialog extends StatelessWidget {
       insetPadding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s24),
       child: PlaySpotSurfaceCard(
         borderRadius: 24,
-        padding: EdgeInsets.all(24.r),
+        padding: EdgeInsets.all(24),
         borderColor: colors.accent.withValues(alpha: 0.35),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              padding: EdgeInsets.all(16.r),
+              padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: colors.accentSoft,
                 border: Border.all(
                   color: colors.accent.withValues(alpha: 0.4),
-                  width: 1.5.w,
+                  width: 1.5,
                 ),
               ),
               child: Icon(
                 TablerIcons.sparkles,
                 color: colors.accent,
-                size: 36.r,
+                size: 36,
               ),
             ),
-            16.verticalSpace,
+            SizedBox(height: 16),
             AppText(
               text: title,
               textAlign: TextAlign.center,
-              fontSize: AppTypographyTokens.sectionHeadingSize,
+              variant: AppTextVariant.heading,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
-            10.verticalSpace,
+            SizedBox(height: 10),
             AppText(
               text: message,
               textAlign: TextAlign.center,
-              fontSize: AppTypographyTokens.labelSize,
+              variant: AppTextVariant.label,
               color: colors.inkSecondary,
             ),
-            24.verticalSpace,
+            SizedBox(height: 24),
             Row(
               children: [
                 Expanded(
@@ -125,7 +124,7 @@ class SoftUpdateDialog extends StatelessWidget {
                       backgroundColor: Colors.transparent,
                       borderColor: colors.borderStrong,
                       isOutlined: true,
-                      height: 48.h,
+                      height: 48,
                       borderRadius: 999,
                       textStyle: TextStyle(
                         color: colors.inkSecondary,
@@ -142,7 +141,7 @@ class SoftUpdateDialog extends StatelessWidget {
                     ),
                   ),
                 ),
-                12.horizontalSpace,
+                SizedBox(width: 12),
                 Expanded(
                   child: AppButton(
                     content: ButtonContent(label: AppStrings.updateNow.tr()),
@@ -156,7 +155,7 @@ class SoftUpdateDialog extends StatelessWidget {
                     buttonConfig: ButtonConfig(
                       gradient: colors.primaryGradient,
                       borderRadius: 999,
-                      height: 48.h,
+                      height: 48,
                     ),
                   ),
                 ),

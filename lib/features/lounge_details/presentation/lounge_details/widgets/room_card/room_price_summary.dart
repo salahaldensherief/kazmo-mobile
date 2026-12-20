@@ -22,7 +22,7 @@ class RoomPriceSummary extends StatelessWidget {
         if (rate.hasOffer)
           AppText(
             text: '${rate.original} ${AppStrings.egp.tr()}',
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             color: colors.inkMuted,
             textDecoration: TextDecoration.lineThrough,
           ),
@@ -34,7 +34,7 @@ class RoomPriceSummary extends StatelessWidget {
         ),
         AppText(
           text: AppStrings.perHour.tr(),
-          fontSize: AppTypographyTokens.captionSize,
+          variant: AppTextVariant.caption,
           color: colors.inkSecondary,
         ),
       ],

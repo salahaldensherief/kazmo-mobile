@@ -19,7 +19,7 @@ class LoungeDiscountBanner extends StatelessWidget {
       padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
         color: colors.warningSoft,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: colors.warning.withValues(alpha: 0.35)),
       ),
       child: Row(
@@ -48,7 +48,7 @@ class LoungeDiscountBanner extends StatelessWidget {
             style: TextStyle(
               color: colors.warning,
               fontSize: AppTypographyTokens.titleSize,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],

@@ -33,7 +33,7 @@ class SignInScreen extends StatelessWidget {
         backgroundColor: tokens.canvas,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacingTokens.s24),
+            padding: const EdgeInsets.all(AppSpacingTokens.s16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -48,7 +48,7 @@ class SignInScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSpacingTokens.s16),
+                const SizedBox(height: AppSpacingTokens.s12),
                 const Center(
                   child: LogoWidget(
                     showWordmark: false,
@@ -70,7 +70,7 @@ class SignInScreen extends StatelessWidget {
                   color: tokens.ink2,
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: AppSpacingTokens.s24),
+                const SizedBox(height: AppSpacingTokens.s16),
                 PlaySpotSurfaceCard(
                   child: Column(
                     children: [
@@ -97,7 +97,7 @@ class SignInScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: AppSpacingTokens.s12),
                       const SignInForm(),
-                      const SizedBox(height: AppSpacingTokens.s16),
+                      const SizedBox(height: AppSpacingTokens.s8),
                       const SignInButton(),
                     ],
                   ),
@@ -112,15 +112,17 @@ class SignInScreen extends StatelessWidget {
                         horizontal: AppSpacingTokens.s8,
                         vertical: AppSpacingTokens.s8,
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: AppSpacingTokens.s4,
                         children: [
                           AppText(
                             text: AppStrings.dontHaveAccount.tr(),
                             variant: AppTextVariant.caption,
                             color: tokens.ink2,
                           ),
-                          const SizedBox(width: AppSpacingTokens.s4),
+
                           AppText(
                             text: AppStrings.signInCreateOne.tr(),
                             variant: AppTextVariant.caption,
@@ -132,7 +134,6 @@ class SignInScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: AppSpacingTokens.s24),
               ],
             ),
           ),

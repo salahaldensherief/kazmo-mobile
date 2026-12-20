@@ -10,6 +10,7 @@ class RoomQuickSpecs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Wrap(
+    crossAxisAlignment: WrapCrossAlignment.center,
     spacing: 12,
     runSpacing: 8,
     children: [

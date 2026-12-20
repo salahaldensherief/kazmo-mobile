@@ -54,60 +54,45 @@ class _SignInFormState extends State<SignInForm> {
             validator: AppValidators.validatePassword,
           ),
           const SizedBox(height: AppSpacingTokens.s4),
-          Row(
-            children: [
-              InkWell(
-                borderRadius: AppRadiusTokens.badgeBorderRadius,
-                onTap: () => setState(() => _rememberMe = !_rememberMe),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: AppComponentTokens.minHitTarget,
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      KazmoToggle(
-                        kind: KazmoToggleKind.checkbox,
-                        value: _rememberMe,
-                        onChanged: (value) =>
-                            setState(() => _rememberMe = value),
-                      ),
-                      const SizedBox(width: AppSpacingTokens.s4),
-                      AppText(
-                        text: AppStrings.rememberMe.tr(),
-                        variant: AppTextVariant.caption,
-                        color: tokens.ink2,
-                      ),
-                    ],
-                  ),
+          SizedBox(
+            width: double.infinity,
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacingTokens.s8,
+              children: [
+                KazmoToggle(
+                  kind: KazmoToggleKind.checkbox,
+                  label: AppStrings.rememberMe.tr(),
+                  value: _rememberMe,
+                  onChanged: (value) => setState(() => _rememberMe = value),
                 ),
-              ),
-              const Spacer(),
-              InkWell(
-                borderRadius: AppRadiusTokens.pillBorderRadius,
-                onTap: () => showForgotPasswordBottomSheet(context),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: AppComponentTokens.minHitTarget,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacingTokens.s4,
+                InkWell(
+                  borderRadius: AppRadiusTokens.pillBorderRadius,
+                  onTap: () => showForgotPasswordBottomSheet(context),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: AppComponentTokens.minHitTarget,
                     ),
-                    child: Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      widthFactor: 1,
-                      child: AppText(
-                        text: AppStrings.forgotPassword.tr(),
-                        variant: AppTextVariant.caption,
-                        color: tokens.accentText,
-                        fontWeight: FontWeight.w700,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacingTokens.s4,
+                      ),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        widthFactor: 1,
+                        child: AppText(
+                          text: AppStrings.forgotPassword.tr(),
+                          variant: AppTextVariant.caption,
+                          color: tokens.accentText,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

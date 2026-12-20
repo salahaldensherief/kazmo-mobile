@@ -1,6 +1,5 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'base_shimmer.dart';
 
 class ExtraShimmer extends StatelessWidget {
@@ -17,15 +16,15 @@ class ExtraShimmer extends StatelessWidget {
         padding: EdgeInsets.all(AppSpacingTokens.s16),
         decoration: BoxDecoration(
           color: Colors.transparent,
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(20),
         ),
         child: Row(
           children: [
-            BaseShimmer(width: 30.w, height: 30.h),
+            BaseShimmer(width: 30, height: 30),
             const SizedBox(width: AppSpacingTokens.s16),
-            BaseShimmer(width: 100.w, height: 18.h),
+            BaseShimmer(width: 100, height: 18),
             const Spacer(),
-            BaseShimmer(width: 20.w, height: 20.h),
+            BaseShimmer(width: 20, height: 20),
           ],
         ),
       ),

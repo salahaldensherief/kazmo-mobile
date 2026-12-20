@@ -2,7 +2,6 @@ import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/play_spot_icons.dart';
@@ -98,7 +97,7 @@ class TournamentCard extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(20.r),
+            borderRadius: BorderRadius.circular(20),
             child: Container(
               padding: EdgeInsets.all(AppSpacingTokens.s16),
               decoration: BoxDecoration(
@@ -111,7 +110,7 @@ class TournamentCard extends StatelessWidget {
                     Color(0xFF0F172A),
                   ],
                 ),
-                borderRadius: BorderRadius.circular(20.r),
+                borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: const Color(0xFF242F45)),
                 boxShadow: colors.cardShadow,
               ),
@@ -141,15 +140,15 @@ class TournamentCard extends StatelessWidget {
                           children: [
                             PlaySpotSvgIcon(
                               PlaySpotIcons.trophy,
-                              size: 14.sp,
+                              size: 14,
                               color: const Color(0xFFFBBF24),
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
                             AppText(
                               text: prizeText,
                               color: const Color(0xFFFBBF24),
-                              fontSize: AppTypographyTokens.overlineSize,
-                              fontWeight: FontWeight.w800,
+                              variant: AppTextVariant.overline,
+                              fontWeight: FontWeight.w700,
                               maxLines: 1,
                             ),
                           ],
@@ -163,8 +162,8 @@ class TournamentCard extends StatelessWidget {
                   AppText(
                     text: tournament.title,
                     color: colors.onDarkSurface,
-                    fontSize: AppTypographyTokens.titleSize,
-                    fontWeight: FontWeight.w800,
+                    variant: AppTextVariant.subheading,
+                    fontWeight: FontWeight.w700,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -176,8 +175,8 @@ class TournamentCard extends StatelessWidget {
                         if (sub.isNotEmpty) sub,
                       ].join(' · '),
                       color: colors.onDarkMuted,
-                      fontSize: AppTypographyTokens.captionSize,
-                      fontWeight: FontWeight.w500,
+                      variant: AppTextVariant.caption,
+                      fontWeight: FontWeight.w600,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -196,13 +195,13 @@ class TournamentCard extends StatelessWidget {
                           ],
                         ),
                         color: colors.onDarkMuted,
-                        fontSize: AppTypographyTokens.overlineSize,
+                        variant: AppTextVariant.overline,
                         fontWeight: FontWeight.w600,
                       ),
                       AppText(
                         text: '$spotsLeft ${AppStrings.remainingSeats.tr()}',
                         color: colors.onDarkSurface,
-                        fontSize: AppTypographyTokens.overlineSize,
+                        variant: AppTextVariant.overline,
                         fontWeight: FontWeight.w700,
                       ),
                     ],
@@ -213,13 +212,13 @@ class TournamentCard extends StatelessWidget {
                     child: Stack(
                       children: [
                         Container(
-                          height: 6.h,
+                          height: 6,
                           color: Colors.white.withValues(alpha: 0.14),
                         ),
                         FractionallySizedBox(
                           widthFactor: capacityProgress,
                           child: Container(
-                            height: 6.h,
+                            height: 4,
                             decoration: BoxDecoration(
                               color: colors.isDark
                                   ? colors.secondaryAccent
@@ -243,16 +242,15 @@ class TournamentCard extends StatelessWidget {
                           AppText(
                             text: AppStrings.entryFee.tr().toUpperCase(),
                             color: colors.onDarkMuted,
-                            fontSize: AppTypographyTokens.overlineSize,
+                            variant: AppTextVariant.overline,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 0.6,
                           ),
                           const SizedBox(height: AppSpacingTokens.s4),
                           AppText(
                             text: feeText,
                             color: colors.onDarkSurface,
-                            fontSize: AppTypographyTokens.subtitleSize,
-                            fontWeight: FontWeight.w800,
+                            variant: AppTextVariant.subheading,
+                            fontWeight: FontWeight.w700,
                           ),
                         ],
                       ),
@@ -271,14 +269,14 @@ class TournamentCard extends StatelessWidget {
                             AppText(
                               text: _ctaLabel(),
                               color: Colors.white,
-                              fontSize: AppTypographyTokens.captionSize,
+                              variant: AppTextVariant.caption,
                               fontWeight: FontWeight.w700,
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
                             Icon(
                               Icons.arrow_forward_rounded,
                               color: Colors.white,
-                              size: 14.sp,
+                              size: 14,
                             ),
                           ],
                         ),
@@ -358,15 +356,15 @@ class TournamentCard extends StatelessWidget {
                     children: [
                       PlaySpotSvgIcon(
                         PlaySpotIcons.trophy,
-                        size: 12.sp,
+                        size: 12,
                         color: colors.warning,
                       ),
                       const SizedBox(width: AppSpacingTokens.s4),
                       AppText(
                         text: topRightText,
                         color: colors.warning,
-                        fontSize: AppTypographyTokens.overlineSize,
-                        fontWeight: FontWeight.w800,
+                        variant: AppTextVariant.overline,
+                        fontWeight: FontWeight.w700,
                         maxLines: 1,
                       ),
                     ],
@@ -380,7 +378,7 @@ class TournamentCard extends StatelessWidget {
             AppText(
               text: tournament.title,
               color: colors.ink,
-              fontSize: AppTypographyTokens.subtitleSize,
+              variant: AppTextVariant.subheading,
               fontWeight: FontWeight.w700,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -390,8 +388,8 @@ class TournamentCard extends StatelessWidget {
               AppText(
                 text: sub,
                 color: colors.inkSecondary,
-                fontSize: AppTypographyTokens.captionSize,
-                fontWeight: FontWeight.w500,
+                variant: AppTextVariant.caption,
+                fontWeight: FontWeight.w600,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -407,7 +405,7 @@ class TournamentCard extends StatelessWidget {
                     text:
                         '${AppStrings.entryFee.tr()}: $feeText · ${AppStrings.participantsCapacity.tr(args: ['${tournament.registeredParticipantsCount}', '${tournament.bracketSize}'])}',
                     color: colors.inkMuted,
-                    fontSize: AppTypographyTokens.captionSize,
+                    variant: AppTextVariant.caption,
                     fontWeight: FontWeight.w600,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

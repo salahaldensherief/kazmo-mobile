@@ -47,7 +47,7 @@ class LoungeGalleryAction extends StatelessWidget {
                 button: true,
                 label: AppStrings.viewPhotos.tr(),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(25),
+                  borderRadius: BorderRadius.circular(24),
                   onTap: () => openGallery(context, lounge, heroTag),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(

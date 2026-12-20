@@ -11,6 +11,7 @@ import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../badges/play_spot_status_pill.dart';
 import '../cards/play_spot_surface_card.dart';
+import '../layout/app_baseline_row.dart';
 import '../text/app_text.dart';
 import '../text/price_widget.dart';
 
@@ -100,7 +101,7 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                             size: 12,
                             color: tokens.warning,
                           ),
-                          const SizedBox(width: 2),
+                          const SizedBox(width: 4),
                         ],
                         Expanded(
                           child: AppText(
@@ -134,17 +135,14 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: AlignmentDirectional.centerStart,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.baseline,
-                            textBaseline: TextBaseline.alphabetic,
+                          child: AppBaselineRow(
+                            gap: AppSpacingTokens.s4,
                             children: [
                               PriceWidget(
                                 amountText: priceText,
                                 variant: KazmoMoneyVariant.amount,
                                 color: tokens.accentText,
                               ),
-                              const SizedBox(width: 2),
                               AppText(
                                 text: '/${AppStrings.hourUnit.tr()}',
                                 variant: AppTextVariant.caption,

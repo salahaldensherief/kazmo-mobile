@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import '../../app_strings.dart';
 import '../../theme/play_spot_theme.dart';
@@ -46,8 +45,8 @@ class BackButtonWidget extends StatelessWidget {
                   },
               child: Center(
                 child: Container(
-                  width: 38.w,
-                  height: 38.w,
+                  width: 38,
+                  height: 38,
                   decoration: BoxDecoration(
                     color: backgroundColor ?? colors.surface,
                     shape: BoxShape.circle,
@@ -57,7 +56,7 @@ class BackButtonWidget extends StatelessWidget {
                   child: Icon(
                     icon ?? Icons.arrow_back_rounded,
                     color: color ?? colors.ink,
-                    size: 19.sp,
+                    size: 19,
                   ),
                 ),
               ),

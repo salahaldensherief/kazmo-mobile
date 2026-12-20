@@ -1,9 +1,7 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/play_spot_theme.dart';
@@ -30,7 +28,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
       children: [
         AppText(
           text: AppStrings.previousAddons.tr(),
-          fontSize: AppTypographyTokens.labelSize,
+          variant: AppTextVariant.label,
           fontWeight: FontWeight.bold,
           color: colors.ink,
         ),
@@ -39,7 +37,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacingTokens.s12),
           decoration: BoxDecoration(
             color: colors.surfaceSubtle,
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: colors.border),
           ),
           child: Column(
@@ -54,7 +52,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
                     Icon(
                       Icons.local_cafe_outlined,
                       color: colors.inkSecondary,
-                      size: 16.sp,
+                      size: 16,
                     ),
                     const SizedBox(width: AppSpacingTokens.s8),
                     Expanded(
@@ -63,13 +61,13 @@ class QuickRebookAddonsSection extends StatelessWidget {
                         children: [
                           AppText(
                             text: name,
-                            fontSize: AppTypographyTokens.captionSize,
+                            variant: AppTextVariant.caption,
                             color: colors.ink,
                           ),
                           AppText(
                             text:
                                 '${extra.price.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
-                            fontSize: AppTypographyTokens.overlineSize,
+                            variant: AppTextVariant.overline,
                             color: colors.inkSecondary,
                           ),
                         ],
@@ -89,7 +87,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
                         ),
                         child: AppText(
                           text: quantity.toString(),
-                          fontSize: AppTypographyTokens.captionSize,
+                          variant: AppTextVariant.caption,
                           fontWeight: FontWeight.bold,
                           color: colors.ink,
                         ),
@@ -139,7 +137,7 @@ class QuickRebookAddonsSection extends StatelessWidget {
             child: Icon(
               icon,
               color: isPrimary ? colors.accent : colors.ink,
-              size: 14.sp,
+              size: 14,
             ),
           ),
         ),

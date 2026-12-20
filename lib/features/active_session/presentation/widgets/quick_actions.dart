@@ -1,9 +1,7 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/layout/app_loader.dart';
@@ -41,7 +39,7 @@ class QuickActions extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s16),
             decoration: BoxDecoration(
               color: colors.warningSoft,
-              borderRadius: BorderRadius.circular(18.r),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: colors.warning.withValues(alpha: 0.4),
                 width: 1.5,
@@ -56,8 +54,8 @@ class QuickActions extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   child: SizedBox(
-                    width: 20.w,
-                    height: 20.w,
+                    width: 20,
+                    height: 20,
                     child: AppLoader(
                       size: 20,
                       strokeWidth: 2.5,
@@ -73,7 +71,7 @@ class QuickActions extends StatelessWidget {
                     children: [
                       AppText(
                         text: AppStrings.extensionPendingTitle.tr(),
-                        fontSize: AppTypographyTokens.subtitleSize,
+                        variant: AppTextVariant.subheading,
                         fontWeight: FontWeight.bold,
                         color: colors.warning,
                       ),
@@ -82,7 +80,7 @@ class QuickActions extends StatelessWidget {
                         text: AppStrings.extensionPendingSubtitle.tr(
                           args: [pendingMins.toString()],
                         ),
-                        fontSize: AppTypographyTokens.captionSize,
+                        variant: AppTextVariant.caption,
                         color: colors.inkSecondary,
                       ),
                     ],
@@ -99,7 +97,7 @@ class QuickActions extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s16),
             decoration: BoxDecoration(
               color: colors.dangerSoft,
-              borderRadius: BorderRadius.circular(18.r),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: colors.danger.withValues(alpha: 0.4),
                 width: 1.5,
@@ -116,7 +114,7 @@ class QuickActions extends StatelessWidget {
                   child: Icon(
                     Icons.cancel_rounded,
                     color: colors.danger,
-                    size: 22.sp,
+                    size: 22,
                   ),
                 ),
                 const SizedBox(width: AppSpacingTokens.s16),
@@ -127,14 +125,14 @@ class QuickActions extends StatelessWidget {
                     children: [
                       AppText(
                         text: AppStrings.extensionDeclinedTitle.tr(),
-                        fontSize: AppTypographyTokens.subtitleSize,
+                        variant: AppTextVariant.subheading,
                         fontWeight: FontWeight.bold,
                         color: colors.danger,
                       ),
                       const SizedBox(height: AppSpacingTokens.s4),
                       AppText(
                         text: AppStrings.extensionDeclinedSubtitle.tr(),
-                        fontSize: AppTypographyTokens.captionSize,
+                        variant: AppTextVariant.caption,
                         color: colors.inkSecondary,
                       ),
                     ],
@@ -153,12 +151,12 @@ class QuickActions extends StatelessWidget {
                 Icon(
                   Icons.add_alarm_rounded,
                   color: colors.accent,
-                  size: 18.sp,
+                  size: 18,
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 AppText(
                   text: AppStrings.extendTime.tr(),
-                  fontSize: AppTypographyTokens.titleSize,
+                  variant: AppTextVariant.subheading,
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),

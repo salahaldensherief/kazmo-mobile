@@ -1,7 +1,5 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../../art_core/widgets/cards/play_spot_surface_card.dart';
@@ -42,12 +40,12 @@ class TournamentInfoTile extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: effectiveIconColor.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10.r),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: effectiveIconColor.withValues(alpha: 0.25),
               ),
             ),
-            child: Icon(icon, color: effectiveIconColor, size: 18.sp),
+            child: Icon(icon, color: effectiveIconColor, size: 18),
           ),
           const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
@@ -57,7 +55,7 @@ class TournamentInfoTile extends StatelessWidget {
                 AppText(
                   text: label,
                   color: colors.inkMuted,
-                  fontSize: AppTypographyTokens.overlineSize,
+                  variant: AppTextVariant.overline,
                 ),
                 const SizedBox(height: AppSpacingTokens.s4),
                 customValueWidget ??
@@ -65,7 +63,7 @@ class TournamentInfoTile extends StatelessWidget {
                       text: value,
                       color: colors.ink,
                       fontWeight: FontWeight.bold,
-                      fontSize: AppTypographyTokens.labelSize,
+                      variant: AppTextVariant.label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

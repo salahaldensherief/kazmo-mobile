@@ -167,7 +167,7 @@ class KazmoTierCard extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacingTokens.s12),
                 Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Expanded(
                       child: Column(

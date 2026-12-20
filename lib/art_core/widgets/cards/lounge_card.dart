@@ -306,7 +306,7 @@ class _MetaRow extends StatelessWidget {
       children: [
         if (rating > 0) ...[
           Icon(Icons.star_rounded, size: 12, color: tokens.warning),
-          const SizedBox(width: 2),
+          const SizedBox(width: 4),
           AppText(
             text: rating.toStringAsFixed(1),
             variant: AppTextVariant.caption,

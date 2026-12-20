@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
@@ -48,7 +47,7 @@ class RoomHeader extends StatelessWidget {
           height: 38,
           decoration: BoxDecoration(
             color: isAvailable ? softBg : colors.surfaceSunken,
-            borderRadius: BorderRadius.circular(11),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isAvailable
                   ? themeColor.withValues(alpha: 0.2)
@@ -65,8 +64,8 @@ class RoomHeader extends StatelessWidget {
         Expanded(
           child: AppText(
             text: room.getDisplayTitle(isArabic),
-            fontSize: AppTypographyTokens.subtitleSize,
-            fontWeight: FontWeight.w800,
+            variant: AppTextVariant.subheading,
+            fontWeight: FontWeight.w700,
             color: isAvailable ? colors.ink : colors.inkSecondary,
             maxLines: isExpanded ? 5 : 2,
             overflow: TextOverflow.ellipsis,

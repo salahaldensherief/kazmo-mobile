@@ -44,8 +44,8 @@ class AvatarPickerWidget extends StatelessWidget {
           GestureDetector(
             onTap: onTap,
             child: Container(
-              width: radius * 2.r,
-              height: radius * 2.r,
+              width: radius * 2,
+              height: radius * 2,
               decoration: BoxDecoration(
                 color: colors.accent,
                 shape: BoxShape.circle,
@@ -55,16 +55,16 @@ class AvatarPickerWidget extends StatelessWidget {
                   ? ClipOval(
                       child: XFileImage(
                         file: file,
-                        width: radius * 2.r,
-                        height: radius * 2.r,
+                        width: radius * 2,
+                        height: radius * 2,
                         fit: BoxFit.cover,
                       ),
                     )
                   : hasRemoteImage
                   ? AppImage(
                       urlImg: trimmedUrl,
-                      width: radius * 2.r,
-                      height: radius * 2.r,
+                      width: radius * 2,
+                      height: radius * 2,
                       fit: BoxFit.cover,
                       boxShape: BoxShape.circle,
                     )
@@ -72,8 +72,8 @@ class AvatarPickerWidget extends StatelessWidget {
                   ? AppText(
                       text: cleanInitials,
                       color: colors.onAccent,
-                      fontSize: AppTypographyTokens.headingSize,
-                      fontWeight: FontWeight.w800,
+                      variant: AppTextVariant.heading,
+                      fontWeight: FontWeight.w700,
                     )
                   : Icon(
                       Icons.person_rounded,
@@ -106,8 +106,8 @@ class AvatarPickerWidget extends StatelessWidget {
         alignment: AlignmentDirectional.bottomEnd,
         children: [
           Container(
-            width: radius * 2.r,
-            height: radius * 2.r,
+            width: radius * 2,
+            height: radius * 2,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: colors.accentSoft,
@@ -120,33 +120,33 @@ class AvatarPickerWidget extends StatelessWidget {
                 ? ClipOval(
                     child: XFileImage(
                       file: file,
-                      width: radius * 2.r,
-                      height: radius * 2.r,
+                      width: radius * 2,
+                      height: radius * 2,
                       fit: BoxFit.cover,
                     ),
                   )
                 : hasRemoteImage
                 ? AppImage(
                     urlImg: trimmedUrl,
-                    width: radius * 2.r,
-                    height: radius * 2.r,
+                    width: radius * 2,
+                    height: radius * 2,
                     fit: BoxFit.cover,
                     boxShape: BoxShape.circle,
                   )
                 : Icon(
                     Icons.add_rounded,
-                    size: 24.sp,
+                    size: 24,
                     color: colors.isDark
                         ? colors.secondaryAccent
                         : colors.accent,
                   ),
           ),
           PositionedDirectional(
-            bottom: -2.h,
-            end: -2.w,
+            bottom: -2,
+            end: -2,
             child: Container(
-              width: 24.w,
-              height: 24.w,
+              width: 24,
+              height: 24,
               decoration: BoxDecoration(
                 color: colors.accent,
                 shape: BoxShape.circle,
@@ -155,7 +155,7 @@ class AvatarPickerWidget extends StatelessWidget {
               child: Icon(
                 Icons.camera_alt_rounded,
                 color: colors.onAccent,
-                size: 12.sp,
+                size: 12,
               ),
             ),
           ),

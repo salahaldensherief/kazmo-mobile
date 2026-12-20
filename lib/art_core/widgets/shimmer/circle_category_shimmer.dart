@@ -1,6 +1,5 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/app_sizes.dart';
 import 'base_shimmer.dart';
 
@@ -10,7 +9,7 @@ class CircleCategoryShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 100.h,
+      height: 100,
       child: ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
         scrollDirection: Axis.horizontal,
@@ -20,8 +19,8 @@ class CircleCategoryShimmer extends StatelessWidget {
             const SizedBox(width: AppSpacingTokens.s12),
         itemBuilder: (context, index) {
           return BaseShimmer(
-            width: 80.w,
-            height: 75.h,
+            width: 80,
+            height: 75,
             borderRadius: AppSizes.r20,
           );
         },

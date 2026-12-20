@@ -3,7 +3,6 @@ import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
@@ -36,12 +35,12 @@ class QuickRebookSlotsSection extends StatelessWidget {
             ).format(state.selectedDate),
             icon: Icon(
               Icons.calendar_month_outlined,
-              size: 18.sp,
+              size: 18,
               color: colors.accent,
             ),
           ),
           buttonConfig: ButtonConfig(
-            height: 46.h,
+            height: 46,
             backgroundColor: colors.surfaceSubtle,
             borderColor: colors.border,
             borderRadius: 999,
@@ -69,13 +68,13 @@ class QuickRebookSlotsSection extends StatelessWidget {
         if (state.suggestedDates.length > 1) ...[
           AppText(
             text: AppStrings.suggestedAlternativeDates.tr(),
-            fontSize: AppTypographyTokens.captionSize,
+            variant: AppTextVariant.caption,
             fontWeight: FontWeight.w600,
             color: colors.inkSecondary,
           ),
           const SizedBox(height: AppSpacingTokens.s8),
           SizedBox(
-            height: 40.h,
+            height: 40,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.suggestedDates.length,
@@ -110,7 +109,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                     child: Center(
                       child: AppText(
                         text: dateStr,
-                        fontSize: AppTypographyTokens.overlineSize,
+                        variant: AppTextVariant.overline,
                         fontWeight: isSelected
                             ? FontWeight.bold
                             : FontWeight.normal,
@@ -126,7 +125,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
         ],
         AppText(
           text: AppStrings.quickRebookNearestSlots.tr(),
-          fontSize: AppTypographyTokens.labelSize,
+          variant: AppTextVariant.label,
           fontWeight: FontWeight.bold,
           color: colors.ink,
         ),
@@ -137,20 +136,20 @@ class QuickRebookSlotsSection extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s12),
             decoration: BoxDecoration(
               color: colors.surfaceSubtle,
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.schedule_rounded,
                   color: colors.inkSecondary,
-                  size: 16.sp,
+                  size: 16,
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
                   child: AppText(
                     text: AppStrings.quickRebookNoSlots.tr(),
-                    fontSize: AppTypographyTokens.overlineSize,
+                    variant: AppTextVariant.overline,
                     color: colors.inkSecondary,
                   ),
                 ),
@@ -159,7 +158,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
           )
         else
           SizedBox(
-            height: 44.h,
+            height: 44,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.availableSlots.length,
@@ -182,7 +181,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                       color: isSelected
                           ? colors.accentSoft
                           : colors.surfaceSubtle,
-                      borderRadius: BorderRadius.circular(14.r),
+                      borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isSelected ? colors.accent : colors.border,
                       ),
@@ -190,7 +189,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
                     child: Center(
                       child: AppText(
                         text: slot.format(context),
-                        fontSize: AppTypographyTokens.captionSize,
+                        variant: AppTextVariant.caption,
                         fontWeight: isSelected
                             ? FontWeight.bold
                             : FontWeight.normal,

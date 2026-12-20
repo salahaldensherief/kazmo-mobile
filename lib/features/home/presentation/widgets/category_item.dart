@@ -1,7 +1,5 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../art_core/widgets/animations/play_spot_pressable.dart';
@@ -74,7 +72,7 @@ class CategoryItem extends StatelessWidget {
     final colors = PlaySpotColors.of(context);
     final remoteUrl = imageUrl?.trim();
     final fallbackAsset = _resolveFallbackCover(name);
-    final radius = BorderRadius.circular(18.r);
+    final radius = BorderRadius.circular(16);
 
     return PlaySpotPressable(
       pressedScale: 0.95,
@@ -86,8 +84,8 @@ class CategoryItem extends StatelessWidget {
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
-            width: 104.w,
-            height: 118.h,
+            width: 104,
+            height: 118,
             decoration: BoxDecoration(
               borderRadius: radius,
               border: Border.all(
@@ -99,7 +97,7 @@ class CategoryItem extends StatelessWidget {
                   : colors.cardShadow,
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(16.r),
+              borderRadius: BorderRadius.circular(16),
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -139,11 +137,11 @@ class CategoryItem extends StatelessWidget {
                   // 3. Selected Checkmark Badge
                   if (isSelected)
                     PositionedDirectional(
-                      top: 7.h,
-                      end: 7.w,
+                      top: 7,
+                      end: 7,
                       child: Container(
-                        width: 22.w,
-                        height: 22.w,
+                        width: 22,
+                        height: 22,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: colors.accent,
@@ -152,7 +150,7 @@ class CategoryItem extends StatelessWidget {
                         ),
                         child: Icon(
                           Icons.check_rounded,
-                          size: 13.sp,
+                          size: 13,
                           color: colors.onAccent,
                         ),
                       ),
@@ -160,18 +158,17 @@ class CategoryItem extends StatelessWidget {
 
                   // 4. Clean Bottom Title Label
                   PositionedDirectional(
-                    start: 8.w,
-                    end: 8.w,
-                    bottom: 8.h,
+                    start: 8,
+                    end: 8,
+                    bottom: 8,
                     child: AppText(
                       text: name,
                       fontFamily: FontsManager.arabicFontFamily,
-                      fontSize: AppTypographyTokens.captionSize,
-                      fontWeight: FontWeight.w800,
+                      variant: AppTextVariant.caption,
+                      fontWeight: FontWeight.w700,
                       color: Colors.white,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      height: 1.15,
                     ),
                   ),
                 ],

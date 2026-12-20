@@ -1,9 +1,9 @@
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../theme/play_spot_theme.dart';
 import '../text/app_text.dart';
+import 'app_icon_label.dart';
 
 class InfoRow extends StatelessWidget {
   final String label;
@@ -32,32 +32,33 @@ class InfoRow extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
-            child: Row(
-              children: [
-                if (prefixIcon != null) ...[
-                  Icon(
-                    prefixIcon,
-                    size: 16.sp,
+            child: prefixIcon != null
+                ? AppIconLabel(
+                    leading: Icon(
+                      prefixIcon,
+                      color: labelColor ?? colors.inkSecondary,
+                    ),
+                    leadingExtent: 16,
+                    label: label,
+                    variant: AppTextVariant.body,
+                    fontSize: fontSize ?? AppTypographyTokens.bodySize,
                     color: labelColor ?? colors.inkSecondary,
-                  ),
-                  const SizedBox(width: AppSpacingTokens.s8),
-                ],
-                Flexible(
-                  child: AppText(
+                    gap: AppSpacingTokens.s8,
+                    expandLabel: true,
+                  )
+                : AppText(
                     text: label,
+                    variant: AppTextVariant.body,
                     fontSize: fontSize ?? AppTypographyTokens.bodySize,
                     color: labelColor ?? colors.inkSecondary,
                   ),
-                ),
-              ],
-            ),
           ),
           const SizedBox(width: AppSpacingTokens.s16),
           AppText(
             text: value,
+            variant: AppTextVariant.bodyStrong,
             fontSize: fontSize ?? AppTypographyTokens.bodySize,
             color: valueColor ?? colors.ink,
-            fontWeight: FontWeight.w600,
           ),
         ],
       ),

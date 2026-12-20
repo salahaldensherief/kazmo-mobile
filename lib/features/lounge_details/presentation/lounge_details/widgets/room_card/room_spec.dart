@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +20,7 @@ class RoomSpec extends StatelessWidget {
         Flexible(
           child: AppText(
             text: value,
-            fontSize: AppTypographyTokens.captionSize,
+            variant: AppTextVariant.caption,
             color: colors.inkSecondary,
           ),
         ),

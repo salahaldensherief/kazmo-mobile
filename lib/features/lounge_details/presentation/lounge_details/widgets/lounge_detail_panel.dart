@@ -30,12 +30,12 @@ class LoungeDetailPanel extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: colors.border),
         boxShadow: colors.cardShadow,
       ),
       child: DefaultTextStyle.merge(
-        style: TextStyle(color: colors.ink, height: 1.4),
+        style: TextStyle(color: colors.ink),
         child: collapsible
             ? _buildCollapsible(context, colors, titleStyle)
             : _buildExpanded(colors, titleStyle),
@@ -51,7 +51,7 @@ class LoungeDetailPanel extends StatelessWidget {
     data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
     child: Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 12),
@@ -64,7 +64,7 @@ class LoungeDetailPanel extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: colors.accentSoft,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(icon, size: 18, color: colors.accent),
         ),
@@ -83,7 +83,7 @@ class LoungeDetailPanel extends StatelessWidget {
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
               color: colors.accentSoft,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, size: 16, color: colors.accent),
           ),

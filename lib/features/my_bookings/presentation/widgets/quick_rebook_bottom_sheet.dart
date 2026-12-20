@@ -1,11 +1,9 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../art_core/app_strings.dart';
@@ -128,7 +126,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         border: Border.all(color: colors.border),
       ),
       child: BlocBuilder<QuickRebookCubit, QuickRebookState>(
@@ -151,7 +149,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
 
   Widget _buildLoading(PlaySpotColors colors) {
     return SizedBox(
-      height: 280.h,
+      height: 280,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -159,7 +157,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.s16),
           AppText(
             text: AppStrings.quickRebookChecking.tr(),
-            fontSize: AppTypographyTokens.labelSize,
+            variant: AppTextVariant.label,
             color: colors.inkSecondary,
           ),
         ],
@@ -177,13 +175,13 @@ class QuickRebookBottomSheet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.event_busy_rounded, color: colors.warning, size: 48.sp),
+          Icon(Icons.event_busy_rounded, color: colors.warning, size: 48),
           const SizedBox(height: AppSpacingTokens.s12),
           AppText(
             text: state.status == QuickRebookStatus.error
                 ? AppStrings.somethingWentWrong.tr()
                 : AppStrings.quickRebookUnavailableTitle.tr(),
-            fontSize: AppTypographyTokens.titleSize,
+            variant: AppTextVariant.subheading,
             fontWeight: FontWeight.bold,
             color: colors.ink,
           ),
@@ -192,7 +190,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
             text: state.status == QuickRebookStatus.error
                 ? AppStrings.quickRebookSlotsLoadFailed.tr()
                 : AppStrings.quickRebookUnavailableMessage.tr(),
-            fontSize: AppTypographyTokens.captionSize,
+            variant: AppTextVariant.caption,
             color: colors.inkSecondary,
             textAlign: TextAlign.center,
           ),
@@ -203,7 +201,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
               buttonConfig: ButtonConfig.gradient(
                 gradient: colors.primaryGradient,
                 glowColor: colors.accent,
-                height: 48.h,
+                height: 48,
                 borderRadius: 999,
               ),
               behavior: ButtonBehavior.tap(
@@ -221,7 +219,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
             buttonConfig: ButtonConfig.gradient(
               gradient: colors.primaryGradient,
               glowColor: colors.accent,
-              height: 48.h,
+              height: 48,
               borderRadius: 999,
             ),
             behavior: ButtonBehavior.tap(onTap: () => _browseLounge(context)),
@@ -243,8 +241,8 @@ class QuickRebookBottomSheet extends StatelessWidget {
         children: [
           Center(
             child: Container(
-              width: 40.w,
-              height: 4.h,
+              width: 40,
+              height: 4,
               margin: EdgeInsets.only(bottom: AppSpacingTokens.s16),
               decoration: BoxDecoration(
                 color: colors.borderStrong,

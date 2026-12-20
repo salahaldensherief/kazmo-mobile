@@ -34,7 +34,7 @@ class LoungeOperatingHours extends StatelessWidget {
     final overnight =
         end.hour * 60 + end.minute < start.hour * 60 + start.minute;
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Icon(Icons.schedule_outlined, size: 20, color: colors.inkSecondary),
         const SizedBox(width: AppSpacingTokens.s12),

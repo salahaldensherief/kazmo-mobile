@@ -58,7 +58,7 @@ class RoomCardBody extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: cardBg,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: borderColor, width: isSelected ? 1.8 : 1.0),
           boxShadow: colors.cardShadow,
         ),

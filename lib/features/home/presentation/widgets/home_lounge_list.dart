@@ -1,9 +1,7 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
@@ -193,7 +191,7 @@ class HomeLoungeList extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: colors.dangerSoft,
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: colors.danger.withValues(alpha: 0.35),
                     ),
@@ -202,21 +200,21 @@ class HomeLoungeList extends StatelessWidget {
                     children: [
                       Icon(
                         Icons.wifi_off_rounded,
-                        size: 18.sp,
+                        size: 18,
                         color: colors.danger,
                       ),
                       const SizedBox(width: AppSpacingTokens.s8),
                       Expanded(
                         child: AppText(
                           text: AppStrings.refreshFailedBanner.tr(),
-                          fontSize: AppTypographyTokens.captionSize,
+                          variant: AppTextVariant.caption,
                           fontWeight: FontWeight.w600,
                           color: colors.ink,
                         ),
                       ),
                       InkWell(
                         onTap: () => context.read<HomeCubit>().getHomeData(),
-                        borderRadius: BorderRadius.circular(8.r),
+                        borderRadius: BorderRadius.circular(12),
                         child: Padding(
                           padding: EdgeInsets.symmetric(
                             horizontal: AppSpacingTokens.s8,
@@ -224,7 +222,7 @@ class HomeLoungeList extends StatelessWidget {
                           ),
                           child: AppText(
                             text: AppStrings.retry.tr(),
-                            fontSize: AppTypographyTokens.captionSize,
+                            variant: AppTextVariant.caption,
                             fontWeight: FontWeight.w700,
                             color: colors.danger,
                           ),

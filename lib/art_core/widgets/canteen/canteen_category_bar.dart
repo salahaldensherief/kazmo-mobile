@@ -1,8 +1,6 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../app_strings.dart';
 import '../../theme/play_spot_theme.dart';
 import '../text/app_text.dart';
@@ -90,14 +88,14 @@ class CanteenCategoryBar extends StatelessWidget {
             children: [
               Icon(
                 icon,
-                size: 15.sp,
+                size: 15,
                 color: isSelected ? activeColor : colors.inkSecondary,
               ),
               const SizedBox(width: AppSpacingTokens.s4),
               AppText(
                 text: label,
-                fontSize: AppTypographyTokens.captionSize,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                variant: AppTextVariant.caption,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
                 color: isSelected ? activeColor : colors.inkSecondary,
               ),
             ],

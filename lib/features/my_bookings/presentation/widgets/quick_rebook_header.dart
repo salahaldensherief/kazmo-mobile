@@ -1,8 +1,6 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
@@ -22,9 +20,9 @@ class QuickRebookHeader extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacingTokens.s8),
           decoration: BoxDecoration(
             color: colors.accentSoft,
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(Icons.bolt_rounded, color: colors.accent, size: 24.sp),
+          child: Icon(Icons.bolt_rounded, color: colors.accent, size: 24),
         ),
         const SizedBox(width: AppSpacingTokens.s12),
         Expanded(
@@ -33,14 +31,14 @@ class QuickRebookHeader extends StatelessWidget {
             children: [
               AppText(
                 text: AppStrings.quickRebookTitle.tr(),
-                fontSize: AppTypographyTokens.sectionHeadingSize,
+                variant: AppTextVariant.heading,
                 fontWeight: FontWeight.bold,
                 color: colors.ink,
               ),
               const SizedBox(height: AppSpacingTokens.s4),
               AppText(
                 text: AppStrings.quickRebookSubtitle.tr(),
-                fontSize: AppTypographyTokens.captionSize,
+                variant: AppTextVariant.caption,
                 color: colors.inkSecondary,
               ),
             ],
@@ -50,7 +48,7 @@ class QuickRebookHeader extends StatelessWidget {
           icon: Icon(
             Icons.close_rounded,
             color: colors.inkSecondary,
-            size: 20.sp,
+            size: 20,
           ),
           onPressed: onClose,
         ),

@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/theme/app_sizes.dart';
@@ -48,9 +47,8 @@ class LoungeInfoSection extends StatelessWidget {
                         child: AppText(
                           text: description,
                           fontFamily: FontsManager.getFontFamily(context),
-                          fontSize: AppTypographyTokens.bodySize,
+                          variant: AppTextVariant.body,
                           color: colors.inkSecondary,
-                          height: 1.5,
                           maxLines: 3,
                           showAllTextOnTap: true,
                         ),

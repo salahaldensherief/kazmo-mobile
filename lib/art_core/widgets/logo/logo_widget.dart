@@ -160,7 +160,7 @@ class _LogoWidgetState extends State<LogoWidget>
                 ),
               )
             else ...[
-              const SizedBox(width: 2),
+              const SizedBox(width: 4),
               Transform.translate(offset: const Offset(0, 1), child: wordmark),
             ],
           ],

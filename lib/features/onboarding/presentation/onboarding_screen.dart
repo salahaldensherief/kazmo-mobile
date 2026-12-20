@@ -149,7 +149,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxHeight: 318),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(22),
+                        borderRadius: BorderRadius.circular(20),
                         child: Stack(
                           fit: StackFit.expand,
                           children: [

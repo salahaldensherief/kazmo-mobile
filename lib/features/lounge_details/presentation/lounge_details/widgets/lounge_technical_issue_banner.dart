@@ -51,7 +51,7 @@ class LoungeTechnicalIssueBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Icon(Icons.wifi_off_rounded, color: tokens.warning, size: 18),
               const SizedBox(width: AppSpacingTokens.s8),

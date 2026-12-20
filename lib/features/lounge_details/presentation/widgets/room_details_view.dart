@@ -95,15 +95,12 @@ class RoomDetailsView extends StatelessWidget {
           PlaySpotSurfaceCard(
             tone: PlaySpotCardTone.subtle,
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 1),
-                  child: Icon(
-                    Icons.info_outline_rounded,
-                    size: 16,
-                    color: tokens.accent,
-                  ),
+                Icon(
+                  Icons.info_outline_rounded,
+                  size: 16,
+                  color: tokens.accent,
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(

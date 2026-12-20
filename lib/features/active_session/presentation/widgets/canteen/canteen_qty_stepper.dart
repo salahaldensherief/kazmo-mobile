@@ -1,8 +1,6 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
@@ -51,13 +49,13 @@ class CanteenQtyStepper extends StatelessWidget {
               children: [
                 Icon(
                   Icons.add_rounded,
-                  size: 16.sp,
+                  size: 16,
                   color: canAdd ? effectiveAccent : colors.inkMuted,
                 ),
                 const SizedBox(width: AppSpacingTokens.s4),
                 AppText(
                   text: AppStrings.addSuggestion.tr(),
-                  fontSize: AppTypographyTokens.captionSize,
+                  variant: AppTextVariant.caption,
                   fontWeight: FontWeight.bold,
                   color: canAdd ? effectiveAccent : colors.inkMuted,
                 ),
@@ -91,8 +89,8 @@ class CanteenQtyStepper extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
               onTap: onRemove,
               child: Container(
-                width: 34.w,
-                height: 34.w,
+                width: 34,
+                height: 34,
                 decoration: BoxDecoration(
                   color: colors.surface,
                   shape: BoxShape.circle,
@@ -114,7 +112,7 @@ class CanteenQtyStepper extends StatelessWidget {
             ),
             child: AppText(
               text: '$qty',
-              fontSize: AppTypographyTokens.bodySize,
+              variant: AppTextVariant.body,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
@@ -125,8 +123,8 @@ class CanteenQtyStepper extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
               onTap: onAdd,
               child: Container(
-                width: 34.w,
-                height: 34.w,
+                width: 34,
+                height: 34,
                 decoration: BoxDecoration(
                   color: canAdd ? effectiveAccent : colors.inkMuted,
                   shape: BoxShape.circle,

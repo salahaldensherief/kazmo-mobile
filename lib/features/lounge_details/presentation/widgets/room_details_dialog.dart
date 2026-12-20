@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
@@ -165,15 +166,12 @@ class RoomDetailsDialog extends StatelessWidget {
                           PlaySpotSurfaceCard(
                             tone: PlaySpotCardTone.subtle,
                             child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 1),
-                                  child: Icon(
-                                    Icons.info_outline_rounded,
-                                    size: 16,
-                                    color: tokens.accent,
-                                  ),
+                                Icon(
+                                  Icons.info_outline_rounded,
+                                  size: 16,
+                                  color: tokens.accent,
                                 ),
                                 const SizedBox(width: AppSpacingTokens.s8),
                                 Expanded(
@@ -196,63 +194,81 @@ class RoomDetailsDialog extends StatelessWidget {
                       color: tokens.surface,
                       border: Border(top: BorderSide(color: tokens.border)),
                     ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              AppText(
-                                text: AppStrings.estimatedRoomSubtotal.tr(),
-                                variant: AppTextVariant.overline,
-                                color: tokens.inkMuted,
-                              ),
-                              PriceWidget(
-                                price: rate.effective,
-                                originalAmount: rate.hasOffer
-                                    ? rate.original
-                                    : null,
-                                variant: rate.hasOffer
-                                    ? KazmoMoneyVariant.discountPair
-                                    : KazmoMoneyVariant.amount,
-                                size: KazmoMoneySize.price,
-                                color: tokens.ink,
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacingTokens.s12),
-                        SizedBox(
-                          width: 156,
-                          child: AppButton(
-                            variant: booked
-                                ? AppButtonVariant.secondary
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        final summary = Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppText(
+                              text: AppStrings.estimatedRoomSubtotal.tr(),
+                              variant: AppTextVariant.overline,
+                              color: tokens.ink2,
+                            ),
+                            PriceWidget(
+                              price: rate.effective,
+                              originalAmount: rate.hasOffer
+                                  ? rate.original
+                                  : null,
+                              variant: rate.hasOffer
+                                  ? KazmoMoneyVariant.discountPair
+                                  : KazmoMoneyVariant.amount,
+                              size: KazmoMoneySize.price,
+                              color: tokens.ink,
+                            ),
+                          ],
+                        );
+                        final action = AppButton(
+                          variant: booked
+                              ? AppButtonVariant.secondary
+                              : (isSelected
+                                    ? AppButtonVariant.soft
+                                    : AppButtonVariant.primary),
+                          block: true,
+                          content: ButtonContent(
+                            maxLines: 2,
+                            label: booked
+                                ? AppStrings.roomBusy.tr()
                                 : (isSelected
-                                      ? AppButtonVariant.soft
-                                      : AppButtonVariant.primary),
-                            block: true,
-                            content: ButtonContent(
-                              label: booked
-                                  ? AppStrings.roomBusy.tr()
-                                  : (isSelected
-                                        ? AppStrings.roomSelected.tr()
-                                        : AppStrings.roomSelectRoom.tr()),
-                            ),
-                            behavior: ButtonBehavior.tap(
-                              isEnabled: !booked,
-                              onTap: () {
-                                if (!isSelected) {
-                                  context
-                                      .read<LoungeDetailsCubit>()
-                                      .toggleRoomSelection(room.id);
-                                }
-                                Navigator.of(context).pop();
-                              },
-                            ),
+                                      ? AppStrings.roomSelected.tr()
+                                      : AppStrings.roomSelectRoom.tr()),
                           ),
-                        ),
-                      ],
+                          behavior: ButtonBehavior.tap(
+                            isEnabled: !booked,
+                            onTap: () {
+                              if (!isSelected) {
+                                context
+                                    .read<LoungeDetailsCubit>()
+                                    .toggleRoomSelection(room.id);
+                              }
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                        );
+                        final minWidth =
+                            MediaQuery.textScalerOf(
+                              context,
+                            ).scale(AppTypographyTokens.bodySize) *
+                            24;
+                        if (box.maxWidth < minWidth || rate.hasOffer) {
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              summary,
+                              const SizedBox(height: AppSpacingTokens.s8),
+                              action,
+                            ],
+                          );
+                        }
+                        return Row(
+                          children: [
+                            Expanded(child: summary),
+                            const SizedBox(width: AppSpacingTokens.s12),
+                            Expanded(child: action),
+                          ],
+                        );
+                      },
                     ),
                   ),
                 ],

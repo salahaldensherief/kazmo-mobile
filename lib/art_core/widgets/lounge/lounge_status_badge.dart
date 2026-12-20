@@ -1,9 +1,7 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/presentation/locale_cubit.dart';
 
 import '../../app_strings.dart';
@@ -92,8 +90,8 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
                 ? ScaleTransition(
                     scale: _scaleAnimation,
                     child: Container(
-                      width: 6.w,
-                      height: 6.w,
+                      width: 6,
+                      height: 6,
                       decoration: BoxDecoration(
                         color: fg,
                         shape: BoxShape.circle,
@@ -101,8 +99,8 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
                     ),
                   )
                 : Container(
-                    width: 6.w,
-                    height: 6.w,
+                    width: 6,
+                    height: 6,
                     decoration: BoxDecoration(
                       color: fg,
                       shape: BoxShape.circle,
@@ -114,7 +112,7 @@ class _LoungeStatusBadgeState extends State<LoungeStatusBadge>
             text: widget.isOpen
                 ? AppStrings.openNow.tr()
                 : AppStrings.closed.tr(),
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             color: fg,
             fontWeight: FontWeight.w700,
           ),

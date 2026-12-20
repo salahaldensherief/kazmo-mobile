@@ -1,7 +1,6 @@
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 
@@ -47,8 +46,8 @@ class TimerWidget extends StatelessWidget {
         children: [
           // Decorative glow behind indicator
           Container(
-            width: 210.w,
-            height: 210.w,
+            width: 210,
+            height: 210,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: colors.isDark ? Colors.transparent : colors.surface,
@@ -64,11 +63,11 @@ class TimerWidget extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: 220.w,
-            height: 220.w,
+            width: 220,
+            height: 220,
             child: CircularProgressIndicator(
               value: progress,
-              strokeWidth: 12.w,
+              strokeWidth: 12,
               backgroundColor: colors.isDark
                   ? colors.surfaceRaised
                   : colors.surfaceSunken,
@@ -88,12 +87,11 @@ class TimerWidget extends StatelessWidget {
               const SizedBox(height: AppSpacingTokens.s8),
               AppText(
                 text: label,
-                fontSize: AppTypographyTokens.captionSize,
+                variant: AppTextVariant.caption,
                 fontWeight: FontWeight.w600,
                 color: remaining.isNegative
                     ? colors.danger
                     : colors.inkSecondary,
-                letterSpacing: 2,
               ),
             ],
           ),

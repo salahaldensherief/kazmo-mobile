@@ -1,8 +1,6 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
@@ -65,15 +63,14 @@ class RoomSpaceTypeBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          PlaySpotSvgIcon(_archetypeIcon(room.archetype), size: 14.sp),
+          PlaySpotSvgIcon(_archetypeIcon(room.archetype), size: 14),
           const SizedBox(width: AppSpacingTokens.s4),
           Flexible(
             child: AppText(
               text: label,
-              fontSize: AppTypographyTokens.overlineSize,
+              variant: AppTextVariant.overline,
               fontWeight: FontWeight.w700,
               color: isNeutral ? colors.inkSecondary : themeColor,
-              letterSpacing: 0.2,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

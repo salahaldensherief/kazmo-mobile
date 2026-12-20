@@ -1,8 +1,6 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/play_spot_theme.dart';
@@ -38,7 +36,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacingTokens.s16),
           decoration: BoxDecoration(
             color: colors.surfaceSubtle,
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: colors.border),
           ),
           child: Column(
@@ -49,13 +47,13 @@ class QuickRebookSetupSummary extends StatelessWidget {
                   Icon(
                     Icons.storefront_rounded,
                     color: colors.accent,
-                    size: 16.sp,
+                    size: 16,
                   ),
                   const SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
                     child: AppText(
                       text: '$loungeName • $roomName',
-                      fontSize: AppTypographyTokens.labelSize,
+                      variant: AppTextVariant.label,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                     ),
@@ -68,14 +66,14 @@ class QuickRebookSetupSummary extends StatelessWidget {
                   Icon(
                     Icons.gamepad_outlined,
                     color: colors.inkSecondary,
-                    size: 14.sp,
+                    size: 14,
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),
                   Expanded(
                     child: AppText(
                       text:
                           '$playMode • ${durationHours.toStringAsFixed(durationHours % 1 == 0 ? 0 : 1)} ${AppStrings.hour.tr()}',
-                      fontSize: AppTypographyTokens.overlineSize,
+                      variant: AppTextVariant.overline,
                       color: colors.inkSecondary,
                     ),
                   ),
@@ -91,7 +89,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacingTokens.s12),
             decoration: BoxDecoration(
               color: colors.warningSoft,
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: colors.warning.withValues(alpha: 0.35)),
             ),
             child: Row(
@@ -99,7 +97,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                 Icon(
                   Icons.info_outline_rounded,
                   color: colors.warning,
-                  size: 18.sp,
+                  size: 18,
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
                 Expanded(
@@ -107,7 +105,7 @@ class QuickRebookSetupSummary extends StatelessWidget {
                     text: AppStrings.quickRebookRemovedAddons.tr(
                       args: [state.removedAddonNames.join(', ')],
                     ),
-                    fontSize: AppTypographyTokens.overlineSize,
+                    variant: AppTextVariant.overline,
                     color: colors.warning,
                     overflow: TextOverflow.visible,
                   ),

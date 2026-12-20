@@ -50,7 +50,7 @@ class RoomCardOverview extends StatelessWidget {
                   color: data.isAvailable
                       ? room.themeColor.withValues(alpha: 0.12)
                       : colors.surfaceSubtle,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: AppText(
                   text: data.availabilityKey.tr(),

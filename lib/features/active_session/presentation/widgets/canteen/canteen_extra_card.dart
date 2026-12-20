@@ -1,8 +1,6 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../../art_core/widgets/images/app_images.dart';
@@ -71,7 +69,7 @@ class CanteenExtraCard extends StatelessWidget {
       padding: EdgeInsetsDirectional.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: unavailableItem != null
               ? colors.danger
@@ -88,19 +86,19 @@ class CanteenExtraCard extends StatelessWidget {
               if (icon != null && icon.isNotEmpty) ...[
                 AppImage(
                   urlImg: icon,
-                  width: 48.w,
-                  height: 48.w,
+                  width: 48,
+                  height: 48,
                   fit: BoxFit.cover,
-                  borderRadius: 12.r,
+                  borderRadius: 12,
                 ),
                 const SizedBox(width: AppSpacingTokens.s12),
               ] else ...[
                 Container(
-                  width: 48.w,
-                  height: 48.w,
+                  width: 48,
+                  height: 48,
                   decoration: BoxDecoration(
                     color: colors.accentSoft,
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: colors.accent.withValues(alpha: 0.25),
                     ),
@@ -108,7 +106,7 @@ class CanteenExtraCard extends StatelessWidget {
                   child: Icon(
                     _getCategoryIcon(item.category),
                     color: colors.accent,
-                    size: 22.sp,
+                    size: 22,
                   ),
                 ),
                 const SizedBox(width: AppSpacingTokens.s12),
@@ -119,7 +117,7 @@ class CanteenExtraCard extends StatelessWidget {
                   children: [
                     AppText(
                       text: displayName,
-                      fontSize: AppTypographyTokens.bodySize,
+                      variant: AppTextVariant.body,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                       maxLines: 1,
@@ -150,7 +148,7 @@ class CanteenExtraCard extends StatelessWidget {
               AppText(
                 text:
                     "${item.price.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
-                fontSize: AppTypographyTokens.labelSize,
+                variant: AppTextVariant.label,
                 fontWeight: FontWeight.bold,
                 color: colors.accentText,
               ),
@@ -166,7 +164,7 @@ class CanteenExtraCard extends StatelessWidget {
                   ),
                   child: AppText(
                     text: _getTranslatedCategory(item.category),
-                    fontSize: AppTypographyTokens.overlineSize,
+                    variant: AppTextVariant.overline,
                     color: colors.inkSecondary,
                   ),
                 ),
@@ -189,7 +187,7 @@ class CanteenExtraCard extends StatelessWidget {
                     : AppStrings.remainingQuantity.tr(
                         args: [stockIssue.available.toString()],
                       ),
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 fontWeight: FontWeight.bold,
                 color: colors.danger,
               ),

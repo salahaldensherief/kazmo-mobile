@@ -35,15 +35,9 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
   Widget build(BuildContext context) {
     EasyLocalization.of(context);
     final cubit = context.read<ForgotPasswordCubit>();
-    final bottomPadding = MediaQuery.of(context).viewInsets.bottom;
 
     return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        AppSpacingTokens.s16,
-        AppSpacingTokens.s8,
-        AppSpacingTokens.s16,
-        bottomPadding + AppSpacingTokens.s16,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
       child: BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
         listenWhen: (previous, current) => previous.status != current.status,
         listener: (context, state) {
@@ -85,9 +79,8 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
                   variant: AppTextVariant.body,
                   color: tokens.ink2,
                 ),
-                const SizedBox(height: AppSpacingTokens.s24),
-                _buildBody(context, cubit, state),
                 const SizedBox(height: AppSpacingTokens.s16),
+                _buildBody(context, cubit, state),
               ],
             ),
           );

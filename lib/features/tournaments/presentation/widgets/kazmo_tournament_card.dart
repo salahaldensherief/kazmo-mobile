@@ -155,7 +155,7 @@ class KazmoTournamentCard extends StatelessWidget {
                         ),
                         const SizedBox(height: AppSpacingTokens.s12),
                         Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Expanded(
                               child: Column(

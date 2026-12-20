@@ -1,3 +1,9 @@
+import 'dart:io';
+import 'package:flutter/services.dart';
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
+import 'package:playspot/art_core/widgets/layout/app_bottom_sheet.dart';
+import 'package:playspot/features/auth/presentation/forgot_password/forgot_password_bottom_sheet.dart';
+import 'package:playspot/features/auth/presentation/forgot_password/forgot_password_cubit.dart';
 import 'dart:ui' as ui;
 
 import 'package:bloc_test/bloc_test.dart';
@@ -37,11 +43,20 @@ void main() {
   setUpAll(() async {
     SharedPreferences.setMockInitialValues({});
     await EasyLocalization.ensureInitialized();
+    final font = FontLoader('Tajawal');
+    for (final weight in ['Regular', 'Medium', 'Bold', 'ExtraBold']) {
+      font.addFont(rootBundle.load('assets/fonts/Tajawal/Tajawal-$weight.ttf'));
+    }
+    await font.load();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
   });
 
   Widget app(
     Widget child, {
     bool dark = false,
+    double scale = 1,
     Locale? locale,
     ui.TextDirection direction = ui.TextDirection.ltr,
   }) {
@@ -56,6 +71,13 @@ void main() {
         builder: (context) => ScreenUtilInit(
           designSize: const Size(390, 844),
           builder: (_, _) => MaterialApp(
+            debugShowCheckedModeBanner: false,
+            builder: (context, body) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(scale)),
+              child: body ?? const SizedBox.shrink(),
+            ),
             theme: dark ? AppTheme.buildDark() : AppTheme.buildLight(),
             locale: context.locale,
             supportedLocales: context.supportedLocales,
@@ -67,6 +89,106 @@ void main() {
     );
   }
 
+  for (final width in [320.0, 390.0]) {
+    for (final language in ['ar', 'en']) {
+      for (final dark in [false, true]) {
+        for (final scale in [1.0, 1.6]) {
+          testWidgets('auth spacing $width $language $dark $scale', (
+            tester,
+          ) async {
+            tester.view.devicePixelRatio = 1;
+            tester.view.physicalSize = Size(width, 800);
+            addTearDown(tester.view.reset);
+            final locale = Locale(language);
+            final loc = _Locale();
+            when(() => loc.state).thenReturn(locale);
+            final signIn = SignInCubit(_Auth(), _Profile());
+            final signup = SignupCubit(_Auth(), _Profile());
+            final reset = ForgotPasswordCubit(_Auth());
+            addTearDown(loc.close);
+            addTearDown(signIn.close);
+            addTearDown(signup.close);
+            addTearDown(reset.close);
+            final key = GlobalKey();
+            Future<void> capture(String screen) async {
+              final dir = Platform.environment['KAZMO_AUTH_DIR'];
+              if (dir == null) return;
+              final boundary = key.currentContext?.findRenderObject();
+              if (boundary is! RenderRepaintBoundary) {
+                throw StateError('No capture boundary');
+              }
+              await tester.runAsync(() async {
+                final image = await boundary.toImage();
+                try {
+                  final data = await image.toByteData(
+                    format: ui.ImageByteFormat.png,
+                  );
+                  if (data == null) throw StateError('No PNG');
+                  await File(
+                    '$dir/$screen-$width-$language-$dark-$scale.png',
+                  ).writeAsBytes(data.buffer.asUint8List());
+                } finally {
+                  image.dispose();
+                }
+              });
+            }
+
+            Future<void> show(Widget screen) async {
+              await tester.pumpWidget(
+                RepaintBoundary(
+                  key: key,
+                  child: app(
+                    BlocProvider<LocaleCubit>.value(value: loc, child: screen),
+                    locale: locale,
+                    scale: scale,
+                    dark: dark,
+                    direction: language == 'ar'
+                        ? ui.TextDirection.rtl
+                        : ui.TextDirection.ltr,
+                  ),
+                ),
+              );
+              await tester.pumpAndSettle();
+            }
+
+            await show(
+              BlocProvider.value(value: signIn, child: const SignInScreen()),
+            );
+            await capture('login');
+            final closed = AppBottomSheet.show<void>(
+              context: tester.element(find.byType(SignInScreen)),
+              child: BlocProvider.value(
+                value: reset,
+                child: const ForgotPasswordBottomSheetContent(),
+              ),
+            );
+            await tester.pumpAndSettle();
+            tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+            await tester.pumpAndSettle();
+            await capture('reset');
+            final sheet = find.byType(ForgotPasswordBottomSheetContent);
+            final scroll = find
+                .descendant(
+                  of: sheet,
+                  matching: find.byType(SingleChildScrollView),
+                )
+                .first;
+            expect(tester.getBottomLeft(scroll).dy, greaterThanOrEqualTo(460));
+            expect(tester.getBottomLeft(scroll).dy, lessThanOrEqualTo(500));
+            Navigator.of(tester.element(sheet)).pop();
+            await closed;
+            tester.view.resetViewInsets();
+            await tester.pumpAndSettle();
+            await show(
+              BlocProvider.value(value: signup, child: const SignUpScreen()),
+            );
+            await capture('signup');
+            expect(tester.takeException(), isNull);
+          });
+        }
+      }
+    }
+  }
   testWidgets('gates render in light/dark and AR/EN', (tester) async {
     for (final dark in [false, true]) {
       for (final locale in const [Locale('en'), Locale('ar')]) {

@@ -60,7 +60,7 @@ class _BilliardsTablePainter extends CustomPainter {
 
     final feltRect = RRect.fromRectAndRadius(
       Rect.fromLTWH(8, 8, size.width - 16, size.height - 16),
-      const Radius.circular(6),
+      const Radius.circular(4),
     );
     canvas.drawRRect(feltRect, feltPaint);
     canvas.drawRRect(feltRect, borderPaint);
@@ -186,7 +186,7 @@ class _PingPongCourtPainter extends CustomPainter {
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromLTWH(px - 2.5, cy + 7, 5, 11),
-        const Radius.circular(2),
+        const Radius.circular(4),
       ),
       Paint()..color = const Color(0xFFFDE68A),
     );

@@ -145,6 +145,10 @@ void main() {
           await mount(tester, width, locale, scale);
           expect(tester.takeException(), isNull);
           expect(find.textContaining(session.roomName), findsWidgets);
+          final timer = find.textContaining(RegExp(r'\d+:\d{2}:\d{2}'));
+          expect(timer, findsOneWidget);
+          final paragraph = tester.renderObject<RenderParagraph>(timer);
+          expect(paragraph.didExceedMaxLines, isFalse);
           if (locale == 'ar') {
             expect(find.textContaining('الجلسة نشطة حاليًا'), findsNothing);
           }

@@ -25,7 +25,7 @@ class KazmoProgressBar extends StatelessWidget {
     return ClipRRect(
       borderRadius: AppRadiusTokens.pillBorderRadius,
       child: SizedBox(
-        height: 6,
+        height: 4,
         child: Stack(
           fit: StackFit.expand,
           children: [

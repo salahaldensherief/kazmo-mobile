@@ -2,7 +2,6 @@ import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:playspot/art_core/widgets/images/app_images.dart';
@@ -78,22 +77,22 @@ class AnnouncementDialog extends StatelessWidget {
           children: [
             if (img != null && img.isNotEmpty) ...[
               ClipRRect(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(23.r)),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
                 child: AppImage(
                   borderRadius: 0,
                   urlImg: img,
-                  height: 180.h,
+                  height: 180,
                   width: double.infinity,
                   fit: BoxFit.cover,
                   errorWidget: const SizedBox.shrink(),
                 ),
               ),
-              16.verticalSpace,
+              SizedBox(height: 16),
             ] else ...[
-              20.verticalSpace,
+              SizedBox(height: 20),
               Center(
                 child: Container(
-                  padding: EdgeInsets.all(14.r),
+                  padding: EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: colors.accentSoft,
@@ -101,11 +100,11 @@ class AnnouncementDialog extends StatelessWidget {
                   child: Icon(
                     TablerIcons.speakerphone,
                     color: colors.accent,
-                    size: 32.r,
+                    size: 32,
                   ),
                 ),
               ),
-              12.verticalSpace,
+              SizedBox(height: 12),
             ],
             Padding(
               padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s20),
@@ -114,18 +113,18 @@ class AnnouncementDialog extends StatelessWidget {
                   AppText(
                     text: title,
                     textAlign: TextAlign.center,
-                    fontSize: AppTypographyTokens.sectionHeadingSize,
+                    variant: AppTextVariant.heading,
                     fontWeight: FontWeight.bold,
                     color: colors.ink,
                   ),
-                  10.verticalSpace,
+                  SizedBox(height: 10),
                   AppText(
                     text: body,
                     textAlign: TextAlign.center,
-                    fontSize: AppTypographyTokens.labelSize,
+                    variant: AppTextVariant.label,
                     color: colors.inkSecondary,
                   ),
-                  20.verticalSpace,
+                  SizedBox(height: 20),
                   Row(
                     children: [
                       Expanded(
@@ -134,7 +133,7 @@ class AnnouncementDialog extends StatelessWidget {
                             backgroundColor: Colors.transparent,
                             borderColor: colors.borderStrong,
                             isOutlined: true,
-                            height: 46.h,
+                            height: 46,
                             borderRadius: 999,
                             textStyle: TextStyle(
                               color: colors.inkSecondary,
@@ -149,7 +148,7 @@ class AnnouncementDialog extends StatelessWidget {
                         ),
                       ),
                       if (hasAction) ...[
-                        12.horizontalSpace,
+                        SizedBox(width: 12),
                         Expanded(
                           child: AppButton(
                             content: ButtonContent(label: AppStrings.next.tr()),
@@ -163,14 +162,14 @@ class AnnouncementDialog extends StatelessWidget {
                             buttonConfig: ButtonConfig(
                               gradient: colors.primaryGradient,
                               borderRadius: 999,
-                              height: 46.h,
+                              height: 46,
                             ),
                           ),
                         ),
                       ],
                     ],
                   ),
-                  20.verticalSpace,
+                  SizedBox(height: 20),
                 ],
               ),
             ),

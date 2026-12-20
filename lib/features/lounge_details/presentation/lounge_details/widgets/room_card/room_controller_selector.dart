@@ -1,9 +1,7 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -31,14 +29,14 @@ class RoomControllerSelector extends StatelessWidget {
             children: [
               AppText(
                 text: AppStrings.extraControllers.tr(),
-                fontSize: AppTypographyTokens.captionSize,
+                variant: AppTextVariant.caption,
                 color: colors.ink,
                 fontWeight: FontWeight.bold,
               ),
               AppText(
                 text:
                     "+${room.extraControllerPrice.toInt()} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}",
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 color: colors.warning,
               ),
             ],
@@ -56,14 +54,14 @@ class RoomControllerSelector extends StatelessWidget {
                         .updateRoomExtraControllers(room.id, -1)
                   : null,
             ),
-            8.horizontalSpace,
+            SizedBox(width: 8),
             AppText(
               text: count.toString(),
-              fontSize: AppTypographyTokens.bodySize,
+              variant: AppTextVariant.body,
               fontWeight: FontWeight.bold,
               color: colors.ink,
             ),
-            8.horizontalSpace,
+            SizedBox(width: 8),
             _buildStepButton(
               colors,
               Icons.add,
@@ -100,7 +98,7 @@ class RoomControllerSelector extends StatelessWidget {
             ),
             child: Icon(
               icon,
-              size: 15.sp,
+              size: 15,
               color: enabled ? colors.ink : colors.inkMuted,
             ),
           ),

@@ -19,117 +19,128 @@ import 'package:playspot/art_core/widgets/canteen/canteen_category_bar.dart';
 import '../lounge_details_cubit.dart';
 import '../lounge_details_state.dart';
 
-/// True adds the selected items, false continues without them, null cancels.
-class BookingCanteenOfferDialog extends StatefulWidget {
-  const BookingCanteenOfferDialog({super.key});
+/// Inline extras editor. Closing keeps the current selection unless explicitly cleared.
+class BookingCanteenPanel extends StatefulWidget {
+  const BookingCanteenPanel({super.key, required this.onClose});
+  final ValueChanged<bool> onClose;
 
   @override
-  State<BookingCanteenOfferDialog> createState() =>
-      _BookingCanteenOfferDialogState();
+  State<BookingCanteenPanel> createState() => _BookingCanteenPanelState();
 }
 
-class _BookingCanteenOfferDialogState extends State<BookingCanteenOfferDialog> {
+class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
   String selectedCategory = 'all';
 
   @override
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
-    return Container(
-      height: math.min(MediaQuery.sizeOf(context).height * .88, 720),
-      constraints: const BoxConstraints(maxWidth: 600),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: colors.canvas,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      child: BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
-        buildWhen: (a, b) =>
-            a.extras != b.extras || a.selectedExtras != b.selectedExtras,
-        builder: (context, state) {
-          final items = state.extras.where((item) => item.isAvailable).toList();
-          final categories = items.map((item) => item.category).toSet();
-          final visibleItems = selectedCategory == 'all'
-              ? items
-              : items
-                    .where((item) => item.category == selectedCategory)
+    return Material(
+      color: colors.canvas,
+      child: SafeArea(
+        bottom: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
+              buildWhen: (a, b) =>
+                  a.extras != b.extras || a.selectedExtras != b.selectedExtras,
+              builder: (context, state) {
+                final items = state.extras
+                    .where((item) => item.isAvailable)
                     .toList();
-          final count = items.fold<int>(
-            0,
-            (sum, item) => sum + (state.selectedExtras[item.id] ?? 0),
-          );
-          final total = items.fold<double>(
-            0,
-            (sum, item) =>
-                sum + item.price * (state.selectedExtras[item.id] ?? 0),
-          );
-          return Column(
-            children: [
-              const SizedBox(height: AppSpacingTokens.s8),
-              Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: colors.borderStrong,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-              ),
-              const SizedBox(height: AppSpacingTokens.s8),
-              const _OfferHeader(),
-              if (categories.length > 1) ...[
-                const SizedBox(height: AppSpacingTokens.s16),
-                CanteenCategoryBar(
-                  selectedCategory: selectedCategory,
-                  hasCombos: false,
-                  categories: categories,
-                  onSelectCategory: (value) =>
-                      setState(() => selectedCategory = value),
-                ),
-              ],
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 20, 10),
-                child: Row(
+                final categories = items.map((item) => item.category).toSet();
+                final visibleItems = selectedCategory == 'all'
+                    ? items
+                    : items
+                          .where((item) => item.category == selectedCategory)
+                          .toList();
+                final count = items.fold<int>(
+                  0,
+                  (sum, item) => sum + (state.selectedExtras[item.id] ?? 0),
+                );
+                final total = items.fold<double>(
+                  0,
+                  (sum, item) =>
+                      sum + item.price * (state.selectedExtras[item.id] ?? 0),
+                );
+                return Column(
                   children: [
-                    Expanded(
-                      child: AppText(
-                        text: AppStrings.bookingCanteenOfferSection.tr(),
-                        color: colors.ink,
-                        fontSize: AppTypographyTokens.titleSize,
-                        fontWeight: FontWeight.w700,
+                    const SizedBox(height: AppSpacingTokens.s12),
+                    _OfferHeader(onClose: () => widget.onClose(true)),
+                    if (categories.length > 1) ...[
+                      const SizedBox(height: AppSpacingTokens.s16),
+                      CanteenCategoryBar(
+                        selectedCategory: selectedCategory,
+                        hasCombos: false,
+                        categories: categories,
+                        onSelectCategory: (value) =>
+                            setState(() => selectedCategory = value),
+                      ),
+                    ],
+                    Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        20,
+                        16,
+                        20,
+                        10,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: AppText(
+                              text: AppStrings.bookingCanteenOfferSection.tr(),
+                              color: colors.ink,
+                              variant: AppTextVariant.subheading,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          AppText(
+                            text: AppStrings.canteenItemCount.tr(
+                              namedArgs: {'count': '${items.length}'},
+                            ),
+                            color: colors.inkSecondary,
+                            variant: AppTextVariant.caption,
+                          ),
+                        ],
                       ),
                     ),
-                    AppText(
-                      text: AppStrings.canteenItemCount.tr(
-                        namedArgs: {'count': '${items.length}'},
+                    Expanded(
+                      child: ListView.separated(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          16,
+                          0,
+                          16,
+                          12,
+                        ),
+                        itemCount: visibleItems.length,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(height: AppSpacingTokens.s8),
+                        itemBuilder: (context, index) => _OfferItem(
+                          item: visibleItems[index],
+                          quantity:
+                              state.selectedExtras[visibleItems[index].id] ?? 0,
+                        ),
                       ),
-                      color: colors.inkSecondary,
-                      fontSize: AppTypographyTokens.captionSize,
+                    ),
+                    _OfferFooter(
+                      count: count,
+                      total: total,
+                      onClose: widget.onClose,
                     ),
                   ],
-                ),
-              ),
-              Expanded(
-                child: ListView.separated(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 12),
-                  itemCount: visibleItems.length,
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(height: AppSpacingTokens.s8),
-                  itemBuilder: (context, index) => _OfferItem(
-                    item: visibleItems[index],
-                    quantity: state.selectedExtras[visibleItems[index].id] ?? 0,
-                  ),
-                ),
-              ),
-              _OfferFooter(count: count, total: total),
-            ],
-          );
-        },
+                );
+              },
+            ),
+          ),
+        ),
       ),
     );
   }
 }
 
 class _OfferHeader extends StatelessWidget {
-  const _OfferHeader();
+  const _OfferHeader({required this.onClose});
+  final VoidCallback onClose;
 
   @override
   Widget build(BuildContext context) {
@@ -174,7 +185,7 @@ class _OfferHeader extends StatelessWidget {
           ),
           IconButton(
             tooltip: AppStrings.close.tr(),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: onClose,
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             icon: Icon(Icons.close_rounded, color: colors.inkSecondary),
           ),
@@ -245,7 +256,7 @@ class _OfferItem extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       color: colors.ink,
-                      fontSize: AppTypographyTokens.bodySize,
+                      variant: AppTextVariant.body,
                       fontWeight: FontWeight.w700,
                     ),
                     const SizedBox(height: AppSpacingTokens.s4),
@@ -253,8 +264,8 @@ class _OfferItem extends StatelessWidget {
                       text:
                           '${item.price.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}',
                       color: colors.accentText,
-                      fontSize: AppTypographyTokens.bodySize,
-                      fontWeight: FontWeight.w800,
+                      variant: AppTextVariant.body,
+                      fontWeight: FontWeight.w700,
                     ),
                   ],
                 ),
@@ -337,7 +348,7 @@ class _QuantityControl extends StatelessWidget {
           AppText(
             text: '$quantity',
             color: colors.ink,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
           ),
           IconButton(
             tooltip: AppStrings.canteenAddItem.tr(),
@@ -354,7 +365,12 @@ class _QuantityControl extends StatelessWidget {
 }
 
 class _OfferFooter extends StatelessWidget {
-  const _OfferFooter({required this.count, required this.total});
+  const _OfferFooter({
+    required this.count,
+    required this.total,
+    required this.onClose,
+  });
+  final ValueChanged<bool> onClose;
 
   final int count;
   final double total;
@@ -395,8 +411,8 @@ class _OfferFooter extends StatelessWidget {
                   text:
                       '${total.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}',
                   color: colors.ink,
-                  fontSize: AppTypographyTokens.titleSize,
-                  fontWeight: FontWeight.w800,
+                  variant: AppTextVariant.subheading,
+                  fontWeight: FontWeight.w700,
                 ),
             ],
           ),
@@ -406,7 +422,7 @@ class _OfferFooter extends StatelessWidget {
             child: AppText(
               text: AppStrings.bookingCanteenOfferPriceNote.tr(),
               color: colors.inkSecondary,
-              fontSize: AppTypographyTokens.overlineSize,
+              variant: AppTextVariant.overline,
             ),
           ),
           const SizedBox(height: AppSpacingTokens.s8),
@@ -416,7 +432,7 @@ class _OfferFooter extends StatelessWidget {
             ),
             behavior: ButtonBehavior.tap(
               isEnabled: count > 0,
-              onTap: count > 0 ? () => Navigator.of(context).pop(true) : null,
+              onTap: count > 0 ? () => onClose(true) : null,
             ),
             buttonConfig: ButtonConfig(
               width: double.infinity,
@@ -436,12 +452,10 @@ class _OfferFooter extends StatelessWidget {
             content: ButtonContent(
               label: AppStrings.bookingCanteenOfferNoThanks.tr(),
             ),
-            behavior: ButtonBehavior.tap(
-              onTap: () => Navigator.of(context).pop(false),
-            ),
+            behavior: ButtonBehavior.tap(onTap: () => onClose(false)),
             buttonConfig: ButtonConfig(
               width: double.infinity,
-              height: 46,
+              height: 48,
               backgroundColor: colors.surfaceSubtle,
               borderColor: colors.border,
               borderRadius: 999,

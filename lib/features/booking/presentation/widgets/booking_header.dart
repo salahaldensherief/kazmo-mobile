@@ -58,7 +58,7 @@ class BookingHeader extends StatelessWidget {
           );
         }
         return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(child: heading),
             const SizedBox(width: AppSpacingTokens.s8),

@@ -88,7 +88,6 @@ class PlaySpotStatusPill extends StatelessWidget {
                 text: label,
                 variant: AppTextVariant.overline,
                 fontSize: fontSize,
-                height: 1.0,
                 color: resolved.foreground,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

@@ -6,6 +6,7 @@ import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/theme/app_radius_tokens.dart';
 import '../../../../art_core/theme/app_spacing_tokens.dart';
+import '../../../../art_core/theme/app_typography_tokens.dart';
 import '../../../../art_core/widgets/buttons/app_button.dart';
 import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
 import '../../../../art_core/widgets/buttons/res/button_content.dart';
@@ -58,36 +59,51 @@ class SessionActions extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacingTokens.s8),
             ],
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: _SessionActionTile(
-                      icon: Icons.notifications_active_rounded,
-                      iconBackground: AppColorTokens.of(context).warningSoft,
-                      iconColor: AppColorTokens.of(context).warning,
-                      title: AppStrings.callStaff.tr(),
-                      caption: AppStrings.helpOrQuestion.tr(),
-                      loading: isStaffLoading,
-                      onTap: isStaffLoading
-                          ? null
-                          : () => _requestStaff(context),
-                    ),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final staff = _SessionActionTile(
+                  icon: Icons.notifications_active_rounded,
+                  iconBackground: AppColorTokens.of(context).warningSoft,
+                  iconColor: AppColorTokens.of(context).warning,
+                  title: AppStrings.callStaff.tr(),
+                  caption: AppStrings.helpOrQuestion.tr(),
+                  loading: isStaffLoading,
+                  onTap: isStaffLoading ? null : () => _requestStaff(context),
+                );
+                final extras = _SessionActionTile(
+                  icon: Icons.local_cafe_rounded,
+                  iconBackground: AppColorTokens.of(context).accentSoft,
+                  iconColor: AppColorTokens.of(context).accent,
+                  title: AppStrings.orderExtras.tr(),
+                  caption: AppStrings.canteenAndDrinks.tr(),
+                  onTap: () => _openExtrasSheet(context),
+                );
+                final scale = MediaQuery.textScalerOf(context);
+                // Allow room for the icon, padding and a full action label.
+                final minTileWidth =
+                    scale.scale(AppTypographyTokens.bodyStrongSize) * 11;
+                if (constraints.maxWidth <
+                    minTileWidth * 2 + AppSpacingTokens.s12) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      staff,
+                      const SizedBox(height: AppSpacingTokens.s8),
+                      extras,
+                    ],
+                  );
+                }
+                return IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: staff),
+                      const SizedBox(width: AppSpacingTokens.s12),
+                      Expanded(child: extras),
+                    ],
                   ),
-                  const SizedBox(width: AppSpacingTokens.s12),
-                  Expanded(
-                    child: _SessionActionTile(
-                      icon: Icons.local_cafe_rounded,
-                      iconBackground: AppColorTokens.of(context).accentSoft,
-                      iconColor: AppColorTokens.of(context).accent,
-                      title: AppStrings.orderExtras.tr(),
-                      caption: AppStrings.canteenAndDrinks.tr(),
-                      onTap: () => _openExtrasSheet(context),
-                    ),
-                  ),
-                ],
-              ),
+                );
+              },
             ),
           ],
         );
@@ -185,16 +201,12 @@ class _SessionActionTile extends StatelessWidget {
                   text: title,
                   variant: AppTextVariant.bodyStrong,
                   color: tokens.ink,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: AppSpacingTokens.s4),
                 AppText(
                   text: caption,
                   variant: AppTextVariant.caption,
                   color: tokens.ink2,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),

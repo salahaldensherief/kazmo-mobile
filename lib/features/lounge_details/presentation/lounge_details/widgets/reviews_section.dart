@@ -4,7 +4,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
@@ -94,7 +93,7 @@ class ReviewsSection extends StatelessWidget {
       padding: EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: colors.border),
         boxShadow: colors.cardShadow,
       ),
@@ -104,7 +103,7 @@ class ReviewsSection extends StatelessWidget {
           Row(
             children: [
               CircleAvatar(
-                radius: 16.r,
+                radius: 16,
                 backgroundColor: colors.accentSoft,
                 backgroundImage: avatar.isNotEmpty
                     ? CachedNetworkImageProvider(
@@ -124,14 +123,14 @@ class ReviewsSection extends StatelessWidget {
                   children: [
                     AppText(
                       text: review.userName,
-                      fontSize: AppTypographyTokens.labelSize,
+                      variant: AppTextVariant.label,
                       fontWeight: FontWeight.bold,
                       color: colors.ink,
                     ),
                     const SizedBox(height: AppSpacingTokens.s4),
                     RatingDisplayWidget(
                       rating: review.rating,
-                      starSize: 12.sp,
+                      starSize: 12,
                       spacing: AppSpacingTokens.s4,
                     ),
                   ],
@@ -139,7 +138,7 @@ class ReviewsSection extends StatelessWidget {
               ),
               AppText(
                 text: DateFormat('dd/MM/yyyy').format(review.createdAt),
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 color: colors.inkSecondary,
               ),
             ],
@@ -148,9 +147,8 @@ class ReviewsSection extends StatelessWidget {
             const SizedBox(height: AppSpacingTokens.s8),
             AppText(
               text: comment,
-              fontSize: AppTypographyTokens.captionSize,
+              variant: AppTextVariant.caption,
               color: colors.inkSecondary,
-              height: 1.4,
             ),
           ],
         ],
@@ -172,7 +170,7 @@ class ReviewsSection extends StatelessWidget {
           Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18.r),
+                borderRadius: BorderRadius.circular(16),
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -195,8 +193,8 @@ class ReviewsSection extends StatelessWidget {
                       backgroundColor: colors.surface,
                       borderColor: colors.accent,
                       borderRadius: 999,
-                      width: 200.w,
-                      height: 42.h,
+                      width: 200,
+                      height: 42,
                       textStyle: TextStyle(
                         color: colors.accentText,
                         fontSize: AppTypographyTokens.labelSize,
@@ -241,7 +239,7 @@ class ReviewsSection extends StatelessWidget {
       padding: EdgeInsets.all(AppSpacingTokens.s16),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: colors.warning.withValues(alpha: 0.25)),
         boxShadow: colors.cardShadow,
       ),
@@ -254,7 +252,7 @@ class ReviewsSection extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: colors.warning.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(12),
               border: Border.all(color: colors.warning.withValues(alpha: 0.3)),
             ),
             child: Column(
@@ -262,14 +260,14 @@ class ReviewsSection extends StatelessWidget {
               children: [
                 AppText(
                   text: avgRating.toStringAsFixed(1),
-                  fontSize: AppTypographyTokens.headingSize,
+                  variant: AppTextVariant.heading,
                   fontWeight: FontWeight.bold,
                   color: colors.warning,
                 ),
                 const SizedBox(height: AppSpacingTokens.s4),
                 RatingDisplayWidget(
                   rating: avgRating,
-                  starSize: 10.sp,
+                  starSize: 10,
                   spacing: AppSpacingTokens.s4,
                 ),
               ],
@@ -282,7 +280,7 @@ class ReviewsSection extends StatelessWidget {
               children: [
                 AppText(
                   text: AppStrings.reviews.tr(),
-                  fontSize: AppTypographyTokens.titleSize,
+                  variant: AppTextVariant.subheading,
                   fontWeight: FontWeight.bold,
                   color: colors.ink,
                 ),
@@ -291,7 +289,7 @@ class ReviewsSection extends StatelessWidget {
                   text: AppStrings.basedOnUserReviews.tr(
                     args: [totalCount.toString()],
                   ),
-                  fontSize: AppTypographyTokens.captionSize,
+                  variant: AppTextVariant.caption,
                   color: colors.inkSecondary,
                 ),
               ],

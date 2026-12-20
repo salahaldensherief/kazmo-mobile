@@ -1,4 +1,3 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
@@ -15,10 +14,9 @@ class RoomSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppText(
       text: title.toUpperCase(),
-      fontSize: AppTypographyTokens.captionSize,
-      fontWeight: FontWeight.w900,
+      variant: AppTextVariant.caption,
+      fontWeight: FontWeight.w700,
       color: themeColor.withValues(alpha: 0.7),
-      letterSpacing: 0.8,
     );
   }
 }

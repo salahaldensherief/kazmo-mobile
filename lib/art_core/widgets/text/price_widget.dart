@@ -152,7 +152,7 @@ class PriceWidget extends StatelessWidget {
                       fontFeatures: const [ui.FontFeature.tabularFigures()],
                     ),
               ),
-              const WidgetSpan(child: SizedBox(width: 6)),
+              const WidgetSpan(child: SizedBox(width: 4)),
             ],
             TextSpan(text: _amount, style: mainStyle),
             if (showCurrency)

@@ -4,7 +4,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/play_spot_theme.dart';
@@ -36,7 +35,7 @@ class ActionCard extends StatelessWidget {
       builder: (dialogContext) => Dialog(
         backgroundColor: colors.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20.r),
+          borderRadius: BorderRadius.circular(20),
           side: BorderSide(color: colors.border),
         ),
         child: Padding(
@@ -53,14 +52,14 @@ class ActionCard extends StatelessWidget {
                 child: Icon(
                   Icons.add_alarm_rounded,
                   color: colors.accent,
-                  size: 32.sp,
+                  size: 32,
                 ),
               ),
               const SizedBox(height: AppSpacingTokens.s16),
               AppText(
                 text: AppStrings.confirmExtensionTitle.tr(),
-                fontSize: AppTypographyTokens.sectionHeadingSize,
-                fontWeight: FontWeight.w800,
+                variant: AppTextVariant.heading,
+                fontWeight: FontWeight.w700,
                 color: colors.ink,
                 textAlign: TextAlign.center,
               ),
@@ -69,7 +68,7 @@ class ActionCard extends StatelessWidget {
                 text: AppStrings.confirmExtensionSubtitle.tr(
                   args: [label, cost.toInt().toString()],
                 ),
-                fontSize: AppTypographyTokens.bodySize,
+                variant: AppTextVariant.body,
                 color: colors.inkSecondary,
                 textAlign: TextAlign.center,
               ),
@@ -83,7 +82,7 @@ class ActionCard extends StatelessWidget {
                         onTap: () => Navigator.pop(dialogContext),
                       ),
                       buttonConfig: ButtonConfig(
-                        height: 46.h,
+                        height: 46,
                         backgroundColor: colors.surfaceSubtle,
                         borderRadius: 999,
                         textStyle: TextStyle(
@@ -109,7 +108,7 @@ class ActionCard extends StatelessWidget {
                       buttonConfig: ButtonConfig.gradient(
                         gradient: colors.primaryGradient,
                         glowColor: colors.accent,
-                        height: 46.h,
+                        height: 46,
                         borderRadius: 999,
                       ),
                     ),
@@ -136,7 +135,7 @@ class ActionCard extends StatelessWidget {
                   HapticFeedback.mediumImpact();
                   _showConfirmationDialog(context);
                 },
-          borderRadius: BorderRadius.circular(18.r),
+          borderRadius: BorderRadius.circular(16),
           child: Container(
             padding: EdgeInsets.symmetric(
               vertical: AppSpacingTokens.s12,
@@ -144,7 +143,7 @@ class ActionCard extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: colors.surface,
-              borderRadius: BorderRadius.circular(18.r),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: colors.border, width: 1),
               boxShadow: colors.cardShadow,
             ),
@@ -154,7 +153,7 @@ class ActionCard extends StatelessWidget {
                 AppText(
                   text: label,
                   fontWeight: FontWeight.bold,
-                  fontSize: AppTypographyTokens.bodySize,
+                  variant: AppTextVariant.body,
                   color: colors.ink,
                 ),
                 const SizedBox(height: AppSpacingTokens.s4),
@@ -169,7 +168,7 @@ class ActionCard extends StatelessWidget {
                   ),
                   child: AppText(
                     text: "${cost.toInt()} ${AppStrings.egpSymbol.tr()}",
-                    fontSize: AppTypographyTokens.captionSize,
+                    variant: AppTextVariant.caption,
                     fontWeight: FontWeight.bold,
                     color: colors.accentText,
                   ),

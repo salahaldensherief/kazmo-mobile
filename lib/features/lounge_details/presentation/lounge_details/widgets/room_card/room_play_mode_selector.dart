@@ -1,9 +1,7 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -32,7 +30,7 @@ class RoomPlayModeSelector extends StatelessWidget {
       children: [
         AppText(
           text: AppStrings.playMode.tr(),
-          fontSize: AppTypographyTokens.captionSize,
+          variant: AppTextVariant.caption,
           color: colors.inkSecondary,
           fontWeight: FontWeight.w700,
         ),
@@ -40,7 +38,7 @@ class RoomPlayModeSelector extends StatelessWidget {
           padding: EdgeInsets.all(AppSpacingTokens.s4),
           decoration: BoxDecoration(
             color: colors.surfaceSunken,
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: colors.border),
           ),
           child: Row(
@@ -89,17 +87,17 @@ class RoomPlayModeSelector extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: isSelected ? color : Colors.transparent,
-          borderRadius: BorderRadius.circular(9.r),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 14.sp, color: fgColor),
+            Icon(icon, size: 14, color: fgColor),
             const SizedBox(width: AppSpacingTokens.s4),
             Flexible(
               child: AppText(
                 text: label,
-                fontSize: AppTypographyTokens.captionSize,
+                variant: AppTextVariant.caption,
                 fontWeight: FontWeight.w700,
                 color: fgColor,
                 maxLines: 1,

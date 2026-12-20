@@ -43,7 +43,7 @@ class BracketRoundHeader extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
       decoration: BoxDecoration(
         color: isFinal ? colors.goldSoft : colors.accentSoft,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: isFinal
               ? colors.gold.withValues(alpha: 0.45)

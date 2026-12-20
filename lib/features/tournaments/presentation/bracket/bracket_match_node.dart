@@ -1,8 +1,6 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -40,13 +38,13 @@ class BracketMatchNode extends StatelessWidget {
 
     return Material(
       color: colors.surface,
-      borderRadius: BorderRadius.circular(14.r),
+      borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14.r),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: borderColor,
               width: (isLive || isGrandFinal) ? 1.5 : 1.0,
@@ -82,7 +80,7 @@ class BracketMatchNode extends StatelessWidget {
                             isGrandFinal
                                 ? Icons.emoji_events_rounded
                                 : Icons.fiber_manual_record_rounded,
-                            size: 11.sp,
+                            size: 11,
                             color: isGrandFinal
                                 ? colors.gold
                                 : (colors.isDark
@@ -94,8 +92,8 @@ class BracketMatchNode extends StatelessWidget {
                             text: isGrandFinal
                                 ? AppStrings.grandFinal.tr()
                                 : AppStrings.liveNow.tr(),
-                            fontSize: AppTypographyTokens.overlineSize,
-                            fontWeight: FontWeight.w800,
+                            variant: AppTextVariant.overline,
+                            fontWeight: FontWeight.w700,
                             color: isGrandFinal
                                 ? colors.gold
                                 : (colors.isDark
@@ -107,8 +105,8 @@ class BracketMatchNode extends StatelessWidget {
                       if (isLive && isGrandFinal)
                         AppText(
                           text: AppStrings.liveNow.tr(),
-                          fontSize: AppTypographyTokens.overlineSize,
-                          fontWeight: FontWeight.w800,
+                          variant: AppTextVariant.overline,
+                          fontWeight: FontWeight.w700,
                           color: colors.coral,
                         ),
                     ],
@@ -168,7 +166,7 @@ class BracketMatchNode extends StatelessWidget {
               isGrandFinal
                   ? Icons.emoji_events_rounded
                   : Icons.check_circle_rounded,
-              size: 13.sp,
+              size: 13,
               color: scoreColor,
             ),
             const SizedBox(width: AppSpacingTokens.s4),
@@ -176,8 +174,8 @@ class BracketMatchNode extends StatelessWidget {
           Expanded(
             child: AppText(
               text: displayName,
-              fontSize: AppTypographyTokens.captionSize,
-              fontWeight: isWinner ? FontWeight.w800 : FontWeight.w600,
+              variant: AppTextVariant.caption,
+              fontWeight: isWinner ? FontWeight.w700 : FontWeight.w600,
               color: isWinner ? colors.ink : colors.inkSecondary,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -186,8 +184,8 @@ class BracketMatchNode extends StatelessWidget {
           const SizedBox(width: AppSpacingTokens.s8),
           AppText(
             text: score != null ? score.toString() : '—',
-            fontSize: AppTypographyTokens.captionSize,
-            fontWeight: FontWeight.w800,
+            variant: AppTextVariant.caption,
+            fontWeight: FontWeight.w700,
             color: scoreColor,
           ),
         ],

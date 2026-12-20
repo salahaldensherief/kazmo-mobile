@@ -191,7 +191,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                 PlaySpotSurfaceCard(
                   tone: PlaySpotCardTone.subtle,
                   child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Icon(
                         Icons.info_outline_rounded,

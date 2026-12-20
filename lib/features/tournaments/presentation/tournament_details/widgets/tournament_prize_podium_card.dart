@@ -1,8 +1,6 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/play_spot_icons.dart';
@@ -39,8 +37,8 @@ class TournamentPrizePodiumCard extends StatelessWidget {
           AppText(
             text: title ?? AppStrings.prizeDistribution.tr(),
             color: colors.ink,
-            fontSize: AppTypographyTokens.bodySize,
-            fontWeight: FontWeight.w800,
+            variant: AppTextVariant.body,
+            fontWeight: FontWeight.w700,
           ),
           const SizedBox(height: AppSpacingTokens.s12),
           Row(
@@ -73,7 +71,7 @@ class TournamentPrizePodiumCard extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: isFirst ? colors.goldSoft : colors.surfaceSunken,
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: isFirst ? colors.gold.withValues(alpha: 0.45) : colors.border,
         ),
@@ -82,13 +80,13 @@ class TournamentPrizePodiumCard extends StatelessWidget {
         children: [
           PlaySpotSvgIcon(
             isFirst ? PlaySpotIcons.vipCrown : PlaySpotIcons.medalCrown,
-            size: 24.sp,
+            size: 24,
           ),
           const SizedBox(height: AppSpacingTokens.s4),
           AppText(
             text: rankLabel,
             color: isFirst ? colors.warning : colors.inkSecondary,
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             fontWeight: FontWeight.w700,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -98,8 +96,8 @@ class TournamentPrizePodiumCard extends StatelessWidget {
           AppText(
             text: '${prize.amount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
             color: colors.ink,
-            fontSize: AppTypographyTokens.labelSize,
-            fontWeight: FontWeight.w800,
+            variant: AppTextVariant.label,
+            fontWeight: FontWeight.w700,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

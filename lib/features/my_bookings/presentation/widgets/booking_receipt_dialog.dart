@@ -4,7 +4,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
@@ -195,13 +194,13 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                       Icon(
                         Icons.broken_image_rounded,
                         color: colors.danger,
-                        size: 48.sp,
+                        size: 48,
                       ),
                       const SizedBox(height: AppSpacingTokens.s8),
                       AppText(
                         text: AppStrings.receiptImageLoadError.tr(),
                         color: Colors.white70,
-                        fontSize: AppTypographyTokens.bodySize,
+                        variant: AppTextVariant.body,
                       ),
                     ],
                   ),
@@ -209,8 +208,8 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
               ),
             ),
             PositionedDirectional(
-              top: 40.h,
-              end: 16.w,
+              top: 40,
+              end: 16,
               child: CircleAvatar(
                 backgroundColor: Colors.black54,
                 child: IconButton(
@@ -254,7 +253,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
         child: Container(
           decoration: BoxDecoration(
             color: colors.surface,
-            borderRadius: BorderRadius.circular(24.r),
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(color: colors.border),
             boxShadow: [
               BoxShadow(
@@ -276,24 +275,24 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                 Row(
                   children: [
                     Container(
-                      width: 38.w,
-                      height: 38.w,
+                      width: 38,
+                      height: 38,
                       decoration: BoxDecoration(
                         color: colors.accentSoft,
-                        borderRadius: BorderRadius.circular(12.r),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
                         Icons.receipt_long_rounded,
                         color: colors.accent,
-                        size: 20.sp,
+                        size: 20,
                       ),
                     ),
                     const SizedBox(width: AppSpacingTokens.s8),
                     Expanded(
                       child: AppText(
                         text: AppStrings.bookingDetailsAndReceipt.tr(),
-                        fontSize: AppTypographyTokens.titleSize,
-                        fontWeight: FontWeight.w800,
+                        variant: AppTextVariant.subheading,
+                        fontWeight: FontWeight.w700,
                         color: colors.ink,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -304,8 +303,8 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                       onTap: () => Navigator.pop(context),
                       borderRadius: BorderRadius.circular(999),
                       child: Container(
-                        width: 40.w,
-                        height: 40.w,
+                        width: 40,
+                        height: 40,
                         decoration: BoxDecoration(
                           color: colors.surfaceSunken,
                           shape: BoxShape.circle,
@@ -314,7 +313,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                         child: Icon(
                           Icons.close_rounded,
                           color: colors.inkSecondary,
-                          size: 18.sp,
+                          size: 18,
                         ),
                       ),
                     ),
@@ -328,10 +327,10 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                 if (_isLoadingUrl) ...[
                   Container(
                     width: double.infinity,
-                    height: 168.h,
+                    height: 168,
                     decoration: BoxDecoration(
                       color: colors.surfaceSubtle,
-                      borderRadius: BorderRadius.circular(18.r),
+                      borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: colors.border),
                     ),
                     child: const Center(child: AppLoader()),
@@ -341,14 +340,14 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                     onTap: () => _showFullScreenImage(context, resolvedUrl),
                     child: Container(
                       width: double.infinity,
-                      height: 210.h,
+                      height: 210,
                       decoration: BoxDecoration(
                         color: colors.surfaceSubtle,
-                        borderRadius: BorderRadius.circular(18.r),
+                        borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: colors.border),
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(17.r),
+                        borderRadius: BorderRadius.circular(16),
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
@@ -367,20 +366,20 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                   Icon(
                                     Icons.broken_image_outlined,
                                     color: colors.inkSecondary,
-                                    size: 34.sp,
+                                    size: 34,
                                   ),
                                   const SizedBox(height: AppSpacingTokens.s4),
                                   AppText(
                                     text: AppStrings.receiptImageLoadError.tr(),
-                                    fontSize: AppTypographyTokens.captionSize,
+                                    variant: AppTextVariant.caption,
                                     color: colors.inkSecondary,
                                   ),
                                 ],
                               ),
                             ),
                             PositionedDirectional(
-                              bottom: 10.h,
-                              end: 10.w,
+                              bottom: 10,
+                              end: 10,
                               child: Container(
                                 padding: EdgeInsets.symmetric(
                                   horizontal: AppSpacingTokens.s12,
@@ -398,13 +397,12 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                     Icon(
                                       Icons.zoom_in_rounded,
                                       color: Colors.white,
-                                      size: 14.sp,
+                                      size: 14,
                                     ),
                                     const SizedBox(width: AppSpacingTokens.s4),
                                     AppText(
                                       text: AppStrings.tapToZoomReceipt.tr(),
-                                      fontSize:
-                                          AppTypographyTokens.overlineSize,
+                                      variant: AppTextVariant.overline,
                                       fontWeight: FontWeight.w600,
                                       color: Colors.white,
                                     ),
@@ -423,7 +421,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                     padding: EdgeInsets.all(AppSpacingTokens.s16),
                     decoration: BoxDecoration(
                       color: colors.surfaceSubtle,
-                      borderRadius: BorderRadius.circular(18.r),
+                      borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: canUploadReceipt
                             ? colors.accent.withValues(alpha: 0.25)
@@ -433,8 +431,8 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                     child: Column(
                       children: [
                         Container(
-                          width: 48.w,
-                          height: 48.w,
+                          width: 48,
+                          height: 48,
                           decoration: BoxDecoration(
                             color: colors.accentSoft,
                             shape: BoxShape.circle,
@@ -444,7 +442,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                 ? Icons.payments_outlined
                                 : Icons.receipt_long_outlined,
                             color: colors.accent,
-                            size: 24.sp,
+                            size: 24,
                           ),
                         ),
                         const SizedBox(height: AppSpacingTokens.s8),
@@ -452,7 +450,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                           text: isCash
                               ? AppStrings.cashPaymentAtLounge.tr()
                               : AppStrings.noReceiptImageAttached.tr(),
-                          fontSize: AppTypographyTokens.bodySize,
+                          variant: AppTextVariant.body,
                           fontWeight: FontWeight.w700,
                           color: colors.ink,
                           textAlign: TextAlign.center,
@@ -479,7 +477,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                   padding: EdgeInsets.all(AppSpacingTokens.s16),
                   decoration: BoxDecoration(
                     color: colors.surfaceSubtle,
-                    borderRadius: BorderRadius.circular(18.r),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: colors.border),
                   ),
                   child: Column(
@@ -490,7 +488,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                         label: AppStrings.loungeVenue.tr(),
                         value: booking.loungeName,
                       ),
-                      Divider(color: colors.border, height: 18.h),
+                      Divider(color: colors.border, height: 18),
                       _buildDetailRow(
                         colors: colors,
                         icon: Icons.confirmation_number_outlined,
@@ -500,7 +498,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                       ),
                       if (senderAccount != null &&
                           senderAccount.isNotEmpty) ...[
-                        Divider(color: colors.border, height: 18.h),
+                        Divider(color: colors.border, height: 18),
                         _buildDetailRow(
                           colors: colors,
                           icon: Icons.phone_android_rounded,
@@ -509,7 +507,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                         ),
                       ],
                       if (txRef != null && txRef.isNotEmpty) ...[
-                        Divider(color: colors.border, height: 18.h),
+                        Divider(color: colors.border, height: 18),
                         _buildDetailRow(
                           colors: colors,
                           icon: Icons.pin_outlined,
@@ -517,7 +515,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                           value: txRef,
                         ),
                       ],
-                      Divider(color: colors.border, height: 18.h),
+                      Divider(color: colors.border, height: 18),
                       _buildDetailRow(
                         colors: colors,
                         icon: Icons.payments_outlined,
@@ -526,9 +524,9 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                             '${booking.totalPrice.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
                         valueColor: colors.accent,
                         isBold: true,
-                        valueSize: 14.sp,
+                        valueSize: 14,
                       ),
-                      Divider(color: colors.border, height: 18.h),
+                      Divider(color: colors.border, height: 18),
                       _buildDetailRow(
                         colors: colors,
                         icon: Icons.calendar_today_outlined,
@@ -552,10 +550,10 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                 AppButton(
                   content: ButtonContent(label: AppStrings.close.tr()),
                   buttonConfig: ButtonConfig(
-                    height: 46.h,
+                    height: 46,
                     backgroundColor: colors.surfaceSunken,
                     borderColor: colors.border,
-                    borderRadius: 14.r,
+                    borderRadius: 14,
                     textStyle: TextStyle(
                       color: colors.ink,
                       fontSize: AppTypographyTokens.bodySize,
@@ -585,11 +583,11 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
   }) {
     return Row(
       children: [
-        Icon(icon, color: colors.inkMuted, size: 16.sp),
+        Icon(icon, color: colors.inkMuted, size: 16),
         const SizedBox(width: AppSpacingTokens.s8),
         AppText(
           text: label,
-          fontSize: AppTypographyTokens.captionSize,
+          variant: AppTextVariant.caption,
           color: colors.inkSecondary,
         ),
         const SizedBox(width: AppSpacingTokens.s8),
@@ -597,7 +595,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
           child: AppText(
             text: value,
             fontSize: valueSize ?? AppTypographyTokens.captionSize,
-            fontWeight: isBold ? FontWeight.w800 : FontWeight.w600,
+            fontWeight: isBold ? FontWeight.w700 : FontWeight.w600,
             color: valueColor ?? colors.ink,
             textAlign: TextAlign.end,
             overflow: TextOverflow.ellipsis,

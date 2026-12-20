@@ -1,8 +1,6 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
@@ -32,7 +30,7 @@ class DateItem extends StatelessWidget {
           color: isSelected
               ? (colors.isDark ? Colors.transparent : colors.accent)
               : colors.surface,
-          borderRadius: BorderRadius.circular(15.r),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected ? colors.accent : colors.border,
             width: isSelected ? 1.5 : 1,
@@ -57,7 +55,7 @@ class DateItem extends StatelessWidget {
                 'EEE',
                 context.locale.toLanguageTag(),
               ).format(date),
-              fontSize: AppTypographyTokens.captionSize,
+              variant: AppTextVariant.caption,
               color: isSelected
                   ? (colors.isDark
                         ? colors.ink
@@ -67,7 +65,7 @@ class DateItem extends StatelessWidget {
             const SizedBox(height: AppSpacingTokens.s4),
             AppText(
               text: date.day.toString(),
-              fontSize: AppTypographyTokens.headingSize,
+              variant: AppTextVariant.heading,
               fontWeight: FontWeight.bold,
               color: isSelected
                   ? (colors.isDark ? colors.accent : colors.onAccent)
@@ -77,7 +75,7 @@ class DateItem extends StatelessWidget {
               const SizedBox(height: AppSpacingTokens.s4),
               AppText(
                 text: AppStrings.today.tr(),
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 color: isSelected
                     ? (colors.isDark ? colors.accent : colors.onAccent)
                     : colors.accent,

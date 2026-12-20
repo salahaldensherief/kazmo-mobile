@@ -39,7 +39,7 @@ class KazmoTimeline extends StatelessWidget {
                             ? tokens.inkMuted
                             : tokens.ink,
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 4),
                       AppText(
                         text: steps[index].$2,
                         variant: AppTextVariant.caption,

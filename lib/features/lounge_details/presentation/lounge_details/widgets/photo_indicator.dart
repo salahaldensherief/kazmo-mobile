@@ -1,9 +1,7 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
@@ -57,7 +55,7 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
       ),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(25.r),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: Colors.white.withValues(alpha: 0.2),
           width: 1,
@@ -73,7 +71,7 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.zoom_out_map_rounded, color: Colors.white, size: 16.sp),
+          Icon(Icons.zoom_out_map_rounded, color: Colors.white, size: 16),
           AnimatedSize(
             duration: const Duration(milliseconds: 200),
             child: Row(
@@ -83,7 +81,7 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
                   const SizedBox(width: AppSpacingTokens.s8),
                   AppText(
                     text: AppStrings.viewPhotos.tr(),
-                    fontSize: AppTypographyTokens.overlineSize,
+                    variant: AppTextVariant.overline,
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
@@ -95,14 +93,14 @@ class _PhotoIndicatorState extends State<PhotoIndicator> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s8),
               child: Container(
-                height: 10.h,
-                width: 1.w,
+                height: 10,
+                width: 1,
                 color: Colors.white.withValues(alpha: 0.3),
               ),
             ),
             AppText(
               text: "1/$count",
-              fontSize: AppTypographyTokens.overlineSize,
+              variant: AppTextVariant.overline,
               color: Colors.white,
               fontWeight: FontWeight.bold,
             ),

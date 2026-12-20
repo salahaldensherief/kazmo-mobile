@@ -66,7 +66,7 @@ class RoomActionArea extends StatelessWidget {
               if (rate.isStartingPrice)
                 AppText(
                   text: AppStrings.from.tr(),
-                  fontSize: AppTypographyTokens.overlineSize,
+                  variant: AppTextVariant.overline,
                   color: colors.inkSecondary,
                 ),
               if (rate.hasOffer) ...[
@@ -88,7 +88,7 @@ class RoomActionArea extends StatelessWidget {
               ),
               AppText(
                 text: AppStrings.perHour.tr(),
-                fontSize: AppTypographyTokens.overlineSize,
+                variant: AppTextVariant.overline,
                 color: colors.inkSecondary,
                 fontWeight: FontWeight.w600,
               ),

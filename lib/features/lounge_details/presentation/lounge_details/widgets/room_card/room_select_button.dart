@@ -2,7 +2,6 @@ import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import '../../lounge_details_cubit.dart';
 import 'room_constants.dart';
@@ -52,7 +51,7 @@ class RoomSelectButton extends StatelessWidget {
               child: Icon(
                 selected ? Icons.check : Icons.add,
                 color: selected ? Colors.white : colors.ink,
-                size: 16.sp,
+                size: 16,
               ),
             ),
           ),

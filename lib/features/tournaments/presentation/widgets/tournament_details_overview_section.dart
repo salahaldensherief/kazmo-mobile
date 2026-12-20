@@ -128,7 +128,7 @@ class TournamentDetailsOverviewSection extends StatelessWidget {
         PlaySpotSurfaceCard(
           tone: PlaySpotCardTone.subtle,
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Icon(TablerIcons.clock_check, size: 18, color: tokens.ink2),
               const SizedBox(width: AppSpacingTokens.s12),

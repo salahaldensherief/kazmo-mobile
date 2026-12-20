@@ -528,7 +528,7 @@ class _AppTextState extends State<AppText> {
               ),
 
               if (isOverflowing) ...[
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 GestureDetector(
                   onTap: _handleTap,
                   child: Text(

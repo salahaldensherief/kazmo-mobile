@@ -3,7 +3,6 @@ import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
@@ -88,23 +87,23 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
               child: Row(
                 children: [
                   Container(
-                    width: 28.w,
-                    height: 28.w,
+                    width: 28,
+                    height: 28,
                     decoration: BoxDecoration(
                       color: colors.accentSoft,
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
                       Icons.history_rounded,
                       color: colors.accent,
-                      size: 16.sp,
+                      size: 16,
                     ),
                   ),
                   const SizedBox(width: AppSpacingTokens.s8),
                   Expanded(
                     child: AppText(
                       text: AppStrings.bookingTimelineTitle.tr(),
-                      fontSize: AppTypographyTokens.bodySize,
+                      variant: AppTextVariant.body,
                       fontWeight: FontWeight.w700,
                       color: colors.ink,
                       maxLines: 1,
@@ -149,8 +148,8 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
             child: Row(
               children: [
                 Container(
-                  width: 30.w,
-                  height: 30.w,
+                  width: 30,
+                  height: 30,
                   decoration: BoxDecoration(
                     color: colors.surfaceSunken,
                     shape: BoxShape.circle,
@@ -162,20 +161,20 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        width: 130.w,
-                        height: 12.h,
+                        width: 130,
+                        height: 12,
                         decoration: BoxDecoration(
                           color: colors.surfaceSunken,
-                          borderRadius: BorderRadius.circular(6.r),
+                          borderRadius: BorderRadius.circular(4),
                         ),
                       ),
                       const SizedBox(height: AppSpacingTokens.s4),
                       Container(
-                        width: 90.w,
-                        height: 10.h,
+                        width: 90,
+                        height: 10,
                         decoration: BoxDecoration(
                           color: colors.surfaceSunken,
-                          borderRadius: BorderRadius.circular(6.r),
+                          borderRadius: BorderRadius.circular(4),
                         ),
                       ),
                     ],
@@ -199,7 +198,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
       padding: EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.dangerSoft,
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.danger.withValues(alpha: 0.25)),
       ),
       child: Column(
@@ -210,13 +209,13 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
               Icon(
                 Icons.error_outline_rounded,
                 color: colors.danger,
-                size: 18.sp,
+                size: 18,
               ),
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: AppText(
                   text: error,
-                  fontSize: AppTypographyTokens.captionSize,
+                  variant: AppTextVariant.caption,
                   color: colors.ink,
                   maxLines: 3,
                 ),
@@ -227,13 +226,13 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: SizedBox(
-              width: 120.w,
+              width: 120,
               child: AppButton(
                 content: ButtonContent(label: AppStrings.retry.tr()),
                 buttonConfig: ButtonConfig(
-                  height: 36.h,
+                  height: 36,
                   backgroundColor: colors.danger,
-                  borderRadius: 10.r,
+                  borderRadius: 10,
                   textStyle: TextStyle(
                     fontSize: AppTypographyTokens.captionSize,
                     fontWeight: FontWeight.w700,
@@ -261,7 +260,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
       padding: EdgeInsets.all(AppSpacingTokens.s12),
       decoration: BoxDecoration(
         color: colors.surfaceSunken,
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.border),
       ),
       child: Row(
@@ -269,13 +268,13 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
           Icon(
             Icons.info_outline_rounded,
             color: colors.inkSecondary,
-            size: 18.sp,
+            size: 18,
           ),
           const SizedBox(width: AppSpacingTokens.s8),
           Expanded(
             child: AppText(
               text: AppStrings.noTimelineUpdates.tr(),
-              fontSize: AppTypographyTokens.captionSize,
+              variant: AppTextVariant.caption,
               color: colors.inkSecondary,
               maxLines: 2,
             ),
@@ -388,8 +387,8 @@ class _TimelineTileNode extends StatelessWidget {
           Column(
             children: [
               Container(
-                width: 30.w,
-                height: 30.w,
+                width: 30,
+                height: 30,
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: colors.isDark ? 0.18 : 0.12),
                   shape: BoxShape.circle,
@@ -398,12 +397,12 @@ class _TimelineTileNode extends StatelessWidget {
                     width: 1.2,
                   ),
                 ),
-                child: Icon(icon, color: color, size: 15.sp),
+                child: Icon(icon, color: color, size: 15),
               ),
               if (!isLast)
                 Expanded(
                   child: Container(
-                    width: 1.5.w,
+                    width: 1.5,
                     margin: EdgeInsets.symmetric(vertical: AppSpacingTokens.s4),
                     color: colors.borderStrong,
                   ),
@@ -420,7 +419,7 @@ class _TimelineTileNode extends StatelessWidget {
               margin: EdgeInsets.only(bottom: isLast ? 0 : AppSpacingTokens.s8),
               decoration: BoxDecoration(
                 color: colors.surfaceSunken,
-                borderRadius: BorderRadius.circular(12.r),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: colors.border),
               ),
               child: Column(
@@ -428,7 +427,7 @@ class _TimelineTileNode extends StatelessWidget {
                 children: [
                   AppText(
                     text: title,
-                    fontSize: AppTypographyTokens.bodySize,
+                    variant: AppTextVariant.body,
                     fontWeight: FontWeight.w700,
                     color: colors.ink,
                     maxLines: 2,
@@ -436,7 +435,7 @@ class _TimelineTileNode extends StatelessWidget {
                   const SizedBox(height: AppSpacingTokens.s4),
                   AppText(
                     text: timestampText,
-                    fontSize: AppTypographyTokens.captionSize,
+                    variant: AppTextVariant.caption,
                     color: colors.inkSecondary,
                   ),
                   if (payload != null && payload.isNotEmpty) ...[
@@ -467,7 +466,7 @@ class _TimelineTileNode extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(8.r),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: colors.border),
       ),
       child: Column(
@@ -477,7 +476,7 @@ class _TimelineTileNode extends StatelessWidget {
           final valStr = e.value.toString();
           return AppText(
             text: '$keyStr: $valStr',
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             color: colors.inkSecondary,
           );
         }).toList(),

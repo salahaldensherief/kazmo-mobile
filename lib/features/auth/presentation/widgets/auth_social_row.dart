@@ -5,6 +5,9 @@ import 'package:playspot/art_core/assets_manager.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
 import 'package:playspot/art_core/widgets/svg_icon/svg_icon_widget.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 
@@ -16,25 +19,43 @@ class AuthSocialRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _SocialButton(
-            asset: AssetsManager.google,
-            label: AppStrings.googleLabel.tr(),
-            onTap: googleOnTap,
-          ),
-        ),
-        const SizedBox(width: AppSpacingTokens.s12),
-        Expanded(
-          child: _SocialButton(
-            asset: AssetsManager.facebook,
-            label: AppStrings.facebookLabel.tr(),
-            color: const Color(0xFF1877F2),
-            onTap: facebookOnTap,
-          ),
-        ),
-      ],
+    final google = _SocialButton(
+      asset: AssetsManager.google,
+      label: AppStrings.googleLabel.tr(),
+      onTap: googleOnTap,
+    );
+    final facebook = _SocialButton(
+      asset: AssetsManager.facebook,
+      label: AppStrings.facebookLabel.tr(),
+      onTap: facebookOnTap,
+    );
+    return LayoutBuilder(
+      builder: (context, c) {
+        final labelWidth =
+            MediaQuery.textScalerOf(
+              context,
+            ).scale(AppTypographyTokens.labelSize) *
+            5;
+        if (c.maxWidth <
+            2 * (labelWidth + AppComponentTokens.minHitTarget) +
+                AppSpacingTokens.s12) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              google,
+              const SizedBox(height: AppSpacingTokens.s8),
+              facebook,
+            ],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(child: google),
+            const SizedBox(width: AppSpacingTokens.s12),
+            Expanded(child: facebook),
+          ],
+        );
+      },
     );
   }
 }
@@ -42,15 +63,9 @@ class AuthSocialRow extends StatelessWidget {
 class _SocialButton extends StatelessWidget {
   final String asset;
   final String label;
-  final Color? color;
   final VoidCallback? onTap;
 
-  const _SocialButton({
-    required this.asset,
-    required this.label,
-    this.color,
-    this.onTap,
-  });
+  const _SocialButton({required this.asset, required this.label, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -62,33 +77,31 @@ class _SocialButton extends StatelessWidget {
         onTap: onTap,
         borderRadius: AppRadiusTokens.controlBorderRadius,
         child: Container(
-          height: 48,
+          constraints: const BoxConstraints(
+            minHeight: AppComponentTokens.minHitTarget,
+          ),
           decoration: BoxDecoration(
             color: tokens.surface,
             borderRadius: AppRadiusTokens.controlBorderRadius,
             border: Border.all(color: tokens.borderControl),
           ),
-          child: Row(
+          child: AppIconLabel(
+            leading: SvgIconWidget(
+              path: asset,
+              height: 18,
+              width: 18,
+              matchTextDirection: false,
+            ),
+            leadingExtent: 18,
+            label: label,
+            variant: AppTextVariant.label,
+            fontWeight: FontWeight.w600,
+            color: tokens.ink,
+            gap: AppSpacingTokens.s8,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            expandLabel: true,
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SvgIconWidget(
-                path: asset,
-                height: 18,
-                width: 18,
-                matchTextDirection: false,
-              ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              Flexible(
-                child: AppText(
-                  text: label,
-                  variant: AppTextVariant.label,
-                  fontWeight: FontWeight.w600,
-                  color: color ?? tokens.ink,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
           ),
         ),
       ),

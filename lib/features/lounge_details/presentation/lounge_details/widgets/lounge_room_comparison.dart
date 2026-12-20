@@ -40,6 +40,7 @@ class LoungeRoomComparison extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacingTokens.s8),
               Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 12,
                 runSpacing: 8,
                 children: [

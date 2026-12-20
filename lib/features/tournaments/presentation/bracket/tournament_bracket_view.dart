@@ -1,8 +1,6 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
@@ -69,8 +67,8 @@ class TournamentBracketView extends StatelessWidget {
             children: [
               AppText(
                 text: AppStrings.knockoutBracket.tr(),
-                fontSize: AppTypographyTokens.subtitleSize,
-                fontWeight: FontWeight.w800,
+                variant: AppTextVariant.subheading,
+                fontWeight: FontWeight.w700,
                 color: colors.ink,
               ),
               if (hasLiveMatch)
@@ -87,8 +85,8 @@ class TournamentBracketView extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
-                        width: 6.w,
-                        height: 6.w,
+                        width: 6,
+                        height: 6,
                         decoration: BoxDecoration(
                           color: colors.isDark
                               ? colors.secondaryAccent
@@ -99,7 +97,7 @@ class TournamentBracketView extends StatelessWidget {
                       const SizedBox(width: AppSpacingTokens.s4),
                       AppText(
                         text: AppStrings.liveNow.tr(),
-                        fontSize: AppTypographyTokens.overlineSize,
+                        variant: AppTextVariant.overline,
                         fontWeight: FontWeight.w700,
                         color: colors.isDark
                             ? colors.secondaryAccent
@@ -117,8 +115,8 @@ class TournamentBracketView extends StatelessWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             final columnWidth = rounds.length == 1
-                ? (constraints.maxWidth - 32.w).clamp(200.w, 380.w)
-                : 196.w;
+                ? (constraints.maxWidth - 32).clamp(200, 380)
+                : 196;
             return SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
@@ -135,10 +133,9 @@ class TournamentBracketView extends StatelessWidget {
                     for (var rIdx = 0; rIdx < rounds.length; rIdx++) ...[
                       if (rIdx > 0)
                         SizedBox(
-                          width: 22.w,
+                          width: 22,
                           child: Center(
                             child: Container(
-                              height: 1.5,
                               color: colors.borderStrong,
                             ),
                           ),
@@ -146,7 +143,7 @@ class TournamentBracketView extends StatelessWidget {
                       _buildRoundColumn(
                         context: context,
                         colors: colors,
-                        width: columnWidth,
+                        width: columnWidth.toDouble(),
                         roundMatches: rounds[rIdx],
                         isFinalRound:
                             rIdx == rounds.length - 1 &&
@@ -169,7 +166,7 @@ class TournamentBracketView extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.s16),
           AppText(
             text: AppStrings.thirdPlace.tr(),
-            fontSize: AppTypographyTokens.captionSize,
+            variant: AppTextVariant.caption,
             fontWeight: FontWeight.w700,
             color: colors.warning,
           ),
@@ -179,7 +176,7 @@ class TournamentBracketView extends StatelessWidget {
               final bronzeMatch = bronze;
               if (bronzeMatch == null) return const SizedBox.shrink();
               return SizedBox(
-                width: 196.w,
+                width: 196,
                 child: BracketMatchNode(
                   match: bronzeMatch,
                   onTap: () => onMatchTap?.call(bronzeMatch),
@@ -213,7 +210,7 @@ class TournamentBracketView extends StatelessWidget {
             margin: EdgeInsets.only(bottom: AppSpacingTokens.s8),
             decoration: BoxDecoration(
               color: isFinalRound ? colors.goldSoft : colors.surfaceSunken,
-              borderRadius: BorderRadius.circular(8.r),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -222,7 +219,7 @@ class TournamentBracketView extends StatelessWidget {
                 if (isFinalRound) ...[
                   Icon(
                     Icons.emoji_events_rounded,
-                    size: 13.sp,
+                    size: 13,
                     color: colors.gold,
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),
@@ -230,8 +227,8 @@ class TournamentBracketView extends StatelessWidget {
                 Flexible(
                   child: AppText(
                     text: roundTitle,
-                    fontSize: AppTypographyTokens.overlineSize,
-                    fontWeight: FontWeight.w800,
+                    variant: AppTextVariant.overline,
+                    fontWeight: FontWeight.w700,
                     color: isFinalRound ? colors.gold : colors.inkSecondary,
                     textAlign: TextAlign.center,
                     maxLines: 1,

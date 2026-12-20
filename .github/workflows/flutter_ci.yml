@@ -57,6 +57,9 @@ jobs:
       - name: Analyze
         run: flutter analyze --fatal-infos
 
+      - name: Check design tokens
+        run: dart run tool/check_design_tokens.dart --baseline tool/design_token_baseline.txt
+
       - name: Run tests with coverage
         run: flutter test --coverage
 

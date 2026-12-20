@@ -225,7 +225,7 @@ class _ReasonOption extends StatelessWidget {
                 child: AppText(
                   text: reasonKey.tr(),
                   variant: AppTextVariant.body,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                   color: tokens.ink,
                 ),
               ),

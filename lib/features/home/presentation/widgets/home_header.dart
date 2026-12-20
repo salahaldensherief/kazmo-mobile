@@ -3,7 +3,6 @@ import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/play_spot_icons.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
@@ -85,15 +84,15 @@ class HomeHeader extends StatelessWidget {
             context,
             s.toUpperCase(),
             AppTypographyTokens.overlineSize,
-            weight: FontWeight.w900,
+            weight: FontWeight.w700,
           ),
         )
         .reduce(math.max);
-    return math.max(32.h, line + AppSpacingTokens.s8 + 3);
+    return math.max(32, line + AppSpacingTokens.s8 + 3);
   }
 
   /// Match the actual font metrics, text scaling, padding and glass borders.
-  /// A fixed 120.h clips the search row on short Arabic phone viewports.
+  /// A fixed 120 clips the search row on short Arabic phone viewports.
   double expandedHeight(BuildContext context) {
     final greeting = _lineHeight(
       context,
@@ -101,7 +100,7 @@ class HomeHeader extends StatelessWidget {
       AppTypographyTokens.sectionHeadingSize,
     );
     final location = math.max(
-      13.sp,
+      13,
       _lineHeight(context, currentLocation, AppTypographyTokens.captionSize),
     );
     final identity = greeting + AppSpacingTokens.s4 + location;
@@ -115,7 +114,7 @@ class HomeHeader extends StatelessWidget {
         2;
     final firstRow = math.max(
       identity,
-      math.max(points, math.max(48.0, 38.w + 2)),
+      math.max(points, math.max(48.0, 38 + 2)),
     );
     final searchText =
         TextPainter(
@@ -125,7 +124,7 @@ class HomeHeader extends StatelessWidget {
               context: context,
               fontFamily: FontsManager.getFontFamily(context),
               fontSize: AppTypographyTokens.labelSize,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w600,
             ),
           ),
           textDirection: Directionality.of(context),
@@ -152,7 +151,7 @@ class HomeHeader extends StatelessWidget {
         AppSpacingTokens.s8 +
         search +
         (cities.isEmpty ? 0 : AppSpacingTokens.s8 + _cityHeight(context));
-    return math.max(cities.isEmpty ? 120.h : 165.h, content.ceilToDouble());
+    return math.max(cities.isEmpty ? 120 : 165, content.ceilToDouble());
   }
 
   @override
@@ -180,8 +179,8 @@ class HomeHeader extends StatelessWidget {
                   children: [
                     AppText(
                       text: AppStrings.heyUser.tr(args: [displayName]),
-                      fontSize: AppTypographyTokens.sectionHeadingSize,
-                      fontWeight: FontWeight.w800,
+                      variant: AppTextVariant.heading,
+                      fontWeight: FontWeight.w700,
                       color: colors.ink,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -192,17 +191,17 @@ class HomeHeader extends StatelessWidget {
                           ? const Key('home_turn_on_location_row')
                           : null,
                       onTap: showTurnOnLocation ? onTurnOnLocation : null,
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(12),
                       child: Row(
                         children: [
-                          PlaySpotSvgIcon(PlaySpotIcons.loungePin, size: 14.sp),
+                          PlaySpotSvgIcon(PlaySpotIcons.loungePin, size: 14),
                           const SizedBox(width: AppSpacingTokens.s4),
                           Expanded(
                             child: AppText(
                               text: showTurnOnLocation
                                   ? '${AppStrings.turnOnLocation.tr()} · $currentLocation'
                                   : currentLocation,
-                              fontSize: AppTypographyTokens.captionSize,
+                              variant: AppTextVariant.caption,
                               color: showTurnOnLocation
                                   ? colors.accent
                                   : colors.inkSecondary,
@@ -267,8 +266,8 @@ class HomeHeader extends StatelessWidget {
                         child: AppText(
                           text: AppStrings.searchLoungesHint.tr(),
                           fontFamily: FontsManager.getFontFamily(context),
-                          fontSize: AppTypographyTokens.labelSize,
-                          fontWeight: FontWeight.w500,
+                          variant: AppTextVariant.label,
+                          fontWeight: FontWeight.w600,
                           textAlign: TextAlign.start,
                           color: colors.inkMuted,
                         ),
@@ -314,8 +313,8 @@ class HomeHeader extends StatelessWidget {
                         alignment: Alignment.center,
                         child: AppText(
                           text: AppStrings.automaticCity.tr().toUpperCase(),
-                          fontSize: AppTypographyTokens.overlineSize,
-                          fontWeight: FontWeight.w900,
+                          variant: AppTextVariant.overline,
+                          fontWeight: FontWeight.w700,
                           color: colors.accentText,
                         ),
                       ),
@@ -340,7 +339,7 @@ class HomeHeader extends StatelessWidget {
     return GestureDetector(
       onTap: () => context.pushNamed(RouterKeys.pointsHistory),
       child: Container(
-        height: 38.w,
+        height: 38,
         padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s12),
         decoration: BoxDecoration(
           color: colors.surface,
@@ -351,12 +350,12 @@ class HomeHeader extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.stars_rounded, color: colors.warning, size: 16.sp),
+            Icon(Icons.stars_rounded, color: colors.warning, size: 16),
             const SizedBox(width: AppSpacingTokens.s4),
             AppText(
               text: pointsBalance.toString(),
-              fontSize: AppTypographyTokens.captionSize,
-              fontWeight: FontWeight.w800,
+              variant: AppTextVariant.caption,
+              fontWeight: FontWeight.w700,
               color: colors.ink,
             ),
           ],
@@ -380,8 +379,8 @@ class HomeHeader extends StatelessWidget {
           onTap: () => context.pushNamed(RouterKeys.tournaments),
           child: Center(
             child: Container(
-              width: 38.w,
-              height: 38.w,
+              width: 38,
+              height: 38,
               decoration: BoxDecoration(
                 color: colors.surface,
                 shape: BoxShape.circle,
@@ -389,7 +388,7 @@ class HomeHeader extends StatelessWidget {
                 boxShadow: colors.isDark ? const [] : colors.cardShadow,
               ),
               child: Center(
-                child: PlaySpotSvgIcon(PlaySpotIcons.trophy, size: 19.sp),
+                child: PlaySpotSvgIcon(PlaySpotIcons.trophy, size: 19),
               ),
             ),
           ),
@@ -410,8 +409,8 @@ class HomeHeader extends StatelessWidget {
           onTap: () => context.pushNamed(RouterKeys.notifications),
           child: Center(
             child: Container(
-              width: 38.w,
-              height: 38.w,
+              width: 38,
+              height: 38,
               decoration: BoxDecoration(
                 color: colors.surface,
                 shape: BoxShape.circle,
@@ -425,14 +424,14 @@ class HomeHeader extends StatelessWidget {
                   return Stack(
                     alignment: Alignment.center,
                     children: [
-                      Icon(TablerIcons.bell, color: colors.ink, size: 18.sp),
+                      Icon(TablerIcons.bell, color: colors.ink, size: 18),
                       if (state.unreadCount > 0)
                         PositionedDirectional(
-                          end: 8.w,
-                          top: 8.h,
+                          end: 8,
+                          top: 8,
                           child: Container(
-                            width: 7.w,
-                            height: 7.w,
+                            width: 7,
+                            height: 7,
                             decoration: BoxDecoration(
                               color: colors.danger,
                               shape: BoxShape.circle,
@@ -473,7 +472,7 @@ class HomeHeader extends StatelessWidget {
         child: Center(
           child: AppText(
             text: label,
-            fontSize: AppTypographyTokens.overlineSize,
+            variant: AppTextVariant.overline,
             fontWeight: FontWeight.w700,
             color: isSelected ? colors.onAccent : colors.inkSecondary,
           ),

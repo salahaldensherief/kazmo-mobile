@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/buttons/app_button.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
@@ -18,7 +19,7 @@ import 'package:playspot/features/home/data/models/lounge_model.dart';
 import '../lounge_booking_selection.dart';
 import '../lounge_details_cubit.dart';
 import '../lounge_details_state.dart';
-import 'booking_canteen_offer_dialog.dart';
+import 'booking_canteen_panel.dart';
 
 /// Sticky booking footer: `Starts at` price summary plus the continue action.
 class LoungeDetailsBottomBar extends StatefulWidget {
@@ -31,6 +32,11 @@ class LoungeDetailsBottomBar extends StatefulWidget {
 
 class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
   bool _checkingMenu = false;
+  bool _menuOpen = false;
+  void _closeMenu(bool keepExtras) {
+    if (!keepExtras) context.read<LoungeDetailsCubit>().clearSelectedExtras();
+    setState(() => _menuOpen = false);
+  }
 
   @override
   Widget build(BuildContext context) =>
@@ -46,6 +52,19 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
             a.availabilityLoadFailed != b.availabilityLoadFailed ||
             a.bookedRoomIds != b.bookedRoomIds,
         builder: (context, state) {
+          if (_menuOpen) {
+            return Positioned.fill(
+              child: PopScope<Object?>(
+                canPop: false,
+                onPopInvokedWithResult: (didPop, result) {
+                  if (!didPop && mounted) _closeMenu(true);
+                },
+                child: BlockSemantics(
+                  child: BookingCanteenPanel(onClose: _closeMenu),
+                ),
+              ),
+            );
+          }
           final tokens = AppColorTokens.of(context);
           final lounge = state.lounge ?? widget.lounge;
           final selection = LoungeBookingSelection(state, lounge);
@@ -104,7 +123,9 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
                     onTap: () => _book(context),
                   ),
                 ),
-                if (isActive && state.extras.any((extra) => extra.isAvailable))
+                if (isActive &&
+                    state.extras.any((extra) => extra.isAvailable)) ...[
+                  const SizedBox(height: AppSpacingTokens.s8),
                   AppButton(
                     variant: AppButtonVariant.secondary,
                     content: ButtonContent(label: AppStrings.extras.tr()),
@@ -112,6 +133,7 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
                       onTap: () => _book(context, openMenu: true),
                     ),
                   ),
+                ],
               ],
             ),
           );
@@ -164,19 +186,13 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
         return;
       }
       if (openMenu && hasCanteen) {
-        final keepExtras = await showModalBottomSheet<bool>(
-          context: context,
-          isScrollControlled: true,
-          useSafeArea: true,
-          constraints: const BoxConstraints(maxWidth: 600),
-          backgroundColor: Colors.transparent,
-          builder: (_) => BlocProvider.value(
-            value: cubit,
-            child: const BookingCanteenOfferDialog(),
-          ),
-        );
-        if (!context.mounted || keepExtras == null) return;
-        if (!keepExtras) cubit.clearSelectedExtras();
+        if (LoungeBookingSelection(
+              cubit.state,
+              cubit.state.lounge ?? widget.lounge,
+            ).params !=
+            null) {
+          setState(() => _menuOpen = true);
+        }
         return;
       }
 

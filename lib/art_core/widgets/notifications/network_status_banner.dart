@@ -1,9 +1,7 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_motion_tokens.dart';
@@ -88,10 +86,10 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                     AppMotionTokens.standard,
                   ),
                   padding: EdgeInsets.only(
-                    top: MediaQuery.of(context).padding.top + 6.h,
-                    bottom: 8.h,
-                    left: 16.w,
-                    right: 16.w,
+                    top: MediaQuery.of(context).padding.top + 6,
+                    bottom: 8,
+                    left: 16,
+                    right: 16,
                   ),
                   decoration: BoxDecoration(
                     color: bannerColor.withAlpha((255 * 0.92).round()),
@@ -109,7 +107,7 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                       Icon(
                         isOffline ? TablerIcons.wifi_off : TablerIcons.wifi,
                         color: colors.onAccent,
-                        size: 18.sp,
+                        size: 18,
                       ),
                       const SizedBox(width: AppSpacingTokens.s8),
                       Flexible(
@@ -118,7 +116,7 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                               ? AppStrings.noInternetConnection.tr()
                               : AppStrings.internetRestored.tr(),
                           color: Colors.white,
-                          fontSize: AppTypographyTokens.labelSize,
+                          variant: AppTextVariant.label,
                           fontWeight: FontWeight.bold,
                           textAlign: TextAlign.center,
                           maxLines: 2,

@@ -1,7 +1,5 @@
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import '../../../../art_core/app_strings.dart';
@@ -51,7 +49,7 @@ class SocialButtons extends StatelessWidget {
             AppText(
               text: AppStrings.or.tr(),
               color: colors.inkMuted,
-              fontSize: AppTypographyTokens.overlineSize,
+              variant: AppTextVariant.overline,
               fontWeight: FontWeight.w600,
             ),
             const SizedBox(width: AppSpacingTokens.s8),
@@ -72,13 +70,13 @@ class SocialButtons extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(12),
         child: Container(
-          height: 46.h,
+          height: 46,
           padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s12),
           decoration: BoxDecoration(
             color: colors.accentSoft,
-            borderRadius: BorderRadius.circular(14.r),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: colors.border),
           ),
           child: Row(
@@ -86,8 +84,8 @@ class SocialButtons extends StatelessWidget {
             children: [
               SvgIconWidget(
                 path: image ?? '',
-                height: 18.w,
-                width: 18.w,
+                height: 18,
+                width: 18,
                 matchTextDirection: false,
               ),
               if (label.isNotEmpty) ...[
@@ -98,7 +96,7 @@ class SocialButtons extends StatelessWidget {
                     color: colors.isDark
                         ? colors.secondaryAccent
                         : colors.accent,
-                    fontSize: AppTypographyTokens.captionSize,
+                    variant: AppTextVariant.caption,
                     fontWeight: FontWeight.w700,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
