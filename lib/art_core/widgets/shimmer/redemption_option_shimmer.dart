@@ -12,11 +12,7 @@ class RedemptionOptionShimmer extends StatelessWidget {
         horizontal: AppSpacingTokens.s20,
         vertical: AppSpacingTokens.s8,
       ),
-      child: BaseShimmer(
-        width: double.infinity,
-        height: 100,
-        borderRadius: 20,
-      ),
+      child: BaseShimmer(width: double.infinity, height: 100, borderRadius: 20),
     );
   }
 }

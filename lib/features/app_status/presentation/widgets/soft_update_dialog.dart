@@ -94,11 +94,7 @@ class SoftUpdateDialog extends StatelessWidget {
                   width: 1.5,
                 ),
               ),
-              child: Icon(
-                TablerIcons.sparkles,
-                color: colors.accent,
-                size: 36,
-              ),
+              child: Icon(TablerIcons.sparkles, color: colors.accent, size: 36),
             ),
             SizedBox(height: 16),
             AppText(

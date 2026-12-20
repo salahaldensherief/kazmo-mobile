@@ -18,11 +18,7 @@ class CircleCategoryShimmer extends StatelessWidget {
         separatorBuilder: (context, index) =>
             const SizedBox(width: AppSpacingTokens.s12),
         itemBuilder: (context, index) {
-          return BaseShimmer(
-            width: 80,
-            height: 75,
-            borderRadius: AppSizes.r20,
-          );
+          return BaseShimmer(width: 80, height: 75, borderRadius: AppSizes.r20);
         },
       ),
     );

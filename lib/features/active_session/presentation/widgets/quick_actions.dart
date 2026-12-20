@@ -148,11 +148,7 @@ class QuickActions extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(
-                  Icons.add_alarm_rounded,
-                  color: colors.accent,
-                  size: 18,
-                ),
+                Icon(Icons.add_alarm_rounded, color: colors.accent, size: 18),
                 const SizedBox(width: AppSpacingTokens.s8),
                 AppText(
                   text: AppStrings.extendTime.tr(),

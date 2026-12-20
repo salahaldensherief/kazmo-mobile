@@ -206,11 +206,7 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
         children: [
           Row(
             children: [
-              Icon(
-                Icons.error_outline_rounded,
-                color: colors.danger,
-                size: 18,
-              ),
+              Icon(Icons.error_outline_rounded, color: colors.danger, size: 18),
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: AppText(

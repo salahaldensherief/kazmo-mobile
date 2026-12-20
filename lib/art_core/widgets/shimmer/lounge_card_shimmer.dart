@@ -16,11 +16,7 @@ class LoungeCardShimmer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          BaseShimmer(
-            width: double.infinity,
-            height: 110,
-            borderRadius: 16,
-          ),
+          BaseShimmer(width: double.infinity, height: 110, borderRadius: 16),
           Padding(
             padding: EdgeInsets.all(AppSpacingTokens.s8),
             child: Column(

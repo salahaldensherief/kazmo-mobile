@@ -135,9 +135,7 @@ class TournamentBracketView extends StatelessWidget {
                         SizedBox(
                           width: 22,
                           child: Center(
-                            child: Container(
-                              color: colors.borderStrong,
-                            ),
+                            child: Container(color: colors.borderStrong),
                           ),
                         ),
                       _buildRoundColumn(

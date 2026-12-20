@@ -45,11 +45,7 @@ class QuickRebookHeader extends StatelessWidget {
           ),
         ),
         IconButton(
-          icon: Icon(
-            Icons.close_rounded,
-            color: colors.inkSecondary,
-            size: 20,
-          ),
+          icon: Icon(Icons.close_rounded, color: colors.inkSecondary, size: 20),
           onPressed: onClose,
         ),
       ],

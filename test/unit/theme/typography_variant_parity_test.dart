@@ -41,8 +41,14 @@ void main() {
   test('AppOpticalTokens ratios match measured Tajawal metrics', () {
     expect(AppOpticalTokens.capCentreOffsetRatio, closeTo(0.1735, 1e-6));
     expect(AppOpticalTokens.capCentreFromBoxTopRatio, closeTo(0.3265, 1e-6));
-    expect(AppOpticalTokens.capCentreOffset('Google', 13), closeTo(2.2555, 1e-3));
-    expect(AppOpticalTokens.capCentreOffset('Remember me', 12), closeTo(2.082, 1e-3));
+    expect(
+      AppOpticalTokens.capCentreOffset('Google', 13),
+      closeTo(2.2555, 1e-3),
+    );
+    expect(
+      AppOpticalTokens.capCentreOffset('Remember me', 12),
+      closeTo(2.082, 1e-3),
+    );
     expect(AppOpticalTokens.capCentreOffset('تذكرني', 12), 0.0);
     expect(AppOpticalTokens.containsArabic('جوجل'), isTrue);
     expect(AppOpticalTokens.containsArabic('Google'), isFalse);

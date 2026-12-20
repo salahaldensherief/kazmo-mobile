@@ -81,8 +81,9 @@ void main(List<String> args) {
         RegExp(r'\b\d+\.(?:w|h|r|sp)\b').allMatches(text).length,
     'tracking-scale': (rel, text) {
       var count = 0;
-      for (final m in RegExp(r'\bletterSpacing:\s*(-?\d+(?:\.\d+)?)')
-          .allMatches(text)) {
+      for (final m in RegExp(
+        r'\bletterSpacing:\s*(-?\d+(?:\.\d+)?)',
+      ).allMatches(text)) {
         final v = double.tryParse(m.group(1) ?? '');
         if (v != null && v != 0) count++;
       }
@@ -95,12 +96,13 @@ void main(List<String> args) {
   };
 
   final current = <String, int>{};
-  final files = libDir
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.dart'))
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files =
+      libDir
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
 
   for (final file in files) {
     final rel = file.path.replaceAll('\\', '/');
@@ -127,7 +129,9 @@ void main(List<String> args) {
       final rule = k.split('\t').first;
       totals[rule] = (totals[rule] ?? 0) + (current[k] ?? 0);
     }
-    stdout.writeln('Wrote baseline ($baselinePath): ${sortedKeys.length} entries');
+    stdout.writeln(
+      'Wrote baseline ($baselinePath): ${sortedKeys.length} entries',
+    );
     for (final e in totals.entries) {
       stdout.writeln('  ${e.key}: ${e.value}');
     }
@@ -142,7 +146,9 @@ void main(List<String> args) {
     for (final k in sortedKeys) {
       stdout.writeln('$k\t${current[k]}');
     }
-    stderr.writeln('Design token check failed: ${current.length} file/rule violations.');
+    stderr.writeln(
+      'Design token check failed: ${current.length} file/rule violations.',
+    );
     exit(1);
   }
 
