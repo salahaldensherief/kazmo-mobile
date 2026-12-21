@@ -147,7 +147,6 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
                 children: [
                   KazmoAppBar(
                     title: roundTitle,
-                    onBack: () => Navigator.of(context).maybePop(),
                     end: isLive
                         ? PlaySpotStatusPill(
                             label: AppStrings.live.tr(),

@@ -58,6 +58,9 @@ class KazmoLoungeCard extends StatelessWidget {
   static const double _notchRadius = 8.0;
   static const double _chamfer = 20.0;
 
+  static String _formatPrice(double value) =>
+      NumberFormat('#,##0.##', 'en').format(value);
+
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
@@ -68,7 +71,7 @@ class KazmoLoungeCard extends StatelessWidget {
         : AppStrings.closed.tr();
     final priceLabel = price <= 0
         ? AppStrings.priceOnRequest.tr()
-        : '${AppStrings.from.tr()} ${price.toInt()} ${AppStrings.egp.tr()}';
+        : '${AppStrings.from.tr()} ${_formatPrice(price)} ${AppStrings.egp.tr()}';
     final badgePercent = _resolveDiscountPercent();
 
     return RepaintBoundary(
@@ -96,74 +99,84 @@ class KazmoLoungeCard extends StatelessWidget {
             color: tokens.surface,
             child: InkWell(
               onTap: onTap,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _TicketPriceStub(
-                    height: _stubHeight,
-                    priceLabel: priceLabel,
-                    isOpen: isOpen,
-                    hasDiscount: hasDiscount && price > 0,
-                    originalPriceText: originalPriceText,
-                    discountPercent: badgePercent,
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s4),
-                  SizedBox(
-                    height: compact ? 108 : 120,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      fit: StackFit.expand,
-                      children: [
-                        ClipPath(
-                          clipper: _SlantedPhotoClipper(isRtl: isRtl),
-                          child: _LoungeImage(
-                            imageUrl: imageUrl,
-                            heroTag: heroTag,
-                            isOpen: isOpen,
-                            fallbackColor: isDark
-                                ? tokens.canvas
-                                : tokens.surfaceSubtle,
-                          ),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final photoSection = Stack(
+                    clipBehavior: Clip.none,
+                    fit: StackFit.expand,
+                    children: [
+                      ClipPath(
+                        clipper: _SlantedPhotoClipper(isRtl: isRtl),
+                        child: _LoungeImage(
+                          imageUrl: imageUrl,
+                          heroTag: heroTag,
+                          isOpen: isOpen,
+                          fallbackColor: isDark
+                              ? tokens.canvas
+                              : tokens.surfaceSubtle,
                         ),
+                      ),
+                      PositionedDirectional(
+                        top: 0,
+                        start: 0,
+                        child: _TicketStatusTag(
+                          label: statusLabel,
+                          isOpen: isOpen,
+                        ),
+                      ),
+                      if (favoriteButton != null)
                         PositionedDirectional(
-                          top: 0,
-                          start: 0,
-                          child: _TicketStatusTag(
-                            label: statusLabel,
-                            isOpen: isOpen,
-                          ),
+                          bottom: -8,
+                          end: 4,
+                          child: favoriteButton ?? const SizedBox.shrink(),
                         ),
-                        if (favoriteButton != null)
-                          PositionedDirectional(
-                            bottom: -8,
-                            end: 4,
-                            child: favoriteButton ?? const SizedBox.shrink(),
-                          ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      AppSpacingTokens.s12,
-                      AppSpacingTokens.s8,
-                      AppSpacingTokens.s12,
-                      AppSpacingTokens.s12,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _TitleRatingRow(name: name, rating: rating),
-                        const SizedBox(height: AppSpacingTokens.s4),
-                        _LocationDistanceRow(
-                          location: location,
-                          distance: distance,
+                    ],
+                  );
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    mainAxisSize: constraints.hasBoundedHeight
+                        ? MainAxisSize.max
+                        : MainAxisSize.min,
+                    children: [
+                      _TicketPriceStub(
+                        height: _stubHeight,
+                        priceLabel: priceLabel,
+                        isOpen: isOpen,
+                        hasDiscount: hasDiscount && price > 0,
+                        originalPriceText: originalPriceText,
+                        discountPercent: badgePercent,
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s4),
+                      if (constraints.hasBoundedHeight)
+                        Expanded(child: photoSection)
+                      else
+                        SizedBox(
+                          height: compact ? 132 : 148,
+                          child: photoSection,
                         ),
-                      ],
-                    ),
-                  ),
-                ],
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          AppSpacingTokens.s12,
+                          AppSpacingTokens.s8,
+                          AppSpacingTokens.s12,
+                          AppSpacingTokens.s12,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _TitleRatingRow(name: name, rating: rating),
+                            const SizedBox(height: AppSpacingTokens.s8),
+                            _LocationDistanceRow(
+                              location: location,
+                              distance: distance,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
@@ -210,7 +223,7 @@ class LoungeCard extends StatelessWidget {
         : lounge.pricePerHour;
     final discountNote = hasDiscount
         ? '${AppStrings.saveAmount.tr(args: ['${lounge.discountPercentage}%'])} \u00B7 '
-              '${AppStrings.from.tr()} ${lounge.pricePerHour.toInt()} ${AppStrings.egp.tr()}'
+              '${AppStrings.from.tr()} ${KazmoLoungeCard._formatPrice(lounge.pricePerHour)} ${AppStrings.egp.tr()}'
         : null;
 
     return KazmoLoungeCard(
@@ -223,7 +236,9 @@ class LoungeCard extends StatelessWidget {
       price: discountedPrice,
       hasDiscount: hasDiscount,
       discountPercentage: hasDiscount ? lounge.discountPercentage : null,
-      originalPriceText: hasDiscount ? '${lounge.pricePerHour.toInt()}' : null,
+      originalPriceText: hasDiscount
+          ? KazmoLoungeCard._formatPrice(lounge.pricePerHour)
+          : null,
       discountNote: discountNote,
       heroTag: heroTag,
       compact: compact,
@@ -420,7 +435,7 @@ class _TitleRatingRow extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Icon(Icons.star_rounded, size: 13, color: tokens.warning),
+                Icon(Icons.star_rounded, size: 15, color: tokens.warning),
                 const SizedBox(width: AppSpacingTokens.s4),
                 AppText(
                   text: rating.toStringAsFixed(1),
@@ -460,7 +475,7 @@ class _LocationDistanceRow extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Icon(Icons.location_on_outlined, size: 12, color: tokens.ink2),
+                Icon(Icons.location_on_outlined, size: 14, color: tokens.ink2),
                 const SizedBox(width: AppSpacingTokens.s4),
                 Expanded(
                   child: AppText(
@@ -481,7 +496,7 @@ class _LocationDistanceRow extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Icon(Icons.near_me_outlined, size: 12, color: tokens.ink2),
+              Icon(Icons.near_me_outlined, size: 14, color: tokens.ink2),
               const SizedBox(width: AppSpacingTokens.s4),
               AppText(
                 text: distanceText,

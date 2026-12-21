@@ -234,17 +234,18 @@ void main() {
     await tester.pumpWidget(
       _app(const PriceWidget(amountText: '192.00', showCurrency: false)),
     );
-    final amount = tester.widget<RichText>(
-      find.byWidgetPredicate(
-        (widget) => widget is RichText && widget.text.toPlainText() == '192.00',
-      ),
+    final direction = tester.widget<Directionality>(
+      find
+          .ancestor(
+            of: find.text('192.00'),
+            matching: find.byType(Directionality),
+          )
+          .first,
     );
-    expect(amount.textDirection, TextDirection.ltr);
-    final amountSpan = (amount.text as TextSpan).children!
-        .whereType<TextSpan>()
-        .first;
+    expect(direction.textDirection, TextDirection.ltr);
+    final amountText = tester.widget<Text>(find.text('192.00'));
     expect(
-      amountSpan.style?.fontFeatures,
+      amountText.style?.fontFeatures,
       contains(const FontFeature.tabularFigures()),
     );
 
@@ -258,16 +259,13 @@ void main() {
         ),
       ),
     );
-    final pair = tester.widget<RichText>(
-      find.byWidgetPredicate(
-        (widget) =>
-            widget is RichText && widget.text.toPlainText().contains('192.00'),
-      ),
+    expect(find.text('192.00'), findsOneWidget);
+    final originalText = tester.widget<Text>(find.text('240.00'));
+    expect(originalText.style?.decoration, TextDecoration.lineThrough);
+    expect(
+      originalText.style?.fontFeatures,
+      contains(const FontFeature.tabularFigures()),
     );
-    final pairSpan = pair.text as TextSpan;
-    final originalSpan = pairSpan.children!.first as TextSpan;
-    expect(originalSpan.text, '240.00');
-    expect(originalSpan.style?.decoration, TextDecoration.lineThrough);
 
     await tester.pumpWidget(
       _app(

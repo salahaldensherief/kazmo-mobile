@@ -59,7 +59,8 @@ class MyBookingsList extends StatelessWidget {
                         title: emptyTitle.tr(),
                         icon: emptyIcon,
                         actionLabel: AppStrings.findALounge.tr(),
-                        onAction: () => context.goNamed(RouterKeys.home),
+                        onAction: () =>
+                            context.goNamed(RouterKeys.home, extra: 0),
                       ),
                     ),
                   ),

@@ -143,4 +143,52 @@ void main() {
       expect(bodies[2].containsKey('p_radius_km'), isFalse);
     },
   );
+
+  test(
+    'concurrent discover_lounges calls both fall back cleanly on PGRST202',
+    () async {
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      final client = SupabaseClient(
+        'http://127.0.0.1:${server.port}',
+        'fixture-public-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
+      final sub = server.listen((request) async {
+        final body = Map<String, dynamic>.from(
+          jsonDecode(await utf8.decoder.bind(request).join()) as Map,
+        );
+        request.response.headers.contentType = ContentType.json;
+        if (body.containsKey('p_radius_km')) {
+          request.response.statusCode = 404;
+          request.response.write(
+            jsonEncode({
+              'code': 'PGRST202',
+              'message': 'Could not find function discover_lounges',
+            }),
+          );
+        } else {
+          request.response.statusCode = 200;
+          request.response.write(
+            jsonEncode([
+              {'id': 'concurrent-lounge', 'name': 'Concurrent Lounge'},
+            ]),
+          );
+        }
+        await request.response.close();
+      });
+      addTearDown(() async {
+        await sub.cancel();
+        await client.dispose();
+        await server.close(force: true);
+      });
+
+      final ds = HomeRemoteDataSourceImpl(client);
+      final results = await Future.wait([
+        ds.getLounges(const GetLoungesParams()),
+        ds.getLounges(const GetLoungesParams()),
+      ]);
+      expect(results[0].single.id, 'concurrent-lounge');
+      expect(results[1].single.id, 'concurrent-lounge');
+    },
+  );
 }

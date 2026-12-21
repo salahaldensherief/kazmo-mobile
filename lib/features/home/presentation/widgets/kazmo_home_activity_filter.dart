@@ -27,9 +27,8 @@ class KazmoHomeActivityFilter extends StatelessWidget {
     final count = selectedCategoryIds.length;
     final label = AppStrings.filterByActivity.tr();
     return AppButton(
-      variant: count > 0
-          ? AppButtonVariant.primary
-          : AppButtonVariant.secondary,
+      variant: AppButtonVariant.primary,
+      fixedPrimary: true,
       content: ButtonContent(
         label: count > 0 ? '$label ($count)' : label,
         icon: const Icon(Icons.tune_rounded),

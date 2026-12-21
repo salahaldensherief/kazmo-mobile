@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
+import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/theme_mode_controller.dart';
@@ -82,8 +84,19 @@ class ThemeModeSelector extends StatelessWidget {
                     AppStrings.themeSystem.tr(),
                   ],
                   selectedIndex: selectedIndex >= 0 ? selectedIndex : 2,
-                  onChanged: (index) =>
-                      ThemeModeController.instance.setMode(_modes[index]),
+                  onChanged: (index) {
+                    final nextMode = _modes[index];
+                    if (nextMode == mode) return;
+                    final router = GoRouter.maybeOf(context);
+                    if (router != null) {
+                      router.goNamed(RouterKeys.splash, extra: 'relaunch');
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        ThemeModeController.instance.setMode(nextMode);
+                      });
+                    } else {
+                      ThemeModeController.instance.setMode(nextMode);
+                    }
+                  },
                 ),
               ),
             ],

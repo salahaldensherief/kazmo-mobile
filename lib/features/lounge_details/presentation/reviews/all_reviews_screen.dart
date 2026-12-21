@@ -41,7 +41,6 @@ class AllReviewsScreen extends StatelessWidget {
             KazmoAppBar(
               title: AppStrings.reviews.tr(),
               subline: loungeName.trim().isEmpty ? null : loungeName,
-              onBack: () => Navigator.of(context).maybePop(),
             ),
             Expanded(child: _body(context)),
           ],

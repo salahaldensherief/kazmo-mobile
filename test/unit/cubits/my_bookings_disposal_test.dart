@@ -41,4 +41,31 @@ void main() {
       () => repository.getMyBookings(forceRefresh: any(named: 'forceRefresh')),
     );
   });
+
+  test(
+    'passive refreshBookingsIfStale coalesces with an in-flight fetch',
+    () async {
+      final repository = _Repository();
+      final pending = Completer<Either<Failure, List<BookingModel>>>();
+      when(
+        () =>
+            repository.getMyBookings(forceRefresh: any(named: 'forceRefresh')),
+      ).thenAnswer((_) => pending.future);
+
+      final cubit = MyBookingsCubit(repository);
+      final first = cubit.refreshBookingsIfStale(force: false);
+      // Second passive call (e.g. lazy tab initState) while first is in-flight
+      await cubit.refreshBookingsIfStale(force: false);
+
+      pending.complete(const Right([]));
+      await first;
+      await Future<void>.delayed(Duration.zero);
+      await cubit.close();
+
+      verify(
+        () =>
+            repository.getMyBookings(forceRefresh: any(named: 'forceRefresh')),
+      ).called(1);
+    },
+  );
 }

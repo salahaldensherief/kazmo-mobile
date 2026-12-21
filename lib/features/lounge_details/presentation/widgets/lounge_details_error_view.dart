@@ -17,10 +17,7 @@ class LoungeDetailsErrorView extends StatelessWidget {
       bottom: false,
       child: Column(
         children: [
-          KazmoAppBar(
-            title: AppStrings.loungeVenue.tr(),
-            onBack: () => Navigator.of(context).maybePop(),
-          ),
+          KazmoAppBar(title: AppStrings.loungeVenue.tr()),
           Expanded(
             child: KazmoErrorState(
               title: AppStrings.somethingWentWrong,

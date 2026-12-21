@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/router/router_keys.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/widgets/badges/play_spot_status_pill.dart';
 import '../../../../art_core/widgets/layout/app_dialog.dart';
@@ -47,43 +49,52 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    return BlocListener<ActiveSessionCubit, ActiveSessionState>(
-      listenWhen: (previous, current) =>
-          previous.status != current.status ||
-          previous.extendStatus != current.extendStatus ||
-          previous.orderStatus != current.orderStatus ||
-          previous.staffRequestStatus != current.staffRequestStatus ||
-          previous.session?.extensionStatus !=
-              current.session?.extensionStatus ||
-          previous.session?.endTime != current.session?.endTime,
-      listener: _handleStateChange,
-      child: Scaffold(
-        backgroundColor: tokens.canvas,
-        body: SafeArea(
-          bottom: false,
-          child: Column(
-            children: [
-              BlocSelector<ActiveSessionCubit, ActiveSessionState, bool>(
-                selector: (state) =>
-                    state.status == ActiveSessionStatus.loaded &&
-                    state.session != null,
-                builder: (context, isLive) => KazmoAppBar(
-                  title: AppStrings.activeSession.tr(),
-                  onBack: () => Navigator.of(context).maybePop(),
-                  end: isLive
-                      ? PlaySpotStatusPill(
-                          label: AppStrings.live.tr(),
-                          tone: PlaySpotStatusTone.success,
-                          showDot: true,
-                        )
-                      : null,
+    final router = GoRouter.maybeOf(context);
+    final canPopRoute =
+        Navigator.canPop(context) || (router?.canPop() ?? false);
+    return PopScope(
+      canPop: canPopRoute,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        router?.goNamed(RouterKeys.home, extra: 0);
+      },
+      child: BlocListener<ActiveSessionCubit, ActiveSessionState>(
+        listenWhen: (previous, current) =>
+            previous.status != current.status ||
+            previous.extendStatus != current.extendStatus ||
+            previous.orderStatus != current.orderStatus ||
+            previous.staffRequestStatus != current.staffRequestStatus ||
+            previous.session?.extensionStatus !=
+                current.session?.extensionStatus ||
+            previous.session?.endTime != current.session?.endTime,
+        listener: _handleStateChange,
+        child: Scaffold(
+          backgroundColor: tokens.canvas,
+          body: SafeArea(
+            bottom: false,
+            child: Column(
+              children: [
+                BlocSelector<ActiveSessionCubit, ActiveSessionState, bool>(
+                  selector: (state) =>
+                      state.status == ActiveSessionStatus.loaded &&
+                      state.session != null,
+                  builder: (context, isLive) => KazmoAppBar(
+                    title: AppStrings.activeSession.tr(),
+                    end: isLive
+                        ? PlaySpotStatusPill(
+                            label: AppStrings.live.tr(),
+                            tone: PlaySpotStatusTone.success,
+                            showDot: true,
+                          )
+                        : null,
+                  ),
                 ),
-              ),
-              const Expanded(child: ActiveSessionBody()),
-            ],
+                const Expanded(child: ActiveSessionBody()),
+              ],
+            ),
           ),
+          bottomNavigationBar: _buildExtensionPrompt(context),
         ),
-        bottomNavigationBar: _buildExtensionPrompt(context),
       ),
     );
   }

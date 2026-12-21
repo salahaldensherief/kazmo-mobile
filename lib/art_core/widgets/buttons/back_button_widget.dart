@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../app_strings.dart';
+import '../../router/router_keys.dart';
 import '../../theme/play_spot_theme.dart';
 
 class BackButtonWidget extends StatelessWidget {
@@ -37,10 +38,15 @@ class BackButtonWidget extends StatelessWidget {
               onTap:
                   onPressed ??
                   () {
-                    if (context.canPop()) {
-                      context.pop();
-                    } else if (Navigator.canPop(context)) {
-                      Navigator.pop(context);
+                    if (Navigator.canPop(context)) {
+                      Navigator.of(context).maybePop();
+                      return;
+                    }
+                    final router = GoRouter.maybeOf(context);
+                    if (router != null && router.canPop()) {
+                      router.pop();
+                    } else if (router != null) {
+                      router.goNamed(RouterKeys.home, extra: 0);
                     }
                   },
               child: Center(

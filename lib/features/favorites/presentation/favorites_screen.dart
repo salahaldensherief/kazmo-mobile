@@ -105,8 +105,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                       icon: Icons.favorite_border_rounded,
                                       actionLabel: AppStrings.discoverLounges
                                           .tr(),
-                                      onAction: () =>
-                                          context.goNamed(RouterKeys.home),
+                                      onAction: () => context.goNamed(
+                                        RouterKeys.home,
+                                        extra: 0,
+                                      ),
                                     ),
                                   ),
                                 ),

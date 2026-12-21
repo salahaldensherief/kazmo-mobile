@@ -37,7 +37,15 @@ class ActiveSessionWatcher {
 
   void _start() {
     _auth = _client.auth.onAuthStateChange.listen((state) {
-      _bind(state.session?.user.id);
+      final nextUserId = state.session?.user.id;
+      // Ignore the immediate initialSession replay when _bind already ran for
+      // this exact user so startup does not fire a duplicate session RPC.
+      if (state.event == AuthChangeEvent.initialSession &&
+          _userId == nextUserId &&
+          _generation > 0) {
+        return;
+      }
+      _bind(nextUserId);
     });
     _bind(_client.auth.currentUser?.id);
   }

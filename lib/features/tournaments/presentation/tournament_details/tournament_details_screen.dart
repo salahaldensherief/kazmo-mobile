@@ -79,10 +79,7 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
               return SafeArea(
                 child: Column(
                   children: [
-                    KazmoAppBar(
-                      title: AppStrings.tournamentDetails.tr(),
-                      onBack: () => Navigator.of(context).maybePop(),
-                    ),
+                    KazmoAppBar(title: AppStrings.tournamentDetails.tr()),
                     Expanded(
                       child: KazmoErrorState(
                         title:
@@ -117,7 +114,15 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
                     TournamentDetailsHero(
                       tournament: tournament,
                       totalPrize: totalPrize,
-                      onBack: () => Navigator.of(context).maybePop(),
+                      onBack: () {
+                        if (Navigator.canPop(context)) {
+                          Navigator.of(context).maybePop();
+                          return;
+                        }
+                        GoRouter.maybeOf(
+                          context,
+                        )?.goNamed(RouterKeys.home, extra: 0);
+                      },
                       onShare: () => _shareTournament(tournament),
                     ),
                     Padding(

@@ -124,7 +124,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
           .rpc('discover_lounges', params: requestParams)
           .timeout(const Duration(seconds: 12));
     } on PostgrestException catch (e) {
-      if (_discoverSupportsRadius && e.code == 'PGRST202') {
+      if (requestParams.containsKey('p_radius_km') && e.code == 'PGRST202') {
         _discoverSupportsRadius = false;
         final legacyParams = Map<String, dynamic>.from(fullParams)
           ..remove('p_radius_km');

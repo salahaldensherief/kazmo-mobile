@@ -43,10 +43,7 @@ class _TournamentHistoryScreenState extends State<TournamentHistoryScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            KazmoAppBar(
-              title: AppStrings.myTournamentHistory.tr(),
-              onBack: () => Navigator.of(context).maybePop(),
-            ),
+            KazmoAppBar(title: AppStrings.myTournamentHistory.tr()),
             Expanded(
               child:
                   BlocBuilder<TournamentHistoryCubit, TournamentHistoryState>(

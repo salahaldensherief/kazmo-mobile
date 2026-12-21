@@ -61,8 +61,13 @@ class BookingNotificationStrategy implements NotificationActionStrategy {
         pathParameters: {'id': bookingId},
         extra: {'initialTab': initialTab},
       );
+    } else if (initialTab != null) {
+      context.pushNamed(
+        RouterKeys.myBookings,
+        extra: {'initialTab': initialTab},
+      );
     } else {
-      context.goNamed(RouterKeys.myBookings, extra: {'initialTab': initialTab});
+      context.goNamed(RouterKeys.home, extra: 1);
     }
     return NotificationHandleOutcome.handled;
   }

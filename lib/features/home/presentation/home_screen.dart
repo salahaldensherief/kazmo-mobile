@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -91,18 +93,20 @@ class _HomeViewState extends State<_HomeView> {
     );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && widget.isActive) _initializeHome();
+      if (mounted && widget.isActive) unawaited(_initializeHome());
     });
   }
 
-  void _initializeHome() {
+  Future<void> _initializeHome() async {
     if (_initialized) return;
     _initialized = true;
-    _homeCubit.init();
-    _homeCubit.startLocationListening();
     context.read<NotificationsCubit>().getNotifications(
       context.locale.languageCode,
     );
+    await _homeCubit.init();
+    if (mounted && widget.isActive) {
+      _homeCubit.startLocationListening();
+    }
   }
 
   @override
@@ -114,7 +118,7 @@ class _HomeViewState extends State<_HomeView> {
         _homeCubit.startLocationListening();
       } else {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted && widget.isActive) _initializeHome();
+          if (mounted && widget.isActive) unawaited(_initializeHome());
         });
       }
     } else {
@@ -332,6 +336,7 @@ class _HomeScrollView extends StatelessWidget {
                 horizontal: AppSpacingTokens.s16,
               ),
               child: KazmoSegmentedControl(
+                fixedPrimary: true,
                 labels: [
                   state.hasLocation
                       ? AppStrings.nearest.tr()

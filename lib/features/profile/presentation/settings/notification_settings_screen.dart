@@ -88,17 +88,23 @@ class NotificationSettingsScreen extends StatelessWidget {
                                     PlaySpotFilterPill(
                                       label: 'AR',
                                       selected: langCode == 'ar',
-                                      onTap: () => context
-                                          .read<LocaleCubit>()
-                                          .setLocale(context, 'ar'),
+                                      onTap: () =>
+                                          context.read<LocaleCubit>().setLocale(
+                                            context,
+                                            'ar',
+                                            restartFromSplash: true,
+                                          ),
                                     ),
                                     const SizedBox(width: AppSpacingTokens.s4),
                                     PlaySpotFilterPill(
                                       label: 'EN',
                                       selected: langCode == 'en',
-                                      onTap: () => context
-                                          .read<LocaleCubit>()
-                                          .setLocale(context, 'en'),
+                                      onTap: () =>
+                                          context.read<LocaleCubit>().setLocale(
+                                            context,
+                                            'en',
+                                            restartFromSplash: true,
+                                          ),
                                     ),
                                   ],
                                 ),

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../router/router_keys.dart';
 
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_component_tokens.dart';
@@ -103,7 +106,18 @@ class _BackButtonState extends State<_BackButton> {
       custom();
       return;
     }
-    Navigator.of(context).maybePop();
+    if (Navigator.canPop(context)) {
+      Navigator.of(context).maybePop();
+      return;
+    }
+    final router = GoRouter.maybeOf(context);
+    if (router != null && router.canPop()) {
+      router.pop();
+      return;
+    }
+    if (router != null) {
+      router.goNamed(RouterKeys.home, extra: 0);
+    }
   }
 
   @override

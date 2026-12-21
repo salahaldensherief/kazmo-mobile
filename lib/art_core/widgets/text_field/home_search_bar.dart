@@ -32,6 +32,8 @@ class HomeSearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final ownController = controller;
+    final hintText = hint ?? AppStrings.search.tr();
+    final labelStyle = AppTypographyTokens.label(color: tokens.ink);
     final field = Container(
       height: 48,
       decoration: BoxDecoration(
@@ -48,11 +50,10 @@ class HomeSearchBar extends StatelessWidget {
             child: Transform.translate(
               offset: Offset(
                 0,
-                AppOpticalTokens.renderedCapCentreOffset(
+                AppOpticalTokens.renderedCapCentreOffsetForStyle(
                   context: context,
-                  label: hint ?? AppStrings.search.tr(),
-                  fontSize: AppTypographyTokens.labelSize,
-                  fontWeight: AppTypographyTokens.labelWeight,
+                  label: hintText,
+                  style: labelStyle,
                 ),
               ),
               child: TextField(
@@ -60,7 +61,7 @@ class HomeSearchBar extends StatelessWidget {
                 onChanged: onChanged,
                 readOnly: readOnly,
                 onTap: onTap,
-                style: AppTypographyTokens.label(color: tokens.ink),
+                style: labelStyle,
                 cursorColor: tokens.accent,
                 decoration: InputDecoration(
                   isDense: true,
@@ -68,7 +69,7 @@ class HomeSearchBar extends StatelessWidget {
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
                   contentPadding: EdgeInsets.zero,
-                  hintText: hint ?? AppStrings.search.tr(),
+                  hintText: hintText,
                   hintStyle: AppTypographyTokens.label(color: tokens.inkMuted),
                 ),
               ),

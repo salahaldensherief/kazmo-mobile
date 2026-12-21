@@ -60,9 +60,12 @@ enum RoomVisual {
     if (selected != null) {
       return _kind(selected.name) ?? _kind(selected.category) ?? _space(room);
     }
-    final kinds = options.isNotEmpty
-        ? options.map((a) => _kind(a.name) ?? _kind(a.category)).toSet()
-        : room.activityNames.map(_kind).toSet();
+    final kinds =
+        (options.isNotEmpty
+                ? options.map((a) => _kind(a.name) ?? _kind(a.category))
+                : room.activityNames.map(_kind))
+            .whereType<RoomVisual>()
+            .toSet();
     if (kinds.length > 1) return mixed;
     return kinds.firstOrNull ?? _space(room);
   }

@@ -1,6 +1,5 @@
-import 'dart:ui' show lerpDouble;
-
 import 'package:flutter/material.dart';
+import 'package:playspot/art_core/theme/app_motion_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
@@ -25,7 +24,7 @@ class KazmoSplashLockup extends StatelessWidget {
           final fade = const Interval(
             .24,
             .96,
-            curve: Curves.easeOut,
+            curve: AppMotionTokens.easeInOutCurve,
           ).transform(t);
           return Padding(
             padding: const EdgeInsets.symmetric(
@@ -33,14 +32,13 @@ class KazmoSplashLockup extends StatelessWidget {
             ),
             child: FittedBox(
               fit: BoxFit.scaleDown,
-              child: LogoWidget(
-                width: lerpDouble(
-                  start,
-                  AppComponentTokens.splashMarkEnd,
-                  fade,
+              child: MediaQuery.withNoTextScaling(
+                child: LogoWidget(
+                  width:
+                      start + (AppComponentTokens.splashMarkEnd - start) * fade,
+                  fontSize: AppComponentTokens.splashWordmarkSize,
+                  wordmarkProgress: fade,
                 ),
-                fontSize: AppComponentTokens.splashWordmarkSize,
-                wordmarkProgress: fade,
               ),
             ),
           );

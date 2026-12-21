@@ -76,7 +76,6 @@ class _TournamentsFeedScreenState extends State<TournamentsFeedScreen> {
           children: [
             KazmoAppBar(
               title: AppStrings.tournaments.tr(),
-              onBack: () => Navigator.of(context).maybePop(),
               end: TournamentsFeedAppBarActions(
                 onFilterTap: () => _showFilterSheet(context),
                 onHistoryTap: () =>

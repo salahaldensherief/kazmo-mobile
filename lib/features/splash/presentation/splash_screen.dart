@@ -20,7 +20,9 @@ import '../../../core/cache/preference_manager.dart';
 import '../../../core/services/location_service.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  final bool isRelaunch;
+
+  const SplashScreen({super.key, this.isRelaunch = false});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -41,21 +43,47 @@ class _SplashScreenState extends State<SplashScreen>
       duration: const Duration(milliseconds: 950),
     );
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (MediaQuery.disableAnimationsOf(context)) {
-        _revealController.value = 1.0;
-      } else {
-        _revealController.forward();
-      }
-    });
-
-    _handleInitialization();
+    unawaited(_handleInitialization(_playReveal()));
   }
 
-  Future<void> _handleInitialization() async {
+  Future<void> _playReveal() async {
+    // Startup work can delay the first rendered frame. Never let a wall-clock
+    // timer navigate away before the visible reveal has finished.
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _revealController.value = 1;
+      return;
+    }
+    try {
+      await _revealController.forward().orCancel;
+    } on TickerCanceled {
+      // Disposed while another route took over.
+    }
+  }
+
+  Future<void> _handleInitialization(Future<void> reveal) async {
+    if (widget.isRelaunch) {
+      await reveal;
+      if (!mounted) return;
+      final authRepo = sl<AuthRepository>();
+      final user = authRepo.getCurrentUser();
+      final pref = sl<PreferenceManager>();
+      if (user != null) {
+        context.goNamed(RouterKeys.home, extra: 0);
+      } else if (pref.isFirstTime()) {
+        context.goNamed(RouterKeys.onboarding);
+      } else {
+        context.goNamed(RouterKeys.signIn);
+      }
+      return;
+    }
+
     unawaited(_fetchUserLocation());
-    final minDisplayFuture = Future.delayed(const Duration(milliseconds: 1100));
+    final minDisplayFuture = Future.wait<void>([
+      reveal,
+      Future<void>.delayed(const Duration(milliseconds: 1100)),
+    ]);
 
     final appStatusCubit = sl<AppStatusCubit>();
     final statusTypeFuture = appStatusCubit.checkAndListen().timeout(
@@ -159,8 +187,11 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    // The OS launch surface follows system brightness, even with an app override.
-    final brightness = MediaQuery.platformBrightnessOf(context);
+    // Cold launch matches the OS launch surface; relaunch after a theme or
+    // locale change renders directly in the user's selected app brightness.
+    final brightness = widget.isRelaunch
+        ? Theme.of(context).brightness
+        : MediaQuery.platformBrightnessOf(context);
     final tokens = brightness == Brightness.dark
         ? AppColorTokens.dark
         : AppColorTokens.light;

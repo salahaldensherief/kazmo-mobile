@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
+import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_radius_tokens.dart';
@@ -162,10 +163,15 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _onBack() {
-    if (context.canPop()) {
-      context.pop();
-    } else if (Navigator.canPop(context)) {
-      Navigator.pop(context);
+    if (Navigator.canPop(context)) {
+      Navigator.of(context).maybePop();
+      return;
+    }
+    final router = GoRouter.maybeOf(context);
+    if (router != null && router.canPop()) {
+      router.pop();
+    } else if (router != null) {
+      router.goNamed(RouterKeys.home, extra: 0);
     }
   }
 

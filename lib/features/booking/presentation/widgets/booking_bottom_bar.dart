@@ -73,90 +73,107 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                   !_isVerifying);
         final isLoading = state.status == BookingStatus.loading || _isVerifying;
 
+        final totalSummary = Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AppText(
+              text: isOpenTime
+                  ? AppStrings.openTimeDuration.tr()
+                  : AppStrings.bookingEstimatedTotal.tr(),
+              variant: AppTextVariant.overline,
+              color: tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: AppSpacingTokens.s4),
+            if (isOpenTime)
+              AppText(
+                text: AppStrings.openTimeNoUpfrontTotal.tr(),
+                variant: AppTextVariant.subheading,
+                fontWeight: FontWeight.w700,
+                color: tokens.accentText,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              )
+            else
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: PriceWidget(
+                  price: totalPrice,
+                  originalAmount: offerInfo.hasOffer
+                      ? originalTotalPrice
+                      : null,
+                  variant: offerInfo.hasOffer
+                      ? KazmoMoneyVariant.discountPair
+                      : KazmoMoneyVariant.amount,
+                  size: KazmoMoneySize.price,
+                  color: tokens.accentText,
+                ),
+              ),
+          ],
+        );
+
+        final continueButton = AppButton(
+          variant: AppButtonVariant.primary,
+          block: true,
+          loading: isLoading,
+          content: ButtonContent(
+            label: _isVerifying
+                ? AppStrings.checkingAvailability.tr()
+                : AppStrings.continueText.tr(),
+            trailingIcon: _isVerifying
+                ? null
+                : Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 16,
+                    color: tokens.onAccent,
+                  ),
+          ),
+          behavior: ButtonBehavior.tap(
+            isEnabled: canProceed,
+            onTap: () => isOpenTime
+                ? _startOpenTime(context)
+                : _continue(
+                    context,
+                    subtotals,
+                    offerInfo,
+                    totalPrice,
+                    originalTotalPrice,
+                  ),
+          ),
+        );
+
+        final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+
         return StickyBottomBar(
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: Column(
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  if (constraints.maxWidth < 340 || textScale > 1.25) {
+                    return Column(
                       mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        AppText(
-                          text: isOpenTime
-                              ? AppStrings.openTimeDuration.tr()
-                              : AppStrings.bookingEstimatedTotal.tr(),
-                          variant: AppTextVariant.overline,
-                          color: tokens.ink2,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: AppSpacingTokens.s4),
-                        if (isOpenTime)
-                          AppText(
-                            text: AppStrings.openTimeNoUpfrontTotal.tr(),
-                            variant: AppTextVariant.subheading,
-                            fontWeight: FontWeight.w700,
-                            color: tokens.accentText,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          )
-                        else
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: AlignmentDirectional.centerStart,
-                            child: PriceWidget(
-                              price: totalPrice,
-                              originalAmount: offerInfo.hasOffer
-                                  ? originalTotalPrice
-                                  : null,
-                              variant: offerInfo.hasOffer
-                                  ? KazmoMoneyVariant.discountPair
-                                  : KazmoMoneyVariant.amount,
-                              size: KazmoMoneySize.price,
-                              color: tokens.accentText,
-                            ),
-                          ),
+                        totalSummary,
+                        const SizedBox(height: AppSpacingTokens.s12),
+                        continueButton,
                       ],
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacingTokens.s12),
-                  SizedBox(
-                    width: 150,
-                    child: AppButton(
-                      variant: AppButtonVariant.primary,
-                      block: true,
-                      loading: isLoading,
-                      content: ButtonContent(
-                        label: _isVerifying
-                            ? AppStrings.checkingAvailability.tr()
-                            : AppStrings.continueText.tr(),
-                        trailingIcon: _isVerifying
-                            ? null
-                            : Icon(
-                                Icons.arrow_forward_rounded,
-                                size: 16,
-                                color: tokens.onAccent,
-                              ),
-                      ),
-                      behavior: ButtonBehavior.tap(
-                        isEnabled: canProceed,
-                        onTap: () => isOpenTime
-                            ? _startOpenTime(context)
-                            : _continue(
-                                context,
-                                subtotals,
-                                offerInfo,
-                                totalPrice,
-                                originalTotalPrice,
-                              ),
-                      ),
-                    ),
-                  ),
-                ],
+                    );
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(child: totalSummary),
+                      const SizedBox(width: AppSpacingTokens.s12),
+                      SizedBox(width: 156, child: continueButton),
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: AppSpacingTokens.s8),
               Row(
@@ -192,7 +209,7 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
     if (!mounted) return;
     setState(() => _isVerifying = false);
     if (bookingId == null || bookingId.isEmpty || !context.mounted) return;
-    unawaited(context.pushNamed(RouterKeys.activeSession, extra: bookingId));
+    context.goNamed(RouterKeys.activeSession, extra: bookingId);
   }
 
   Future<void> _continue(

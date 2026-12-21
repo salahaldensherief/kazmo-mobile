@@ -261,7 +261,15 @@ class _RoomThumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final url = imageUrl?.trim();
+    // A room photo belongs in the gallery. Keep the selected equipment
+    // recognizable even after a cached photo finishes loading.
+    final url = switch (visual) {
+      RoomVisual.room ||
+      RoomVisual.open ||
+      RoomVisual.vip ||
+      RoomVisual.mixed => imageUrl?.trim(),
+      _ => null,
+    };
     final art = FittedBox(
       fit:
           visual == RoomVisual.vr ||

@@ -33,7 +33,11 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
   Future<void> getMyBookings({bool force = true}) async {
     if (isClosed) return;
     if (_isFetching) {
-      _hasPendingFetch = true;
+      // Only queue a follow-up fetch when an explicit forced refresh/mutation
+      // arrives mid-flight; passive stale checks coalesce with the active load.
+      if (force) {
+        _hasPendingFetch = true;
+      }
       return;
     }
     _isFetching = true;

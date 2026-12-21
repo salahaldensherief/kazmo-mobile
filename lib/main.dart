@@ -9,7 +9,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:playspot/art_core/helper/screens_size_handler.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_theme.dart';
+import 'package:playspot/art_core/widgets/layout/phone_top_inset.dart';
 import 'package:playspot/art_core/theme/play_spot_theme.dart';
 
 import 'package:flutter/foundation.dart';
@@ -233,18 +235,18 @@ class _MyAppState extends State<MyApp> {
                 (mode == ThemeMode.system &&
                     platformBrightness == Brightness.dark);
             final overlayStyle = isDark
-                ? const SystemUiOverlayStyle(
+                ? SystemUiOverlayStyle(
                     statusBarColor: Colors.transparent,
                     statusBarIconBrightness: Brightness.light,
                     statusBarBrightness: Brightness.dark,
-                    systemNavigationBarColor: Color(0xFF0B0C10),
+                    systemNavigationBarColor: AppColorTokens.dark.canvas,
                     systemNavigationBarIconBrightness: Brightness.light,
                   )
-                : const SystemUiOverlayStyle(
+                : SystemUiOverlayStyle(
                     statusBarColor: Colors.transparent,
                     statusBarIconBrightness: Brightness.dark,
                     statusBarBrightness: Brightness.light,
-                    systemNavigationBarColor: Color(0xFFF6F7FB),
+                    systemNavigationBarColor: AppColorTokens.light.canvas,
                     systemNavigationBarIconBrightness: Brightness.dark,
                   );
 
@@ -273,8 +275,10 @@ class _MyAppState extends State<MyApp> {
                 ),
                 routerConfig: _appRouter.router,
                 builder: (context, child) {
-                  return NetworkStatusWrapper(
-                    child: child ?? const SizedBox.shrink(),
+                  return PhoneTopInset(
+                    child: NetworkStatusWrapper(
+                      child: child ?? const SizedBox.shrink(),
+                    ),
                   );
                 },
               ),

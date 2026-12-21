@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:playspot/art_core/router/router_keys.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
 import 'package:playspot/core/cache/preference_manager.dart';
 import 'package:playspot/core/di.dart';
@@ -49,25 +53,44 @@ class LocaleCubit extends Cubit<Locale> {
     }
   }
 
-  Future<void> setLocale(BuildContext context, String languageCode) async {
+  Future<void> setLocale(
+    BuildContext context,
+    String languageCode, {
+    bool restartFromSplash = false,
+  }) async {
     if (state.languageCode == languageCode) return;
 
     final newLocale = Locale(languageCode);
+    final localization = EasyLocalization.of(context);
+    final router = restartFromSplash ? GoRouter.maybeOf(context) : null;
+    if (router != null) {
+      router.goNamed(RouterKeys.splash, extra: 'relaunch');
+    }
+
     await _preferences.saveLanguage(languageCode);
     if (sl.isRegistered<ProfileRepository>()) {
-      try {
-        final repo = sl<ProfileRepository>();
-        await repo.updateLanguage(languageCode);
-        final userId = repo.getCurrentUser()?.id;
-        if (userId != null && userId.isNotEmpty) {
-          _syncedUserIds.add(userId);
+      final repo = sl<ProfileRepository>();
+      final syncFuture = () async {
+        try {
+          await repo.updateLanguage(languageCode);
+          final userId = repo.getCurrentUser()?.id;
+          if (userId != null && userId.isNotEmpty) {
+            _syncedUserIds.add(userId);
+          }
+        } on Object catch (e) {
+          AppLogger.debug('[LocaleCubit] Failed to sync profile language: $e');
         }
-      } on Object catch (e) {
-        AppLogger.debug('[LocaleCubit] Failed to sync profile language: $e');
+      }();
+      if (restartFromSplash) {
+        unawaited(syncFuture);
+      } else {
+        await syncFuture;
       }
     }
     if (isClosed) return;
-    if (context.mounted) {
+    if (localization != null) {
+      await localization.setLocale(newLocale);
+    } else if (context.mounted) {
       await context.setLocale(newLocale);
     }
     if (!isClosed) emit(newLocale);

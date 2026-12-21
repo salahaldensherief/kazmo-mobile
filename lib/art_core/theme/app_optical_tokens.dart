@@ -89,6 +89,20 @@ abstract final class AppOpticalTokens {
     return _runtimeCache[key] = result;
   }
 
+  /// Convenience wrapper that extracts font size, weight, and line height
+  /// directly from a role-based [TextStyle].
+  static double renderedCapCentreOffsetForStyle({
+    required BuildContext context,
+    required String label,
+    required TextStyle style,
+  }) => renderedCapCentreOffset(
+    context: context,
+    label: label,
+    fontSize: style.fontSize ?? AppTypographyTokens.bodySize,
+    fontWeight: style.fontWeight ?? FontWeight.w400,
+    height: style.height,
+  );
+
   /// Returns `true` if [text] contains any Arabic character within the first
   /// three letter runes (`0x0600-0x06FF`, `0xFB50-0xFDFF`, `0xFE70-0xFEFF`).
   ///

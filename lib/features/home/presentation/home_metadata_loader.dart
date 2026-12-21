@@ -19,6 +19,8 @@ class HomeMetadataLoader {
   static const String _citiesCacheTimeKey = 'CITIES_CACHE_TIME';
   static const String _categoriesCacheTimeKey = 'CATEGORIES_CACHE_TIME';
   static const Duration _metaTtl = Duration(hours: 24);
+  Future<List<Map<String, dynamic>>>? _citiesInFlight;
+  Future<void>? _categoriesInFlight;
 
   bool _isCacheValid(String timeKey) {
     final timestampStr = pref.getValue(timeKey);
@@ -63,18 +65,29 @@ class HomeMetadataLoader {
         return cached;
       }
     }
-    final res = await repository.getAvailableCities();
-    return res.fold((_) => <Map<String, dynamic>>[], (cities) {
-      if (cities.isNotEmpty) {
-        update(state.copyWith(availableCities: cities));
-        pref.saveValue(_citiesCacheKey, jsonEncode(cities));
-        pref.saveValue(
-          _citiesCacheTimeKey,
-          DateTime.now().millisecondsSinceEpoch.toString(),
-        );
+    final inFlight = _citiesInFlight;
+    if (inFlight != null) return inFlight;
+
+    final future = () async {
+      try {
+        final res = await repository.getAvailableCities();
+        return res.fold((_) => <Map<String, dynamic>>[], (cities) {
+          if (cities.isNotEmpty) {
+            update(state.copyWith(availableCities: cities));
+            pref.saveValue(_citiesCacheKey, jsonEncode(cities));
+            pref.saveValue(
+              _citiesCacheTimeKey,
+              DateTime.now().millisecondsSinceEpoch.toString(),
+            );
+          }
+          return cities;
+        });
+      } finally {
+        _citiesInFlight = null;
       }
-      return cities;
-    });
+    }();
+    _citiesInFlight = future;
+    return future;
   }
 
   Future<void> loadCategories() async {
@@ -85,22 +98,35 @@ class HomeMetadataLoader {
         return;
       }
     }
-    final res = await repository.getCategories();
-    res.fold((_) => update(state.copyWith(isCategoriesLoading: false)), (cats) {
-      if (cats.isEmpty) {
-        update(state.copyWith(isCategoriesLoading: false));
-        return;
+    final inFlight = _categoriesInFlight;
+    if (inFlight != null) return inFlight;
+
+    final future = () async {
+      try {
+        final res = await repository.getCategories();
+        res.fold((_) => update(state.copyWith(isCategoriesLoading: false)), (
+          cats,
+        ) {
+          if (cats.isEmpty) {
+            update(state.copyWith(isCategoriesLoading: false));
+            return;
+          }
+          update(state.copyWith(categories: cats, isCategoriesLoading: false));
+          pref.saveValue(
+            CachingKey.categoriesCache,
+            jsonEncode(cats.map((e) => e.toJson()).toList()),
+          );
+          pref.saveValue(
+            _categoriesCacheTimeKey,
+            DateTime.now().millisecondsSinceEpoch.toString(),
+          );
+        });
+      } finally {
+        _categoriesInFlight = null;
       }
-      update(state.copyWith(categories: cats, isCategoriesLoading: false));
-      pref.saveValue(
-        CachingKey.categoriesCache,
-        jsonEncode(cats.map((e) => e.toJson()).toList()),
-      );
-      pref.saveValue(
-        _categoriesCacheTimeKey,
-        DateTime.now().millisecondsSinceEpoch.toString(),
-      );
-    });
+    }();
+    _categoriesInFlight = future;
+    return future;
   }
 
   Future<void> loadPromotions() async {

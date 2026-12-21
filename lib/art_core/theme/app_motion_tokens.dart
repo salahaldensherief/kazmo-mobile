@@ -29,6 +29,7 @@ abstract final class AppMotionTokens {
   static const double skeletonShimmerBackgroundWidthFactor = 2.0;
 
   // ─── Motion Curves ───────────────────────────────────────────────────────
+  static const Curve easeInOutCurve = Curves.easeInOutCubic;
   static const Curve standardCurve = Curves.easeOutCubic;
   static const Curve decelerateCurve = Curves.easeOut;
   static const Curve accelerateCurve = Curves.easeIn;

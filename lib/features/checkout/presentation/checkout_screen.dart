@@ -98,7 +98,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final confirmedBooking = state.confirmedBooking;
     if (state.liveBookingStatus == BookingStatus.upcoming &&
         confirmedBooking != null) {
-      BookingConfirmedDialog.showConfirmed(context, confirmedBooking);
+      BookingConfirmedDialog.showConfirmed(
+        context,
+        confirmedBooking,
+        onViewBookings: _goToMyBookings,
+        onClose: _goToHome,
+      );
       return;
     }
 
@@ -114,7 +119,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           state: state,
         ),
         onRetry: () => context.read<CheckoutCubit>().retryAfterRejection(),
-        onCancel: () => context.goNamed(RouterKeys.myBookings),
+        onCancel: () => context.goNamed(RouterKeys.home, extra: 1),
       );
       return;
     }
@@ -172,6 +177,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       description: descriptionKey.tr(),
       slotLabel: _slotLabel(),
       onViewBookings: _goToMyBookings,
+      onClose: _goToHome,
     );
   }
 
@@ -186,10 +192,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   void _goToMyBookings() {
     final navContext = AppRouter.navigatorKey.currentContext ?? context;
-    if (Navigator.of(navContext).canPop()) {
-      Navigator.of(navContext).pop();
-    }
-    navContext.goNamed(RouterKeys.myBookings);
+    navContext.goNamed(RouterKeys.home, extra: 1);
+  }
+
+  void _goToHome() {
+    final navContext = AppRouter.navigatorKey.currentContext ?? context;
+    navContext.goNamed(RouterKeys.home, extra: 0);
   }
 
   void _popNow() {
@@ -203,6 +211,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   void _handleBackAttempt() {
     final state = context.read<CheckoutCubit>().state;
     if (state.status == CheckoutStatus.loading) return;
+    // Once a booking has already been created, never pop back into the stale
+    // booking form where the user could accidentally double-book the slot.
+    if (state.createdBookingId != null) {
+      _goToHome();
+      return;
+    }
     final hasActiveHold =
         state.holdToken != null &&
         !state.isHoldExpired &&

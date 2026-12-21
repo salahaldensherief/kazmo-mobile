@@ -44,12 +44,12 @@ void main() {
               children: [
                 const KazmoTierCard(
                   tier: 'Gold',
-                  multiplier: 'Ã—1.25',
+                  multiplier: '×1.25',
                   points: '450',
                   pointsLabel: 'points available',
                   nextTierText: '550 points to Platinum',
                   progress: 0.45,
-                  progressLabel: '450 / 1000 Â· 45%',
+                  progressLabel: '450 / 1000 · 45%',
                 ),
                 const SizedBox(height: 8),
                 const Row(
@@ -103,7 +103,7 @@ void main() {
     }
   });
 
-  testWidgets('lounge card uses fallback and never a bare discount badge', (
+  testWidgets('lounge card uses fallback and shows ticket discount badge', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -114,13 +114,41 @@ void main() {
           rating: 4.8,
           price: 96,
           hasDiscount: true,
-          discountNote: 'Save 20% Â· was 120 EGP',
+          discountPercentage: 20,
+          originalPriceText: '120',
+          discountNote: 'Save 20% · was 120 EGP',
         ),
       ),
     );
     expect(find.byIcon(Icons.sports_esports_outlined), findsOneWidget);
-    expect(find.text('Save 20% Â· was 120 EGP'), findsOneWidget);
+    expect(find.text('120'), findsOneWidget);
+    expect(find.text('-20%'), findsOneWidget);
+
+    await tester.pumpWidget(
+      _app(
+        const KazmoLoungeCard(
+          name: 'Neon Arena',
+          isOpen: true,
+          rating: 4.8,
+          price: 0,
+          hasDiscount: true,
+          discountPercentage: 20,
+        ),
+      ),
+    );
     expect(find.text('-20%'), findsNothing);
+
+    await tester.pumpWidget(
+      _app(
+        const KazmoLoungeCard(
+          name: 'Neon Arena',
+          isOpen: true,
+          rating: 4.8,
+          price: 96.75,
+        ),
+      ),
+    );
+    expect(find.textContaining('96.75'), findsOneWidget);
   });
 
   testWidgets('all five skeleton variants render', (tester) async {

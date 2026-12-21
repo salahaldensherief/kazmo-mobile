@@ -569,9 +569,18 @@ void main() {
       final sheet = tester.widget<PriceChangedBottomSheet>(sheetFinder);
       expect(sheet.oldPrice, 120);
       expect(sheet.newPrice, 165);
-      expect(find.textContaining('120'), findsOneWidget);
-      expect(find.textContaining('165'), findsOneWidget);
-      expect(find.text('0 EGP'), findsNothing);
+      expect(
+        find.descendant(of: sheetFinder, matching: find.textContaining('120')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: sheetFinder, matching: find.textContaining('165')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: sheetFinder, matching: find.text('0 EGP')),
+        findsNothing,
+      );
 
       // Close sheet and cubit cleanly so no hold timer remains pending.
       Navigator.of(tester.element(sheetFinder)).pop(false);

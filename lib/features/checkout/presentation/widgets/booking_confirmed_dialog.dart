@@ -35,6 +35,7 @@ class BookingConfirmedDialog extends StatelessWidget {
   final String? slotLabel;
   final String? qrData;
   final VoidCallback onViewBookings;
+  final VoidCallback? onClose;
 
   const BookingConfirmedDialog({
     super.key,
@@ -42,6 +43,7 @@ class BookingConfirmedDialog extends StatelessWidget {
     required this.title,
     required this.description,
     required this.onViewBookings,
+    this.onClose,
     this.bookingCode,
     this.slotLabel,
     this.qrData,
@@ -49,8 +51,10 @@ class BookingConfirmedDialog extends StatelessWidget {
 
   static Future<void> showConfirmed(
     BuildContext context,
-    BookingModel booking,
-  ) {
+    BookingModel booking, {
+    VoidCallback? onViewBookings,
+    VoidCallback? onClose,
+  }) {
     final routerContext = context;
     final slotLabel =
         '${BookingDateTimeFormat.dayMonth(context, booking.date)} '
@@ -67,11 +71,20 @@ class BookingConfirmedDialog extends StatelessWidget {
         bookingCode: booking.id,
         slotLabel: slotLabel,
         qrData: 'playspot://booking/${booking.id}',
-        onViewBookings: () {
-          if (routerContext.mounted) {
-            routerContext.goNamed(RouterKeys.myBookings);
-          }
-        },
+        onViewBookings:
+            onViewBookings ??
+            () {
+              if (routerContext.mounted) {
+                routerContext.goNamed(RouterKeys.home, extra: 1);
+              }
+            },
+        onClose:
+            onClose ??
+            () {
+              if (routerContext.mounted) {
+                routerContext.goNamed(RouterKeys.home, extra: 0);
+              }
+            },
       ),
     );
   }
@@ -82,6 +95,7 @@ class BookingConfirmedDialog extends StatelessWidget {
     required String description,
     required String slotLabel,
     required VoidCallback onViewBookings,
+    VoidCallback? onClose,
   }) {
     return showDialog<void>(
       context: context,
@@ -95,6 +109,7 @@ class BookingConfirmedDialog extends StatelessWidget {
         description: description,
         slotLabel: slotLabel,
         onViewBookings: onViewBookings,
+        onClose: onClose,
       ),
     );
   }
@@ -185,7 +200,10 @@ class BookingConfirmedDialog extends StatelessWidget {
                   variant: AppButtonVariant.secondary,
                   content: ButtonContent(label: AppStrings.close.tr()),
                   behavior: ButtonBehavior.tap(
-                    onTap: () => Navigator.of(context).pop(),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onClose?.call();
+                    },
                   ),
                 ),
               ],
@@ -231,13 +249,15 @@ class _StatusPlate extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              PlaySpotStatusPill(
-                label: confirmed
-                    ? AppStrings.bookingStatusPillConfirmed.tr()
-                    : AppStrings.bookingStatusPillPendingReview.tr(),
-                tone: confirmed
-                    ? PlaySpotStatusTone.success
-                    : PlaySpotStatusTone.warning,
+              Flexible(
+                child: PlaySpotStatusPill(
+                  label: confirmed
+                      ? AppStrings.bookingStatusPillConfirmed.tr()
+                      : AppStrings.bookingStatusPillPendingReview.tr(),
+                  tone: confirmed
+                      ? PlaySpotStatusTone.success
+                      : PlaySpotStatusTone.warning,
+                ),
               ),
               if (confirmed && code != null && code.isNotEmpty) ...[
                 const SizedBox(width: AppSpacingTokens.s8),

@@ -143,10 +143,7 @@ class _StateShell extends StatelessWidget {
       bottom: false,
       child: Column(
         children: [
-          KazmoAppBar(
-            title: AppStrings.loungeVenue.tr(),
-            onBack: () => Navigator.of(context).maybePop(),
-          ),
+          KazmoAppBar(title: AppStrings.loungeVenue.tr()),
           Expanded(child: child),
         ],
       ),

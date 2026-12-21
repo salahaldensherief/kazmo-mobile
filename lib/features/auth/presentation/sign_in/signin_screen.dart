@@ -105,7 +105,7 @@ class SignInScreen extends StatelessWidget {
                 const SizedBox(height: AppSpacingTokens.s16),
                 Center(
                   child: InkWell(
-                    onTap: () => context.goNamed(RouterKeys.signUp),
+                    onTap: () => context.pushNamed(RouterKeys.signUp),
                     borderRadius: AppRadiusTokens.pillBorderRadius,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(

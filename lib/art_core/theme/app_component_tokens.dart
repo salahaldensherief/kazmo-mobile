@@ -7,10 +7,13 @@ import 'app_radius_tokens.dart';
 abstract final class AppComponentTokens {
   // Match the visible K in the 288dp Android 12 and 256pt iOS launch assets.
   static const double splashMarkStart = 120;
-  static const double splashMarkCompactStart = 106;
-  static const double splashMarkEnd = 76;
+  static const double splashMarkCompactStart = 256 * 5 / 12;
+  // The painted K occupies 42/64 of its canvas. Match Orbitron's cap height.
+  static const double logoMarkToType = 7 / 6;
   static const double splashWordmarkSize = 48;
+  static const double splashMarkEnd = splashWordmarkSize * logoMarkToType;
 
+  static const double phoneTopInset = 40;
   static const double stepperDetailsWidth = 152;
   static const double roomArtworkWidth = 112;
   static const double roomArtworkHeight = 88;

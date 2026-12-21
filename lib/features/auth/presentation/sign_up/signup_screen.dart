@@ -114,7 +114,9 @@ class SignUpScreen extends StatelessWidget {
                     variant: AppTextVariant.label,
                     fontWeight: FontWeight.w600,
                     color: tokens.accentText,
-                    onTap: () => context.goNamed(RouterKeys.signIn),
+                    onTap: () => context.canPop()
+                        ? context.pop()
+                        : context.goNamed(RouterKeys.signIn),
                   ),
                 ),
               ],
@@ -132,7 +134,7 @@ class SignUpScreen extends StatelessWidget {
         AppStrings.accountCreatedVerifyEmail.tr(),
         type: ToastType.info,
       );
-      context.goNamed(RouterKeys.verifySignupOTP);
+      context.pushNamed(RouterKeys.verifySignupOTP);
       return;
     }
     if (state.status == SignupStatus.successSocial || state.params.isNewUser) {

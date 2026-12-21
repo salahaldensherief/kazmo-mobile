@@ -34,6 +34,7 @@ class AppButton extends StatefulWidget {
   final AppButtonVariant? variant;
   final AppButtonSize size;
   final bool block;
+  final bool fixedPrimary;
   final String? semanticLabel;
   final bool? loading;
   final FocusNode? focusNode;
@@ -46,6 +47,7 @@ class AppButton extends StatefulWidget {
     AppButtonVariant? variant,
     this.size = AppButtonSize.regular,
     this.block = false,
+    this.fixedPrimary = false,
     this.semanticLabel,
     this.loading,
     this.focusNode,
@@ -297,11 +299,12 @@ class _AppButtonState extends State<AppButton>
     }
 
     final isPressed = _pressed;
+    final primary = widget.fixedPrimary ? AppColorTokens.light : tokenColors;
     return switch (variant) {
       AppButtonVariant.primary => _ButtonStyle(
-        background: isPressed ? tokenColors.accentPress : tokenColors.accent,
-        foreground: tokenColors.onAccent,
-        pressed: tokenColors.accentPress,
+        background: isPressed ? primary.accentPress : primary.accent,
+        foreground: primary.onAccent,
+        pressed: primary.accentPress,
       ),
       AppButtonVariant.secondary => _ButtonStyle(
         background: tokenColors.surface,

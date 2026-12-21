@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -41,6 +42,7 @@ void main() {
     'name_ar': 'غرفة PlayStation 5',
     'name_en': 'PlayStation 5 room',
     'activity_names': ['PS5'],
+    'photo_url': 'https://example.invalid/room.jpg',
     'space_type_slug': 'standard_room',
     'max_capacity': 4,
     'hourly_rate_single': 100,
@@ -253,6 +255,23 @@ void main() {
           await screenshot(
             tester,
             'lounge-${width.toInt()}-$locale-$scale-rooms',
+          );
+          final console = find.byKey(const ValueKey('r'));
+          expect(
+            find.descendant(
+              of: console,
+              matching: find.byType(CachedNetworkImage),
+            ),
+            findsNothing,
+          );
+          expect(
+            find.descendant(
+              of: console,
+              matching: find.image(
+                const AssetImage('assets/images/kazmo_room_atlas.png'),
+              ),
+            ),
+            findsOneWidget,
           );
           final card = find.byKey(const ValueKey('busy'));
           await tester.ensureVisible(card);

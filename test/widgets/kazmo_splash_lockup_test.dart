@@ -71,7 +71,23 @@ void main() {
               final k = tester.getCenter(
                 find.byKey(const ValueKey('kazmo-logo-mark')),
               );
+              final mark = tester.getRect(
+                find.byKey(const ValueKey('kazmo-logo-mark')),
+              );
+              if (opacity == 0) {
+                expect(mark.width, closeTo(120, .01));
+              } else if (opacity == 1) {
+                expect(mark.width, closeTo(56, .01));
+              } else {
+                expect(mark.width, inExclusiveRange(56, 120));
+              }
+              expect(mark.center.dy, closeTo(320, .01));
               if (opacity == 1) {
+                final squareEnd = mark.left + mark.width * 54 / 64;
+                expect(
+                  tester.getTopLeft(find.text('AZMO')).dx - squareEnd,
+                  inInclusiveRange(4, 8),
+                );
                 final name = tester.getCenter(find.text('AZMO'));
                 expect(name.dx, greaterThan(k.dx));
                 expect(name.dy, closeTo(k.dy, 1));

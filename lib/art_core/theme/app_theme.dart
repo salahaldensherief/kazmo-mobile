@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -66,6 +67,12 @@ class AppTheme {
 
     return base.copyWith(
       extensions: [colors, colorTokens],
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
       textTheme: base.textTheme.apply(
         fontFamily: effectiveFontFamily,
         bodyColor: colorTokens.ink,

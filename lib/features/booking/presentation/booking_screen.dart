@@ -66,10 +66,7 @@ class _BookingScreenState extends State<BookingScreen>
           bottom: false,
           child: Column(
             children: [
-              KazmoAppBar(
-                title: _title(context),
-                onBack: () => Navigator.of(context).maybePop(),
-              ),
+              KazmoAppBar(title: _title(context)),
               Expanded(child: BookingBody(params: widget.params)),
             ],
           ),

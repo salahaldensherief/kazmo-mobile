@@ -1,3 +1,4 @@
+import 'package:playspot/features/home/presentation/widgets/kazmo_home_activity_filter.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -8,16 +9,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
 import 'package:playspot/art_core/widgets/cards/lounge_card.dart';
 import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
 import 'package:playspot/art_core/widgets/controls/kazmo_segmented_control.dart';
 import 'package:playspot/art_core/widgets/navigation/kazmo_bottom_navigation.dart';
 import 'package:playspot/art_core/widgets/text_field/home_search_bar.dart';
 import 'package:playspot/features/home/presentation/widgets/kazmo_home_header.dart';
+import 'package:playspot/features/home/presentation/widgets/kazmo_home_section_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';
@@ -32,9 +30,14 @@ void main() {
     await EasyLocalization.ensureInitialized();
   });
 
-  for (final isArabic in [false, true]) {
+  for (final (isArabic, dark) in [
+    (false, true),
+    (true, true),
+    (false, false),
+    (true, false),
+  ]) {
     testWidgets(
-      'Home controls and Gaming Ticket LoungeCard render cleanly (ar=$isArabic)',
+      'Home controls and Gaming Ticket LoungeCard render cleanly (ar=$isArabic dark=$dark)',
       (tester) async {
         tester.view.devicePixelRatio = 2.0;
         tester.view.physicalSize = const Size(390 * 2, 844 * 2);
@@ -57,13 +60,15 @@ void main() {
                 locale: context.locale,
                 supportedLocales: context.supportedLocales,
                 localizationsDelegates: context.localizationDelegates,
-                theme: AppTheme.buildDark(),
+                theme: dark ? AppTheme.buildDark() : AppTheme.buildLight(),
                 home: Directionality(
                   textDirection: dir,
                   child: RepaintBoundary(
                     key: captureKey,
                     child: Scaffold(
-                      backgroundColor: AppColorTokens.dark.canvas,
+                      backgroundColor: dark
+                          ? AppColorTokens.dark.canvas
+                          : AppColorTokens.light.canvas,
                       body: SafeArea(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -127,36 +132,22 @@ void main() {
                               ),
                             ),
                             const SizedBox(height: AppSpacingTokens.s12),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpacingTokens.s16,
-                              ),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: AppButton(
-                                      content: ButtonContent(
-                                        label: isArabic ? 'النشاط' : 'Activity',
-                                        icon: const Icon(
-                                          Icons.tune_rounded,
-                                          size: 16,
-                                        ),
-                                      ),
-                                      buttonConfig: ButtonConfig.secondary(),
-                                      behavior: ButtonBehavior.tap(
-                                        onTap: () {},
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                            KazmoHomeSectionHeader(
+                              text: isArabic ? 'جميع الصالات' : 'All lounges',
+                              trailing: isArabic ? '4 صالات' : '4 lounges',
+                              action: KazmoHomeActivityFilter(
+                                categories: const [],
+                                selectedCategoryIds: const [],
+                                isArabic: isArabic,
+                                onChanged: (_) {},
                               ),
                             ),
-                            const SizedBox(height: AppSpacingTokens.s12),
                             Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: AppSpacingTokens.s16,
                               ),
                               child: KazmoSegmentedControl(
+                                fixedPrimary: true,
                                 labels: isArabic
                                     ? const ['الأقرب', 'الأعلى تقييماً']
                                     : const ['Nearest', 'Top Rated'],
@@ -274,7 +265,7 @@ void main() {
             final img = await boundary.toImage(pixelRatio: 2.0);
             final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
             await File(
-              '$outDir/home-ticket-${isArabic ? 'ar' : 'en'}.png',
+              '$outDir/home-ticket-${dark ? '' : 'light-'}${isArabic ? 'ar' : 'en'}.png',
             ).writeAsBytes(bytes!.buffer.asUint8List());
           });
         }

@@ -23,7 +23,6 @@ import 'package:playspot/features/profile/presentation/settings/notification_set
 import 'package:playspot/features/search/presentation/search_screen.dart';
 import 'package:playspot/features/search/presentation/search_cubit.dart';
 import 'package:playspot/features/splash/presentation/splash_screen.dart';
-import 'package:playspot/art_core/widgets/layout/swipe_back_wrapper.dart';
 import '../../core/di.dart';
 import '../../features/auth/data/models/user_model.dart';
 import '../../features/auth/presentation/forgot_password/otp_verification_screen.dart';
@@ -83,6 +82,8 @@ class AppRouter {
   StreamSubscription<AuthState>? _authStateSubscription;
   final Future<void> Function()? _onSessionEnded;
   GoRouter? _activeRouterOverride;
+  GoRouterState? _lastHomeState;
+  int _homeTabRequestVersion = 0;
 
   AppRouter({
     Stream<AuthState>? authStateStream,
@@ -197,7 +198,7 @@ class AppRouter {
   }) {
     return MaterialPage<T>(
       key: ValueKey('${state.pageKey.value}_${state.uri}'),
-      child: SwipeBackWrapper(child: child),
+      child: child,
     );
   }
 
@@ -241,6 +242,16 @@ class AppRouter {
         return RouterKeys.bannedAccount;
       }
       return null;
+    }
+
+    // Authenticated user with a complete, active profile should never stay
+    // trapped on onboarding, sign-in, or sign-up screens.
+    final isGuestOnlyAuthPath =
+        currentPath == RouterKeys.onboarding ||
+        currentPath == RouterKeys.signIn ||
+        currentPath == RouterKeys.signUp;
+    if (isGuestOnlyAuthPath && !isPhoneMissing) {
+      return RouterKeys.home;
     }
 
     // Live System Maintenance Guard with fresh active session check
@@ -317,7 +328,7 @@ class AppRouter {
             pageBuilder: (context, state) => _buildPage(
               context: context,
               state: state,
-              child: const SplashScreen(),
+              child: SplashScreen(isRelaunch: state.extra == 'relaunch'),
             ),
           ),
           GoRoute(
@@ -436,11 +447,14 @@ class AppRouter {
             },
           ),
 
-          // Authenticated ShellRoute - loaded only when user enters authenticated screens
+          // Authenticated ShellRoute - single unified Navigator for all
+          // authenticated screens so pushes/pops share one stack and HomeCubit
+          // survives transitions to LoungeDetails, Booking, Checkout, etc.
           ShellRoute(
             builder: (context, state, child) {
               return AppProviderScope(
                 providers: [
+                  BlocProvider(create: (context) => sl<HomeCubit>()),
                   BlocProvider(create: (context) => sl<FavoritesCubit>()),
                   BlocProvider(create: (context) => sl<ProfileCubit>()),
                   BlocProvider(create: (context) => sl<NotificationsCubit>()),
@@ -452,67 +466,65 @@ class AppRouter {
               );
             },
             routes: [
-              // Routes that share Cubits in MainScreen
-              ShellRoute(
-                builder: (context, state, child) {
-                  return BlocProvider(
-                    create: (context) => sl<HomeCubit>(),
-                    child: child,
+              GoRoute(
+                path: RouterKeys.home,
+                name: RouterKeys.home,
+                pageBuilder: (context, state) {
+                  final explicitIndex = state.extra is int
+                      ? state.extra as int
+                      : null;
+                  final index = explicitIndex ?? 0;
+                  if (!identical(state, _lastHomeState)) {
+                    _lastHomeState = state;
+                    if (explicitIndex != null) {
+                      _homeTabRequestVersion++;
+                    }
+                  }
+                  return _buildPage(
+                    context: context,
+                    state: state,
+                    child: MainScreen(
+                      initialIndex: index,
+                      tabRequestVersion: _homeTabRequestVersion,
+                    ),
                   );
                 },
-                routes: [
-                  GoRoute(
-                    path: RouterKeys.home,
-                    name: RouterKeys.home,
-                    pageBuilder: (context, state) {
-                      final index = state.extra is int ? state.extra as int : 0;
-                      return _buildPage(
-                        context: context,
-                        state: state,
-                        child: MainScreen(
-                          key: ValueKey(index),
-                          initialIndex: index,
-                        ),
-                      );
-                    },
+              ),
+              GoRoute(
+                path: RouterKeys.search,
+                name: RouterKeys.search,
+                pageBuilder: (context, state) => _buildPage(
+                  context: context,
+                  state: state,
+                  child: BlocProvider(
+                    create: (context) => sl<SearchCubit>()..search(),
+                    child: const SearchScreen(),
                   ),
-                  GoRoute(
-                    path: RouterKeys.search,
-                    name: RouterKeys.search,
-                    pageBuilder: (context, state) => _buildPage(
-                      context: context,
-                      state: state,
-                      child: BlocProvider(
-                        create: (context) => sl<SearchCubit>()..search(),
-                        child: const SearchScreen(),
-                      ),
+                ),
+              ),
+              GoRoute(
+                path: RouterKeys.myBookings,
+                name: RouterKeys.myBookings,
+                pageBuilder: (context, state) {
+                  final extraMap = state.extra is Map<String, dynamic>
+                      ? state.extra as Map<String, dynamic>
+                      : null;
+                  final tabParam = state.uri.queryParameters['tab'];
+                  final initialTab =
+                      extraMap?['initialTab'] as int? ??
+                      (tabParam != null ? int.tryParse(tabParam) : null);
+                  final highlightedId =
+                      extraMap?['highlightedBookingId'] as String? ??
+                      state.uri.queryParameters['id'];
+                  return _buildPage(
+                    context: context,
+                    state: state,
+                    child: MyBookingsScreen(
+                      highlightedBookingId: highlightedId,
+                      initialTabIndex: initialTab,
                     ),
-                  ),
-                  GoRoute(
-                    path: RouterKeys.myBookings,
-                    name: RouterKeys.myBookings,
-                    pageBuilder: (context, state) {
-                      final extraMap = state.extra is Map<String, dynamic>
-                          ? state.extra as Map<String, dynamic>
-                          : null;
-                      final tabParam = state.uri.queryParameters['tab'];
-                      final initialTab =
-                          extraMap?['initialTab'] as int? ??
-                          (tabParam != null ? int.tryParse(tabParam) : null);
-                      final highlightedId =
-                          extraMap?['highlightedBookingId'] as String? ??
-                          state.uri.queryParameters['id'];
-                      return _buildPage(
-                        context: context,
-                        state: state,
-                        child: MyBookingsScreen(
-                          highlightedBookingId: highlightedId,
-                          initialTabIndex: initialTab,
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                  );
+                },
               ),
 
               GoRoute(

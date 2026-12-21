@@ -72,31 +72,42 @@ class KazmoFooterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = AppColorTokens.of(context);
     final action = primaryAction;
-    final content = stacked
-        ? Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (summary != null) summary ?? const SizedBox.shrink(),
-              if (summary != null) const SizedBox(height: AppSpacingTokens.s12),
-              if (action != null)
-                SizedBox(width: double.infinity, child: action),
-              if (note != null) ...[
-                const SizedBox(height: AppSpacingTokens.s8),
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: AppSpacingTokens.s4,
+    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    return StickyBottomBar(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final useStacked =
+              stacked ||
+              (summary != null &&
+                  action != null &&
+                  (constraints.maxWidth < 340 || textScale > 1.25));
+          if (useStacked) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (summary != null) summary ?? const SizedBox.shrink(),
+                if (summary != null)
+                  const SizedBox(height: AppSpacingTokens.s12),
+                if (action != null)
+                  SizedBox(width: double.infinity, child: action),
+                if (note != null) ...[
+                  const SizedBox(height: AppSpacingTokens.s8),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: AppSpacingTokens.s4,
+                    ),
+                    child: AppText(
+                      text: note ?? '',
+                      variant: AppTextVariant.overline,
+                      color: colors.ink2,
+                    ),
                   ),
-                  child: AppText(
-                    text: note ?? '',
-                    variant: AppTextVariant.overline,
-                    color: colors.ink2,
-                  ),
-                ),
+                ],
               ],
-            ],
-          )
-        : Row(
+            );
+          }
+          return Row(
             children: [
               if (summary != null)
                 Expanded(child: summary ?? const SizedBox.shrink()),
@@ -106,12 +117,14 @@ class KazmoFooterBar extends StatelessWidget {
                 ConstrainedBox(
                   constraints: const BoxConstraints(
                     minWidth: 140,
-                    maxWidth: 200,
+                    maxWidth: 220,
                   ),
                   child: action,
                 ),
             ],
           );
-    return StickyBottomBar(child: content);
+        },
+      ),
+    );
   }
 }

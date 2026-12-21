@@ -193,9 +193,10 @@ class SearchLoungeCard extends StatelessWidget {
     final city = lounge.city?.trim() ?? '';
     final area = city.isNotEmpty ? city : (lounge.location?.trim() ?? '');
     final heroTag = 'lounge_${lounge.id}_search';
+    final formatter = NumberFormat('#,##0.##', 'en');
     final discountNote = hasDiscount
         ? '${AppStrings.saveAmount.tr(args: ['${lounge.discountPercentage}%'])} \u00B7 '
-              '${AppStrings.from.tr()} ${lounge.pricePerHour.toInt()} ${AppStrings.egp.tr()}'
+              '${AppStrings.from.tr()} ${formatter.format(lounge.pricePerHour)} ${AppStrings.egp.tr()}'
         : null;
 
     return KazmoSearchLoungeCard(
@@ -205,9 +206,9 @@ class SearchLoungeCard extends StatelessWidget {
       rating: lounge.rating,
       area: area,
       distance: lounge.getFormattedDistance(isArabic: isArabic),
-      priceText: discountedPrice.toInt().toString(),
+      priceText: formatter.format(discountedPrice),
       originalPriceText: hasDiscount
-          ? lounge.pricePerHour.toInt().toString()
+          ? formatter.format(lounge.pricePerHour)
           : null,
       discountNote: discountNote,
       heroTag: heroTag,

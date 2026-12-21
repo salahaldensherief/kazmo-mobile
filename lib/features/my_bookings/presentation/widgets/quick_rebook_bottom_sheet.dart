@@ -95,23 +95,22 @@ class QuickRebookBottomSheet extends StatelessWidget {
       extraControllers: state.pastBooking?.extraControllers ?? 0,
     );
 
+    final router = GoRouter.of(context);
     Navigator.of(context).pop();
-    context.pushNamed(RouterKeys.bookingDetails, extra: params);
+    router.pushNamed(RouterKeys.booking, extra: params);
   }
 
   void _browseLounge(BuildContext context) {
     final loungeId = booking.loungeId;
+    final router = GoRouter.of(context);
 
     Navigator.of(context).pop();
     if (loungeId != null && loungeId.isNotEmpty) {
-      context.pushNamed(
-        RouterKeys.loungeDetails,
-        extra: {'loungeId': loungeId},
-      );
+      router.pushNamed(RouterKeys.loungeDetails, extra: {'loungeId': loungeId});
       return;
     }
 
-    context.goNamed(RouterKeys.home);
+    router.goNamed(RouterKeys.home);
   }
 
   @override

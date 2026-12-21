@@ -13,7 +13,6 @@ no-hex	lib/features/lounge_details/presentation/widgets/lounge_details_hero.dart
 no-hex	lib/features/tournaments/presentation/tournament_details/widgets/tournament_prizes_tab.dart	1
 no-hex	lib/features/tournaments/presentation/widgets/tournament_card.dart	6
 no-hex	lib/features/tournaments/presentation/widgets/tournament_status_badge.dart	6
-no-hex	lib/main.dart	2
 no-shadow-literal	lib/art_core/widgets/layout/app_refresh_indicator.dart	1
 no-shadow-literal	lib/art_core/widgets/notifications/network_status_banner.dart	1
 no-shadow-literal	lib/art_core/widgets/text_field/app_text_field.dart	1

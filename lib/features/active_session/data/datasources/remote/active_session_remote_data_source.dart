@@ -60,11 +60,26 @@ abstract class ActiveSessionRemoteDataSource {
 class ActiveSessionRemoteDataSourceImpl
     implements ActiveSessionRemoteDataSource {
   final SupabaseClient _client;
+  Future<ActiveSessionModel?>? _inFlightGeneralSession;
 
   ActiveSessionRemoteDataSourceImpl(this._client);
 
   @override
-  Future<ActiveSessionModel?> getActiveSession({String? bookingId}) async {
+  Future<ActiveSessionModel?> getActiveSession({String? bookingId}) {
+    if (bookingId != null && bookingId.isNotEmpty) {
+      return _fetchActiveSession(bookingId: bookingId);
+    }
+    final inFlight = _inFlightGeneralSession;
+    if (inFlight != null) return inFlight;
+
+    final future = _fetchActiveSession().whenComplete(() {
+      _inFlightGeneralSession = null;
+    });
+    _inFlightGeneralSession = future;
+    return future;
+  }
+
+  Future<ActiveSessionModel?> _fetchActiveSession({String? bookingId}) async {
     dev.log("[LIVESESSION_DS] GET_ACTIVE_SESSION: bookingId=$bookingId");
     final userId = _client.auth.currentUser?.id;
     if (userId == null) {
@@ -143,6 +158,11 @@ class ActiveSessionRemoteDataSourceImpl
             }
           }
         }
+      }
+      // When the general RPC succeeded cleanly with no active in-progress
+      // session, return null directly instead of repeating a bookings query.
+      if (bookingId == null || bookingId.isEmpty) {
+        return null;
       }
     } on Object catch (e) {
       dev.log(

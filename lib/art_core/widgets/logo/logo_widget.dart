@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_color_tokens.dart';
+import '../../theme/app_component_tokens.dart';
 import '../../theme/app_motion_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
@@ -115,7 +116,9 @@ class _LogoWidgetState extends State<LogoWidget>
       );
     }
 
-    final mark = _mark(tokens, isDark);
+    final typeSize =
+        widget.fontSize ?? (widget.size == KazmoLogoSize.large ? 30.0 : 23.0);
+    final mark = _mark(tokens, isDark, typeSize);
     if (!widget.showWordmark) return _wrapPulse(mark);
 
     if (widget.vertical) {
@@ -136,12 +139,7 @@ class _LogoWidgetState extends State<LogoWidget>
       );
     }
 
-    final wordmark = _wordmark(
-      text: 'AZMO',
-      ink: ink,
-      fontSize:
-          widget.fontSize ?? (widget.size == KazmoLogoSize.large ? 30.0 : 23.0),
-    );
+    final wordmark = _wordmark(text: 'AZMO', ink: ink, fontSize: typeSize);
 
     return _wrapPulse(
       Directionality(
@@ -150,26 +148,21 @@ class _LogoWidgetState extends State<LogoWidget>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            mark,
+            // Leave clearance past the accent square at x=54 on the 64-unit mark.
+            Align(widthFactor: .875, heightFactor: 1, child: mark),
             if (widget.wordmarkProgress case final progress?)
               ClipRect(
                 child: Align(
                   widthFactor: progress,
                   alignment: Alignment.centerLeft,
-                  child: Opacity(
-                    opacity: progress,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [const SizedBox(width: 4), wordmark],
-                    ),
+                  child: FractionalTranslation(
+                    translation: Offset((1 - progress) * .12, 0),
+                    child: Opacity(opacity: progress, child: wordmark),
                   ),
                 ),
               )
-            else ...[
-              const SizedBox(width: 4),
+            else
               wordmark,
-            ],
           ],
         ),
       ),
@@ -186,14 +179,16 @@ class _LogoWidgetState extends State<LogoWidget>
     );
   }
 
-  Widget _mark(AppColorTokens tokens, bool isDark) {
+  Widget _mark(AppColorTokens tokens, bool isDark, double typeSize) {
     final markSize =
         widget.width ??
-        switch (widget.size) {
-          KazmoLogoSize.small => 32.0,
-          KazmoLogoSize.regular => 44.0,
-          KazmoLogoSize.large => 68.0,
-        };
+        (widget.showWordmark && !widget.vertical
+            ? typeSize * AppComponentTokens.logoMarkToType
+            : switch (widget.size) {
+                KazmoLogoSize.small => 32.0,
+                KazmoLogoSize.regular => 44.0,
+                KazmoLogoSize.large => 68.0,
+              });
     final kColor =
         widget.iconColor ??
         (isDark ? const Color(0xFFF8FAFC) : const Color(0xFF11121A));

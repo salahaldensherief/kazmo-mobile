@@ -7,6 +7,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
+import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
 import 'package:playspot/art_core/widgets/navigation/kazmo_bottom_navigation.dart';
 import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
@@ -35,7 +36,12 @@ import '../../app_status/presentation/widgets/maintenance_banner.dart';
 
 class MainScreen extends StatefulWidget {
   final int initialIndex;
-  const MainScreen({super.key, this.initialIndex = 0});
+  final int tabRequestVersion;
+  const MainScreen({
+    super.key,
+    this.initialIndex = 0,
+    this.tabRequestVersion = 0,
+  });
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -45,6 +51,7 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   late int _selectedIndex;
   late final Set<int> _visitedTabs;
   int? _previousPointsBalance;
+  String? _autoOpenedSessionId;
 
   final Map<int, DateTime> _lastRefreshTime = {};
   final Map<int, bool> _hasPendingRefresh = {};
@@ -174,8 +181,9 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
   @override
   void didUpdateWidget(covariant MainScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.initialIndex != oldWidget.initialIndex) {
-      // 🚀 تحديث إجباري لو جاي من نافيجيشن خارجي (زي بعد الحجز)
+    if (widget.tabRequestVersion != oldWidget.tabRequestVersion ||
+        widget.initialIndex != oldWidget.initialIndex) {
+      // Force-refresh when arriving from an external navigation (e.g. post-checkout)
       _onItemTapped(widget.initialIndex, force: true);
     }
   }
@@ -217,6 +225,15 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
               curr.status == ActiveSessionStatus.loaded &&
               curr.session != null,
           listener: (context, state) {
+            final sessionId = state.session?.bookingId;
+            if (sessionId == null || _autoOpenedSessionId == sessionId) {
+              return;
+            }
+            // Only auto-open ActiveSession when MainScreen is the top route so
+            // background refreshes never yank the user out of Checkout,
+            // Lounge Details, or another active screen.
+            if (ModalRoute.of(context)?.isCurrent != true) return;
+            _autoOpenedSessionId = sessionId;
             try {
               context.pushNamed(RouterKeys.activeSession);
             } on Object catch (e) {
@@ -257,6 +274,8 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
             context
                 .read<NotificationsCubit>()
                 .clearPendingActiveSessionNavigation();
+            final currentPath = GoRouterState.of(context).uri.path;
+            if (currentPath == RouterKeys.activeSession) return;
             context.pushNamed(RouterKeys.activeSession);
           },
         ),
@@ -281,37 +300,45 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
           },
         ),
       ],
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: Column(
-          children: [
-            BlocBuilder<AppStatusCubit, AppStatusState>(
-              buildWhen: (previous, current) =>
-                  previous.statusType != current.statusType ||
-                  previous.statusEntity != current.statusEntity,
-              builder: (context, appStatusState) {
-                if (appStatusState.statusType !=
-                    AppStatusType.maintenanceRestricted) {
-                  return const SizedBox.shrink();
-                }
+      child: PopScope(
+        canPop: _selectedIndex == 0,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && _selectedIndex != 0) {
+            _onItemTapped(0);
+          }
+        },
+        child: Scaffold(
+          backgroundColor: AppColorTokens.of(context).canvas,
+          body: Column(
+            children: [
+              BlocBuilder<AppStatusCubit, AppStatusState>(
+                buildWhen: (previous, current) =>
+                    previous.statusType != current.statusType ||
+                    previous.statusEntity != current.statusEntity,
+                builder: (context, appStatusState) {
+                  if (appStatusState.statusType !=
+                      AppStatusType.maintenanceRestricted) {
+                    return const SizedBox.shrink();
+                  }
 
-                return MaintenanceBanner(
-                  customMessage:
-                      appStatusState.statusEntity?.maintenanceMessage,
-                );
-              },
-            ),
-            Expanded(
-              child: IndexedStack(index: _selectedIndex, children: screens),
-            ),
-            RepaintBoundary(
-              child: KazmoBottomNavigation(
-                items: navigationItems,
-                selectedIndex: _selectedIndex,
-                onChanged: _onItemTapped,
+                  return MaintenanceBanner(
+                    customMessage:
+                        appStatusState.statusEntity?.maintenanceMessage,
+                  );
+                },
               ),
-            ),
-          ],
+              Expanded(
+                child: IndexedStack(index: _selectedIndex, children: screens),
+              ),
+              RepaintBoundary(
+                child: KazmoBottomNavigation(
+                  items: navigationItems,
+                  selectedIndex: _selectedIndex,
+                  onChanged: _onItemTapped,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

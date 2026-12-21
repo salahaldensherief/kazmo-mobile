@@ -105,10 +105,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           extra: {'initialTab': initialTab},
         );
       } else {
-        context.goNamed(
-          RouterKeys.myBookings,
-          extra: {'initialTab': initialTab},
-        );
+        context.goNamed(RouterKeys.home, extra: 1);
       }
     } else if (type == NotificationType.offer) {
       final promoCode = _extractPromoCode(data, notification.body);
@@ -122,7 +119,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       }
       context.pushNamed(RouterKeys.myVouchers);
     } else if (type == NotificationType.loyalty) {
-      context.goNamed(RouterKeys.redeemPoints);
+      context.pushNamed(RouterKeys.redeemPoints);
     } else if (type == NotificationType.tournament) {
       final tournamentId = _extractTournamentId(data, notification.body);
       if (tournamentId.isNotEmpty) {
@@ -131,7 +128,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           pathParameters: {'id': tournamentId},
         );
       } else {
-        context.goNamed(RouterKeys.tournaments);
+        context.pushNamed(RouterKeys.tournaments);
       }
     } else if (type == NotificationType.canteen ||
         type == NotificationType.staff) {
@@ -142,14 +139,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       if (bookingId.isNotEmpty) {
         context.pushNamed(RouterKeys.activeSession, extra: bookingId);
       } else {
-        context.goNamed(RouterKeys.myBookings);
+        context.goNamed(RouterKeys.home, extra: 1);
       }
     } else if (type == NotificationType.kyc ||
         type == NotificationType.system) {
       // System & KYC notifications are informational; already marked read.
       return;
     } else {
-      context.goNamed(RouterKeys.myBookings);
+      context.goNamed(RouterKeys.home, extra: 1);
     }
   }
 
