@@ -99,246 +99,284 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
         final isLast = _currentIndex == data.length - 1;
         final slideNumber = '${_currentIndex + 1}'.padLeft(2, '0');
         final totalSlides = '${data.length}'.padLeft(2, '0');
+        final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+
+        final header = Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacingTokens.s8,
+          runSpacing: AppSpacingTokens.s4,
+          children: [
+            const LogoWidget(size: KazmoLogoSize.small),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const LanguageToggleWidget(isCompact: true),
+                if (!isLast) ...[
+                  const SizedBox(width: AppSpacingTokens.s8),
+                  InkWell(
+                    onTap: _completeOnboarding,
+                    borderRadius: AppRadiusTokens.pillBorderRadius,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minWidth: 48,
+                        minHeight: 48,
+                      ),
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacingTokens.s8,
+                          ),
+                          child: AppText(
+                            text: AppStrings.skip.tr(),
+                            variant: AppTextVariant.caption,
+                            fontWeight: FontWeight.w600,
+                            color: tokens.inkMuted,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        );
+
+        final carousel = ClipRRect(
+          borderRadius: AppRadiusTokens.dialogBorderRadius,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              PageView.builder(
+                controller: _pageController,
+                itemCount: data.length,
+                onPageChanged: (index) => setState(() => _currentIndex = index),
+                itemBuilder: (context, index) {
+                  final item = data[index];
+                  return Image.asset(
+                    item.image,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: double.infinity,
+                  );
+                },
+              ),
+              IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: const [0.0, 0.45, 1.0],
+                      colors: [
+                        Colors.black.withValues(alpha: 0.16),
+                        Colors.black.withValues(alpha: 0.08),
+                        Colors.black.withValues(alpha: 0.82),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              PositionedDirectional(
+                top: AppSpacingTokens.s12,
+                start: AppSpacingTokens.s12,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacingTokens.s12,
+                    vertical: AppSpacingTokens.s4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.42),
+                    borderRadius: AppRadiusTokens.pillBorderRadius,
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.22),
+                    ),
+                  ),
+                  child: Directionality(
+                    textDirection: ui.TextDirection.ltr,
+                    child: AppText(
+                      text: '$slideNumber / $totalSlides',
+                      variant: AppTextVariant.overline,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+              PositionedDirectional(
+                start: AppSpacingTokens.s16,
+                end: AppSpacingTokens.s16,
+                bottom: AppSpacingTokens.s16,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AppText(
+                      text: AppStrings.playSpot.tr(),
+                      variant: AppTextVariant.overline,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white.withValues(alpha: 0.82),
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    AppText(
+                      text: AppStrings.onboardingCardCaption.tr(),
+                      variant: AppTextVariant.caption,
+                      color: Colors.white.withValues(alpha: 0.92),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+
+        final lowerContent = [
+          const SizedBox(height: AppSpacingTokens.s16),
+          AnimatedSwitcher(
+            duration: AppMotionTokens.resolveDuration(
+              context,
+              AppMotionTokens.standard,
+            ),
+            child: Column(
+              key: ValueKey(_currentIndex),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppText(
+                  text: data[_currentIndex].title,
+                  variant: AppTextVariant.display,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.ink,
+                ),
+                const SizedBox(height: AppSpacingTokens.s8),
+                AppText(
+                  text: data[_currentIndex].desc,
+                  variant: AppTextVariant.body,
+                  color: tokens.ink2,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacingTokens.s16),
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacingTokens.s8,
+            runSpacing: AppSpacingTokens.s8,
+            children: [
+              _OnboardingFeatureChip(
+                icon: Icons.check_rounded,
+                label: AppStrings.onboardingChipInstant.tr(),
+                highlighted: true,
+              ),
+              _OnboardingFeatureChip(
+                icon: Icons.shield_outlined,
+                label: AppStrings.onboardingChipSecure.tr(),
+              ),
+              _OnboardingFeatureChip(
+                icon: Icons.star_outline_rounded,
+                label: AppStrings.onboardingChipPoints.tr(),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacingTokens.s16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var index = 0; index < data.length; index++)
+                AnimatedContainer(
+                  duration: AppMotionTokens.resolveDuration(
+                    context,
+                    AppMotionTokens.fast,
+                  ),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  width: index == _currentIndex ? 24 : 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: index == _currentIndex
+                        ? tokens.accent
+                        : tokens.borderStrong,
+                    borderRadius: AppRadiusTokens.pillBorderRadius,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacingTokens.s16),
+          AppButton(
+            variant: AppButtonVariant.primary,
+            block: true,
+            content: ButtonContent(
+              label: isLast ? AppStrings.getStarted.tr() : AppStrings.next.tr(),
+              trailingIcon: const Icon(Icons.arrow_forward_rounded),
+            ),
+            behavior: ButtonBehavior.tap(
+              onTap: () {
+                if (isLast) {
+                  _completeOnboarding();
+                } else {
+                  _pageController.nextPage(
+                    duration: AppMotionTokens.resolveDuration(
+                      context,
+                      AppMotionTokens.emphasized,
+                    ),
+                    curve: AppMotionTokens.resolveCurve(
+                      context,
+                      AppMotionTokens.standardCurve,
+                    ),
+                  );
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: AppSpacingTokens.s8),
+        ];
 
         return Scaffold(
           backgroundColor: tokens.canvas,
           body: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacingTokens.s16,
-                vertical: AppSpacingTokens.s12,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      const LogoWidget(size: KazmoLogoSize.small),
-                      const Spacer(),
-                      const LanguageToggleWidget(isCompact: true),
-                      if (!isLast) ...[
-                        const SizedBox(width: AppSpacingTokens.s8),
-                        InkWell(
-                          onTap: _completeOnboarding,
-                          borderRadius: AppRadiusTokens.pillBorderRadius,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              minWidth: 48,
-                              minHeight: 48,
-                            ),
-                            child: Center(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: AppSpacingTokens.s8,
-                                ),
-                                child: AppText(
-                                  text: AppStrings.skip.tr(),
-                                  variant: AppTextVariant.caption,
-                                  fontWeight: FontWeight.w600,
-                                  color: tokens.inkMuted,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s12),
-                  Expanded(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxHeight: 318),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            PageView.builder(
-                              controller: _pageController,
-                              itemCount: data.length,
-                              onPageChanged: (index) =>
-                                  setState(() => _currentIndex = index),
-                              itemBuilder: (context, index) {
-                                final item = data[index];
-                                return Image.asset(
-                                  item.image,
-                                  fit: BoxFit.cover,
-                                  width: double.infinity,
-                                  height: double.infinity,
-                                );
-                              },
-                            ),
-                            IgnorePointer(
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    stops: const [0.0, 0.45, 1.0],
-                                    colors: [
-                                      Colors.black.withValues(alpha: 0.16),
-                                      Colors.black.withValues(alpha: 0.08),
-                                      Colors.black.withValues(alpha: 0.82),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            PositionedDirectional(
-                              top: AppSpacingTokens.s12,
-                              start: AppSpacingTokens.s12,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: AppSpacingTokens.s12,
-                                  vertical: AppSpacingTokens.s4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withValues(alpha: 0.42),
-                                  borderRadius:
-                                      AppRadiusTokens.pillBorderRadius,
-                                  border: Border.all(
-                                    color: Colors.white.withValues(alpha: 0.22),
-                                  ),
-                                ),
-                                child: Directionality(
-                                  textDirection: ui.TextDirection.ltr,
-                                  child: AppText(
-                                    text: '$slideNumber / $totalSlides',
-                                    variant: AppTextVariant.overline,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            PositionedDirectional(
-                              start: AppSpacingTokens.s16,
-                              end: AppSpacingTokens.s16,
-                              bottom: AppSpacingTokens.s16,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  AppText(
-                                    text: AppStrings.playSpot.tr(),
-                                    variant: AppTextVariant.overline,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white.withValues(alpha: 0.82),
-                                  ),
-                                  const SizedBox(height: AppSpacingTokens.s4),
-                                  AppText(
-                                    text: AppStrings.onboardingCardCaption.tr(),
-                                    variant: AppTextVariant.caption,
-                                    color: Colors.white.withValues(alpha: 0.92),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s16),
-                  AnimatedSwitcher(
-                    duration: AppMotionTokens.resolveDuration(
-                      context,
-                      AppMotionTokens.standard,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final useScrollable =
+                    constraints.maxHeight < 680 ||
+                    constraints.maxWidth < 340 ||
+                    textScale > 1.25;
+                if (useScrollable) {
+                  return SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacingTokens.s16,
+                      vertical: AppSpacingTokens.s12,
                     ),
                     child: Column(
-                      key: ValueKey(_currentIndex),
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        AppText(
-                          text: data[_currentIndex].title,
-                          variant: AppTextVariant.display,
-                          fontWeight: FontWeight.w700,
-                          color: tokens.ink,
-                        ),
-                        const SizedBox(height: AppSpacingTokens.s8),
-                        AppText(
-                          text: data[_currentIndex].desc,
-                          variant: AppTextVariant.body,
-                          color: tokens.ink2,
-                        ),
+                        header,
+                        const SizedBox(height: AppSpacingTokens.s12),
+                        AspectRatio(aspectRatio: 16 / 10, child: carousel),
+                        ...lowerContent,
                       ],
                     ),
+                  );
+                }
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacingTokens.s16,
+                    vertical: AppSpacingTokens.s12,
                   ),
-                  const SizedBox(height: AppSpacingTokens.s16),
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: AppSpacingTokens.s8,
-                    runSpacing: AppSpacingTokens.s8,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _OnboardingFeatureChip(
-                        icon: Icons.check_rounded,
-                        label: AppStrings.onboardingChipInstant.tr(),
-                        highlighted: true,
-                      ),
-                      _OnboardingFeatureChip(
-                        icon: Icons.shield_outlined,
-                        label: AppStrings.onboardingChipSecure.tr(),
-                      ),
-                      _OnboardingFeatureChip(
-                        icon: Icons.star_outline_rounded,
-                        label: AppStrings.onboardingChipPoints.tr(),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s16),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (var index = 0; index < data.length; index++)
-                        AnimatedContainer(
-                          duration: AppMotionTokens.resolveDuration(
-                            context,
-                            AppMotionTokens.fast,
-                          ),
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          width: index == _currentIndex ? 24 : 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: index == _currentIndex
-                                ? tokens.accent
-                                : tokens.borderStrong,
-                            borderRadius: AppRadiusTokens.pillBorderRadius,
-                          ),
+                      header,
+                      const SizedBox(height: AppSpacingTokens.s12),
+                      Expanded(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxHeight: 318),
+                          child: carousel,
                         ),
+                      ),
+                      ...lowerContent,
                     ],
                   ),
-                  const SizedBox(height: AppSpacingTokens.s16),
-                  AppButton(
-                    variant: AppButtonVariant.primary,
-                    block: true,
-                    content: ButtonContent(
-                      label: isLast
-                          ? AppStrings.getStarted.tr()
-                          : AppStrings.next.tr(),
-                      trailingIcon: const Icon(Icons.arrow_forward_rounded),
-                    ),
-                    behavior: ButtonBehavior.tap(
-                      onTap: () {
-                        if (isLast) {
-                          _completeOnboarding();
-                        } else {
-                          _pageController.nextPage(
-                            duration: AppMotionTokens.resolveDuration(
-                              context,
-                              AppMotionTokens.emphasized,
-                            ),
-                            curve: AppMotionTokens.resolveCurve(
-                              context,
-                              AppMotionTokens.standardCurve,
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s8),
-                ],
-              ),
+                );
+              },
             ),
           ),
         );
@@ -361,32 +399,39 @@ class _OnboardingFeatureChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    return Container(
-      height: 30,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s12),
-      decoration: BoxDecoration(
-        color: highlighted ? tokens.accentSoft : tokens.surface,
-        borderRadius: AppRadiusTokens.pillBorderRadius,
-        border: Border.all(
-          color: highlighted ? tokens.accentBorder : tokens.border,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 30),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacingTokens.s12,
+          vertical: AppSpacingTokens.s4,
         ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            size: 13,
-            color: highlighted ? tokens.accent : tokens.ink2,
+        decoration: BoxDecoration(
+          color: highlighted ? tokens.accentSoft : tokens.surface,
+          borderRadius: AppRadiusTokens.pillBorderRadius,
+          border: Border.all(
+            color: highlighted ? tokens.accentBorder : tokens.border,
           ),
-          const SizedBox(width: AppSpacingTokens.s4),
-          AppText(
-            text: label,
-            variant: AppTextVariant.caption,
-            fontWeight: FontWeight.w600,
-            color: highlighted ? tokens.accent : tokens.ink2,
-          ),
-        ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 13,
+              color: highlighted ? tokens.accent : tokens.ink2,
+            ),
+            const SizedBox(width: AppSpacingTokens.s4),
+            Flexible(
+              child: AppText(
+                text: label,
+                variant: AppTextVariant.caption,
+                fontWeight: FontWeight.w600,
+                color: highlighted ? tokens.accent : tokens.ink2,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
