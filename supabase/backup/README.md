@@ -1,39 +1,80 @@
 # Database backup that proves it restores
 
 The previous backup archive failed its integrity check, and that is why production is
-frozen (PR #92). This is the replacement: a scheduled job that captures the database,
-then loads the captured file into a throwaway database before the run counts as
-successful. A backup nobody has restored is a guess; this one is checked every day.
+frozen (PR #92). This is the replacement: a two-job workflow (`backup` and `drill`) that
+captures the database, then loads the captured file into a throwaway database before the
+run counts as successful. A backup nobody has restored is a guess; this one is proven
+against a real restore before it is kept.
 
 Nothing here writes to the live database. `pg_dump` only.
 
 ## Where it runs
 
-GitHub Actions, in this repository, `.github/workflows/db-backup.yml`, once a day at
-01:17 UTC (03:17 Cairo in winter, 04:17 in summer) plus a manual **Run workflow**
-button.
+GitHub Actions, in this repository, `.github/workflows/db-backup.yml` on `main`, manual
+**`workflow_dispatch`** only (no cron schedule). This is deliberate: production is
+frozen, and nothing may dump the database on its own. Adding a schedule is a decision
+for after the freeze lifts, not a bug.
 
-The repository is public, so GitHub-hosted runner minutes are free and unmetered. No
-server, no cron on your PC, nothing that needs the laptop to be awake.
+> **Branch warning:** `main` is the branch that carries this split two-job,
+> manual-only workflow. `dev` still carries an older single-job version with a daily
+> `schedule: cron '17 1 * * *'`. Do **not** merge `dev` into `main` over this file;
+> doing so would re-arm an automatic dump against the frozen database and revert the
+> split-jobs fix from PR #117.
+
+The repository is public, so GitHub-hosted runner minutes are free and unmetered.
+
+## Where the durable copy lives
+
+GitHub Actions artifacts expire after 14 days, and this repository is **public**, so
+**nothing may ever be published to a GitHub Release, a public bucket, a Gist, or a
+branch**. A release asset on a public repo can be downloaded by anyone with its URL
+without signing in.
+
+The durable copy lives privately in **two places** controlled by Salah (Option A):
+
+- **OneDrive:** `%OneDrive%\KAZMO\db-backups\`
+- **Local PC copy:** `D:\PlaySpotWork\backups\durable\`
+
+Each backup is stored as `ps-backup-<YYYYMMDDTHHMMSSZ>.tar.gz.age` beside its
+plaintext `ps-backup-<YYYYMMDDTHHMMSSZ>.sha256`. A copy only lands there after the
+`drill` job passes on GitHub Actions. Older archives are never overwritten or deleted
+automatically.
+
+To automate landing after future manual runs, `tool/pull-db-backup.ps1` runs via the
+Windows scheduled task **`KAZMO db-backup pull`** (daily at 06:00 local time). It pulls
+only the newest *successful* `db-backup` run on `main`, verifies the `.sha256`, copies
+the archive and checksum into both destinations, re-hashes after each copy, skips runs
+already present (idempotent), and logs one line per run to
+`D:\PlaySpotWork\backups\pull.log`.
+
+To list what exists:
+
+```powershell
+Get-ChildItem "$env:OneDrive\KAZMO\db-backups"
+Get-ChildItem 'D:\PlaySpotWork\backups\durable'
+```
 
 ## What a run does
 
-1. **Capture** (`backup.sh`) dumps roles, schema and data with the Supabase CLI, records
-   every table's row count and a set of schema object counts from live, and packs all of
-   it into one tar.
-2. **Encrypt** the tar with `age` to a public key. The key that can open it is not in the
-   repository. The archive is uploaded as a workflow artifact (14 days) next to a
-   plaintext `.sha256`.
-3. **Fetch it back** with `download-artifact`, so what gets tested is the copy that came
-   out of storage, not the copy still sitting on the runner's disk.
-4. **Restore** (`verify.sh`): check the sha256, decrypt, start a throwaway local Postgres
-   (`supabase db start`), load roles, then schema and data in one transaction with
-   `ON_ERROR_STOP` and triggers off for the load.
-5. **Prove it is today's database**, not just a database: every table's row count is
-   compared with the counts captured from live, the schema object counts (tables, views,
-   sequences, functions, triggers, policies, indexes, constraints) must match live, and
-   every foreign key in `public` and `private` is re-created against the restored rows so
-   orphaned data fails the run.
+The workflow is split into two jobs so the secret decryption key is never in the same
+job as the database connection string:
+
+1. **Job `backup` — Capture** (`backup.sh`) dumps roles, schema and data with the
+   Supabase CLI, records every table's row count and a set of schema object counts from
+   live, and packs all of it into one tar.
+2. **Job `backup` — Encrypt** the tar with `age` to a public key. The key that can open
+   it is not in the repository. The archive is uploaded as a workflow artifact (14 days)
+   next to a plaintext `.sha256`.
+3. **Job `drill` — Fetch it back** with `download-artifact`, so what gets tested is the
+   copy that came out of storage, not the copy still sitting on the runner's disk.
+4. **Job `drill` — Restore** (`verify.sh`): check the sha256, decrypt, start a throwaway
+   local Postgres (`supabase db start`), load roles, then schema and data in one
+   transaction with `ON_ERROR_STOP` and triggers off for the load.
+5. **Job `drill` — Prove it is the captured database**, not just a database: every
+   table's row count is compared with the counts captured from live, the schema object
+   counts (tables, views, sequences, functions, triggers, policies, indexes, constraints)
+   must match live, and every foreign key in `public` and `private` is re-created
+   against the restored rows so orphaned data fails the run.
 
 Any failure makes the run red, which emails you, and opens (or comments on) an issue
 titled `db-backup failed`. The drill report is kept as an artifact either way.
@@ -65,6 +106,12 @@ titled `db-backup failed`. The drill report is kept as an artifact either way.
    Lose that key and every archive is unreadable. That is the point of the encryption,
    and the reason the key is not in the repository.
 
+   **Custody:** the working `age` identity lives in Salah's password manager (iCloud
+   Keychain note `KAZMO db backup age identity`) plus an offline copy, and on this PC
+   only at `D:\PlaySpotWork\backups\keys\kazmo-backup-age-identity.txt` (restricted to
+   his Windows account, outside every git worktree). Never commit it, never put it in
+   the repo, and never print it.
+
 2. **Connection string.** In the Supabase dashboard: **Connect** -> **Session pooler**,
    not the direct connection (the direct host is IPv6-only and GitHub runners have no
    IPv6). It looks like
@@ -86,7 +133,10 @@ titled `db-backup failed`. The drill report is kept as an artifact either way.
      runs `roles.sql` tolerantly and logs how many statements failed; anything other than
      "already exists" is worth reading in `roles.log`.
 
-4. Then merge it to `dev` so the daily schedule exists on the default branch.
+4. **`main` is the branch that carries this workflow.** `dev` still holds an older
+   scheduled single-job version (`schedule: cron '17 1 * * *'`) that must not be merged
+   over `main`. If a `dev` PR ever needs this workflow, bring `main`'s file onto `dev`
+   in a separate PR first.
 
 ## How you actually recover
 
@@ -94,9 +144,10 @@ If live is lost:
 
 1. Clone the repo, `supabase init`, `supabase db start` (or create a fresh Supabase
    project).
-2. Download the newest `db-backup` artifact from the Actions tab, check it against its
-   `.sha256`, and decrypt it:
-   `age -d -i playspot-backup-key.txt -o backup.tar.gz ps-backup-<ts>.tar.gz.age`
+2. Take the newest archive from the durable copy (`%OneDrive%\KAZMO\db-backups\` or
+   `D:\PlaySpotWork\backups\durable\`), check it against its `.sha256`, and decrypt it
+   with the identity held outside GitHub:
+   `age -d -i D:\PlaySpotWork\backups\keys\kazmo-backup-age-identity.txt -o backup.tar.gz ps-backup-<ts>.tar.gz.age`
 3. `tar -xzf backup.tar.gz` and load, in this order, against the empty database:
    `psql -v ON_ERROR_STOP=1 --single-transaction --file roles.sql --file schema.sql \
       --command 'SET session_replication_role = replica' --file data.sql`
@@ -105,8 +156,8 @@ If live is lost:
 5. Point the app at the new project, re-issue the API keys, and redeploy the edge
    functions.
 
-This is the same sequence the drill runs every night, so it is exercised daily rather
-than remembered in an emergency.
+This is the same sequence the `drill` job runs, so it is exercised by CI rather than
+remembered in an emergency.
 
 ## What this backup does not cover
 
@@ -116,18 +167,31 @@ than remembered in an emergency.
   trusted.
 - **Cron job definitions and edge function config/secrets.** Live has 12 active cron jobs;
   review whether they land in the dump, and keep the function secrets somewhere real.
-- **Anything since the last run.** One backup a day means up to 24 hours of loss. Point in
-  time recovery is the Pro-plan answer; this job is the free-plan answer.
+- **Anything since the last run.** While the workflow is manual-only during the freeze,
+  only runs triggered by hand are captured. Once a schedule is re-enabled after the
+  freeze, one backup a day means up to 24 hours of loss. Point in time recovery is the
+  Pro-plan answer; this job is the free-plan answer.
 - **A paused project.** Free-plan projects pause after a week of inactivity; a paused
-  project fails the dump, and the run goes red instead of silently doing nothing. That
-  daily read also keeps the project awake.
+  project fails the dump, and the run goes red instead of silently doing nothing. While
+  there is no daily schedule, keep an eye on project activity separately.
 
 ## Known limits
 
-- The archive is stored on a public repository, encrypted. Anyone with read access can
-  download the ciphertext; only the age key opens it. Do not weaken this by also writing
-  plaintext dumps anywhere in the repository, and never commit `data.sql`.
-- 14 days of artifacts by default. If you want a copy that outlives the artifact window,
-  download one archive a month and keep it off GitHub, encrypted, next to the key.
+- The archive is temporarily uploaded as a workflow artifact on a public repository,
+  encrypted. Anyone with read access can download only after signing in (GitHub Actions
+  artifacts require auth), and only the age key opens the ciphertext. Never publish an
+  archive to a GitHub Release, public bucket, or branch, do not write plaintext dumps
+  anywhere in the repository, and never commit `data.sql`.
+- GitHub Actions artifacts expire after 14 days. The durable copy lives in
+  `%OneDrive%\KAZMO\db-backups\` and `D:\PlaySpotWork\backups\durable\`, populated by
+  `tool/pull-db-backup.ps1` via the `KAZMO db-backup pull` Windows scheduled task.
+- **Option A puller limits:** automatic landing depends on this PC being turned on,
+  OneDrive running/syncing, and `gh` staying authenticated on this PC. If the PC is off
+  for more than 14 days after a run, that run's GitHub artifact expires and only the
+  last pulled archive survives.
+- **Account-loss limit:** OneDrive and the local PC copy protect against bad syncs and
+  GitHub artifact expiry, not losing your Microsoft account and PC together. A current
+  second physical offline copy (USB drive/printout stored separately) is the only thing
+  that survives losing the accounts.
 - The drill proves the archive restores into a *local* Supabase stack, not into a live
   Supabase project. That is deliberate: nothing touches live.
