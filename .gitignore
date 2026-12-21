@@ -60,3 +60,9 @@ supabase/.temp/
 /android/key.properties
 /android/*.jks
 /android/*.keystore
+
+# Database backup encryption identity: must never enter the repo
+*.age-identity
+*age-identity*.txt
+playspot-backup-key*.txt
+*.tar.gz.age
