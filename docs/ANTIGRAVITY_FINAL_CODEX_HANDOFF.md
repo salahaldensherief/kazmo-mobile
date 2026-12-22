@@ -2827,3 +2827,21 @@ The owner must approve/revise this **one** Lounge Card composition before any Ho
 Search, Activity Discovery, Profile, Room Details, Dashboard redesign, or integrated Flutter
 UI changes begin.  No integration commit, push, deployment, hosted-database access, backend
 contract change or production change was made by this design work.
+
+## 2026-12-22 — KAZMO compatibility fixes, local source only
+
+Mobile dev e399b12a and Dashboard feat/kazmo-dashboard-redesign 0469d35b are the starting commits. Existing work remains in place. No integration commit or release.
+
+IMPLEMENTED — Mobile omits an empty checkout reference and never drops a supplied one on retry. Open Time requires eligible lounge and room flags, a usable rate, today in venue time and a single compatible selection. Changing the date clears it. Extension estimates are distinguished from quotes. The unread fallback requests an exact user-scoped count. Dashboard checks setup against the signed-in profile and lounge. Loyalty adjustments compare profile and ledger balances before submission and await mutation success. The client comparison cannot guarantee atomicity under concurrent changes.
+
+TESTED — 224 focused Mobile tests and 97 Dashboard auth/loyalty tests passed with fixtures. Mobile flutter analyze --no-pub --fatal-infos clean, format check 900 files unchanged. Dashboard targeted analysis reported 16 catch-style infos. No authenticated device or financial acceptance.
+
+BLOCKED — Earlier metadata review found missing hosted contracts including checkout with a supplied reference, immediate Open Time, extension quotes, device/language RPCs, Dashboard atomic settlement, deposit verification, refunds, activity pricing and staff permissions. Existing migration sources do not establish deployment. Next reconcile the reviewed migration dependencies and verify server eligibility, concurrency and accounting against a compatible isolated fixture before rollout. Require verified recovery and explicit release authorization. No hosted changes, push or deployment.
+
+## 2026-12-22 — Local commits and release HOLD
+
+IMPLEMENTED locally — Mobile dev 85741c4c, draft Open Time migration and verifier d38fa004, Dashboard feat/kazmo-dashboard-redesign a7d63830. Payment approval is disabled on unknown deposit requirements or missing deposit-paid state for a required deposit. Missing payment columns show a configuration message. The draft writer checks active actor, lounge, room, hold and booking windows under the room advisory lock and reserves minimum play time before the next cutoff. No historical migration edits.
+
+TESTED — Mobile 224 focused tests and clean analysis from the preceding checkpoint. Dashboard 348 tests across bookings, loyalty and auth passed, then 20 focused tests passed after lint fixes. All 15 changed Dashboard Dart files analyzed cleanly. Two missing-contract cases reproduced before the fix. The in-memory verifier passed 17 synthetic cases under authenticated plus ACL and missing-prerequisite checks with PGlite 0.6.4. Copy tooling/release/verify-open-time.mjs beside an isolated installation of that package and run it with Node from the Mobile root. Three backend source preflight tests passed. This fixture omits the full schema, triggers and competing connections. It cannot establish concurrency or payment correctness.
+
+NOT INTEGRATED / NOT DEPLOYED / NOT ACCEPTED — No push, merge, hosted backend access or settings change in this continuation. Source preflight against origin/dev e399b12a reports duplicate versions 20260927000010 and 20261021120000 and no verified hosted baseline/recovery. Do not replay or renumber historical files. Next obtain explicit authorization for supported recovery acquisition and ledger reconciliation, confirm restore and validate ordered contracts including payments under isolated concurrent clients. Dashboard dev 95d2dfec would also receive 34 pre-existing redesign commits if merged wholesale and triggers Preview. Keep unrelated design, platform icon and theme edits out of delivery.
