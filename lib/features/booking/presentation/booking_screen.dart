@@ -54,11 +54,11 @@ class _BookingScreenState extends State<BookingScreen>
         final rawError = state.errorMessage;
         if (rawError == null) return;
         final isEnglish = context.locale.languageCode == 'en';
-        GameHudToast.show(
-          context,
-          getBookingErrorMessage(rawError, isEnglish),
-          type: ToastType.error,
-        );
+        GameHudToast.show(context, switch (rawError) {
+          'OPEN_TIME_BOOKING_FAILED' => AppStrings.openTimeBookingFailed.tr(),
+          'OPEN_TIME_UNAVAILABLE' => AppStrings.openTimeUnavailable.tr(),
+          _ => getBookingErrorMessage(rawError, isEnglish),
+        }, type: ToastType.error);
       },
       child: Scaffold(
         backgroundColor: tokens.canvas,

@@ -191,6 +191,7 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     String? transactionReference,
   }) async {
     try {
+      final reference = transactionReference?.trim();
       final response = await _client.rpc(
         'create_my_booking_checkout',
         params: {
@@ -201,7 +202,9 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
           'p_payment_method': paymentMethod,
           'p_sender_wallet_phone': senderWalletPhone,
           'p_receipt_url': receiptUrl,
-          'p_transaction_reference': transactionReference,
+          // PostgREST resolves by key set. Never retry a transfer without its reference.
+          if (reference != null && reference.isNotEmpty)
+            'p_transaction_reference': reference,
         },
       );
 

@@ -1161,6 +1161,10 @@ class AppStrings {
   static const String checkoutExtrasLabel = "checkoutExtrasLabel";
   static const String checkoutAdjustmentLabel = "checkoutAdjustmentLabel";
   static const String checkoutDepositDueLabel = "checkoutDepositDueLabel";
+  static const String startSessionNow = "startSessionNow";
+  static const String openTimeUnavailable = "openTimeUnavailable";
+  static const String openTimeBookingFailed = "openTimeBookingFailed";
+  static const String extensionEstimateHint = "extensionEstimateHint";
   static const String openTimeRateNotSet = "openTimeRateNotSet";
   static const String openTimePayAtCloseNote = "openTimePayAtCloseNote";
   static const String openTimeRatePerHour = "openTimeRatePerHour";

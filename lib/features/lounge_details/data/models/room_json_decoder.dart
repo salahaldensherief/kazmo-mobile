@@ -46,6 +46,7 @@ class RoomJsonDecoder {
     promoTagEn: promotion.tag('en'),
     promoDiscountValue: promotion.discountValue,
     promoDiscountType: promotion.discountType,
+    openTimeEnabled: json['open_time_enabled'] == true,
     openTimeCustomHourlyRate: (json['open_time_custom_hourly_rate'] as num?)
         ?.toDouble(),
   );

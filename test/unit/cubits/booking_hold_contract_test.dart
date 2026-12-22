@@ -97,6 +97,44 @@ void main() {
     ).thenAnswer((_) async => Right(payload));
   }
 
+  test('open time is cleared when switching to a future date', () async {
+    final timed = BookingCubit(
+      repository,
+      slots,
+      BookingDetailsParams(
+        lounge: LoungeModel.fromJson({
+          'id': 'l',
+          'name': 'L',
+          'opening_time': '10:00:00',
+          'closing_time': '23:00:00',
+          'allow_open_time_sessions': true,
+          'open_time_hourly_rate': 75,
+        }),
+        room: RoomModel.fromJson({
+          'id': 'r',
+          'lounge_id': 'l',
+          'open_time_enabled': true,
+          'is_available': true,
+        }),
+        selectedDate: date,
+        extras: const [],
+      ),
+      joinWaitlist: JoinBookingWaitlistUseCase(waitlist),
+      waitlistRepository: waitlist,
+      nowProvider: () => DateTime.utc(2030, 1, 10, 11),
+    );
+    addTearDown(timed.close);
+    await Future<void>.delayed(Duration.zero);
+    expect(timed.effectiveOpenTimeHourlyRate, 75);
+    timed.selectOpenTime();
+    expect(timed.state.isOpenTime, isTrue);
+    timed.selectDate(date.add(const Duration(days: 1)));
+    await Future<void>.delayed(Duration.zero);
+    expect(timed.state.isOpenTime, isFalse);
+    expect(timed.effectiveOpenTimeHourlyRate, isNull);
+    timed.selectOpenTime();
+    expect(timed.state.isOpenTime, isFalse);
+  });
   test('multi selection reaches the server price quote', () async {
     final multiCubit = BookingCubit(
       repository,

@@ -62,7 +62,11 @@ class _ExtensionBottomSheetState extends State<ExtensionBottomSheet> {
                 _SheetTitle(onClose: () => Navigator.of(context).pop()),
                 const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
-                  text: AppStrings.extendSessionHint.tr(),
+                  text:
+                      (_durations.every(state.extensionQuotes.containsKey)
+                              ? AppStrings.extendSessionHint
+                              : AppStrings.extensionEstimateHint)
+                          .tr(),
                   variant: AppTextVariant.caption,
                   color: tokens.ink2,
                 ),

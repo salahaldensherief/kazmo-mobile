@@ -68,13 +68,11 @@ class NotificationsRemoteDataSourceImpl
     }
     final userId = _client.auth.currentUser?.id;
     if (userId == null) return 0;
-    final rows = await _client
+    return _client
         .from('notifications')
-        .select('id')
+        .count(CountOption.exact)
         .eq('user_id', userId)
-        .eq('is_read', false)
-        .range(0, 99);
-    return (rows as List).length;
+        .eq('is_read', false);
   }
 
   @override

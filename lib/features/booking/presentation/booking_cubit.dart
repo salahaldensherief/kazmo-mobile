@@ -28,7 +28,18 @@ class BookingCubit extends Cubit<BookingState> {
   final String loungeId;
   final String loungeOpeningTime;
   final String loungeClosingTime;
-  final double? effectiveOpenTimeHourlyRate;
+  final bool _supportsOpenTime;
+  final double? _openTimeRate;
+  bool _startingOpenTime = false;
+
+  bool get supportsOpenTime =>
+      _supportsOpenTime &&
+      DateUtils.isSameDay(
+        state.selectedDate,
+        const OperationalSlotClock().nowInVenue(instant: _nowProvider()),
+      );
+  double? get effectiveOpenTimeHourlyRate =>
+      supportsOpenTime ? _openTimeRate : null;
 
   String get roomId => roomIds.isNotEmpty ? roomIds.first : '';
 
@@ -46,7 +57,8 @@ class BookingCubit extends Cubit<BookingState> {
        loungeId = params.lounge.id,
        loungeOpeningTime = params.lounge.openingTime,
        loungeClosingTime = params.lounge.closingTime,
-       effectiveOpenTimeHourlyRate = _resolveOpenTimeRate(params),
+       _supportsOpenTime = params.supportsOpenTime,
+       _openTimeRate = _resolveOpenTimeRate(params),
        super(
          BookingState(
            selectedDate: params.selectedDate,
@@ -374,6 +386,7 @@ class BookingCubit extends Cubit<BookingState> {
     emit(
       state.copyWith(
         selectedDate: date,
+        isOpenTime: false,
         clearStartTime: true,
         clearHold: true,
         clearPriceQuote: true,
@@ -450,7 +463,7 @@ class BookingCubit extends Cubit<BookingState> {
     HapticFeedback.lightImpact();
 
     // Auto-cap duration if current duration extends past next booked slot!
-    final tempState = state.copyWith(startTime: time);
+    final tempState = state.copyWith(startTime: time, isOpenTime: false);
     final maxAllowed = getMaxAvailableDurationMinutes(time, tempState);
     final cappedDuration = state.durationMinutes.clamp(15, maxAllowed);
 
@@ -461,10 +474,13 @@ class BookingCubit extends Cubit<BookingState> {
   }
 
   static double? _resolveOpenTimeRate(BookingDetailsParams params) {
+    if (!params.supportsOpenTime) return null;
     final roomRate = params.room.openTimeCustomHourlyRate;
-    if (roomRate != null && roomRate > 0) return roomRate;
+    if (roomRate != null && roomRate.isFinite && roomRate > 0) return roomRate;
     final loungeRate = params.lounge.openTimeHourlyRate;
-    if (loungeRate != null && loungeRate > 0) return loungeRate;
+    if (loungeRate != null && loungeRate.isFinite && loungeRate > 0) {
+      return loungeRate;
+    }
     return null;
   }
 
@@ -474,30 +490,39 @@ class BookingCubit extends Cubit<BookingState> {
     _releaseActiveHoldIfAny();
     ++_holdRequestVersion;
     emit(
-      state.copyWith(isOpenTime: true, clearHold: true, clearPriceQuote: true),
+      state.copyWith(
+        isOpenTime: true,
+        clearStartTime: true,
+        clearHold: true,
+        clearPriceQuote: true,
+      ),
     );
   }
 
   Future<String?> startOpenTimeBooking() async {
+    if (isClosed || _startingOpenTime || !state.isOpenTime) return null;
     if (effectiveOpenTimeHourlyRate == null || roomId.isEmpty) {
       emit(
         state.copyWith(
           status: BookingStatus.error,
-          errorMessage: 'OPEN_TIME_RATE_NOT_SET',
+          isOpenTime: false,
+          errorMessage: 'OPEN_TIME_UNAVAILABLE',
         ),
       );
       return null;
     }
+    _startingOpenTime = true;
     try {
       final response = await Supabase.instance.client.rpc(
         'create_my_open_time_booking',
         params: {'p_room_id': roomId, 'p_play_mode': state.playMode.name},
       );
+      if (isClosed) return null;
       final map = response is Map
           ? Map<String, dynamic>.from(response)
           : const <String, dynamic>{};
       final bookingId = map['booking_id']?.toString().trim();
-      if (bookingId == null || bookingId.isEmpty) {
+      if (map['success'] == false || bookingId == null || bookingId.isEmpty) {
         emit(
           state.copyWith(
             status: BookingStatus.error,
@@ -507,16 +532,18 @@ class BookingCubit extends Cubit<BookingState> {
         return null;
       }
       return bookingId;
-    } on Object catch (e) {
+    } on Object {
       if (!isClosed) {
         emit(
           state.copyWith(
             status: BookingStatus.error,
-            errorMessage: e.toString(),
+            errorMessage: 'OPEN_TIME_BOOKING_FAILED',
           ),
         );
       }
       return null;
+    } finally {
+      _startingOpenTime = false;
     }
   }
 

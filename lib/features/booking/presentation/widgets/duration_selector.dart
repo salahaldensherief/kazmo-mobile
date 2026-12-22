@@ -93,7 +93,11 @@ class DurationSelector extends StatelessWidget {
               if (!openBookable) ...[
                 const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
-                  text: AppStrings.openTimeRateNotSet.tr(),
+                  text:
+                      (bookingCubit.supportsOpenTime
+                              ? AppStrings.openTimeRateNotSet
+                              : AppStrings.openTimeUnavailable)
+                          .tr(),
                   variant: AppTextVariant.caption,
                   color: tokens.ink2,
                 ),

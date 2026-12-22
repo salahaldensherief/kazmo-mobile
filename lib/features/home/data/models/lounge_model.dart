@@ -42,6 +42,7 @@ class LoungeModel extends Equatable {
   final bool allowCashPayment;
   final bool requirePrepaidFirstTime;
   final int cashGracePeriodMinutes;
+  final bool allowOpenTimeSessions;
   final double? openTimeHourlyRate;
 
   /// Server-matched enabled activity IDs; null means ordinary lounge browsing.
@@ -85,6 +86,7 @@ class LoungeModel extends Equatable {
     this.allowCashPayment = true,
     this.requirePrepaidFirstTime = false,
     this.cashGracePeriodMinutes = 10,
+    this.allowOpenTimeSessions = false,
     this.openTimeHourlyRate,
     this.discoveryActivityIds,
   });
@@ -166,6 +168,7 @@ class LoungeModel extends Equatable {
     allowCashPayment,
     requirePrepaidFirstTime,
     cashGracePeriodMinutes,
+    allowOpenTimeSessions,
     openTimeHourlyRate,
   ];
 
@@ -225,6 +228,7 @@ class LoungeModel extends Equatable {
       distance: LoungeDistance.fromJson(json),
       distanceIsApproximate: json['distance_is_approximate'] == true,
       pricePerHour: decoder.pricePerHour,
+      allowOpenTimeSessions: json['allow_open_time_sessions'] == true,
       openTimeHourlyRate:
           (json['open_time_hourly_rate'] as num?)?.toDouble() ??
           double.tryParse('${json['open_time_hourly_rate'] ?? ''}'),
@@ -328,6 +332,9 @@ class LoungeModel extends Equatable {
       if (instaPayAccount != null) 'instapay_account': instaPayAccount,
       if (walletNumber != null) 'wallet_number': walletNumber,
       if (instapayHandle != null) 'instapay_handle': instapayHandle,
+      'allow_open_time_sessions': allowOpenTimeSessions,
+      if (openTimeHourlyRate != null)
+        'open_time_hourly_rate': openTimeHourlyRate,
       'allow_cash_payment': allowCashPayment,
       'require_prepaid_first_time': requirePrepaidFirstTime,
       'cash_grace_period_minutes': cashGracePeriodMinutes,

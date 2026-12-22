@@ -30,6 +30,7 @@ class RoomModel extends Equatable {
   final String? promoTagEn;
   final double promoDiscountValue;
   final String? promoDiscountType;
+  final bool openTimeEnabled;
   final double? openTimeCustomHourlyRate;
 
   const RoomModel({
@@ -60,6 +61,7 @@ class RoomModel extends Equatable {
     this.promoTagEn,
     this.promoDiscountValue = 0.0,
     this.promoDiscountType,
+    this.openTimeEnabled = false,
     this.openTimeCustomHourlyRate,
   });
 
@@ -92,6 +94,7 @@ class RoomModel extends Equatable {
     promoTagEn,
     promoDiscountValue,
     promoDiscountType,
+    openTimeEnabled,
     openTimeCustomHourlyRate,
   ];
 
@@ -245,6 +248,7 @@ class RoomModel extends Equatable {
       if (promoTagEn != null) 'promo_tag_en': promoTagEn,
       'promo_discount_value': promoDiscountValue,
       if (promoDiscountType != null) 'promo_discount_type': promoDiscountType,
+      'open_time_enabled': openTimeEnabled,
       if (openTimeCustomHourlyRate != null)
         'open_time_custom_hourly_rate': openTimeCustomHourlyRate,
     };

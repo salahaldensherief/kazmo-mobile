@@ -122,6 +122,8 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
           content: ButtonContent(
             label: _isVerifying
                 ? AppStrings.checkingAvailability.tr()
+                : isOpenTime
+                ? AppStrings.startSessionNow.tr()
                 : AppStrings.continueText.tr(),
             trailingIcon: _isVerifying
                 ? null

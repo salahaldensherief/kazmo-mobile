@@ -19,6 +19,20 @@ class BookingDetailsParams extends Equatable {
       ? rooms.first
       : throw StateError('No room in BookingDetailsParams');
 
+  // The start RPC only accepts one room and a play mode.
+  bool get supportsOpenTime =>
+      rooms.length == 1 &&
+      lounge.allowOpenTimeSessions &&
+      room.openTimeEnabled &&
+      room.isAvailable &&
+      !room.isOccupied &&
+      room.isEnabledForBooking &&
+      room.loungeId == lounge.id &&
+      roomActivityIds.isEmpty &&
+      extras.isEmpty &&
+      extraControllers == 0 &&
+      !roomExtraControllers.values.any((count) => count > 0);
+
   BookingDetailsParams({
     required this.lounge,
     Map<String, String> roomActivityIds = const {},
