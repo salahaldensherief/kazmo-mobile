@@ -1,16 +1,21 @@
-// Run from the mobile repository root with Node and @electric-sql/pglite 0.6.4.
+// Run from the mobile root with the pinned supabase/tests/runtime dependencies.
 // This disposable in-memory fixture never reads environment credentials or contacts a server.
-import { PGlite } from "@electric-sql/pglite";
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+const runtime = process.env.PLAYSPOT_TEST_RUNTIME ?? "supabase/tests/runtime";
+const { PGlite } = createRequire(resolve(runtime, "package.json"))(
+  "@electric-sql/pglite",
+);
 const db = new PGlite();
 const file = (n) => readFileSync("supabase/migrations/" + n + ".sql", "utf8");
 const room = "'00000000-0000-0000-0000-000000000002'";
 const actor = "'00000000-0000-0000-0000-000000000001'";
-await db.exec(`create role authenticated;create role service_role;create role supabase_auth_admin;create role anon;
+await db.exec(`set time zone 'UTC';create role authenticated;create role service_role;create role supabase_auth_admin;create role anon;
 create schema private;create schema auth;
 create function auth.uid() returns uuid language sql as 'select ''00000000-0000-0000-0000-000000000001''::uuid';
-create table auth.users(id uuid);
+create table auth.users(id uuid,banned_until timestamptz,deleted_at timestamptz);
 create table profiles(id uuid,is_active boolean,is_banned boolean,full_name text,phone text);
 create table lounges(id uuid,allow_open_time_sessions boolean,open_time_hourly_rate numeric,timezone text,status text default 'active',is_active bool default true);
 create table rooms(id uuid,lounge_id uuid,status text,is_available bool,open_time_enabled bool,open_time_custom_hourly_rate numeric,open_time_minimum_minutes int,open_time_rounding_minutes int,open_time_buffer_before_booking_minutes int,name_ar text,name_en text,name text,updated_at timestamptz,is_active bool default true);
@@ -39,6 +44,55 @@ await db.exec(
   ),
 );
 await db.exec(migration);
+await db.exec(file("20261206130100_booking_hold_overlap_past_and_scope"));
+const actorGuard = file("20261222111938_preserve_booking_actor_checks");
+await db.exec(actorGuard);
+await db.exec(actorGuard);
+await db.exec(`
+  alter table lounges add column allow_future_bookings bool, add column allow_request_without_shift bool,
+    add column future_booking_max_days_advance int, add column opening_time time, add column closing_time time;
+  create table shifts(lounge_id uuid,status text,closed_at timestamptz);
+  alter table bookings add column cashier_capacity_period tsrange;
+  alter type booking_status add value 'cancelled';
+  alter type booking_status add value 'rejected';
+  alter table booking_holds add column hold_token uuid, add column user_id uuid, add column lounge_id uuid;
+`);
+const checkHold = () =>
+  db.query(
+    "select public.acquire_booking_hold('{}'::uuid[],localtimestamp,localtimestamp+interval '1 hour')",
+  );
+for (const seed of [
+  "update profiles set is_banned=true",
+  "update profiles set is_active=false",
+  "update auth.users set banned_until=now()+interval '1 hour'",
+  "update auth.users set deleted_at=now()",
+]) {
+  await db.exec("begin;" + seed + ";set local role authenticated");
+  await assert.rejects(checkHold, { code: "42501" });
+  await db.exec("rollback");
+}
+await db.exec(
+  "begin;update auth.users set banned_until=now()-interval '1 hour';set local role authenticated",
+);
+await assert.rejects(checkHold, /At least one room is required/);
+await db.exec("rollback");
+await db.exec("begin;set local role authenticated");
+const holdResult = await db.query(
+  `select public.acquire_booking_hold(array[${room}::uuid],localtimestamp+interval '1 day',localtimestamp+interval '25 hours') as result`,
+);
+assert.equal(holdResult.rows[0].result.success, true);
+await db.exec("reset role");
+assert.equal(
+  (
+    await db.query(
+      "select count(*) as n from booking_holds where user_id=auth.uid() and released_at is null",
+    )
+  ).rows[0].n,
+  1,
+);
+await db.exec("rollback");
+console.log("PASS hold actor eligibility and valid reservation");
+
 assert.deepEqual(
   (
     await db.query(
@@ -52,7 +106,24 @@ const run = () =>
   db.query("select public.create_my_open_time_booking(" + room + ") as result");
 const hold = (m) =>
   `insert into booking_holds values (${room},null,now()+interval '5 minutes',now()+interval '${m} minutes',now()+interval '90 minutes')`;
+// A hold is expressed in venue wall time even when the database session is elsewhere.
+await db.exec("begin;insert into shifts select id,'open',null from lounges;set local time zone 'Africa/Cairo';set local role authenticated");
+const imminent = await db.query(
+  `select public.acquire_booking_hold(array[${room}::uuid],
+    (now() at time zone 'UTC') + interval '10 minutes',
+    (now() at time zone 'UTC') + interval '70 minutes') as result`,
+);
+assert.equal(imminent.rows[0].result.success, true);
+await assert.rejects(run, /NEXT_BOOKING_TOO_SOON/);
+await db.exec("rollback");
+console.log("PASS venue time across timezone boundaries");
+
 const cases = [
+  [
+    "update auth.users set banned_until=now()+interval '1 hour'",
+    "Active account required",
+  ],
+  ["update auth.users set deleted_at=now()", "Active account required"],
   ["update profiles set is_banned=true", "Active account required"],
   ["update lounges set allow_open_time_sessions=false", "OPEN_TIME_DISABLED"],
   ["update lounges set status='suspended'", "OPEN_TIME_DISABLED"],

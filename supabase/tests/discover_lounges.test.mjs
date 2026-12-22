@@ -42,6 +42,14 @@ try {
       SELECT public.ST_Distance(a, b) <= distance_m;
     $$;
 
+    -- A bare operator would silently use pg_catalog's point distance in
+    -- this shim, although real geography needs the PostGIS operator.
+    CREATE OPERATOR public.<-> (
+      LEFTARG = public.geography,
+      RIGHTARG = public.geography,
+      FUNCTION = public.ST_Distance
+    );
+
     ALTER TABLE public.lounges
       ADD COLUMN IF NOT EXISTS location_point public.geography;
 
@@ -117,7 +125,7 @@ try {
   `);
 
   await db.exec(
-    await read('../migrations/20261207140000_discover_lounges_radius_knn_and_cities.sql'),
+    await read('../migrations/20261222112513_qualify_discovery_geography_operator.sql'),
   );
 
   const lNear = '00000000-0000-0000-0000-000000000101';

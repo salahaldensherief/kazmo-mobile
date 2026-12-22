@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {fixtureSessionStart} from './fixture_session_clock.mjs';
 
 export async function fixedSessionFixture() {
- const db=await createFixtureDatabase();
+ const db=await createFixtureDatabase({btreeGist:true});
  const actor=randomUUID(),customer=randomUUID(),lounge=randomUUID(),otherLounge=randomUUID(),device=randomUUID(),
   room=randomUUID(),shift=randomUUID(),otherShift=randomUUID(),booking=randomUUID(),product=randomUUID();
  const start=await fixtureSessionStart(db);
@@ -12,6 +12,7 @@ export async function fixedSessionFixture() {
  const admin=sql=>db.exec(`RESET ROLE;${sql}`);
  const login=()=>db.exec(`RESET ROLE;SET test.actor='${actor}';SET ROLE authenticated;`);
  try {
+  await db.exec('CREATE ROLE service_role; CREATE ROLE supabase_auth_admin;');
   for(const file of ['partial_cash_fixture.sql','offline_order_fixture.sql','offline_fixed_session_fixture.sql',
    'hosted_booking_price_trigger.sql','hosted_fixed_session_contract.sql']) await db.exec(await read('../fixtures/'+file));
   if (process.env.PLAYSPOT_OFFLINE_PROTOCOL_SQL) {

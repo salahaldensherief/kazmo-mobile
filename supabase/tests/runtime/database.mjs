@@ -5,10 +5,12 @@ import {randomUUID} from 'node:crypto';
 const runtime = process.env.PLAYSPOT_TEST_RUNTIME ?? resolve('supabase/tests/runtime');
 const require = createRequire(resolve(runtime, 'package.json'));
 
-export async function createFixtureDatabase() {
+export async function createFixtureDatabase({btreeGist = false} = {}) {
   if (!process.env.PLAYSPOT_NATIVE_PG_PORT) {
     const {PGlite} = require('@electric-sql/pglite');
-    return new PGlite();
+    if (!btreeGist) return new PGlite();
+    const {btree_gist} = require('@electric-sql/pglite/contrib/btree_gist');
+    return new PGlite({extensions: {btree_gist}});
   }
   // This fixture never accepts a server URL or production connection string.
   const port = Number(process.env.PLAYSPOT_NATIVE_PG_PORT);
