@@ -18,7 +18,7 @@ assert.ok(['localhost', '127.0.0.1'].includes(url.hostname));
       default_super_admin,default_owner,default_cashier)
       VALUES('billing_checkout','Synthetic billing','Synthetic billing','billing',true,true,false)
       ON CONFLICT(key) DO NOTHING`);
-    await db.query("INSERT INTO public.profiles(id,role,is_active,is_banned) VALUES($1,'owner',true,false),($2,'user',true,false)", [owner, customer]);
+    await db.query("INSERT INTO public.profiles(id,role,is_active,is_banned) VALUES($1,'owner',true,false),($2,'user',true,false) ON CONFLICT(id) DO UPDATE SET role=excluded.role,is_active=excluded.is_active,is_banned=excluded.is_banned", [owner, customer]);
     await db.query("INSERT INTO public.lounges(id,owner_id,name,status,is_active,instapay_account,allow_cash_payment) VALUES($1,$2,'Synthetic cancellation','active',true,'TEST-ONLY',true)", [lounge, owner]);
     await db.query('UPDATE public.profiles SET lounge_id=$1 WHERE id=$2', [lounge, owner]);
     await db.query("INSERT INTO public.rooms(id,lounge_id,name,status,hourly_rate_single) VALUES($1,$2,'Fixture PC','available',100)", [room, lounge]);

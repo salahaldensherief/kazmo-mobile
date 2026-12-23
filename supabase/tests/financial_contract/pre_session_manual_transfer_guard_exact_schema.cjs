@@ -42,7 +42,8 @@ async function state(db, booking) {
       VALUES('billing_checkout','Synthetic billing','Synthetic billing','billing',true,true,false)
       ON CONFLICT(key) DO NOTHING`);
     await db.query(`INSERT INTO public.profiles(id,role,is_active,is_banned)
-      VALUES($1,'owner',true,false),($2,'user',true,false)`, [owner, customer]);
+      VALUES($1,'owner',true,false),($2,'user',true,false)
+      ON CONFLICT(id) DO UPDATE SET role=excluded.role,is_active=true,is_banned=false`, [owner, customer]);
     await db.query(`INSERT INTO public.lounges(id,owner_id,name,status,is_active,instapay_account,
       allow_cash_payment,require_deposit_for_future,future_deposit_percentage)
       VALUES($1,$2,'Synthetic transfer guard','active',true,'TEST-ONLY',true,true,20)`, [lounge, owner]);

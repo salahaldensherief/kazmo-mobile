@@ -49,7 +49,7 @@ async function rejectsAs(db, id, sql, args, code) {
       ON CONFLICT(key) DO NOTHING`);
     await db.query(`INSERT INTO public.profiles(id,role,is_active,is_banned)
       VALUES($1,'owner',true,false),($2,'user',true,false),
-      ($3,'user',true,false)`, [owner, customer, outsider]);
+      ($3,'user',true,false) ON CONFLICT(id) DO UPDATE SET role=excluded.role,is_active=excluded.is_active,is_banned=excluded.is_banned`, [owner, customer, outsider]);
     await db.query(`INSERT INTO public.lounges(id,owner_id,name,status,is_active,
       instapay_account,allow_cash_payment,require_deposit_for_future,
       future_deposit_percentage)
@@ -129,11 +129,46 @@ async function rejectsAs(db, id, sql, args, code) {
     await db.query(`UPDATE public.shifts SET status='closed',closed_at=now()
       WHERE id=$1`, [shift]);
     assert.equal((await actor(db, owner, cashSql, cashArgs)).rows[0].result.replayed, true);
+    const cashMovement = (await db.query(
+      "SELECT id FROM private.booking_money_movements WHERE booking_id=$1 AND payment_method='cash' AND movement_type='collection'",
+      [booking])).rows[0].id;
+    const initiate = 'SELECT public.initiate_booking_refund($1,$2,$3,$4,$5,$6) AS result';
+    const refundArgs = [booking,cashMovement,1000,'Synthetic partial cash return',randomUUID(),true];
+    await rejectsAs(db,outsider,initiate,refundArgs,'42501');
+    const request = (await actor(db,owner,initiate,refundArgs)).rows[0].result;
+    const execute = 'SELECT public.execute_booking_refund($1,$2,$3,$4,$5) AS result';
+    const refundOp = randomUUID();
+    await rejectsAs(db, owner, execute,
+      [request.refund_request_id, 'cash', 'SYNTHETIC-RETURN', refundOp, shift], '55000');
+    const returnShift = randomUUID();
+    await db.query(`INSERT INTO public.shifts(id,lounge_id,status,cashier_id,staff_user_id,
+      opened_at,starting_cash) VALUES($1,$2,'open',$3,$3,now(),50)`, [returnShift, lounge, owner]);
+    const returnArgs = [request.refund_request_id, 'cash', 'SYNTHETIC-RETURN', refundOp, returnShift];
+    const returned = (await actor(db,owner,execute,returnArgs)).rows[0].result;
+    assert.equal(Number(returned.refunded_amount_minor),1000);
+    assert.equal(returned.replayed, false);
+    assert.equal(Number(returned.commission_reversed_minor), 150);
+    assert.equal(Number(returned.net_collected_minor), expectedTotal * 100 - 1000);
+    const repeated = (await actor(db, owner, execute, returnArgs)).rows[0].result;
+    assert.equal(repeated.replayed, true);
+    assert.equal(repeated.refund_movement_id, returned.refund_movement_id);
+    await rejectsAs(db, owner, execute,
+      [request.refund_request_id, 'cash', 'CHANGED-EVIDENCE', refundOp, returnShift], '22023');
+    const expense = (await db.query(
+      'SELECT count(*) AS entries, sum(amount) AS total FROM public.shift_expenses WHERE shift_id=$1',
+      [returnShift])).rows[0];
+    assert.equal(Number(expense.entries), 1);
+    assert.equal(Number(expense.total), 10);
+    const after = (await db.query(
+      'SELECT count(*) AS movements,sum(amount_minor) AS net FROM private.booking_money_movements WHERE booking_id=$1',
+      [booking])).rows[0];
+    assert.equal(Number(after.movements),3);
+    assert.equal(Number(after.net),expectedTotal*100-1000);
     process.stdout.write(JSON.stringify({ scenario: 'mixed deposit and cash',
       discount_percentage: discountPercent,
       deposit_minor: 2000, cash_minor: expectedCash * 100, due_minor: 0,
       movement_count: result.movement_count, commission_minor: Number(result.commission_minor),
-      replay: true }) + '\n');
+      refund_minor: 1000, net_minor: Number(after.net), refund_replayed: repeated.replayed, replay: true }) + '\n');
     }
     await db.query('ROLLBACK');
   } catch (error) {

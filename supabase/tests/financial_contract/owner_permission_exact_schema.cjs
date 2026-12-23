@@ -37,7 +37,7 @@ async function main() {
       await db.query('INSERT INTO auth.users(id) VALUES($1)', [id]);
     }
     for (const [id, role] of [[owner,'owner'],[manager,'manager'],[cashier,'cashier'],[outsider,'owner']]) {
-      await db.query('INSERT INTO public.profiles(id,role,is_active,is_banned) VALUES($1,$2,true,false)', [id,role]);
+      await db.query('INSERT INTO public.profiles(id,role,is_active,is_banned) VALUES($1,$2,true,false) ON CONFLICT(id) DO UPDATE SET role=excluded.role,is_active=excluded.is_active,is_banned=excluded.is_banned', [id,role]);
     }
     await db.query("INSERT INTO public.lounges(id,name,owner_id,status,is_active,instapay_account) VALUES($1,'Permission fixture',$2,'active',true,'TEST-ONLY'),($3,'Other fixture',$4,'active',true,'TEST-ONLY')", [lounge, owner, foreignLounge, outsider]);
     for (const [id, scope] of [[owner,lounge],[manager,lounge],[cashier,lounge],[outsider,foreignLounge]]) {

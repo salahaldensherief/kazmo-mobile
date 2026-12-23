@@ -39,7 +39,7 @@ async function rejectedAsActor(db, actor, query, args, code) {
       await db.query('INSERT INTO auth.users(id) VALUES($1)', [user]);
     }
     await db.query(`INSERT INTO public.profiles(id,role,is_active,is_banned)
-      VALUES($1,'owner',true,false),($2,'owner',true,false),($3,'user',true,false)`,
+      VALUES($1,'owner',true,false),($2,'owner',true,false),($3,'user',true,false) ON CONFLICT(id) DO UPDATE SET role=excluded.role,is_active=excluded.is_active,is_banned=excluded.is_banned`,
       [ownerA,ownerB,customer]);
     await db.query(`INSERT INTO public.lounges(id,owner_id,name,status,is_active,
       instapay_account,allow_cash_payment) VALUES

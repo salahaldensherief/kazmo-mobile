@@ -42,7 +42,7 @@ async function rejectsAs(db, actor, sql, args, code) {
       VALUES('billing_checkout','Synthetic billing','Synthetic billing','billing',true,true,false)
       ON CONFLICT(key) DO NOTHING`);
     await db.query(`INSERT INTO public.profiles(id,role,is_active,is_banned)
-      VALUES($1,'owner',true,false),($2,'user',true,false),($3,'user',true,false)`,
+      VALUES($1,'owner',true,false),($2,'user',true,false),($3,'user',true,false) ON CONFLICT(id) DO UPDATE SET role=excluded.role,is_active=excluded.is_active,is_banned=excluded.is_banned`,
       [owner,customer,outsider]);
     await db.query(`INSERT INTO public.lounges(id,owner_id,name,status,is_active,
       instapay_account,allow_cash_payment,require_deposit_for_future,

@@ -28,7 +28,8 @@ async function rejectsWith(db, query, args, code) {
       await db.query('INSERT INTO auth.users(id) VALUES($1)', [user]);
     }
     await db.query(`INSERT INTO public.profiles(id,role,is_active,is_banned)
-      VALUES($1,'owner',true,false),($2,'user',true,false)`, [owner, customer]);
+      VALUES($1,'owner',true,false),($2,'user',true,false)
+      ON CONFLICT(id) DO UPDATE SET role=excluded.role,is_active=true,is_banned=false`, [owner, customer]);
     await db.query(`INSERT INTO public.lounges(id,owner_id,name,status,is_active,
       allow_cash_payment,instapay_account)
       VALUES($1,$2,'Synthetic movement proof','active',true,true,'TEST-ONLY')`, [lounge, owner]);
@@ -42,10 +43,13 @@ async function rejectsWith(db, query, args, code) {
       sender_wallet_phone,confirmation_status) VALUES($1,$2,$3,$4,current_date+2,'10:00','11:00',
       'upcoming',100,150,'paid','manual_transfer','01000000000','confirmed')`,
       [booking, customer, lounge, room]);
-    await db.query(`INSERT INTO public.payments(id,booking_id,user_id,lounge_id,amount,
+    const paymentSql = `INSERT INTO public.payments(id,booking_id,user_id,lounge_id,amount,
       commission_rate,commission,net_to_lounge,payment_method,status)
-      VALUES($1,$2,$3,$4,150,0.15,22.50,127.50,'manual_transfer','completed')`,
-      [payment, booking, customer, lounge]);
+      VALUES($1,$2,$3,$4,150,0.15,22.50,127.50,'manual_transfer','completed')`;
+    const paymentArgs = [payment, booking, customer, lounge];
+    await rejectsWith(db, paymentSql, paymentArgs, '55000');
+    await db.query("UPDATE public.bookings SET status='completed' WHERE id=$1", [booking]);
+    await db.query(paymentSql, paymentArgs);
     await db.query(`INSERT INTO public.shift_payments(id,shift_id,lounge_id,booking_id,
       payment_method,category,amount) VALUES
       ($1,$3,$4,$5,'manual_transfer','gaming_time',20),

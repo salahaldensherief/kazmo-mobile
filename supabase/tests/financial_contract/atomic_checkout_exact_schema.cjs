@@ -26,7 +26,7 @@ async function main(){const setup=await client(),cashier=await client();try{
   await setup.query('INSERT INTO auth.users(id) VALUES($1)',[ids.manager]);
   await setup.query("INSERT INTO public.lounges(id,name,status,is_active,instapay_account,allow_cash_payment,require_prepaid_first_time) VALUES($1,'Isolated atomic fixture','active',true,'TEST-ONLY',true,false)",[ids.lounge]);
   await setup.query("INSERT INTO public.rooms(id,lounge_id,name,status,hourly_rate_single) VALUES($1,$2,'Fixture PC','available',100)",[ids.room,ids.lounge]);
-  await setup.query("INSERT INTO public.profiles(id,lounge_id,role,is_active,is_banned) VALUES($1,$2,'manager',true,false)",[ids.manager,ids.lounge]);
+  await setup.query("INSERT INTO public.profiles(id,lounge_id,role,is_active,is_banned) VALUES($1,$2,'manager',true,false) ON CONFLICT(id) DO UPDATE SET role=excluded.role,is_active=excluded.is_active,is_banned=excluded.is_banned,lounge_id=excluded.lounge_id",[ids.manager,ids.lounge]);
   await setup.query("INSERT INTO public.staff_permissions(user_id,lounge_id,permission_key,is_enabled) VALUES($1,$2,'billing_checkout',true)",[ids.manager,ids.lounge]);
   ids.shift=randomUUID();
   await setup.query("INSERT INTO public.shifts(id,lounge_id,status,cashier_id,staff_user_id,opened_at) VALUES($1,$2,'open',$3,$3,now())",[ids.shift,ids.lounge,ids.manager]);
@@ -60,9 +60,9 @@ async function main(){const setup=await client(),cashier=await client();try{
   const mixedFirst=await collect(cashier,ids.manager,[mixedId,ids.shift,4000,randomUUID()]);
   assert.equal(mixedFirst.ok,true,JSON.stringify(mixedFirst));
   const mixedLegacy=await legacy(cashier,ids.manager,mixedId);
-  assert.equal(mixedLegacy.message,'CASH_LEDGER_REQUIRES_CANONICAL_COLLECTION');
+  assert.equal(mixedLegacy.message,'CANONICAL_BOOKING_PAYMENT_WRITER_REQUIRED');
   const mixedReplay=await legacy(cashier,ids.manager,mixedId);
-  assert.equal(mixedReplay.message,'CASH_LEDGER_REQUIRES_CANONICAL_COLLECTION');
+  assert.equal(mixedReplay.message,'CANONICAL_BOOKING_PAYMENT_WRITER_REQUIRED');
   const mixedState=await state(setup,mixedId);
   assert.equal(Number(mixedState.amount),40);
   assert.equal(Number(mixedState.shift_amount),40);
@@ -150,9 +150,19 @@ async function main(){const setup=await client(),cashier=await client();try{
   process.stdout.write(JSON.stringify({scenario:'overpayment rolls discount back',excess,rejected})+'\n');
 
   const unauthorizedId=await booking(setup,day+2);
+  const original=await state(setup,unauthorizedId);
   const customer=await call(cashier,ids.customer,[unauthorizedId,ids.shift,9000,randomUUID(),10,0,'unauthorized']);
-  const manager=await call(cashier,ids.admin,[unauthorizedId,ids.shift,9000,randomUUID(),10,0,'wrong shift']);
-  assert.equal(customer.ok,false);assert.equal(manager.message,'OWN_OPEN_SHIFT_REQUIRED');
+  assert.equal(customer.message,'CASH_COLLECTION_PERMISSION_DENIED');
+  assert.deepEqual(await state(setup,unauthorizedId),original);
+  const peer=randomUUID();
+  await setup.query('INSERT INTO auth.users(id) VALUES($1)',[peer]);
+  await setup.query(`INSERT INTO public.profiles(id,lounge_id,role,is_active,is_banned)
+    VALUES($1,$2,'manager',true,false)
+    ON CONFLICT(id) DO UPDATE SET lounge_id=excluded.lounge_id,role=excluded.role,is_active=true,is_banned=false`,[peer,ids.lounge]);
+  await setup.query("INSERT INTO public.staff_permissions(user_id,lounge_id,permission_key,is_enabled) VALUES($1,$2,'billing_checkout',true)",[peer,ids.lounge]);
+  const manager=await call(cashier,peer,[unauthorizedId,ids.shift,9000,randomUUID(),10,0,'wrong shift']);
+  assert.equal(manager.message,'OWN_OPEN_SHIFT_REQUIRED');
+  assert.deepEqual(await state(setup,unauthorizedId),original);
   const unauthorized=await state(setup,unauthorizedId);
   assert.equal(unauthorized.receipts,0);assert.equal(Number(unauthorized.discount_amount),0);
   const grants=(await setup.query(`SELECT has_function_privilege('anon','public.checkout_booking_cash_atomic(uuid,uuid,numeric,uuid,numeric,numeric,text)','EXECUTE') AS anon,
