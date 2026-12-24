@@ -978,6 +978,9 @@ class AppStrings {
   static const String bookingSlotsOpen = "bookingSlotsOpen";
   static const String bookingNoSlotsTitle = "bookingNoSlotsTitle";
   static const String bookingNoSlotsBody = "bookingNoSlotsBody";
+  static const String bookingLeadTimeTooShort = "bookingLeadTimeTooShort";
+  static const String bookingLeadTimeCutoffNotice =
+      "bookingLeadTimeCutoffNotice";
   static const String bookingJoinWaitlist = "bookingJoinWaitlist";
   static const String bookingDurationLimitOneHour =
       "bookingDurationLimitOneHour";
