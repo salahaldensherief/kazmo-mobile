@@ -207,6 +207,31 @@ void main() {
   );
 
   test(
+    'require_prepaid_first_time overrides the cash unlock even with 3+ completed',
+    () async {
+      stubQuote({
+        'final_total': 100.0,
+        'allow_cash_payment': true,
+        'require_prepaid_first_time': true,
+        'completed_bookings_at_lounge': 5,
+        'cash_unlock_threshold': 3,
+        'remaining_bookings_for_cash': 0,
+        'cash_available': false,
+      });
+
+      await cubit.initCheckout(buildParams(loungeId: 'lounge-prepaid'));
+      expect(cubit.state.isCashEnabled, isFalse);
+      expect(cubit.state.cashDisabledReason, 'loungeRequiresPrepayment');
+      cubit.selectPaymentMethod(PaymentMethod.cash);
+      expect(cubit.state.selectedMethod, PaymentMethod.vodafoneCash);
+      expect(
+        getBookingErrorMessage('CASH_REQUIRES_PREPAYMENT', false),
+        'هذه الصالة تتطلب الدفع المسبق دائماً، ولا يتاح الدفع نقداً فيها.',
+      );
+    },
+  );
+
+  test(
     'booking error formatter returns plain Arabic Fusha for cash eligibility errors',
     () {
       expect(

@@ -187,9 +187,11 @@ class CheckoutCubit extends Cubit<CheckoutState> {
         completedBookingsCount: 0,
         cashUnlockThreshold: defaultCashUnlockThreshold,
         remainingBookingsForCash: defaultCashUnlockThreshold,
-        cashDisabledReason: allowCash
-            ? formatCashRemainingBookingsMessage(defaultCashUnlockThreshold)
-            : AppStrings.cashDisabledByLounge,
+        cashDisabledReason: !allowCash
+            ? AppStrings.cashDisabledByLounge
+            : lounge.requirePrepaidFirstTime
+            ? AppStrings.loungeRequiresPrepayment
+            : formatCashRemainingBookingsMessage(defaultCashUnlockThreshold),
         selectedMethod: defaultMethod,
       ),
     );
@@ -545,12 +547,15 @@ class CheckoutCubit extends Cubit<CheckoutState> {
             (quote['remaining_bookings_for_cash'] as num?)?.toInt() ??
             (threshold - completedAtLounge).clamp(0, threshold);
         final serverCashAvailable = quote['cash_available'] == true;
+        final requirePrepaid = quote['require_prepaid_first_time'] == true;
         final cashEnabled =
             allowCash && serverCashAvailable && !requiresTransfer;
         final cashDisabledReason = requiresTransfer
             ? AppStrings.activityDepositTransferReason
             : !allowCash
             ? AppStrings.cashDisabledByLounge
+            : requirePrepaid
+            ? AppStrings.loungeRequiresPrepayment
             : !cashEnabled
             ? formatCashRemainingBookingsMessage(remainingForCash)
             : '';

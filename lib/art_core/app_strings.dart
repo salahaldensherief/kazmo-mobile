@@ -263,6 +263,7 @@ class AppStrings {
   static const String cashDisabledRemainingTwo = "cashDisabledRemainingTwo";
   static const String cashDisabledRemainingMany = "cashDisabledRemainingMany";
   static const String cashDisabledByLounge = "cashDisabledByLounge";
+  static const String loungeRequiresPrepayment = "loungeRequiresPrepayment";
   static const String prepaidLatePolicyNotice = "prepaidLatePolicyNotice";
   static const String cashLatePolicyNotice = "cashLatePolicyNotice";
   static const String loungeWalletNumber = "loungeWalletNumber";

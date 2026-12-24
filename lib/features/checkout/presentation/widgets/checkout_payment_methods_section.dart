@@ -97,7 +97,8 @@ class CheckoutPaymentMethodsSection extends StatelessWidget {
                   state.remainingBookingsForCash,
                 )
               : (disabledReason == AppStrings.activityDepositTransferReason ||
-                    disabledReason == AppStrings.cashDisabledByLounge)
+                    disabledReason == AppStrings.cashDisabledByLounge ||
+                    disabledReason == AppStrings.loungeRequiresPrepayment)
               ? disabledReason.tr()
               : disabledReason;
           addCard(

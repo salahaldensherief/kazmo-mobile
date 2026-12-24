@@ -47,6 +47,10 @@ String getBookingErrorMessage(Object error, bool isEnglish) {
     return 'الدفع نقداً غير متاح في هذه الصالة.';
   }
 
+  if (message.contains('cash_requires_prepayment')) {
+    return 'هذه الصالة تتطلب الدفع المسبق دائماً، ولا يتاح الدفع نقداً فيها.';
+  }
+
   if (message.contains('cash_requires_completed_bookings')) {
     final match = RegExp(
       r'cash_requires_completed_bookings[:\s]+(\d+)',
