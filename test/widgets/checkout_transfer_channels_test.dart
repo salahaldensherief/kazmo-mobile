@@ -418,7 +418,7 @@ void main() {
   );
 
   testWidgets(
-    'lounge with neither transfer channel keeps pay enabled, opens sheet, and resolves support-settings fallback',
+    'lounge with neither transfer channel blocks both Vodafone Cash and InstaPay without platform fallback',
     (tester) async {
       final support = _MockSupportRemoteDataSource();
       when(() => support.getSupportSettings()).thenAnswer(
@@ -453,40 +453,35 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(VodafoneCashBottomSheet), findsOneWidget);
-      expect(find.text('01055556666'), findsOneWidget);
+      expect(find.text('01055556666'), findsNothing);
+      expect(find.text('support@instapay'), findsNothing);
+      expect(
+        find.text(AppStrings.transferDestinationUnavailable.tr()),
+        findsOneWidget,
+      );
 
       final vcSubmit = tester
           .widgetList<AppButton>(find.byType(AppButton))
           .singleWhere(
             (b) => b.content.label == AppStrings.submitTransferProof.tr(),
           );
-      expect(vcSubmit.behavior.isEnabled, isTrue);
-
-      await tester.tap(
-        find.descendant(
-          of: find.byType(PaymentMethodSelectorRow),
-          matching: find.text('InstaPay'),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('support@instapay'), findsOneWidget);
-      final ipSubmit = tester
-          .widgetList<AppButton>(find.byType(AppButton))
-          .singleWhere(
-            (b) => b.content.label == AppStrings.submitTransferProof.tr(),
-          );
-      expect(ipSubmit.behavior.isEnabled, isTrue);
+      expect(vcSubmit.behavior.isEnabled, isFalse);
+      verifyNever(() => support.getSupportSettings());
 
       await cubit.close();
     },
   );
 
   testWidgets(
-    'lounge with neither channel and empty support settings opens sheet with submit disabled',
+    'lounge with neither channel never falls back to platform support settings and keeps submit disabled',
     (tester) async {
       final support = _MockSupportRemoteDataSource();
-      when(() => support.getSupportSettings()).thenAnswer((_) async => {});
+      when(() => support.getSupportSettings()).thenAnswer(
+        (_) async => {
+          'vodafone_cash_number': '01000000000',
+          'instapay_account': 'platform@instapay',
+        },
+      );
       sl.registerSingleton<SupportRemoteDataSource>(support);
 
       final cubit = createRealCubit();
@@ -507,10 +502,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(VodafoneCashBottomSheet), findsOneWidget);
+      expect(find.text('01000000000'), findsNothing);
+      expect(find.text('platform@instapay'), findsNothing);
       expect(
         find.text(AppStrings.transferDestinationUnavailable.tr()),
         findsOneWidget,
       );
+      verifyNever(() => support.getSupportSettings());
 
       final submitBtn = tester
           .widgetList<AppButton>(find.byType(AppButton))

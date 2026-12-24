@@ -3,7 +3,7 @@
     "theme_system":  "تلقائي",
     "theme_light":  "فاتح",
     "theme_dark":  "داكن",
-    "transferDestinationUnavailable":  "بيانات التحويل غير متاحة. يُرجى التواصل مع الصالة قبل تحويل أي مبلغ.",
+    "transferDestinationUnavailable":  "لم تُكمل الصالة إعداد بيانات الدفع بعد، ولا يمكنها استقبال التحويلات حالياً.",
     "submitTransferProof":  "إرسال الإثبات",
     "bookingEstimateNotice":  "ده تقدير فقط. السعر والخصومات والعربون بيتراجعوا من السيرفر قبل تأكيد الحجز.",
     "estimatedBookingTotal":  "تقدير الإجمالي شامل الإضافات",

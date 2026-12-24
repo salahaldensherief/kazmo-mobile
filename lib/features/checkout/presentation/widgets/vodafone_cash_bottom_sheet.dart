@@ -6,7 +6,6 @@ import 'package:image_picker/image_picker.dart';
 
 import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
 import 'package:playspot/art_core/widgets/bottom_sheets/kazmo_transfer_sheet_body.dart';
 import 'package:playspot/art_core/widgets/bottom_sheets/payment_method_selector_row.dart';
 import 'package:playspot/art_core/widgets/bottom_sheets/payment_receipt_picker_card.dart';
@@ -15,12 +14,10 @@ import 'package:playspot/art_core/widgets/feedback/kazmo_countdown_banner.dart';
 import 'package:playspot/art_core/widgets/layout/app_bottom_sheet.dart';
 import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:playspot/art_core/widgets/text_field/app_text_field.dart';
-import 'package:playspot/core/di.dart';
 import 'package:playspot/core/services/contact_launcher_service.dart';
 import 'package:playspot/core/utils/image_picker_utils.dart';
 import 'package:playspot/core/utils/payment_form_validators.dart';
 import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/features/profile/data/datasources/remote/support_remote_data_source.dart';
 
 import '../checkout_cubit.dart';
 import '../checkout_state.dart';
@@ -157,8 +154,6 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
 
     _senderAccountController.addListener(_syncDraftToCubit);
     _transactionRefController.addListener(_syncDraftToCubit);
-
-    _fetchFallbackSettingsIfNeeded();
   }
 
   @override
@@ -187,49 +182,6 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
       transactionReference: _transactionRefController.text,
       transferMethod: _selectedMethod,
     );
-  }
-
-  Future<void> _fetchFallbackSettingsIfNeeded() async {
-    if (_hasVodafoneCash || _hasInstaPay) return;
-    if (!sl.isRegistered<SupportRemoteDataSource>()) return;
-    try {
-      final settings = await sl<SupportRemoteDataSource>().getSupportSettings();
-      if (settings.isEmpty || !mounted) return;
-      final vcNumber =
-          settings['vodafone_cash_number']?.toString().trim() ??
-          settings['vodafone_cash']?.toString().trim();
-      final ipAccount =
-          settings['instapay_account']?.toString().trim() ??
-          settings['instapay_number']?.toString().trim() ??
-          settings['instapay']?.toString().trim();
-
-      setState(() {
-        final draftMethod = _cubit?.state.draftTransferMethod;
-        if (vcNumber != null && vcNumber.isNotEmpty) {
-          _vodafoneCashNumber = vcNumber;
-          _hasVodafoneCash = true;
-        }
-        if (ipAccount != null && ipAccount.isNotEmpty) {
-          _instaPayAccount = ipAccount;
-          _hasInstaPay = true;
-        }
-        if (draftMethod == PaymentMethodSelectorRow.instaPayMethod &&
-            _hasInstaPay) {
-          _selectedMethod = PaymentMethodSelectorRow.instaPayMethod;
-        } else if (draftMethod == PaymentMethodSelectorRow.vodafoneCashMethod &&
-            _hasVodafoneCash) {
-          _selectedMethod = PaymentMethodSelectorRow.vodafoneCashMethod;
-        } else if (_hasVodafoneCash) {
-          _selectedMethod = PaymentMethodSelectorRow.vodafoneCashMethod;
-        } else if (_hasInstaPay) {
-          _selectedMethod = PaymentMethodSelectorRow.instaPayMethod;
-        }
-      });
-    } on Object catch (error) {
-      AppLogger.debug(
-        'VodafoneCashBottomSheet._fetchFallbackSettingsIfNeeded failed: $error',
-      );
-    }
   }
 
   void _selectMethod(String method) {
