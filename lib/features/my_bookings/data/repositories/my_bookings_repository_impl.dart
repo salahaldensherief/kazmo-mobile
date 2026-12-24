@@ -77,10 +77,15 @@ class MyBookingsRepositoryImpl
   @override
   Future<Either<Failure, void>> cancelBooking(
     String bookingId,
-    String reason,
-  ) async {
+    String reason, {
+    String refundMethod = 'cash_at_lounge',
+  }) async {
     final result = await callRepository(
-      () => _remoteDataSource.cancelBooking(bookingId, reason),
+      () => _remoteDataSource.cancelBooking(
+        bookingId,
+        reason,
+        refundMethod: refundMethod,
+      ),
     );
     if (result.isRight()) {
       await _cacheLocalDataSource.invalidateMyBookings();

@@ -215,6 +215,10 @@ class AppStrings {
   // New Strings
   static const String cancelBookingTitle = "cancelBookingTitle";
   static const String cancelBookingSubtitle = "cancelBookingSubtitle";
+  static const String cancelRefundMethodQuestion = "cancelRefundMethodQuestion";
+  static const String cancelRefundLoungeNotice = "cancelRefundLoungeNotice";
+  static const String cancelRefundMethodCredit = "cancelRefundMethodCredit";
+  static const String cancelRefundMethodCash = "cancelRefundMethodCash";
   static const String cancelReasonPrompt = "cancelReasonPrompt";
   static const String cancelReasonEmergency = "cancelReasonEmergency";
   static const String cancelReasonCannotArrive = "cancelReasonCannotArrive";

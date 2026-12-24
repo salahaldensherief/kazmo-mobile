@@ -116,12 +116,20 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
     }
   }
 
-  Future<void> cancelBooking(String bookingId, String reason) async {
+  Future<void> cancelBooking(
+    String bookingId,
+    String reason, {
+    String refundMethod = 'cash_at_lounge',
+  }) async {
     // Guard against duplicate / in-flight double-tap cancellation requests
     if (isClosed || state.cancellingBookingId != null) return;
 
     emit(state.copyWith(cancellingBookingId: bookingId));
-    final result = await _repository.cancelBooking(bookingId, reason);
+    final result = await _repository.cancelBooking(
+      bookingId,
+      reason,
+      refundMethod: refundMethod,
+    );
     if (isClosed) return;
     result.fold(
       (failure) => emit(

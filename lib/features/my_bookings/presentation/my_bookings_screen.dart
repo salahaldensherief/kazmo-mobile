@@ -138,12 +138,31 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     BuildContext context,
     String bookingId,
   ) async {
+    final cubit = context.read<MyBookingsCubit>();
+    final matching = cubit.state.upcomingBookings.where(
+      (b) => b.id == bookingId,
+    );
+    final booking = matching.isNotEmpty ? matching.first : null;
+    final isPrepaid =
+        booking != null &&
+        (booking.paymentStatus == 'paid' ||
+            booking.paymentStatus == 'partial' ||
+            booking.paymentMethod == 'manual_transfer');
+    var chosenRefundMethod = 'cash_at_lounge';
+
     final reason = await showDialog<String>(
       context: context,
-      builder: (_) => const CancelBookingReasonDialog(),
+      builder: (_) => CancelBookingReasonDialog(
+        isPrepaid: isPrepaid,
+        onRefundMethodSelected: (method) => chosenRefundMethod = method,
+      ),
     );
     if (!context.mounted || reason == null) return;
-    await context.read<MyBookingsCubit>().cancelBooking(bookingId, reason);
+    await cubit.cancelBooking(
+      bookingId,
+      reason,
+      refundMethod: isPrepaid ? chosenRefundMethod : 'cash_at_lounge',
+    );
   }
 
   @override

@@ -14,7 +14,11 @@ abstract class MyBookingsRepository {
     int page = 1,
     int pageSize = 20,
   });
-  Future<Either<Failure, void>> cancelBooking(String bookingId, String reason);
+  Future<Either<Failure, void>> cancelBooking(
+    String bookingId,
+    String reason, {
+    String refundMethod = 'cash_at_lounge',
+  });
   Future<Either<Failure, List<BookingTimelineItem>>> getBookingTimeline(
     String bookingId,
   );

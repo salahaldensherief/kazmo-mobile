@@ -57,6 +57,10 @@ String getBookingErrorMessage(Object error, bool isEnglish) {
         : 'إحدى الإضافات المختارة لم تعد متاحة حالياً.';
   }
 
+  if (message.contains('active_bookings_cap_reached')) {
+    return 'لا يمكنك الاحتفاظ بأكثر من حجزين نشطين في الوقت نفسه. يُرجى إلغاء أحد حجوزاتك الحالية أو إتمامه قبل إنشاء حجز جديد.';
+  }
+
   if (message.contains('booking_start_in_past')) {
     return isEnglish
         ? 'This time has already passed. Please pick another time slot.'
