@@ -119,7 +119,7 @@ class CheckoutSummaryCard extends StatelessWidget {
                         color: tokens.accentText,
                       ),
                     ),
-                    if (breakdown.depositDueNow != null)
+                    if (breakdown.depositDueNow != null) ...[
                       KazmoSummaryRow(
                         label: AppStrings.checkoutDepositDueLabel.tr(),
                         valueWidget: PriceWidget(
@@ -128,6 +128,20 @@ class CheckoutSummaryCard extends StatelessWidget {
                           color: tokens.warning,
                         ),
                       ),
+                      KazmoSummaryRow(
+                        label: AppStrings.checkoutRemainingAtLoungeLabel.tr(),
+                        valueWidget: PriceWidget(
+                          price:
+                              (quote?['reservation_deposit']?['remaining_at_lounge']
+                                      as num?)
+                                  ?.toDouble() ??
+                              (breakdown.total - (breakdown.depositDueNow ?? 0))
+                                  .clamp(0.0, breakdown.total),
+                          size: KazmoMoneySize.compact,
+                          color: tokens.ink,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
