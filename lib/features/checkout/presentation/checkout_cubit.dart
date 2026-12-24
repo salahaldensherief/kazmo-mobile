@@ -7,8 +7,8 @@ import 'package:playspot/art_core/app_strings.dart';
 import 'package:playspot/art_core/utils/app_logger.dart';
 import 'package:playspot/core/constants/booking_status.dart';
 import 'package:playspot/core/error/failures.dart';
+import 'package:playspot/core/utils/booking_error_formatter.dart';
 import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/features/checkout/domain/usecases/get_checkout_bookings_count_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/manage_checkout_hold_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/quote_checkout_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/submit_checkout_usecase.dart';
@@ -20,8 +20,8 @@ import 'checkout_state.dart';
 
 class CheckoutCubit extends Cubit<CheckoutState> {
   static const int transferHoldMinutes = 30;
+  static const int defaultCashUnlockThreshold = 3;
 
-  final GetCheckoutBookingsCountUseCase _getBookingsCountUseCase;
   final QuoteCheckoutUseCase _quoteCheckoutUseCase;
   final SubmitCheckoutUseCase _submitCheckoutUseCase;
   final ManageCheckoutHoldUseCase _manageHoldUseCase;
@@ -33,12 +33,10 @@ class CheckoutCubit extends Cubit<CheckoutState> {
   bool _closing = false;
   bool _paymentInFlight = false;
   int _quoteRequestVersion = 0;
-  int _initRequestVersion = 0;
   int _bookingStatusVersion = 0;
   bool get _inactive => _closing || isClosed;
 
   CheckoutCubit(
-    this._getBookingsCountUseCase,
     this._quoteCheckoutUseCase,
     this._submitCheckoutUseCase,
     this._manageHoldUseCase,
@@ -50,7 +48,6 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     if (_closing) return;
     _closing = true;
     ++_quoteRequestVersion;
-    ++_initRequestVersion;
     _holdTimer?.cancel();
     await _realtimeSubscription?.cancel();
     await _releaseHold();
@@ -123,13 +120,9 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     emit(state.copyWith(clearHold: true));
   }
 
-  Future<void> initCheckout(
-    CheckoutParams params, {
-    int? completedBookingsCount,
-  }) async {
+  Future<void> initCheckout(CheckoutParams params) async {
     if (_inactive || _paymentInFlight) return;
     ++_quoteRequestVersion;
-    final initVersion = ++_initRequestVersion;
     _checkoutParams = params;
     _holdTimer?.cancel();
     ++_bookingStatusVersion;
@@ -164,30 +157,16 @@ class CheckoutCubit extends Cubit<CheckoutState> {
 
     _startHoldTimerUntil(holdExpiresAt, holdToken);
 
-    int userBookingsCount = completedBookingsCount ?? 0;
-    if (completedBookingsCount == null) {
-      final result = await _getBookingsCountUseCase();
-      result.fold(
-        (_) => userBookingsCount = 0,
-        (count) => userBookingsCount = count,
-      );
-    }
-    if (_inactive || initVersion != _initRequestVersion) return;
-
     final hasVodafoneCash = LoungeModel.hasTransferWallet(lounge);
     final hasInstaPay = LoungeModel.hasTransferInstaPay(lounge);
     final allowCash = lounge.allowCashPayment;
-    var isCashEnabled = true;
 
-    if (allowCash && lounge.requirePrepaidFirstTime && userBookingsCount == 0) {
-      isCashEnabled = false;
-    }
-
-    final cashAvailable = allowCash && isCashEnabled;
+    // Cash eligibility is strictly server-authoritative (from checkout quote).
+    // Fail closed until the quote returns `cash_available: true`.
     final currentSupported = switch (state.selectedMethod) {
       PaymentMethod.vodafoneCash => hasVodafoneCash || !hasInstaPay,
       PaymentMethod.instaPay => hasInstaPay,
-      PaymentMethod.cash => cashAvailable,
+      PaymentMethod.cash => false,
     };
 
     var defaultMethod = state.selectedMethod;
@@ -202,10 +181,15 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     emit(
       state.copyWith(
         allowCashPayment: allowCash,
-        isCashEnabled: isCashEnabled,
+        isCashEnabled: false,
         hasVodafoneCash: hasVodafoneCash,
         hasInstaPay: hasInstaPay,
-        completedBookingsCount: userBookingsCount,
+        completedBookingsCount: 0,
+        cashUnlockThreshold: defaultCashUnlockThreshold,
+        remainingBookingsForCash: defaultCashUnlockThreshold,
+        cashDisabledReason: allowCash
+            ? formatCashRemainingBookingsMessage(defaultCashUnlockThreshold)
+            : AppStrings.cashDisabledByLounge,
         selectedMethod: defaultMethod,
       ),
     );
@@ -550,27 +534,48 @@ class CheckoutCubit extends Cubit<CheckoutState> {
             deposit is Map &&
             deposit['required'] == true &&
             (deposit['amount'] as num? ?? 0) > 0;
+        final allowCash =
+            (quote['allow_cash_payment'] as bool?) ?? state.allowCashPayment;
+        final threshold =
+            (quote['cash_unlock_threshold'] as num?)?.toInt() ??
+            defaultCashUnlockThreshold;
+        final completedAtLounge =
+            (quote['completed_bookings_at_lounge'] as num?)?.toInt() ?? 0;
+        final remainingForCash =
+            (quote['remaining_bookings_for_cash'] as num?)?.toInt() ??
+            (threshold - completedAtLounge).clamp(0, threshold);
+        final serverCashAvailable = quote['cash_available'] == true;
         final cashEnabled =
-            state.allowCashPayment &&
-            !(params.lounge.requirePrepaidFirstTime &&
-                state.completedBookingsCount == 0) &&
-            !requiresTransfer;
+            allowCash && serverCashAvailable && !requiresTransfer;
+        final cashDisabledReason = requiresTransfer
+            ? AppStrings.activityDepositTransferReason
+            : !allowCash
+            ? AppStrings.cashDisabledByLounge
+            : !cashEnabled
+            ? formatCashRemainingBookingsMessage(remainingForCash)
+            : '';
         final voucherDiscount =
             (quote['voucher_discount'] as num?)?.toDouble() ?? 0.0;
         final quotedVoucherCode = quote['voucher_code']?.toString();
+        final fallbackTransferMethod =
+            state.hasInstaPay && !state.hasVodafoneCash
+            ? PaymentMethod.instaPay
+            : PaymentMethod.vodafoneCash;
 
         emit(
           state.copyWith(
             status: CheckoutStatus.initial,
             clearPriceChangedFailure: true,
             serverQuote: quote,
+            allowCashPayment: allowCash,
             isCashEnabled: cashEnabled,
-            cashDisabledReason: requiresTransfer
-                ? AppStrings.activityDepositTransferReason
-                : '',
+            completedBookingsCount: completedAtLounge,
+            cashUnlockThreshold: threshold,
+            remainingBookingsForCash: remainingForCash,
+            cashDisabledReason: cashDisabledReason,
             selectedMethod:
-                requiresTransfer && state.selectedMethod == PaymentMethod.cash
-                ? PaymentMethod.vodafoneCash
+                !cashEnabled && state.selectedMethod == PaymentMethod.cash
+                ? fallbackTransferMethod
                 : state.selectedMethod,
             selectedVoucher:
                 quotedVoucherCode == null || quotedVoucherCode.isEmpty

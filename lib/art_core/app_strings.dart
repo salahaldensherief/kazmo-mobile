@@ -259,6 +259,10 @@ class AppStrings {
   static const String sendBookingRequestWithPrice =
       "sendBookingRequestWithPrice";
   static const String cashDisabledFirstTime = "cashDisabledFirstTime";
+  static const String cashDisabledRemainingOne = "cashDisabledRemainingOne";
+  static const String cashDisabledRemainingTwo = "cashDisabledRemainingTwo";
+  static const String cashDisabledRemainingMany = "cashDisabledRemainingMany";
+  static const String cashDisabledByLounge = "cashDisabledByLounge";
   static const String prepaidLatePolicyNotice = "prepaidLatePolicyNotice";
   static const String cashLatePolicyNotice = "cashLatePolicyNotice";
   static const String loungeWalletNumber = "loungeWalletNumber";
