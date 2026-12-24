@@ -30,6 +30,7 @@ try {
       name text NOT NULL,
       allow_cash_payment boolean DEFAULT true,
       require_prepaid_first_time boolean DEFAULT false,
+      require_deposit_for_future boolean DEFAULT true,
       vodafone_cash_number text,
       wallet_number text,
       instapay_account text,
@@ -54,7 +55,9 @@ try {
       deposit_required boolean DEFAULT false,
       deposit_paid boolean DEFAULT false,
       deposit_amount numeric DEFAULT 0,
-      total_price numeric DEFAULT 100
+      total_price numeric DEFAULT 100,
+      selected_activity_id uuid,
+      pricing_snapshot jsonb
     );
   `);
 
@@ -165,6 +168,33 @@ try {
     )
   ).rows[0].allowed;
   assert.equal(anonPriv, false);
+
+  // 8. Dec 15 no-deposit activity exemption is preserved: an activity
+  //    manual_transfer booking without sender_wallet_phone is accepted when the
+  //    lounge has require_deposit_for_future = false.
+  const activityId = '44444444-4444-4444-4444-444444444444';
+  await db.query(
+    `INSERT INTO public.lounges (id, name, allow_cash_payment, require_prepaid_first_time, require_deposit_for_future, wallet_number)
+     VALUES ($1, 'No-Deposit Activity Lounge', true, false, false, '01012345678')`,
+    ['22222222-2222-2222-2222-222222222224'],
+  );
+  await db.query(
+    `INSERT INTO public.bookings
+       (lounge_id, user_id, payment_method, sender_wallet_phone, selected_activity_id, is_first_booking)
+     VALUES ($1, $2, 'manual_transfer', NULL, $3, false)`,
+    ['22222222-2222-2222-2222-222222222224', userId, activityId],
+  );
+
+  // Still rejected when the lounge requires a deposit.
+  await assert.rejects(
+    db.query(
+      `INSERT INTO public.bookings
+         (lounge_id, user_id, payment_method, sender_wallet_phone, selected_activity_id, is_first_booking)
+       VALUES ($1, $2, 'manual_transfer', NULL, $3, false)`,
+      [configuredLoungeId, userId, activityId],
+    ),
+    err => /sender_wallet_phone is required for manual_transfer/.test(err.message),
+  );
 
   console.log('PASS booking_payment_destination_guard.test.mjs');
 } finally {

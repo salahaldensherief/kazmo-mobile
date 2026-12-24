@@ -162,7 +162,13 @@ BEGIN
   END IF;
 
   IF NEW.payment_method = 'manual_transfer'
-     AND NULLIF(btrim(NEW.sender_wallet_phone), '') IS NULL THEN
+     AND NULLIF(btrim(NEW.sender_wallet_phone), '') IS NULL
+     AND NOT (NEW.selected_activity_id IS NOT NULL AND (
+       (TG_OP = 'INSERT' AND EXISTS(SELECT 1 FROM public.lounges l WHERE l.id = NEW.lounge_id
+         AND l.require_deposit_for_future IS FALSE
+         AND (l.require_prepaid_first_time IS FALSE OR NOT NEW.is_first_booking)))
+       OR (TG_OP = 'UPDATE' AND OLD.deposit_required IS FALSE
+         AND OLD.pricing_snapshot->'reservation_deposit_policy'->>'required' = 'false'))) THEN
     RAISE EXCEPTION 'sender_wallet_phone is required for manual_transfer';
   END IF;
 
