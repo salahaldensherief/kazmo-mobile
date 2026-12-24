@@ -54,7 +54,13 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
       }
 
       final result = await _repository.getMyBookings(forceRefresh: force);
+      final refundsResult = await _repository.getMyRefundRequests();
       if (isClosed) return;
+
+      final refundRequests = refundsResult.fold(
+        (_) => state.refundRequests,
+        (list) => list,
+      );
 
       result.fold(
         (failure) => emit(
@@ -95,6 +101,7 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
               upcomingBookings: upcoming,
               pastBookings: past,
               cancelledBookings: cancelled,
+              refundRequests: refundRequests,
             ),
           );
         },

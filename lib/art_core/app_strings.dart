@@ -219,6 +219,22 @@ class AppStrings {
   static const String cancelRefundLoungeNotice = "cancelRefundLoungeNotice";
   static const String cancelRefundMethodCredit = "cancelRefundMethodCredit";
   static const String cancelRefundMethodCash = "cancelRefundMethodCash";
+  static const String cancelRefundMethodRequired = "cancelRefundMethodRequired";
+  static const String refundRequestsSectionTitle = "refundRequestsSectionTitle";
+  static const String refundRequestsLoungeNotice = "refundRequestsLoungeNotice";
+  static const String refundStatusPending = "refundStatusPending";
+  static const String refundStatusSettledByCredit =
+      "refundStatusSettledByCredit";
+  static const String refundStatusReturned = "refundStatusReturned";
+  static const String refundStatusRejected = "refundStatusRejected";
+  static const String refundMethodCreditLabel = "refundMethodCreditLabel";
+  static const String refundMethodCashLabel = "refundMethodCashLabel";
+  static const String refundRejectionReasonLabel = "refundRejectionReasonLabel";
+  static const String checkoutLoungeCreditBalance =
+      "checkoutLoungeCreditBalance";
+  static const String checkoutCreditAppliedLabel = "checkoutCreditAppliedLabel";
+  static const String checkoutPayableAfterCreditLabel =
+      "checkoutPayableAfterCreditLabel";
   static const String cancelReasonPrompt = "cancelReasonPrompt";
   static const String cancelReasonEmergency = "cancelReasonEmergency";
   static const String cancelReasonCannotArrive = "cancelReasonCannotArrive";

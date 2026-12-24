@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/models/paginated_response.dart';
 import '../../data/models/booking_model.dart';
+import '../../data/models/refund_request_model.dart';
 import '../entities/booking_timeline_item.dart';
 
 abstract class MyBookingsRepository {
@@ -22,4 +23,5 @@ abstract class MyBookingsRepository {
   Future<Either<Failure, List<BookingTimelineItem>>> getBookingTimeline(
     String bookingId,
   );
+  Future<Either<Failure, List<RefundRequestModel>>> getMyRefundRequests();
 }

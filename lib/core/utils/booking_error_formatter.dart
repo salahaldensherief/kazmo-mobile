@@ -58,7 +58,9 @@ String getBookingErrorMessage(Object error, bool isEnglish) {
   }
 
   if (message.contains('active_bookings_cap_reached')) {
-    return 'لا يمكنك الاحتفاظ بأكثر من حجزين نشطين في الوقت نفسه. يُرجى إلغاء أحد حجوزاتك الحالية أو إتمامه قبل إنشاء حجز جديد.';
+    return isEnglish
+        ? 'You can have at most 2 active bookings at a time. Cancel or complete one of your current bookings (see My Bookings) before creating a new one.'
+        : 'الحد الأقصى حجزان نشطان (2) في الوقت نفسه. لديك حجوزات نشطة بالفعل — يُرجى إلغاء أحدها أو إتمامه من صفحة حجوزاتي قبل إنشاء حجز جديد.';
   }
 
   if (message.contains('booking_start_in_past')) {

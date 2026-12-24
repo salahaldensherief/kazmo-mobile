@@ -18,6 +18,14 @@
 --      notification.
 --   4. Active bookings cap: max 2 simultaneous active bookings per player
 --      (single constant with rationale).
+--
+-- LEDGER / SHIFT-CLOSE SCOPE (explicit):
+--   `public.customer_refund_requests` is a RECORD ONLY. Confirming "yes" marks
+--   the request returned and notifies the player, but it does NOT post a refund
+--   movement to `private.booking_money_movements`. Therefore the lounge money
+--   ledger and shift close / payout reconciliation do NOT see this refund
+--   automatically. The lounge must record the actual cash return through the
+--   existing refund/reversal flow; this table is the confirmation trail only.
 -- ============================================================================
 
 -- Single constant: maximum simultaneous active bookings per player.
@@ -47,6 +55,76 @@ $function$;
 
 REVOKE ALL ON FUNCTION public.refund_reprompt_interval_minutes() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.refund_reprompt_interval_minutes() TO authenticated, service_role;
+
+-- Extend the canonical allowed-notification-type validator with the dedicated
+-- money-returned type. notifications_type_check calls this function, so the
+-- insert in respond_to_refund_request is accepted by the real constraint.
+CREATE OR REPLACE FUNCTION public.is_allowed_notification_type(p_type text)
+ RETURNS boolean
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO ''
+AS $function$
+  SELECT p_type = ANY (ARRAY[
+    'booking',
+    'booking_status',
+    'booking_no_show',
+    'canteen',
+    'service_call',
+    'client_request',
+    'booking_extension_approved',
+    'booking_extension_rejected',
+    'offer',
+    'loyalty',
+    'loyalty_points',
+    'system',
+    'kyc',
+    'kyc_submitted',
+    'kyc_approved',
+    'kyc_rejected',
+    'tournament',
+    'tournament_payment',
+    'tournament_match',
+    'tournament_dispute',
+    'tournament_waitlist_promoted',
+    'tournament_cancelled',
+    'tournament_prize',
+    'payout',
+    'staff_assigned',
+    'shift_approved',
+    'booking_confirmed',
+    'booking_rejected',
+    'booking_reminder',
+    'booking_completed',
+    'staff_action_required',
+    'general',
+    'booking_cancelled',
+    'price_change',
+    'info',
+    'points_earned',
+    'points_redeemed',
+    'tier_upgraded',
+    'tier_downgraded',
+    'tournament_registered',
+    'tournament_starting',
+    'tournament_won',
+    'waitlist_promoted',
+    'package',
+    'package_expiring',
+    'winback',
+    'group_invite',
+    'group_update',
+    'tournament_invite',
+    'growth_insight',
+    'staff_alert',
+    'shift_pending_approval',
+    -- Block 6: dedicated cashier-confirmed money-returned notification.
+    'booking_refund_returned'
+  ]::text[]);
+$function$;
+
+REVOKE ALL ON FUNCTION public.is_allowed_notification_type(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.is_allowed_notification_type(text) TO authenticated, service_role;
 
 -- Track credit applied on bookings so the cashier sees the exact credit amount.
 ALTER TABLE public.bookings
@@ -229,6 +307,13 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- A multi-room checkout (create_my_booking_checkout) enforces the cap once for
+  -- the whole checkout before inserting its rows and sets this transaction-local
+  -- marker; per-row enforcement here would reject the 2nd room halfway through.
+  IF current_setting('playspot.checkout_cap_managed', true) = '1' THEN
+    RETURN NEW;
+  END IF;
+
   -- Only enforce when inserting an active booking status.
   IF NEW.status::text IN ('cancelled', 'rejected', 'expired', 'completed', 'no_show') THEN
     RETURN NEW;
@@ -282,6 +367,11 @@ CREATE TRIGGER trg_bookings_enforce_active_cap
   EXECUTE FUNCTION public.enforce_active_bookings_cap();
 
 -- Cancel booking before start with full refund entitlement (no fee/penalty).
+-- The live function is cancel_my_booking(uuid, text). Drop it before creating
+-- the 3-argument version so Postgres replaces it instead of creating an
+-- ambiguous overload that would leave the old body reachable.
+DROP FUNCTION IF EXISTS public.cancel_my_booking(uuid, text);
+
 CREATE OR REPLACE FUNCTION public.cancel_my_booking(
   p_booking_id uuid,
   p_reason text DEFAULT 'player_cancelled'::text,
@@ -368,11 +458,9 @@ BEGIN
     updated_at = now()
   WHERE id = p_booking_id;
 
-  IF v_booking.room_id IS NOT NULL THEN
-    UPDATE public.rooms
-    SET status = 'available', is_available = true, updated_at = now()
-    WHERE id = v_booking.room_id AND status = 'reserved';
-  END IF;
+  -- Room release is handled by trg_sync_room_status_on_booking_end (it releases
+  -- an occupied room on cancelled/no_show). rooms.status has no 'reserved' value
+  -- (available/maintenance/occupied/deleted), so no direct room write here.
 
   IF v_paid_amount > 0 THEN
     IF v_method = 'lounge_credit' THEN
@@ -597,17 +685,36 @@ BEGIN
     updated_at = now()
   WHERE id = p_request_id;
 
+  -- Real public.notifications schema: title/body + localized title_ar/body_ar
+  -- (+ _en) and metadata (there is no `data` column).
   INSERT INTO public.notifications (
     user_id,
     title,
+    title_ar,
+    title_en,
     body,
+    body_ar,
+    body_en,
     type,
-    data
+    metadata,
+    lounge_id
   ) VALUES (
     v_req.user_id,
+    'Refund returned by the lounge',
     'تم رد المبلغ من الصالة',
+    'Refund returned by the lounge',
     format(
       'أكدت صالة %s رد مبلغ %s ج.م إليك بنجاح.',
+      v_lounge_name,
+      to_char(v_req.amount, 'FM999999990.00')
+    ),
+    format(
+      'أكدت صالة %s رد مبلغ %s ج.م إليك بنجاح.',
+      v_lounge_name,
+      to_char(v_req.amount, 'FM999999990.00')
+    ),
+    format(
+      'Lounge %s confirmed that EGP %s was returned to you.',
       v_lounge_name,
       to_char(v_req.amount, 'FM999999990.00')
     ),
@@ -618,7 +725,8 @@ BEGIN
       'lounge_id', v_req.lounge_id,
       'lounge_name', v_lounge_name,
       'amount', v_req.amount
-    )
+    ),
+    v_req.lounge_id
   );
 
   RETURN jsonb_build_object(
@@ -633,3 +741,240 @@ $function$;
 
 REVOKE ALL ON FUNCTION public.respond_to_refund_request(uuid, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.respond_to_refund_request(uuid, text, text) TO authenticated, service_role;
+
+-- ============================================================================
+-- Block 6 (item 2): wire per-lounge credit into checkout.
+--
+-- quote_my_booking_checkout is built from the CURRENT definition (Block 2:
+-- activity_checkout_quotes branch + cash-unlock fields) and adds the player's
+-- lounge credit balance, the credit applied to this quote, and the payable
+-- after credit. It also enforces the 2-active-bookings cap once for the whole
+-- checkout instead of per inserted row.
+-- ============================================================================
+CREATE OR REPLACE FUNCTION public.quote_my_booking_checkout(
+  p_hold_token uuid,
+  p_room_requests jsonb,
+  p_extra_items jsonb DEFAULT '[]'::jsonb,
+  p_voucher_code text DEFAULT NULL::text
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_cash_unlock_threshold CONSTANT integer := 3;
+  v_user_id uuid := auth.uid();
+  v_quote jsonb;
+  v_activity_quote_id uuid;
+  v_lounge_id uuid;
+  v_allow_cash boolean := false;
+  v_require_prepaid boolean := false;
+  v_completed_count integer := 0;
+  v_remaining_for_cash integer := 3;
+  v_cash_available boolean := false;
+  v_final_total numeric := 0;
+  v_credit_balance numeric := 0;
+  v_credit_applied numeric := 0;
+  v_payable_after_credit numeric := 0;
+  v_deposit jsonb;
+  v_deposit_amount numeric := 0;
+  v_active_count integer := 0;
+  v_requested_rooms integer := 0;
+  v_cap integer := public.max_active_bookings_per_player();
+  v_blocking jsonb := '[]'::jsonb;
+BEGIN
+  IF v_user_id IS NULL THEN
+    RAISE EXCEPTION 'Authentication required' USING ERRCODE = '28000';
+  END IF;
+
+  PERFORM private.require_active_booking_actor();
+
+  v_quote := private.build_my_booking_checkout_quote(
+    v_user_id,
+    p_hold_token,
+    p_room_requests,
+    p_extra_items,
+    p_voucher_code
+  );
+
+  -- Activity branch (restored verbatim from the current definition).
+  IF EXISTS(SELECT 1 FROM jsonb_array_elements(p_room_requests) r WHERE NULLIF(r->>'activity_id','') IS NOT NULL) THEN
+    INSERT INTO private.activity_checkout_quotes(user_id,hold_token,quote) VALUES(v_user_id,p_hold_token,v_quote) RETURNING id INTO v_activity_quote_id;
+    v_quote := v_quote || jsonb_build_object('activity_quote_id',v_activity_quote_id);
+  END IF;
+
+  v_lounge_id := NULLIF(v_quote->>'lounge_id', '')::uuid;
+
+  IF v_lounge_id IS NOT NULL THEN
+    SELECT
+      COALESCE(l.allow_cash_payment, false),
+      COALESCE(l.require_prepaid_first_time, false)
+    INTO v_allow_cash, v_require_prepaid
+    FROM public.lounges l
+    WHERE l.id = v_lounge_id;
+
+    v_completed_count := public.count_completed_lounge_bookings(
+      v_user_id,
+      v_lounge_id
+    );
+  END IF;
+
+  v_remaining_for_cash := GREATEST(0, v_cash_unlock_threshold - v_completed_count);
+  v_cash_available :=
+    COALESCE(v_allow_cash, false)
+    AND NOT v_require_prepaid
+    AND (v_completed_count >= v_cash_unlock_threshold);
+
+  -- Active-bookings cap checked once for the whole checkout (existing active
+  -- bookings + requested rooms), with a message naming the cap and the
+  -- blocking bookings.
+  v_requested_rooms := jsonb_array_length(COALESCE(p_room_requests, '[]'::jsonb));
+  SELECT count(*)::integer,
+         COALESCE(jsonb_agg(jsonb_build_object(
+           'id', b.id, 'date', b.date,
+           'start_time', COALESCE(b.start_time, b.start_at),
+           'status', b.status::text
+         ) ORDER BY b.date, COALESCE(b.start_time, b.start_at)), '[]'::jsonb)
+  INTO v_active_count, v_blocking
+  FROM public.bookings b
+  WHERE b.user_id = v_user_id
+    AND b.status::text NOT IN ('cancelled', 'rejected', 'expired', 'completed', 'no_show');
+
+  IF v_active_count + v_requested_rooms > v_cap THEN
+    RAISE EXCEPTION 'ACTIVE_BOOKINGS_CAP_REACHED:%', v_cap
+      USING ERRCODE = 'P0001',
+            DETAIL = jsonb_build_object(
+              'code', 'ACTIVE_BOOKINGS_CAP_REACHED',
+              'cap', v_cap,
+              'active_bookings', v_blocking,
+              'message_ar', format(
+                'لا يمكنك الاحتفاظ بأكثر من %s حجوزات نشطة في الوقت نفسه. لديك %s حجز/حجوزات نشطة: %s. يُرجى إلغاء أحد حجوزاتك الحالية أو إتمامه قبل إنشاء حجز جديد.',
+                v_cap,
+                v_active_count,
+                COALESCE((
+                  SELECT string_agg(
+                    to_char((x->>'date')::date, 'YYYY-MM-DD') || ' ' || COALESCE(x->>'start_time', ''),
+                    '، '
+                  )
+                  FROM jsonb_array_elements(v_blocking) x
+                ), '')
+              )
+            )::text;
+  END IF;
+
+  -- Credit applied to this quote (capped at the final total).
+  v_final_total := GREATEST(0, COALESCE((v_quote->>'final_total')::numeric, 0));
+  IF v_lounge_id IS NOT NULL THEN
+    v_credit_balance := public.get_player_lounge_credit_balance(v_user_id, v_lounge_id);
+  END IF;
+  v_credit_applied := ROUND(LEAST(GREATEST(0, v_credit_balance), v_final_total), 2);
+  v_payable_after_credit := GREATEST(0, ROUND(v_final_total - v_credit_applied, 2));
+
+  -- Keep the deposit as computed on the full total (credit reduces the amount
+  -- at the lounge), but expose remaining after credit explicitly.
+  v_deposit := v_quote->'reservation_deposit';
+  IF v_deposit IS NOT NULL AND jsonb_typeof(v_deposit) = 'object' THEN
+    v_deposit_amount := GREATEST(0, COALESCE((v_deposit->>'amount')::numeric, 0));
+    v_deposit := v_deposit || jsonb_build_object(
+      'remaining_at_lounge', GREATEST(0, ROUND(v_payable_after_credit - v_deposit_amount, 2))
+    );
+    v_quote := v_quote || jsonb_build_object('reservation_deposit', v_deposit);
+  END IF;
+
+  RETURN v_quote || jsonb_build_object(
+    'allow_cash_payment', COALESCE(v_allow_cash, false),
+    'require_prepaid_first_time', v_require_prepaid,
+    'completed_bookings_at_lounge', v_completed_count,
+    'cash_unlock_threshold', v_cash_unlock_threshold,
+    'remaining_bookings_for_cash', v_remaining_for_cash,
+    'cash_available', v_cash_available,
+    'lounge_credit_balance', v_credit_balance,
+    'credit_applied', v_credit_applied,
+    'payable_after_credit', v_payable_after_credit
+  );
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.quote_my_booking_checkout(uuid, jsonb, jsonb, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.quote_my_booking_checkout(uuid, jsonb, jsonb, text) TO authenticated, service_role;
+
+-- ============================================================================
+-- create_my_booking_checkout: enforce the cap once for the whole checkout and
+-- consume per-lounge credit across the created bookings. Patched onto the
+-- current definition so every existing branch (activity, voucher, canteen,
+-- replay) is preserved.
+-- ============================================================================
+DO $patch$
+DECLARE s text;
+BEGIN
+  s := replace(pg_get_functiondef('public.create_my_booking_checkout(uuid,jsonb,jsonb,text,text,text,text,text)'::regprocedure), chr(13), '');
+  IF position('  v_persisted_total numeric;' IN s) = 0
+     OR position('  FOR v_room IN' IN s) = 0
+     OR position('    v_primary := false;' IN s) = 0
+     OR position('  v_quote := jsonb_build_object(' IN s) = 0 THEN
+    RAISE EXCEPTION 'BLOCK6_CREATE_CHECKOUT_PREIMAGE_MISMATCH';
+  END IF;
+
+  s := replace(s,
+    '  v_persisted_total numeric;',
+    '  v_persisted_total numeric;' || chr(10) ||
+    '  v_credit_res jsonb;' || chr(10) ||
+    '  v_active_count integer := 0;' || chr(10) ||
+    '  v_requested_rooms integer := 0;' || chr(10) ||
+    '  v_cap integer := public.max_active_bookings_per_player();' || chr(10) ||
+    '  v_blocking jsonb := ''[]''::jsonb;');
+
+  -- Cap check once for the whole checkout + bypass the per-row trigger.
+  s := replace(s,
+    '  FOR v_room IN',
+    '  SELECT count(*)::integer,' || chr(10) ||
+    '         COALESCE(jsonb_agg(jsonb_build_object(' || chr(10) ||
+    '           ''id'', b.id, ''date'', b.date,' || chr(10) ||
+    '           ''start_time'', COALESCE(b.start_time, b.start_at),' || chr(10) ||
+    '           ''status'', b.status::text' || chr(10) ||
+    '         ) ORDER BY b.date, COALESCE(b.start_time, b.start_at)), ''[]''::jsonb)' || chr(10) ||
+    '  INTO v_active_count, v_blocking' || chr(10) ||
+    '  FROM public.bookings b' || chr(10) ||
+    '  WHERE b.user_id = v_user_id' || chr(10) ||
+    '    AND b.status::text NOT IN (''cancelled'', ''rejected'', ''expired'', ''completed'', ''no_show'');' || chr(10) ||
+    '  v_requested_rooms := jsonb_array_length(COALESCE(p_room_requests, ''[]''::jsonb));' || chr(10) ||
+    '  IF v_active_count + v_requested_rooms > v_cap THEN' || chr(10) ||
+    '    RAISE EXCEPTION ''ACTIVE_BOOKINGS_CAP_REACHED:%'', v_cap' || chr(10) ||
+    '      USING ERRCODE = ''P0001'',' || chr(10) ||
+    '            DETAIL = jsonb_build_object(' || chr(10) ||
+    '              ''code'', ''ACTIVE_BOOKINGS_CAP_REACHED'',' || chr(10) ||
+    '              ''cap'', v_cap,' || chr(10) ||
+    '              ''active_bookings'', v_blocking,' || chr(10) ||
+    '              ''message_ar'', format(' || chr(10) ||
+    '                ''لا يمكنك الاحتفاظ بأكثر من %s حجوزات نشطة في الوقت نفسه. لديك %s حجز/حجوزات نشطة: %s. يُرجى إلغاء أحد حجوزاتك الحالية أو إتمامه قبل إنشاء حجز جديد.'',' || chr(10) ||
+    '                v_cap, v_active_count,' || chr(10) ||
+    '                COALESCE((SELECT string_agg(to_char((x->>''date'')::date, ''YYYY-MM-DD'') || '' '' || COALESCE(x->>''start_time'', ''''), ''، '') FROM jsonb_array_elements(v_blocking) x), '''')' || chr(10) ||
+    '              )' || chr(10) ||
+    '            )::text;' || chr(10) ||
+    '  END IF;' || chr(10) ||
+    '  PERFORM set_config(''playspot.checkout_cap_managed'', ''1'', true);' || chr(10) ||
+    '  FOR v_room IN');
+
+  s := replace(s,
+    '    v_primary := false;' || chr(10) || '  END LOOP;',
+    '    v_primary := false;' || chr(10) || '  END LOOP;' || chr(10) ||
+    '  PERFORM set_config(''playspot.checkout_cap_managed'', ''0'', true);');
+
+  -- Consume per-lounge credit across the created bookings before returning.
+  s := replace(s,
+    '  v_quote := jsonb_build_object(',
+    '  FOR v_booking IN' || chr(10) ||
+    '    SELECT b.* FROM jsonb_array_elements_text(v_booking_ids)' || chr(10) ||
+    '      WITH ORDINALITY ids(id, ord)' || chr(10) ||
+    '    JOIN public.bookings b ON b.id = ids.id::uuid' || chr(10) ||
+    '    ORDER BY ids.ord' || chr(10) ||
+    '  LOOP' || chr(10) ||
+    '    v_credit_res := public.apply_player_lounge_credit_to_booking(' || chr(10) ||
+    '      v_user_id, v_lounge_id, v_booking.id, v_booking.total_price' || chr(10) ||
+    '    );' || chr(10) ||
+    '  END LOOP;' || chr(10) ||
+    '  v_quote := jsonb_build_object(');
+
+  EXECUTE s;
+END $patch$;

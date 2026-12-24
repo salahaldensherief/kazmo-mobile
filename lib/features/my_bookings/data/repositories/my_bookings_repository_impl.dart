@@ -9,6 +9,7 @@ import '../../domain/entities/booking_timeline_item.dart';
 import '../../domain/repositories/my_bookings_repository.dart';
 import '../datasources/remote/my_bookings_remote_data_source.dart';
 import '../models/booking_model.dart';
+import '../models/refund_request_model.dart';
 
 class MyBookingsRepositoryImpl
     with RepositoryHelper
@@ -100,5 +101,10 @@ class MyBookingsRepositoryImpl
     return await callRepository(
       () => _remoteDataSource.getBookingTimeline(bookingId),
     );
+  }
+
+  @override
+  Future<Either<Failure, List<RefundRequestModel>>> getMyRefundRequests() {
+    return callRepository(() => _remoteDataSource.getMyRefundRequests());
   }
 }

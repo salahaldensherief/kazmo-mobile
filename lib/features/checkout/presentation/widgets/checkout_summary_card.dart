@@ -119,6 +119,46 @@ class CheckoutSummaryCard extends StatelessWidget {
                         color: tokens.accentText,
                       ),
                     ),
+                    if ((quote?['lounge_credit_balance'] as num?) != null &&
+                        ((quote?['lounge_credit_balance'] as num) > 0 ||
+                            (quote?['credit_applied'] as num? ?? 0) > 0)) ...[
+                      KazmoSummaryRow(
+                        label: AppStrings.checkoutLoungeCreditBalance.tr(),
+                        valueWidget: PriceWidget(
+                          price:
+                              (quote?['lounge_credit_balance'] as num?)
+                                  ?.toDouble() ??
+                              0,
+                          size: KazmoMoneySize.compact,
+                          color: tokens.ink2,
+                        ),
+                      ),
+                      KazmoSummaryRow(
+                        label: AppStrings.checkoutCreditAppliedLabel.tr(),
+                        variant: KazmoSummaryRowVariant.discount,
+                        valueWidget: PriceWidget(
+                          price:
+                              (quote?['credit_applied'] as num?)?.toDouble() ??
+                              0,
+                          size: KazmoMoneySize.compact,
+                          color: tokens.success,
+                        ),
+                      ),
+                      if (quote?['payable_after_credit'] != null)
+                        KazmoSummaryRow(
+                          label: AppStrings.checkoutPayableAfterCreditLabel
+                              .tr(),
+                          variant: KazmoSummaryRowVariant.total,
+                          valueWidget: PriceWidget(
+                            price:
+                                (quote?['payable_after_credit'] as num?)
+                                    ?.toDouble() ??
+                                0,
+                            size: KazmoMoneySize.price,
+                            color: tokens.accentText,
+                          ),
+                        ),
+                    ],
                     if (breakdown.depositDueNow != null)
                       KazmoSummaryRow(
                         label: AppStrings.checkoutDepositDueLabel.tr(),

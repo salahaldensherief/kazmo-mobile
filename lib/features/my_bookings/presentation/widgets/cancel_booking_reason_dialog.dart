@@ -31,8 +31,10 @@ class CancelBookingReasonDialog extends StatefulWidget {
 class _CancelBookingReasonDialogState extends State<CancelBookingReasonDialog> {
   final _detailsController = TextEditingController();
   String? _selectedReason;
-  String _selectedRefundMethod = 'lounge_credit';
+  // Never preselect: the player must explicitly choose credit or cash.
+  String? _selectedRefundMethod;
   bool _showError = false;
+  bool _showRefundError = false;
 
   static const _reasons = [
     AppStrings.cancelReasonEmergency,
@@ -57,7 +59,12 @@ class _CancelBookingReasonDialogState extends State<CancelBookingReasonDialog> {
       return;
     }
     if (widget.isPrepaid) {
-      widget.onRefundMethodSelected?.call(_selectedRefundMethod);
+      final refundMethod = _selectedRefundMethod;
+      if (refundMethod == null) {
+        setState(() => _showRefundError = true);
+        return;
+      }
+      widget.onRefundMethodSelected?.call(refundMethod);
     }
     Navigator.of(context).pop(reason);
   }
@@ -172,18 +179,28 @@ class _CancelBookingReasonDialogState extends State<CancelBookingReasonDialog> {
                         _ReasonOption(
                           reasonKey: AppStrings.cancelRefundMethodCredit,
                           selected: _selectedRefundMethod == 'lounge_credit',
-                          onTap: () => setState(
-                            () => _selectedRefundMethod = 'lounge_credit',
-                          ),
+                          onTap: () => setState(() {
+                            _selectedRefundMethod = 'lounge_credit';
+                            _showRefundError = false;
+                          }),
                         ),
                         const SizedBox(height: AppSpacingTokens.s8),
                         _ReasonOption(
                           reasonKey: AppStrings.cancelRefundMethodCash,
                           selected: _selectedRefundMethod == 'cash_at_lounge',
-                          onTap: () => setState(
-                            () => _selectedRefundMethod = 'cash_at_lounge',
-                          ),
+                          onTap: () => setState(() {
+                            _selectedRefundMethod = 'cash_at_lounge';
+                            _showRefundError = false;
+                          }),
                         ),
+                        if (_showRefundError) ...[
+                          const SizedBox(height: AppSpacingTokens.s8),
+                          AppText(
+                            text: AppStrings.cancelRefundMethodRequired.tr(),
+                            variant: AppTextVariant.caption,
+                            color: tokens.danger,
+                          ),
+                        ],
                         const SizedBox(height: AppSpacingTokens.s8),
                       ],
                     ],
