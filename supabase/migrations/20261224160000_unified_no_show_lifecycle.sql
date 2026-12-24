@@ -101,16 +101,10 @@ BEGIN
       updated_at = now()
     WHERE id = v_booking.id;
 
-    -- Release the room if it was pointing to this booking so it can be rebooked.
-    IF v_booking.room_id IS NOT NULL THEN
-      UPDATE public.rooms
-      SET
-        status = 'available',
-        is_available = true,
-        updated_at = now()
-      WHERE id = v_booking.room_id
-        AND status = 'reserved';
-    END IF;
+    -- Room release is handled by trg_sync_room_status_on_booking_end, which is
+    -- extended below to include 'no_show'. No direct room write here: the real
+    -- rooms.status values are available/maintenance/occupied/deleted (there is
+    -- no 'reserved' state), so a 'reserved' filter would be a silent no-op.
 
     v_processed := v_processed + 1;
   END LOOP;
@@ -184,16 +178,6 @@ BEGIN
     updated_at = now()
   WHERE id = p_booking_id;
 
-  IF v_booking.room_id IS NOT NULL THEN
-    UPDATE public.rooms
-    SET
-      status = 'available',
-      is_available = true,
-      updated_at = now()
-    WHERE id = v_booking.room_id
-      AND status = 'reserved';
-  END IF;
-
   RETURN jsonb_build_object(
     'booking_id', p_booking_id,
     'status', 'no_show',
@@ -205,6 +189,53 @@ $function$;
 
 REVOKE ALL ON FUNCTION public.record_booking_no_show(uuid, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.record_booking_no_show(uuid, text) TO authenticated, service_role;
+
+-- ----------------------------------------------------------------------------
+-- Extend trg_sync_room_status_on_booking_end (current definition from
+-- 20261207120200) to include 'no_show' so an occupied room is released when a
+-- booking becomes a no-show. The real rooms.status values are
+-- available/maintenance/occupied/deleted.
+-- ----------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.trg_sync_room_status_on_booking_end()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+BEGIN
+  IF NEW.room_id IS NOT NULL
+     AND NEW.status IN (
+       'cancelled'::public.booking_status,
+       'rejected'::public.booking_status,
+       'completed'::public.booking_status,
+       'no_show'::public.booking_status
+     )
+     AND OLD.status IS DISTINCT FROM NEW.status THEN
+    UPDATE public.rooms AS r
+    SET status = 'available',
+        is_available = true,
+        updated_at = now()
+    WHERE r.id = NEW.room_id
+      AND r.status = 'occupied'
+      AND r.is_active IS TRUE
+      AND NOT EXISTS (
+        SELECT 1
+        FROM public.bookings AS b
+        WHERE b.room_id = r.id
+          AND b.id <> NEW.id
+          AND b.status = 'in_progress'::public.booking_status
+      );
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_sync_room_status_on_booking_end ON public.bookings;
+CREATE TRIGGER trg_sync_room_status_on_booking_end
+  AFTER UPDATE OF status ON public.bookings
+  FOR EACH ROW
+  EXECUTE FUNCTION public.trg_sync_room_status_on_booking_end();
 
 -- Schedule the single unified no-show job when pg_cron is installed.
 -- NOTE: This migration is NOT applied to the hosted database automatically;

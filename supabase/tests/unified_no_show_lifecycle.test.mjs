@@ -46,7 +46,9 @@ try {
       lounge_id uuid NOT NULL REFERENCES public.lounges(id),
       status text DEFAULT 'available',
       is_available boolean DEFAULT true,
-      updated_at timestamptz DEFAULT now()
+      is_active boolean DEFAULT true,
+      updated_at timestamptz DEFAULT now(),
+      CONSTRAINT rooms_status_check CHECK (status IN ('available', 'maintenance', 'occupied', 'deleted'))
     );
 
     CREATE TABLE public.bookings (
@@ -85,7 +87,7 @@ try {
   );
   await db.query(
     `INSERT INTO public.rooms (id, lounge_id, status, is_available)
-     VALUES ($1, $4, 'reserved', false), ($2, $4, 'reserved', false), ($3, $4, 'occupied', false)`,
+     VALUES ($1, $4, 'occupied', false), ($2, $4, 'occupied', false), ($3, $4, 'occupied', false)`,
     [room1, room2, room3, loungeId],
   );
 
@@ -164,7 +166,7 @@ try {
   ).rows[0];
   assert.equal(checkedInRow.status, 'upcoming');
 
-  // Room 1 and Room 2 are released (available)
+  // Room 1 and Room 2 are released (available) and Room 3 (checked in) stays occupied
   const releasedRooms = (
     await db.query(`SELECT status, is_available FROM public.rooms WHERE id IN ($1, $2)`, [room1, room2])
   ).rows;
@@ -172,9 +174,30 @@ try {
     assert.equal(r.status, 'available');
     assert.equal(r.is_available, true);
   }
+  const stillOccupied = (
+    await db.query(`SELECT status FROM public.rooms WHERE id = $1`, [room3])
+  ).rows[0];
+  assert.equal(stillOccupied.status, 'occupied');
+
+  // The released rooms satisfy the real bookable predicate used by acquire_booking_hold
+  // (is_active AND is_available AND status not maintenance/deleted).
+  const bookableCount = (
+    await db.query(
+      `SELECT count(*)::int AS n FROM public.rooms
+       WHERE id IN ($1, $2) AND is_active IS TRUE
+         AND (is_available IS TRUE OR status = 'occupied')
+         AND COALESCE(status, '') NOT IN ('maintenance', 'deleted')`,
+      [room1, room2],
+    )
+  ).rows[0].n;
+  assert.equal(bookableCount, 2);
 
   // 4. Manual staff record_booking_no_show records no_show + reason + deposit kept
   await db.query(`SELECT set_config('request.jwt.claim.sub', $1, false)`, [staffId]);
+  await db.query(
+    `UPDATE public.rooms SET status = 'occupied', is_available = false WHERE id = $1`,
+    [room1],
+  );
   const manualId = (
     await db.query(
       `INSERT INTO public.bookings (lounge_id, room_id, status, date, start_time, payment_method, payment_status, deposit_paid, deposit_amount)
@@ -192,6 +215,24 @@ try {
   ).rows[0].res;
   assert.equal(manualRes.status, 'no_show');
   assert.equal(manualRes.deposit_forfeited, true);
+
+  const room1AfterManual = (
+    await db.query(`SELECT status, is_available FROM public.rooms WHERE id = $1`, [room1])
+  ).rows[0];
+  assert.equal(room1AfterManual.status, 'available');
+  assert.equal(room1AfterManual.is_available, true);
+
+  // A fresh booking on the released room succeeds: the room is actually bookable again.
+  const rebooked = await db.query(
+    `INSERT INTO public.bookings (lounge_id, room_id, status, date, start_time, payment_method)
+     SELECT $1, $2, 'upcoming',
+       ((now() AT TIME ZONE 'Africa/Cairo') + interval '2 hours')::date,
+       ((now() AT TIME ZONE 'Africa/Cairo') + interval '2 hours')::time,
+       'manual_transfer'
+     RETURNING id`,
+    [loungeId, room1],
+  );
+  assert.equal(rebooked.rows.length, 1);
 
   console.log('PASS unified_no_show_lifecycle.test.mjs');
 } finally {
