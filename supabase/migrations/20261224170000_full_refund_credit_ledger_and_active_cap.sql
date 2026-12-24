@@ -978,3 +978,19 @@ BEGIN
 
   EXECUTE s;
 END $patch$;
+
+-- Allow cashier Realtime subscriptions on customer_refund_requests to receive
+-- INSERT/UPDATE events immediately (PendingRefundsPanel).
+DO $pub$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_publication WHERE pubname = 'supabase_realtime')
+     AND NOT EXISTS (
+       SELECT 1 FROM pg_publication_tables
+       WHERE pubname = 'supabase_realtime'
+         AND schemaname = 'public'
+         AND tablename = 'customer_refund_requests'
+     ) THEN
+    ALTER PUBLICATION supabase_realtime ADD TABLE public.customer_refund_requests;
+  END IF;
+END
+$pub$;
