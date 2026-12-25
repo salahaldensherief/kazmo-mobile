@@ -463,6 +463,12 @@ abstract final class Database {
         columns: LoungeCreditLedgerRow.columns,
         fromJson: LoungeCreditLedgerRow.fromJson,
       );
+  static const DatabaseTable<LoungeJoinRequestsRow> loungeJoinRequests =
+      DatabaseTable<LoungeJoinRequestsRow>(
+        name: 'lounge_join_requests',
+        columns: LoungeJoinRequestsRow.columns,
+        fromJson: LoungeJoinRequestsRow.fromJson,
+      );
   static const DatabaseTable<LoungeReviewsRow> loungeReviews =
       DatabaseTable<LoungeReviewsRow>(
         name: 'lounge_reviews',
@@ -790,6 +796,7 @@ abstract final class Database {
     'lounge_banned_users': LoungeBannedUsersRow.columns,
     'lounge_categories': LoungeCategoriesRow.columns,
     'lounge_credit_ledger': LoungeCreditLedgerRow.columns,
+    'lounge_join_requests': LoungeJoinRequestsRow.columns,
     'lounge_reviews': LoungeReviewsRow.columns,
     'lounge_role_permissions': LoungeRolePermissionsRow.columns,
     'lounge_staff': LoungeStaffRow.columns,
@@ -3750,6 +3757,131 @@ class LoungeCreditLedgerRow extends Equatable {
     deltaAmount,
     balanceAfter,
     createdAt,
+  ];
+}
+
+/// Typed row model for `public.lounge_join_requests`.
+class LoungeJoinRequestsRow extends Equatable {
+  static const String tableName = 'lounge_join_requests';
+  static const List<String> columns = [
+    'id',
+    'owner_name',
+    'email',
+    'phone',
+    'lounge_name',
+    'city',
+    'address',
+    'notes',
+    'status',
+    'rejection_reason',
+    'reviewed_by',
+    'reviewed_at',
+    'created_owner_id',
+    'created_lounge_id',
+    'email_status',
+    'created_at',
+    'updated_at',
+  ];
+
+  final String id;
+  final String ownerName;
+  final String email;
+  final String phone;
+  final String loungeName;
+  final String city;
+  final String? address;
+  final String? notes;
+  final String status;
+  final String? rejectionReason;
+  final String? reviewedBy;
+  final DateTime? reviewedAt;
+  final String? createdOwnerId;
+  final String? createdLoungeId;
+  final String emailStatus;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  const LoungeJoinRequestsRow({
+    required this.id,
+    required this.ownerName,
+    required this.email,
+    required this.phone,
+    required this.loungeName,
+    required this.city,
+    this.address,
+    this.notes,
+    required this.status,
+    this.rejectionReason,
+    this.reviewedBy,
+    this.reviewedAt,
+    this.createdOwnerId,
+    this.createdLoungeId,
+    required this.emailStatus,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory LoungeJoinRequestsRow.fromJson(Map<String, dynamic> json) {
+    return LoungeJoinRequestsRow(
+      id: _asString(json['id']),
+      ownerName: _asString(json['owner_name']),
+      email: _asString(json['email']),
+      phone: _asString(json['phone']),
+      loungeName: _asString(json['lounge_name']),
+      city: _asString(json['city']),
+      address: _asNullableString(json['address']),
+      notes: _asNullableString(json['notes']),
+      status: _asString(json['status']),
+      rejectionReason: _asNullableString(json['rejection_reason']),
+      reviewedBy: _asNullableString(json['reviewed_by']),
+      reviewedAt: _asNullableDateTime(json['reviewed_at']),
+      createdOwnerId: _asNullableString(json['created_owner_id']),
+      createdLoungeId: _asNullableString(json['created_lounge_id']),
+      emailStatus: _asString(json['email_status']),
+      createdAt: _asDateTime(json['created_at']),
+      updatedAt: _asDateTime(json['updated_at']),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'owner_name': ownerName,
+    'email': email,
+    'phone': phone,
+    'lounge_name': loungeName,
+    'city': city,
+    'address': address,
+    'notes': notes,
+    'status': status,
+    'rejection_reason': rejectionReason,
+    'reviewed_by': reviewedBy,
+    'reviewed_at': reviewedAt?.toUtc().toIso8601String(),
+    'created_owner_id': createdOwnerId,
+    'created_lounge_id': createdLoungeId,
+    'email_status': emailStatus,
+    'created_at': createdAt.toUtc().toIso8601String(),
+    'updated_at': updatedAt.toUtc().toIso8601String(),
+  };
+
+  @override
+  List<Object?> get props => [
+    id,
+    ownerName,
+    email,
+    phone,
+    loungeName,
+    city,
+    address,
+    notes,
+    status,
+    rejectionReason,
+    reviewedBy,
+    reviewedAt,
+    createdOwnerId,
+    createdLoungeId,
+    emailStatus,
+    createdAt,
+    updatedAt,
   ];
 }
 
