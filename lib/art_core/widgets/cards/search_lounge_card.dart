@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../features/home/data/models/lounge_model.dart';
 import '../../app_strings.dart';
 import '../../router/router_keys.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
@@ -249,9 +250,8 @@ class _Thumb extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final url = imageUrl?.trim();
-    final image = SizedBox(
-      width: 92,
-      height: 92,
+    final image = SizedBox.square(
+      dimension: AppComponentTokens.searchCardThumbnailSize,
       child: ClipRRect(
         borderRadius: AppRadiusTokens.controlBorderRadius,
         child: url == null || url.isEmpty

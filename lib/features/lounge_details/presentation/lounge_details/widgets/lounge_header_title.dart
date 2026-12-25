@@ -1,4 +1,3 @@
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,10 +17,8 @@ class LoungeHeaderTitle extends StatelessWidget {
           text: (state.lounge ?? initialLounge)?.name ?? '',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontSize: AppTypographyTokens.bodySize,
-            fontWeight: FontWeight.bold,
-          ),
+          variant: AppTextVariant.bodyStrong,
+          fontWeight: FontWeight.bold,
         ),
       );
 }

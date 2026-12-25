@@ -195,11 +195,9 @@ class ReviewsSection extends StatelessWidget {
                       borderRadius: 999,
                       width: 200,
                       height: 42,
-                      textStyle: TextStyle(
+                      textStyle: AppTypographyTokens.label(
                         color: colors.accentText,
-                        fontSize: AppTypographyTokens.labelSize,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      ).copyWith(fontWeight: FontWeight.bold),
                     ),
                     behavior: ButtonBehavior.tap(
                       isEnabled: true,

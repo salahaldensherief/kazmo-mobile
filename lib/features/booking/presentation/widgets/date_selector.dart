@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'date_item.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,9 @@ class DateSelector extends StatelessWidget {
     final dates = List.generate(14, (index) => now.add(Duration(days: index)));
 
     return SizedBox(
-      height: 104 * MediaQuery.textScalerOf(context).scale(1),
+      height:
+          AppComponentTokens.dateSelectorHeight *
+          MediaQuery.textScalerOf(context).scale(1),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: dates.length,

@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -215,7 +216,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                 const SizedBox(height: AppSpacingTokens.s12),
                 // Base Cost Row
                 SizedBox(
-                  height: 34,
+                  height: AppComponentTokens.orderSummaryCompactRowHeight,
                   child: Row(
                     children: [
                       Expanded(
@@ -325,7 +326,7 @@ class _OrderSummaryCardState extends State<OrderSummaryCard> {
                   // Canteen item rows (approx 36px height each, with quantity chip before item name)
                   for (var item in displayedCanteenItems)
                     SizedBox(
-                      height: 36,
+                      height: AppComponentTokens.chipHeight,
                       child: Row(
                         children: [
                           // Quantity Chip before item name (solves Arabic RTL text direction & rapid scanning)

@@ -35,17 +35,7 @@ class DateItem extends StatelessWidget {
             color: isSelected ? colors.accent : colors.border,
             width: isSelected ? 1.5 : 1,
           ),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: colors.accent.withValues(
-                      alpha: colors.isDark ? 0.12 : 0.25,
-                    ),
-                    blurRadius: 10,
-                    spreadRadius: 1,
-                  ),
-                ]
-              : colors.cardShadow,
+          boxShadow: colors.cardShadow,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

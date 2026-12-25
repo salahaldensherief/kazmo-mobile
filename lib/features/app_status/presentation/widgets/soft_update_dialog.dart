@@ -122,10 +122,8 @@ class SoftUpdateDialog extends StatelessWidget {
                       isOutlined: true,
                       height: 48,
                       borderRadius: 999,
-                      textStyle: TextStyle(
+                      textStyle: AppTypographyTokens.label(
                         color: colors.inkSecondary,
-                        fontWeight: FontWeight.w600,
-                        fontSize: AppTypographyTokens.labelSize,
                       ),
                     ),
                     content: ButtonContent(label: AppStrings.later.tr()),

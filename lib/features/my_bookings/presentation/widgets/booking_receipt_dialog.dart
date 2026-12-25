@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/utils/app_logger.dart';
 import 'package:kazmo/art_core/utils/extensions/date_time_extensions.dart';
@@ -255,15 +256,9 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
             color: colors.surface,
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: colors.border),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(
-                  alpha: colors.isDark ? 0.45 : 0.14,
-                ),
-                blurRadius: 28,
-                offset: const Offset(0, 12),
-              ),
-            ],
+            boxShadow: AppElevationTokens.shadowDialog(
+              Theme.of(context).brightness,
+            ),
           ),
           child: SingleChildScrollView(
             padding: EdgeInsets.all(AppSpacingTokens.s20),
@@ -554,11 +549,9 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                     backgroundColor: colors.surfaceSunken,
                     borderColor: colors.border,
                     borderRadius: 14,
-                    textStyle: TextStyle(
+                    textStyle: AppTypographyTokens.body(
                       color: colors.ink,
-                      fontSize: AppTypographyTokens.bodySize,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    ).copyWith(fontWeight: FontWeight.w700),
                   ),
                   behavior: ButtonBehavior.tap(
                     onTap: () => Navigator.pop(context),

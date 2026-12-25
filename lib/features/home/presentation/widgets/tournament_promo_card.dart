@@ -1,3 +1,5 @@
+import 'package:kazmo/art_core/theme/app_artwork_palette.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -60,9 +62,9 @@ class TournamentPromoCard extends StatelessWidget {
           gradient: const LinearGradient(
             begin: AlignmentDirectional.topStart,
             end: AlignmentDirectional.bottomEnd,
-            colors: [Color(0xFF111827), Color(0xFF1E293B), Color(0xFF0F172A)],
+            colors: AppArtworkPalette.tournamentCardGradient,
           ),
-          border: Border.all(color: const Color(0xFF242F45)),
+          border: Border.all(color: AppArtworkPalette.tournamentCardBorder),
           boxShadow: colors.cardShadow,
         ),
         child: Stack(
@@ -77,7 +79,7 @@ class TournamentPromoCard extends StatelessWidget {
                         urlImg: imageUrl,
                         fit: BoxFit.cover,
                         placeholderWidget: Container(
-                          color: const Color(0xFF111827),
+                          color: AppColorTokens.light.live,
                           child: const Center(
                             child: AppLoader(size: 28, strokeWidth: 2),
                           ),
@@ -136,14 +138,14 @@ class TournamentPromoCard extends StatelessWidget {
                             PlaySpotSvgIcon(
                               PlaySpotIcons.trophy,
                               size: 12,
-                              color: const Color(0xFFFBBF24),
+                              color: AppColorTokens.dark.warning,
                             ),
                             SizedBox(width: 4),
                             AppText(
                               text: AppStrings.tournaments.tr(),
                               variant: AppTextVariant.overline,
                               fontWeight: FontWeight.w700,
-                              color: const Color(0xFFFBBF24),
+                              color: AppColorTokens.dark.warning,
                             ),
                           ],
                         ),
@@ -164,7 +166,7 @@ class TournamentPromoCard extends StatelessWidget {
                             text: p.status.toLocalizedName(),
                             variant: AppTextVariant.overline,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF34D399),
+                            color: AppColorTokens.dark.success,
                           ),
                         ),
                     ],
@@ -185,7 +187,7 @@ class TournamentPromoCard extends StatelessWidget {
                         Icon(
                           TablerIcons.clock,
                           size: 14,
-                          color: const Color(0xFF818CF8),
+                          color: AppColorTokens.dark.accent,
                         ),
                         SizedBox(width: 4),
                         _TournamentCountdownTimer(targetDate: targetDate),

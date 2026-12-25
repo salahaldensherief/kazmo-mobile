@@ -1,6 +1,8 @@
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
+import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
 import '../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 
@@ -51,20 +53,15 @@ class TimerWidget extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: colors.isDark ? Colors.transparent : colors.surface,
-              boxShadow: [
-                BoxShadow(
-                  color: statusColor.withValues(
-                    alpha: colors.isDark ? 0.15 : 0.12,
-                  ),
-                  blurRadius: 28,
-                  spreadRadius: 4,
-                ),
-              ],
+              boxShadow: AppElevationTokens.glow(
+                statusColor.withValues(alpha: colors.isDark ? 0.15 : 0.12),
+                blurRadius: 28,
+                spreadRadius: 4,
+              ),
             ),
           ),
-          SizedBox(
-            width: 220,
-            height: 220,
+          SizedBox.square(
+            dimension: AppComponentTokens.liveClockRingSize,
             child: CircularProgressIndicator(
               value: progress,
               strokeWidth: 12,
@@ -80,9 +77,7 @@ class TimerWidget extends StatelessWidget {
               AppText(
                 text: timeStr,
                 textDirection: TextDirection.ltr,
-                fontSize: AppTypographyTokens.liveClockSize,
-                fontWeight: FontWeight.bold,
-                color: colors.ink,
+                style: AppTypographyTokens.liveClock(color: colors.ink),
               ),
               const SizedBox(height: AppSpacingTokens.s8),
               AppText(

@@ -1,4 +1,3 @@
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
@@ -69,10 +68,8 @@ class LoungeRoomComparison extends StatelessWidget {
                         ).format(rate),
                       },
                     ),
-                    style: TextStyle(
-                      fontSize: AppTypographyTokens.captionSize,
-                      color: colors.inkSecondary,
-                    ),
+                    variant: AppTextVariant.caption,
+                    color: colors.inkSecondary,
                   ),
                 ),
               if (facts.activities.isNotEmpty)

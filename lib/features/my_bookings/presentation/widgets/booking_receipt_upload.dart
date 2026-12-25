@@ -96,11 +96,9 @@ class BookingReceiptUpload extends StatelessWidget {
                   height: 48,
                   borderRadius: 14,
                   gradient: colors.primaryGradient,
-                  textStyle: TextStyle(
+                  textStyle: AppTypographyTokens.body(
                     color: colors.onAccent,
-                    fontSize: AppTypographyTokens.bodySize,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  ).copyWith(fontWeight: FontWeight.w700),
                 ),
                 behavior: ButtonBehavior.tap(
                   isEnabled: !isBusy,

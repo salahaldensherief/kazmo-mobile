@@ -13,7 +13,7 @@ class TicketTearDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
     return SizedBox(
-      height: 18,
+      height: 16,
       child: Stack(
         clipBehavior: Clip.none,
         alignment: Alignment.center,
@@ -30,7 +30,7 @@ class TicketTearDivider extends StatelessWidget {
                   dashCount,
                   (_) => Container(
                     width: 5,
-                    height: 1.4,
+                    height: 2,
                     color: colors.borderStrong,
                   ),
                 ),

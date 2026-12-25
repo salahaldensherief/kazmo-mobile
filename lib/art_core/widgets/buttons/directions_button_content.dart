@@ -58,10 +58,8 @@ class DirectionsButtonContent extends StatelessWidget {
             : colors.accent.withValues(alpha: 0.35),
         isOutlined: !button.isPrimary,
         borderRadius: 999,
-        textStyle: TextStyle(
+        textStyle: AppTypographyTokens.label(
           color: fg,
-          fontWeight: FontWeight.w700,
-          fontSize: AppTypographyTokens.labelSize,
-        ),
+        ).copyWith(fontWeight: FontWeight.w700),
       );
 }

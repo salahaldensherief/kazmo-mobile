@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -222,18 +223,16 @@ class _BookingTimelineWidgetState extends State<BookingTimelineWidget> {
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: SizedBox(
-              width: 120,
+              width: AppComponentTokens.timelineCtaWidth,
               child: AppButton(
                 content: ButtonContent(label: AppStrings.retry.tr()),
                 buttonConfig: ButtonConfig(
                   height: 36,
                   backgroundColor: colors.danger,
                   borderRadius: 10,
-                  textStyle: TextStyle(
-                    fontSize: AppTypographyTokens.captionSize,
-                    fontWeight: FontWeight.w700,
+                  textStyle: AppTypographyTokens.caption(
                     color: colors.onAccent,
-                  ),
+                  ).copyWith(fontWeight: FontWeight.w700),
                 ),
                 behavior: ButtonBehavior.tap(
                   onTap: () {

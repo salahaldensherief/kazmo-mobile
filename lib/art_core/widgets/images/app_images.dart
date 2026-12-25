@@ -353,11 +353,9 @@ class AppImage extends StatelessWidget {
             text: fallbackName == null || fallbackName.isEmpty
                 ? "G"
                 : fallbackName.substring(0, 1).toUpperCase(),
-            style: TextStyle(
+            style: AppTypographyTokens.heading(
               color: PlaySpotColors.of(context).accent,
-              fontWeight: FontWeight.w600,
-              fontSize: AppTypographyTokens.headingSize,
-            ),
+            ).copyWith(fontWeight: FontWeight.w600),
           ),
         ),
       ),

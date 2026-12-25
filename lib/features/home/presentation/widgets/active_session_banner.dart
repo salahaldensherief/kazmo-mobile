@@ -1,3 +1,5 @@
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -84,23 +86,12 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
               decoration: BoxDecoration(
                 color: colors.isDark
                     ? colors.surfaceRaised
-                    : const Color(0xFF111827),
+                    : AppColorTokens.light.live,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: colors.isDark
-                      ? colors.borderStrong
-                      : const Color(0xFF1F2937),
+                  color: colors.isDark ? colors.borderStrong : colors.border,
                   width: 1.0,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(
-                      0xFF0F172A,
-                    ).withValues(alpha: colors.isDark ? 0.35 : 0.14),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
               ),
               child: AppClock(
                 child: Row(
@@ -129,19 +120,17 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                                     width: 8,
                                     height: 8,
                                     decoration: BoxDecoration(
-                                      color: const Color(
-                                        0xFF10B981,
-                                      ).withValues(alpha: opacity),
+                                      color: colors.success.withValues(
+                                        alpha: opacity,
+                                      ),
                                       shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: const Color(
-                                            0xFF10B981,
-                                          ).withValues(alpha: opacity * 0.7),
-                                          blurRadius: 6 * scale,
-                                          spreadRadius: 2 * scale,
+                                      boxShadow: AppElevationTokens.glow(
+                                        colors.success.withValues(
+                                          alpha: opacity * 0.7,
                                         ),
-                                      ],
+                                        blurRadius: 6 * scale,
+                                        spreadRadius: 2 * scale,
+                                      ),
                                     ),
                                   );
                                 },
@@ -152,7 +141,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                                   text: AppStrings.liveNow.tr(),
                                   variant: AppTextVariant.overline,
                                   fontWeight: FontWeight.bold,
-                                  color: const Color(0xFF34D399),
+                                  color: colors.success,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -201,7 +190,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                               overflow: TextOverflow.ellipsis,
                               color: colors.isDark
                                   ? Colors.white
-                                  : const Color(0xFF111827),
+                                  : AppColorTokens.light.live,
                             ),
                           ),
                           const SizedBox(width: AppSpacingTokens.s4),
@@ -211,7 +200,7 @@ class _ActiveSessionBannerState extends State<ActiveSessionBanner>
                                 : TablerIcons.arrow_right,
                             color: colors.isDark
                                 ? Colors.white
-                                : const Color(0xFF111827),
+                                : AppColorTokens.light.live,
                             size: 13,
                           ),
                         ],

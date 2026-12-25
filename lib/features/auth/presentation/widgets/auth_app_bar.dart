@@ -82,9 +82,9 @@ class AuthAppBar extends StatelessWidget {
                     AppText(
                       text: title ?? AppStrings.createAnAcc.tr(),
                       textAlign: TextAlign.center,
-                      fontSize: AppTypographyTokens.featureTitleSize,
-                      fontWeight: FontWeight.w700,
-                      color: colors.ink,
+                      style: AppTypographyTokens.featureTitle(
+                        color: colors.ink,
+                      ),
                     ),
                     if (subTitle case final String resolvedSub
                         when resolvedSub.isNotEmpty) ...[

@@ -1,4 +1,3 @@
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kazmo/art_core/app_strings.dart';
@@ -28,7 +27,6 @@ class RoomPriceSummary extends StatelessWidget {
           ),
         PriceWidget(
           price: rate.effective,
-          fontSize: AppTypographyTokens.sectionHeadingSize,
           currencyFontSize: 12,
           color: rate.hasOffer ? colors.success : colors.ink,
         ),

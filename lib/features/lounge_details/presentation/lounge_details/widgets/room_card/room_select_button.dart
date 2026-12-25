@@ -38,15 +38,6 @@ class RoomSelectButton extends StatelessWidget {
                 color: selected ? color : colors.surfaceSubtle,
                 shape: BoxShape.circle,
                 border: selected ? null : Border.all(color: colors.border),
-                boxShadow: selected
-                    ? [
-                        BoxShadow(
-                          color: color.withValues(alpha: 0.3),
-                          blurRadius: 8,
-                          spreadRadius: 1,
-                        ),
-                      ]
-                    : null,
               ),
               child: Icon(
                 selected ? Icons.check : Icons.add,

@@ -1,4 +1,3 @@
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -35,21 +34,17 @@ class LoungeDiscountBanner extends StatelessWidget {
                   AppStrings.activeOffer.tr(),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: colors.ink,
-                fontWeight: FontWeight.bold,
-                fontSize: AppTypographyTokens.labelSize,
-              ),
+              variant: AppTextVariant.label,
+              color: colors.ink,
+              fontWeight: FontWeight.bold,
             ),
           ),
           const SizedBox(width: AppSpacingTokens.s8),
           AppText(
             text: '${lounge.discountPercentage}%',
-            style: TextStyle(
-              color: colors.warning,
-              fontSize: AppTypographyTokens.titleSize,
-              fontWeight: FontWeight.w700,
-            ),
+            variant: AppTextVariant.subheading,
+            color: colors.warning,
+            fontWeight: FontWeight.w700,
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,7 @@ class ActivityCategories extends StatelessWidget {
       builder: (context, state) {
         if (state.categories.isEmpty && state.isCategoriesLoading) {
           return SizedBox(
-            height: 118,
+            height: AppComponentTokens.activityCategoriesMinHeight,
             child: const Center(child: AppLoader(size: 28)),
           );
         }
@@ -42,7 +43,7 @@ class ActivityCategories extends StatelessWidget {
         }).toList();
 
         return SizedBox(
-          height: 122,
+          height: AppComponentTokens.activityCategoriesMaxHeight,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),

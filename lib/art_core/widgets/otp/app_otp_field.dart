@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../theme/app_color_tokens.dart';
+import '../../theme/app_component_tokens.dart';
 import '../../theme/app_motion_tokens.dart';
 import '../../theme/app_elevation_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
@@ -100,8 +101,8 @@ class _AppOtpFieldState extends State<AppOtpField> {
           for (var index = 0; index < widget.length; index++) ...[
             if (index > 0) const SizedBox(width: AppSpacingTokens.s8),
             SizedBox(
-              width: 48,
-              height: 56,
+              width: AppComponentTokens.minHitTarget,
+              height: AppComponentTokens.fieldHeight,
               child: Focus(
                 onKeyEvent: (_, event) {
                   if (event is KeyDownEvent &&
@@ -133,12 +134,9 @@ class _AppOtpFieldState extends State<AppOtpField> {
                         onChanged: (value) => _onChanged(value, index),
                         keyboardType: TextInputType.number,
                         textAlign: TextAlign.center,
-                        style: AppTypographyTokens.display(color: tokens.accent)
-                            .copyWith(
-                              fontSize: AppTypographyTokens.displaySize,
-                              fontWeight: FontWeight.w700,
-                              height: 36 / 28,
-                            ),
+                        style: AppTypographyTokens.display(
+                          color: tokens.accent,
+                        ),
                         inputFormatters: [
                           LengthLimitingTextInputFormatter(1),
                           FilteringTextInputFormatter.digitsOnly,

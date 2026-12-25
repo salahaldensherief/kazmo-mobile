@@ -146,6 +146,19 @@ abstract final class AppTypographyTokens {
         color,
       );
 
+  /// Scope: MOBILE — onboarding / auth hero title (24 / 32 / 700)
+  static TextStyle featureTitle({bool isArabic = false, Color? color}) =>
+      _uiStyle(featureTitleSize, 32.0, FontWeight.w700, isArabic, color);
+
+  /// Scope: MOBILE — active session live countdown clock (32 / 40 / 700, tabular)
+  static TextStyle liveClock({bool isArabic = false, Color? color}) => _uiStyle(
+    liveClockSize,
+    40.0,
+    FontWeight.w700,
+    isArabic,
+    color,
+  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+
   static TextStyle wordmark({Color? color}) => TextStyle(
     fontFamily: wordmarkFontFamily,
     fontSize: wordmarkSize,

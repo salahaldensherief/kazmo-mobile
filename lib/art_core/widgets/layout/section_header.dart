@@ -61,11 +61,9 @@ class SectionHeader extends StatelessWidget {
               buttonConfig: ButtonConfig(
                 width: 112,
                 height: 48 * MediaQuery.textScalerOf(context).scale(1),
-                textStyle: TextStyle(
-                  fontSize: AppTypographyTokens.captionSize,
-                  fontWeight: FontWeight.w600,
+                textStyle: AppTypographyTokens.caption(
                   color: colors.accentText,
-                ),
+                ).copyWith(fontWeight: FontWeight.w600),
               ),
             ),
           ],

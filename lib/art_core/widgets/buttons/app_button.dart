@@ -334,9 +334,9 @@ class _AppButtonState extends State<AppButton>
         border: Border.all(color: tokenColors.danger.withValues(alpha: 0.45)),
       ),
       AppButtonVariant.white => _ButtonStyle(
-        background: const Color(0xFFFFFFFF),
-        foreground: const Color(0xFF111827),
-        pressed: const Color(0xFFF1F3F6),
+        background: AppColorTokens.light.surface,
+        foreground: AppColorTokens.light.ink,
+        pressed: AppColorTokens.light.surfaceSubtle,
       ),
       AppButtonVariant.iconOnly => _ButtonStyle(
         background: tokenColors.surface,

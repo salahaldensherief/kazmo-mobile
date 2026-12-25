@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_artwork_palette.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -58,12 +59,8 @@ class LoungeHeroHeader extends StatelessWidget {
                 begin: AlignmentDirectional.topStart,
                 end: AlignmentDirectional.bottomEnd,
                 colors: colors.isDark
-                    ? const [Color(0xFF191B2C), Color(0xFF0D0E14)]
-                    : const [
-                        Color(0xFF312E81),
-                        Color(0xFF1E1B4B),
-                        Color(0xFF0D0E14),
-                      ],
+                    ? AppArtworkPalette.loungeHeroDark
+                    : AppArtworkPalette.loungeHeroLight,
               ),
             ),
             child: Center(

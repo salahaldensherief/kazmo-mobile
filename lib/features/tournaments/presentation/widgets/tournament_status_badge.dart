@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../art_core/app_strings.dart';
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../art_core/widgets/badges/play_spot_status_pill.dart';
 import '../../domain/entities/tournament_entity.dart';
@@ -24,7 +25,9 @@ class TournamentStatusBadge extends StatelessWidget {
     final colors = PlaySpotColors.of(context);
     final config = _resolveConfig(colors, status);
 
-    final bg = onDarkMedia ? const Color(0xCC0F172A) : config.backgroundColor;
+    final bg = onDarkMedia
+        ? AppColorTokens.dark.surface.withValues(alpha: 0.80)
+        : config.backgroundColor;
     final fg = onDarkMedia && !colors.isDark
         ? _brightenForDarkMedia(colors, status, config.foregroundColor)
         : config.foregroundColor;
@@ -49,17 +52,17 @@ class TournamentStatusBadge extends StatelessWidget {
     switch (status) {
       case TournamentStatus.published:
       case TournamentStatus.registrationOpen:
-        return const Color(0xFF93C5FD);
+        return AppColorTokens.dark.accentText;
       case TournamentStatus.registrationClosed:
       case TournamentStatus.checkInOpen:
-        return const Color(0xFFFCD34D);
+        return AppColorTokens.dark.warning;
       case TournamentStatus.drawCompleted:
       case TournamentStatus.inProgress:
-        return const Color(0xFFFDA4AF);
+        return AppColorTokens.dark.danger;
       case TournamentStatus.completed:
-        return const Color(0xFF6EE7B7);
+        return AppColorTokens.dark.success;
       case TournamentStatus.cancelled:
-        return const Color(0xFFFCA5A5);
+        return AppColorTokens.dark.danger;
       case TournamentStatus.draft:
       case TournamentStatus.checkInClosed:
         return colors.onDarkMuted;
