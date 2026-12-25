@@ -45,6 +45,12 @@ class CheckoutState extends Equatable {
       serverQuote?['reservation_deposit']?['required'] == true;
   bool get serverPaymentAfterPlayAllowed =>
       serverQuote?['payment_after_play_allowed'] == true;
+  double? get serverLoungeCreditBalance =>
+      (serverQuote?['lounge_credit_balance'] as num?)?.toDouble();
+  double? get serverCreditApplied =>
+      (serverQuote?['credit_applied'] as num?)?.toDouble();
+  double? get serverPayableAfterCredit =>
+      (serverQuote?['payable_after_credit'] as num?)?.toDouble();
 
   bool get hasAnyTransferChannel => hasVodafoneCash || hasInstaPay;
 
@@ -54,19 +60,27 @@ class CheckoutState extends Equatable {
     PaymentMethod.cash => allowCashPayment && isCashEnabled,
   };
 
-  /// Transfer instructions use the accepted server deposit even for room-only
-  /// bookings. Missing/invalid required deposits must never become full payment.
+  /// Transfer instructions use the accepted server deposit (capped at the
+  /// payable amount after lounge credit), or the payable amount after lounge
+  /// credit when no deposit is required. Missing/invalid required deposits must
+  /// never become full payment.
   double? get serverTransferAmount {
     final total = serverFinalTotal;
     if (total == null || !total.isFinite || total < 0) return null;
-    if (!serverDepositRequired) return total;
+    final rawPayable = serverPayableAfterCredit;
+    final payable = rawPayable != null && rawPayable.isFinite && rawPayable >= 0
+        ? (rawPayable <= total ? rawPayable : total)
+        : total;
+    if (!serverDepositRequired) return payable;
+    if (payable == 0) return 0;
     final deposit = serverDeposit;
-    return deposit != null &&
-            deposit.isFinite &&
-            deposit > 0 &&
-            deposit <= total
-        ? deposit
-        : null;
+    if (deposit == null ||
+        !deposit.isFinite ||
+        deposit <= 0 ||
+        deposit > total) {
+      return null;
+    }
+    return deposit <= payable ? deposit : payable;
   }
 
   // Hold Timer fields
