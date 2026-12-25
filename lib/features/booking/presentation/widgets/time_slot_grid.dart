@@ -9,9 +9,11 @@ import 'package:playspot/art_core/theme/app_color_tokens.dart';
 import 'package:playspot/art_core/theme/app_component_tokens.dart';
 import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
 import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
+import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
 import 'package:playspot/art_core/widgets/layout/app_bottom_sheet.dart';
 import 'package:playspot/art_core/widgets/layout/app_dialog.dart';
 import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
+import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
 import 'package:playspot/art_core/widgets/text/app_text.dart';
 import 'package:playspot/features/home/data/models/lounge_model.dart';
@@ -44,8 +46,9 @@ enum _TimePeriod {
 /// Period filters plus the three-column slot grid, or the day-full empty state.
 class TimeSlotGrid extends StatefulWidget {
   final LoungeModel lounge;
+  final DateTime? nowInstant;
 
-  const TimeSlotGrid({super.key, required this.lounge});
+  const TimeSlotGrid({super.key, required this.lounge, this.nowInstant});
 
   @override
   State<TimeSlotGrid> createState() => _TimeSlotGridState();
@@ -82,12 +85,30 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
           );
         }
 
-        final slots = BookingSlotAvailability.futureSlots(state, widget.lounge);
-        final bookedSlots = slots
+        final slots = BookingSlotAvailability.visibleSlots(
+          state,
+          widget.lounge,
+          nowInstant: widget.nowInstant,
+        );
+        final bookableSlots = BookingSlotAvailability.futureSlots(
+          state,
+          widget.lounge,
+          nowInstant: widget.nowInstant,
+        );
+        final bookedSlots = bookableSlots
             .where((slot) => BookingSlotAvailability.isBooked(state, slot))
             .toList(growable: false);
-        final availableCount = slots.length - bookedSlots.length;
-        final noSlots = slots.isEmpty || availableCount == 0;
+        final availableCount = bookableSlots.length - bookedSlots.length;
+        final hasLeadTimeBlockedSlots = slots.any(
+          (slot) => BookingSlotAvailability.isLeadTimeBlocked(
+            state,
+            widget.lounge,
+            slot,
+            nowInstant: widget.nowInstant,
+          ),
+        );
+        final noSlots =
+            slots.isEmpty || (availableCount == 0 && !hasLeadTimeBlockedSlots);
 
         if (noSlots) {
           return Column(
@@ -126,6 +147,14 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _SectionHeader(availableCount: availableCount),
+            if (hasLeadTimeBlockedSlots) ...[
+              const SizedBox(height: AppSpacingTokens.s8),
+              KazmoAlert(
+                tone: KazmoAlertTone.warning,
+                icon: Icons.schedule_rounded,
+                body: AppStrings.bookingLeadTimeCutoffNotice.tr(),
+              ),
+            ],
             const SizedBox(height: AppSpacingTokens.s8),
             _PeriodFilters(
               periods: periods,
@@ -145,11 +174,22 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
               ),
               itemBuilder: (context, index) {
                 final slot = visibleSlots[index];
-                final booked = BookingSlotAvailability.isBooked(state, slot);
+                final leadTimeBlocked =
+                    BookingSlotAvailability.isLeadTimeBlocked(
+                      state,
+                      widget.lounge,
+                      slot,
+                      nowInstant: widget.nowInstant,
+                    );
+                final booked =
+                    !leadTimeBlocked &&
+                    BookingSlotAvailability.isBooked(state, slot);
                 final selected =
+                    !leadTimeBlocked &&
                     startTime != null &&
                     BookingSlotAvailability.isSameSlot(startTime, slot);
                 final inRange =
+                    !leadTimeBlocked &&
                     !selected &&
                     BookingSlotAvailability.isWithinSelection(
                       state,
@@ -164,8 +204,20 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
                   selected: selected,
                   inRange: inRange,
                   booked: booked,
+                  disabled: leadTimeBlocked,
+                  disabledReason: leadTimeBlocked
+                      ? AppStrings.bookingLeadTimeTooShort.tr()
+                      : null,
                   waitlisted: _waitlistedSlotKeys.contains(key),
                   onTap: () {
+                    if (leadTimeBlocked) {
+                      GameHudToast.show(
+                        context,
+                        AppStrings.bookingLeadTimeTooShort.tr(),
+                        type: ToastType.warning,
+                      );
+                      return;
+                    }
                     if (booked) {
                       _requestWaitlist(context, slot);
                     } else {

@@ -15,7 +15,6 @@ import '../../../features/booking/domain/strategies/booking_slot_strategy.dart';
 import '../../../features/booking/presentation/booking_cubit.dart';
 import '../../../features/checkout/data/repositories/checkout_repository_impl.dart';
 import '../../../features/checkout/domain/repositories/checkout_repository.dart';
-import '../../../features/checkout/domain/usecases/get_checkout_bookings_count_usecase.dart';
 import '../../../features/checkout/domain/usecases/manage_checkout_hold_usecase.dart';
 import '../../../features/checkout/domain/usecases/quote_checkout_usecase.dart';
 import '../../../features/checkout/domain/usecases/submit_checkout_usecase.dart';
@@ -81,10 +80,7 @@ void initBookingModule() {
   );
 
   sl.registerLazySingleton<CheckoutRepository>(
-    () => CheckoutRepositoryImpl(sl(), sl(), sl(), sl()),
-  );
-  sl.registerLazySingleton<GetCheckoutBookingsCountUseCase>(
-    () => GetCheckoutBookingsCountUseCase(sl()),
+    () => CheckoutRepositoryImpl(sl(), sl(), sl()),
   );
   sl.registerLazySingleton<QuoteCheckoutUseCase>(
     () => QuoteCheckoutUseCase(sl()),
@@ -100,7 +96,7 @@ void initBookingModule() {
   );
 
   sl.registerFactory<CheckoutCubit>(
-    () => CheckoutCubit(sl(), sl(), sl(), sl(), sl()),
+    () => CheckoutCubit(sl(), sl(), sl(), sl()),
   );
 
   sl.registerLazySingleton<PrepareQuickRebookUseCase>(

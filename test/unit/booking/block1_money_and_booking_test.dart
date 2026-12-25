@@ -19,7 +19,6 @@ import 'package:playspot/features/booking/domain/strategies/booking_slot_strateg
 import 'package:playspot/features/booking/domain/usecases/join_booking_waitlist_usecase.dart';
 import 'package:playspot/features/booking/presentation/booking_cubit.dart';
 import 'package:playspot/features/checkout/domain/repositories/checkout_repository.dart';
-import 'package:playspot/features/checkout/domain/usecases/get_checkout_bookings_count_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/manage_checkout_hold_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/quote_checkout_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/submit_checkout_usecase.dart';
@@ -83,9 +82,6 @@ void main() {
           addTearDown(streamController.close);
 
           when(
-            () => repo.getTotalBookingsCount(),
-          ).thenAnswer((_) async => const Right(1));
-          when(
             () => repo.quoteBookingCheckout(
               holdToken: any(named: 'holdToken'),
               roomRequests: any(named: 'roomRequests'),
@@ -123,7 +119,6 @@ void main() {
           ).thenAnswer((_) => streamController.stream);
 
           final cubit = CheckoutCubit(
-            GetCheckoutBookingsCountUseCase(repo),
             QuoteCheckoutUseCase(repo),
             SubmitCheckoutUseCase(repo),
             ManageCheckoutHoldUseCase(repo),
@@ -151,7 +146,7 @@ void main() {
             holdExpiresAt: DateTime.now().add(const Duration(minutes: 10)),
           );
 
-          await cubit.initCheckout(params, completedBookingsCount: 1);
+          await cubit.initCheckout(params);
           await cubit.processPayment(
             params,
             isArabic: false,
@@ -219,8 +214,8 @@ void main() {
         );
 
         expect(slotsFromUtc, equals(slotsFromLocal));
-        // At 15:00 Cairo (12:00 UTC in summer EEST) + 5m cutoff -> first eligible slot is 15:15
-        expect(slotsFromUtc.first, const TimeOfDay(hour: 15, minute: 15));
+        // At 15:00 Cairo (12:00 UTC in summer EEST) + 60m cutoff -> first eligible slot is 16:00
+        expect(slotsFromUtc.first, const TimeOfDay(hour: 16, minute: 0));
       },
     );
 
@@ -471,8 +466,8 @@ void main() {
         );
 
         // Instant is 12:00 UTC on 2026-12-20 (winter Cairo UTC+2 => 14:00 venue time).
-        // Even when the device is in UTC+2 (or UTC-5 / UTC+0), 14:15 venue time is
-        // 15 minutes ahead of venue now and must be selectable, while 14:00 is too close.
+        // With the 60-minute minimum lead time, 14:45 (45 min ahead) is blocked
+        // while 15:00 (60 min ahead) is selectable.
         final cubit = BookingCubit(
           bookingRepo,
           slotStrategy,
@@ -487,11 +482,11 @@ void main() {
           nowProvider: () => DateTime.utc(2026, 12, 20, 12, 0),
         );
 
-        cubit.selectStartTime(const TimeOfDay(hour: 14, minute: 0));
+        cubit.selectStartTime(const TimeOfDay(hour: 14, minute: 45));
         expect(cubit.state.startTime, isNull);
 
-        cubit.selectStartTime(const TimeOfDay(hour: 14, minute: 15));
-        expect(cubit.state.startTime, const TimeOfDay(hour: 14, minute: 15));
+        cubit.selectStartTime(const TimeOfDay(hour: 15, minute: 0));
+        expect(cubit.state.startTime, const TimeOfDay(hour: 15, minute: 0));
 
         await cubit.close();
 
@@ -510,11 +505,11 @@ void main() {
           nowProvider: () => DateTime.utc(2026, 7, 15, 11, 0),
         );
 
-        dstCubit.selectStartTime(const TimeOfDay(hour: 14, minute: 0));
+        dstCubit.selectStartTime(const TimeOfDay(hour: 14, minute: 45));
         expect(dstCubit.state.startTime, isNull);
 
-        dstCubit.selectStartTime(const TimeOfDay(hour: 14, minute: 15));
-        expect(dstCubit.state.startTime, const TimeOfDay(hour: 14, minute: 15));
+        dstCubit.selectStartTime(const TimeOfDay(hour: 15, minute: 0));
+        expect(dstCubit.state.startTime, const TimeOfDay(hour: 15, minute: 0));
 
         await dstCubit.close();
       },

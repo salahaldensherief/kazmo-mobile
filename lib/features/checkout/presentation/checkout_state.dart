@@ -19,6 +19,8 @@ class CheckoutState extends Equatable {
   final bool hasVodafoneCash;
   final bool hasInstaPay;
   final int completedBookingsCount;
+  final int cashUnlockThreshold;
+  final int remainingBookingsForCash;
   final String? cashDisabledReason;
   final String? senderWalletNumber;
   final String? transactionReference;
@@ -105,10 +107,12 @@ class CheckoutState extends Equatable {
     this.selectedVoucher,
     this.discountAmount = 0,
     this.allowCashPayment = true,
-    this.isCashEnabled = true,
+    this.isCashEnabled = false,
     this.hasVodafoneCash = true,
     this.hasInstaPay = true,
     this.completedBookingsCount = 0,
+    this.cashUnlockThreshold = 3,
+    this.remainingBookingsForCash = 3,
     this.cashDisabledReason,
     this.senderWalletNumber,
     this.transactionReference,
@@ -149,6 +153,8 @@ class CheckoutState extends Equatable {
     bool? hasVodafoneCash,
     bool? hasInstaPay,
     int? completedBookingsCount,
+    int? cashUnlockThreshold,
+    int? remainingBookingsForCash,
     String? cashDisabledReason,
     String? senderWalletNumber,
     String? transactionReference,
@@ -194,6 +200,9 @@ class CheckoutState extends Equatable {
       hasInstaPay: hasInstaPay ?? this.hasInstaPay,
       completedBookingsCount:
           completedBookingsCount ?? this.completedBookingsCount,
+      cashUnlockThreshold: cashUnlockThreshold ?? this.cashUnlockThreshold,
+      remainingBookingsForCash:
+          remainingBookingsForCash ?? this.remainingBookingsForCash,
       cashDisabledReason: cashDisabledReason ?? this.cashDisabledReason,
       senderWalletNumber: clearTransferDraft
           ? null
@@ -250,6 +259,8 @@ class CheckoutState extends Equatable {
     hasVodafoneCash,
     hasInstaPay,
     completedBookingsCount,
+    cashUnlockThreshold,
+    remainingBookingsForCash,
     cashDisabledReason,
     senderWalletNumber,
     transactionReference,

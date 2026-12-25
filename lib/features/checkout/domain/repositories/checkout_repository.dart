@@ -4,8 +4,6 @@ import 'package:playspot/core/error/failures.dart';
 import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
 
 abstract class CheckoutRepository {
-  Future<Either<Failure, int>> getTotalBookingsCount();
-
   Future<Either<Failure, Map<String, dynamic>>> quoteBookingCheckout({
     required String holdToken,
     required List<Map<String, dynamic>> roomRequests,

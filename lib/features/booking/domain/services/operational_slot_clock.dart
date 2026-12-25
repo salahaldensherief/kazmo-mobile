@@ -2,6 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:playspot/core/utils/venue_time_converter.dart';
 
 class OperationalSlotClock {
+  /// Minimum advance lead time (in minutes) before a booking's start time,
+  /// measured against the venue's operational clock. Must stay in sync with
+  /// server-side `public.minimum_booking_lead_time_minutes()` (60 minutes).
+  static const int minimumBookingLeadTimeMinutes = 60;
+  static const Duration minimumBookingLeadTime = Duration(
+    minutes: minimumBookingLeadTimeMinutes,
+  );
+
   const OperationalSlotClock();
 
   /// Resolves the venue's current wall clock in [timeZone] (defaults to
@@ -37,14 +45,51 @@ class OperationalSlotClock {
     );
   }
 
+  /// Returns true when [slot] on [businessDate] starts earlier than
+  /// [minimumBookingLeadTime] (60 minutes) from the current venue time.
+  bool isBeforeMinimumLeadTime({
+    required DateTime businessDate,
+    required TimeOfDay slot,
+    required String opensAt,
+    required String closesAt,
+    String? timeZone,
+    DateTime? nowInstant,
+  }) {
+    final venueNowUtc = nowInVenue(instant: nowInstant, timeZone: timeZone);
+    final venueNow = DateTime(
+      venueNowUtc.year,
+      venueNowUtc.month,
+      venueNowUtc.day,
+      venueNowUtc.hour,
+      venueNowUtc.minute,
+      venueNowUtc.second,
+    );
+    final slotDateTime = resolve(
+      businessDate: DateTime(
+        businessDate.year,
+        businessDate.month,
+        businessDate.day,
+      ),
+      slot: slot,
+      opensAt: opensAt,
+      closesAt: closesAt,
+    );
+    return slotDateTime.isBefore(venueNow.add(minimumBookingLeadTime));
+  }
+
   /// Generates 15-minute slots for [selectedDate] filtered against the venue's
   /// operational clock in [timeZone] (defaults to `Africa/Cairo`).
+  ///
+  /// When [includeLeadTimeBlockedSlots] is true, upcoming slots that fall
+  /// inside the [minimumBookingLeadTime] cutoff are retained so the UI can
+  /// render them as disabled with an explanation instead of hiding them.
   List<TimeOfDay> generateAvailableSlots({
     required DateTime selectedDate,
     required String opensAt,
     required String closesAt,
     String? timeZone,
     DateTime? nowInstant,
+    bool includeLeadTimeBlockedSlots = false,
   }) {
     final opening = _minutes(opensAt) ?? 10 * 60;
     final start = ((opening + 14) ~/ 15) * 15;
@@ -71,7 +116,9 @@ class OperationalSlotClock {
 
     if (businessDate.isBefore(venueToday)) return const [];
     final isToday = businessDate.isAtSameMomentAs(venueToday);
-    final minAllowedSlot = venueNow.add(const Duration(minutes: 5));
+    final cutoff = includeLeadTimeBlockedSlots
+        ? venueNow
+        : venueNow.add(minimumBookingLeadTime);
 
     final slots = <TimeOfDay>[];
     for (int minute = start; minute + 15 <= end; minute += 15) {
@@ -83,7 +130,9 @@ class OperationalSlotClock {
           opensAt: opensAt,
           closesAt: closesAt,
         );
-        if (slotDateTime.isBefore(minAllowedSlot)) {
+        if (includeLeadTimeBlockedSlots
+            ? !slotDateTime.isAfter(cutoff)
+            : slotDateTime.isBefore(cutoff)) {
           continue;
         }
       }

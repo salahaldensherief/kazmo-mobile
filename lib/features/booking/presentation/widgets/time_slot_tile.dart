@@ -18,6 +18,8 @@ class TimeSlotTile extends StatelessWidget {
   final bool inRange;
   final bool booked;
   final bool waitlisted;
+  final bool disabled;
+  final String? disabledReason;
   final VoidCallback? onTap;
 
   const TimeSlotTile({
@@ -27,6 +29,8 @@ class TimeSlotTile extends StatelessWidget {
     required this.inRange,
     required this.booked,
     required this.waitlisted,
+    this.disabled = false,
+    this.disabledReason,
     this.onTap,
   });
 
@@ -35,20 +39,23 @@ class TimeSlotTile extends StatelessWidget {
     final tokens = AppColorTokens.of(context);
     final background = selected
         ? tokens.accent
-        : booked
+        : (booked || disabled)
         ? tokens.surfaceSubtle
         : inRange
         ? tokens.accentSoft
         : tokens.surfaceSubtle;
     final foreground = selected
         ? tokens.onAccent
-        : booked
+        : (booked || disabled)
         ? tokens.inkMuted
         : inRange
         ? tokens.accent
         : tokens.ink;
 
-    final semanticsLabel = booked
+    final reason = disabledReason;
+    final semanticsLabel = disabled && reason != null && reason.isNotEmpty
+        ? '$label, $reason'
+        : booked
         ? waitlisted
               ? '$label, ${AppStrings.waitlistJoined.tr()}'
               : '$label, ${AppStrings.booked.tr()}'
@@ -57,8 +64,8 @@ class TimeSlotTile extends StatelessWidget {
         : label;
 
     return Semantics(
-      button: onTap != null,
-      enabled: onTap != null,
+      button: onTap != null && !disabled,
+      enabled: onTap != null && !disabled,
       selected: selected,
       label: semanticsLabel,
       child: ConstrainedBox(

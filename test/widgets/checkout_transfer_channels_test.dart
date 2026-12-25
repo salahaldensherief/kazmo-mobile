@@ -19,7 +19,6 @@ import 'package:playspot/core/services/supabase_storage_service.dart';
 import 'package:playspot/features/booking/data/models/booking_params.dart';
 import 'package:playspot/features/booking/domain/repositories/booking_repository.dart';
 import 'package:playspot/features/checkout/data/repositories/checkout_repository_impl.dart';
-import 'package:playspot/features/checkout/domain/usecases/get_checkout_bookings_count_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/manage_checkout_hold_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/quote_checkout_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/submit_checkout_usecase.dart';
@@ -32,14 +31,11 @@ import 'package:playspot/features/checkout/presentation/widgets/vodafone_cash_bo
 import 'package:playspot/features/home/data/models/lounge_model.dart';
 import 'package:playspot/features/lounge_details/data/models/room_model.dart';
 import 'package:playspot/features/profile/data/datasources/remote/support_remote_data_source.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';
 
 class _MockBookingRepository extends Mock implements BookingRepository {}
-
-class _MockProfileRepository extends Mock implements ProfileRepository {}
 
 class _MockPreferenceManager extends Mock implements PreferenceManager {}
 
@@ -135,14 +131,12 @@ void main() {
   });
 
   late _MockBookingRepository bookingRepository;
-  late _MockProfileRepository profileRepository;
   late _MockPreferenceManager preferenceManager;
   late _MockStorageService storageService;
   late _MockRoomModel room;
 
   CheckoutCubit createRealCubit() {
     bookingRepository = _MockBookingRepository();
-    profileRepository = _MockProfileRepository();
     preferenceManager = _MockPreferenceManager();
     storageService = _MockStorageService();
     room = _MockRoomModel();
@@ -217,12 +211,10 @@ void main() {
 
     final repository = CheckoutRepositoryImpl(
       bookingRepository,
-      profileRepository,
       preferenceManager,
       storageService,
     );
     return CheckoutCubit(
-      GetCheckoutBookingsCountUseCase(repository),
       QuoteCheckoutUseCase(repository),
       SubmitCheckoutUseCase(repository),
       ManageCheckoutHoldUseCase(repository),
@@ -323,7 +315,7 @@ void main() {
         mimeType: 'image/png',
       );
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
       cubit.saveTransferDraft(
         senderAccount: 'customer@instapay',
         transactionReference: 'TXN998877',
@@ -386,7 +378,7 @@ void main() {
         instaPayAccount: 'arena@instapay',
       );
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
       await pumpCheckoutHost(tester, cubit: cubit, params: params);
 
       expect(cubit.state.selectedMethod, PaymentMethod.vodafoneCash);
@@ -418,7 +410,7 @@ void main() {
   );
 
   testWidgets(
-    'lounge with neither transfer channel keeps pay enabled, opens sheet, and resolves support-settings fallback',
+    'lounge with neither transfer channel blocks both Vodafone Cash and InstaPay without platform fallback',
     (tester) async {
       final support = _MockSupportRemoteDataSource();
       when(() => support.getSupportSettings()).thenAnswer(
@@ -437,7 +429,7 @@ void main() {
         allowCashPayment: false,
       );
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
       await pumpCheckoutHost(tester, cubit: cubit, params: params);
 
       expect(find.text(AppStrings.vodafoneCash.tr()), findsOneWidget);
@@ -453,40 +445,35 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(VodafoneCashBottomSheet), findsOneWidget);
-      expect(find.text('01055556666'), findsOneWidget);
+      expect(find.text('01055556666'), findsNothing);
+      expect(find.text('support@instapay'), findsNothing);
+      expect(
+        find.text(AppStrings.transferDestinationUnavailable.tr()),
+        findsOneWidget,
+      );
 
       final vcSubmit = tester
           .widgetList<AppButton>(find.byType(AppButton))
           .singleWhere(
             (b) => b.content.label == AppStrings.submitTransferProof.tr(),
           );
-      expect(vcSubmit.behavior.isEnabled, isTrue);
-
-      await tester.tap(
-        find.descendant(
-          of: find.byType(PaymentMethodSelectorRow),
-          matching: find.text('InstaPay'),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('support@instapay'), findsOneWidget);
-      final ipSubmit = tester
-          .widgetList<AppButton>(find.byType(AppButton))
-          .singleWhere(
-            (b) => b.content.label == AppStrings.submitTransferProof.tr(),
-          );
-      expect(ipSubmit.behavior.isEnabled, isTrue);
+      expect(vcSubmit.behavior.isEnabled, isFalse);
+      verifyNever(() => support.getSupportSettings());
 
       await cubit.close();
     },
   );
 
   testWidgets(
-    'lounge with neither channel and empty support settings opens sheet with submit disabled',
+    'lounge with neither channel never falls back to platform support settings and keeps submit disabled',
     (tester) async {
       final support = _MockSupportRemoteDataSource();
-      when(() => support.getSupportSettings()).thenAnswer((_) async => {});
+      when(() => support.getSupportSettings()).thenAnswer(
+        (_) async => {
+          'vodafone_cash_number': '01000000000',
+          'instapay_account': 'platform@instapay',
+        },
+      );
       sl.registerSingleton<SupportRemoteDataSource>(support);
 
       final cubit = createRealCubit();
@@ -497,7 +484,7 @@ void main() {
         allowCashPayment: false,
       );
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
       await pumpCheckoutHost(tester, cubit: cubit, params: params);
 
       final payButton = tester.widget<AppButton>(find.byType(AppButton));
@@ -507,10 +494,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(VodafoneCashBottomSheet), findsOneWidget);
+      expect(find.text('01000000000'), findsNothing);
+      expect(find.text('platform@instapay'), findsNothing);
       expect(
         find.text(AppStrings.transferDestinationUnavailable.tr()),
         findsOneWidget,
       );
+      verifyNever(() => support.getSupportSettings());
 
       final submitBtn = tester
           .widgetList<AppButton>(find.byType(AppButton))
@@ -537,7 +527,7 @@ void main() {
         instaPayAccount: 'arena@instapay',
       );
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
       await pumpCheckoutHost(tester, cubit: cubit, params: params);
 
       // Initially opens on default Vodafone Cash
