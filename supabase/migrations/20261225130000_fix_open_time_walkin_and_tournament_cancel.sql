@@ -158,3 +158,27 @@ ALTER TABLE public.tournament_participants
   CHECK (payment_status = ANY (ARRAY['unpaid'::text, 'pending'::text, 'paid'::text, 'refund_pending'::text, 'refunded'::text]));
 
 ALTER TABLE private.booking_cancellation_events ALTER COLUMN user_id DROP NOT NULL;
+
+-- 5. Update end_time on Open Time completion so cashier_capacity_period shrinks
+-- from the 24h placeholder to the real elapsed window and releases the room immediately.
+DO $patch$
+DECLARE
+  v_def text;
+BEGIN
+  SELECT pg_get_functiondef(p.oid) INTO v_def
+  FROM pg_proc p
+  WHERE p.pronamespace = 'public'::regnamespace
+    AND p.proname = 'complete_booking_session';
+
+  IF v_def IS NOT NULL AND position('open_time_closed_at = v_now,' IN v_def) > 0
+     AND position('end_time = (GREATEST' IN v_def) = 0 THEN
+    v_def := replace(
+      v_def,
+      $a$        open_time_closed_at = v_now,$a$,
+      $b$        open_time_closed_at = v_now,
+        end_time = (GREATEST((v_booking.date + v_booking.start_time) + interval '1 second', (v_now AT TIME ZONE 'Africa/Cairo')))::time,$b$
+    );
+    EXECUTE v_def;
+  END IF;
+END;
+$patch$;
