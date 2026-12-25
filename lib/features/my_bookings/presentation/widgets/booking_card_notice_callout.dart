@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
-import 'package:playspot/core/constants/booking_status.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/feedback/kazmo_alert.dart';
+import 'package:kazmo/core/constants/booking_status.dart';
 
 import '../../data/models/booking_model.dart';
 

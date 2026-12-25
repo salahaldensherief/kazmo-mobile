@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
-import 'package:playspot/core/constants/booking_status.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/core/constants/booking_status.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 enum PaymentMethod { vodafoneCash, instaPay, cash }
 

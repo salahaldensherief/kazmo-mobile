@@ -1,4 +1,4 @@
-import 'package:playspot/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -6,10 +6,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/features/tournaments/presentation/tournaments_feed/tournaments_feed_cubit.dart';
-import 'package:playspot/features/tournaments/presentation/tournaments_feed/tournaments_feed_screen.dart';
-import 'package:playspot/features/tournaments/presentation/tournaments_feed/tournaments_feed_state.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/features/tournaments/presentation/tournaments_feed/tournaments_feed_cubit.dart';
+import 'package:kazmo/features/tournaments/presentation/tournaments_feed/tournaments_feed_screen.dart';
+import 'package:kazmo/features/tournaments/presentation/tournaments_feed/tournaments_feed_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';

@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
 import 'forgot_password_state.dart';
 
 class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {

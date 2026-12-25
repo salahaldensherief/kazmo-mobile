@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'dart:ui' show Tristate;
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_style_config.dart';
 
 void main() {
   for (final enabled in [true, false]) {

@@ -1,6 +1,6 @@
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/app_sizes.dart';
+import 'package:kazmo/art_core/theme/app_sizes.dart';
 import 'base_shimmer.dart';
 
 class CircleCategoryShimmer extends StatelessWidget {

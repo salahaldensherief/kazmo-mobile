@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Exact KAZMO K mark scaled to 41% of 108dp (44.28dp tall), optically centered -->
+    <group
+        android:translateX="24.48"
+        android:translateY="25.86"
+        android:scaleX="0.9225"
+        android:scaleY="0.9225">
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M41,6 L54,6 L54,19 L41,19 Z" />
+        <path
+            android:fillColor="#FF000000"
+            android:fillType="evenOdd"
+            android:pathData="M12,12 L23,12 L23,23.5 L30,12 L43,12 L35,33 L43,54 L30,54 L23,42.5 L23,54 L12,54 Z M23,26.5 L35,33 L23,39.5 Z" />
+    </group>
+</vector>

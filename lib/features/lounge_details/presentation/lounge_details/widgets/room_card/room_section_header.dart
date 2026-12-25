@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 
 class RoomSectionHeader extends StatelessWidget {
   final String title;

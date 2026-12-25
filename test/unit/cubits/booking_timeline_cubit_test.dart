@@ -1,11 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/my_bookings/domain/entities/booking_timeline_item.dart';
-import 'package:playspot/features/my_bookings/domain/usecases/get_booking_timeline_usecase.dart';
-import 'package:playspot/features/my_bookings/presentation/booking_timeline_cubit.dart';
-import 'package:playspot/features/my_bookings/presentation/booking_timeline_state.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/my_bookings/domain/entities/booking_timeline_item.dart';
+import 'package:kazmo/features/my_bookings/domain/usecases/get_booking_timeline_usecase.dart';
+import 'package:kazmo/features/my_bookings/presentation/booking_timeline_cubit.dart';
+import 'package:kazmo/features/my_bookings/presentation/booking_timeline_state.dart';
 
 class MockGetBookingTimelineUseCase extends Mock
     implements GetBookingTimelineUseCase {}

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/widgets/notifications/network_status_banner.dart';
-import 'package:playspot/core/services/network_connectivity_service.dart';
+import 'package:kazmo/art_core/widgets/notifications/network_status_banner.dart';
+import 'package:kazmo/core/services/network_connectivity_service.dart';
 import '../support/local_translations_loader.dart';
 
 void main() {

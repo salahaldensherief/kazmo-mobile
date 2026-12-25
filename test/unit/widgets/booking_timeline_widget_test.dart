@@ -5,12 +5,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/features/my_bookings/domain/entities/booking_timeline_item.dart';
-import 'package:playspot/features/my_bookings/presentation/booking_timeline_cubit.dart';
-import 'package:playspot/features/my_bookings/presentation/booking_timeline_state.dart';
-import 'package:playspot/features/my_bookings/presentation/widgets/booking_timeline_widget.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/features/my_bookings/domain/entities/booking_timeline_item.dart';
+import 'package:kazmo/features/my_bookings/presentation/booking_timeline_cubit.dart';
+import 'package:kazmo/features/my_bookings/presentation/booking_timeline_state.dart';
+import 'package:kazmo/features/my_bookings/presentation/widgets/booking_timeline_widget.dart';
 
 class MockBookingTimelineCubit extends Mock implements BookingTimelineCubit {}
 

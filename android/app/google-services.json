@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "1070210806389-eubge51m0braj38rkm606e30eopk446k.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.playspot.client",
+            "certificate_hash": "c62ec7a2c1e1d6f5379f3a7551da266c94dac52a"
+          }
+        },
+        {
           "client_id": "1070210806389-k76ikq87i2fpoc34nh20n8kgvdb0v9e6.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

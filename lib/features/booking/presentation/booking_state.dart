@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import '../data/models/booking_offer_info.dart';
 import '../data/models/booking_params.dart';
 import '../domain/entities/booking_price_quote.dart';

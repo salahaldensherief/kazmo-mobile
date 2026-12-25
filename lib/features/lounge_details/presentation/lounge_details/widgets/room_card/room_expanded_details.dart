@@ -1,12 +1,12 @@
 import '../../room_card_presentation.dart';
 import 'room_theme_extension.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import 'room_constants.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'room_features_details.dart';
 import 'room_activities_details.dart';
 import 'room_gallery_button.dart';

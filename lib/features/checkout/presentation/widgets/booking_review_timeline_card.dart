@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/lists/kazmo_timeline.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/lists/kazmo_timeline.dart';
 
 /// Three-step request timeline: submitted, lounge review (current or rejected)
 /// and the still-locked confirmation step.

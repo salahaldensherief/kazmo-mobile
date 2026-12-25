@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:playspot/art_core/widgets/cards/order_summary_card.dart';
+import 'package:kazmo/art_core/widgets/cards/order_summary_card.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

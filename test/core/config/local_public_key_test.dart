@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/config/local_acceptance.dart';
+import 'package:kazmo/core/config/local_acceptance.dart';
 
 void main() {
   String jwt(String role, String issuer) =>

@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/buttons/directions_button.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/lists/kazmo_list_row.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/buttons/directions_button.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/lists/kazmo_list_row.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 /// About / plan-visit / payment rows shown under the lounge details hero.
 class LoungeFactsCard extends StatelessWidget {

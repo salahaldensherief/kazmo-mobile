@@ -1,7 +1,7 @@
 import 'package:geolocator/geolocator.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/models/geo_coordinates.dart';
-import 'package:playspot/core/services/location_service.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/models/geo_coordinates.dart';
+import 'package:kazmo/core/services/location_service.dart';
 
 class HomeLocationTracker {
   final PreferenceManager pref;

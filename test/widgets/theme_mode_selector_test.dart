@@ -1,23 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/theme/theme_mode_controller.dart';
-import 'package:playspot/features/profile/presentation/profile/widgets/theme_mode_selector.dart';
+import 'package:kazmo/art_core/theme/theme_mode_controller.dart';
+import 'package:kazmo/features/profile/presentation/profile/widgets/theme_mode_selector.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('theme choice persists and defaults to dark', () async {
+  test('theme choice persists and defaults to system', () async {
     SharedPreferences.setMockInitialValues({});
     final controller = ThemeModeController.instance;
     await controller.load();
-    expect(controller.mode, ThemeMode.dark);
+    expect(controller.mode, ThemeMode.system);
 
     await controller.setMode(ThemeMode.light);
     expect(controller.mode, ThemeMode.light);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('playspot.mobile.theme_mode'), 'light');
+
+    await controller.setMode(ThemeMode.dark);
+    expect(controller.mode, ThemeMode.dark);
+    expect(prefs.getString('playspot.mobile.theme_mode'), 'dark');
 
     await controller.setMode(ThemeMode.system);
     expect(controller.mode, ThemeMode.system);

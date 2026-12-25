@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/chips/play_spot_filter_pill.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 
 /// Selected room chips plus the add-room affordance that returns to the lounge
 /// page where room selection is owned.

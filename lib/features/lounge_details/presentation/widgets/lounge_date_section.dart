@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/kazmo_date_strip.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_section_heading.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/kazmo_date_strip.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_section_heading.dart';
 
 /// `Select date` header plus the five-day KAZMO date strip.
 class LoungeDateSection extends StatelessWidget {

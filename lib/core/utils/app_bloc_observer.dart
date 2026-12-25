@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
 
 /// A global [BlocObserver] that logs all Cubit/Bloc lifecycle events
 /// and maintains in-memory session statistics for debugging and leak detection.

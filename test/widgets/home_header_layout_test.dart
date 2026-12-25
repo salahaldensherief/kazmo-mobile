@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:playspot/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -9,13 +9,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/presentation/locale_cubit.dart';
-import 'package:playspot/features/home/presentation/home_cubit.dart';
-import 'package:playspot/features/home/presentation/home_state.dart';
-import 'package:playspot/features/home/presentation/widgets/home_sliver_app_bar.dart';
-import 'package:playspot/features/notifications/presentation/notifications_cubit.dart';
-import 'package:playspot/features/notifications/presentation/notifications_state.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/presentation/locale_cubit.dart';
+import 'package:kazmo/features/home/presentation/home_cubit.dart';
+import 'package:kazmo/features/home/presentation/home_state.dart';
+import 'package:kazmo/features/home/presentation/widgets/home_sliver_app_bar.dart';
+import 'package:kazmo/features/notifications/presentation/notifications_cubit.dart';
+import 'package:kazmo/features/notifications/presentation/notifications_state.dart';
 import '../support/local_translations_loader.dart';
 
 class _Home extends MockCubit<HomeState> implements HomeCubit {}

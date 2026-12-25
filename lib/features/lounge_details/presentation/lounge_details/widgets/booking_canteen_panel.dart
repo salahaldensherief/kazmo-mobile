@@ -1,22 +1,22 @@
-import 'package:playspot/art_core/theme/app_component_tokens.dart';
-import 'package:playspot/art_core/theme/app_radius_tokens.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'dart:math' as math;
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
-import 'package:playspot/art_core/widgets/images/app_images.dart';
-import 'package:playspot/features/lounge_details/data/models/extra_model.dart';
-import 'package:playspot/art_core/widgets/canteen/canteen_category_bar.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_style_config.dart';
+import 'package:kazmo/art_core/widgets/images/app_images.dart';
+import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
+import 'package:kazmo/art_core/widgets/canteen/canteen_category_bar.dart';
 
 import '../lounge_details_cubit.dart';
 import '../lounge_details_state.dart';

@@ -4,20 +4,20 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_component_tokens.dart';
-import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
-import 'package:playspot/art_core/theme/app_radius_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/features/booking/presentation/widgets/booking_date_time_format.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/features/booking/presentation/widgets/booking_date_time_format.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 import 'booking_qr_code.dart';
 

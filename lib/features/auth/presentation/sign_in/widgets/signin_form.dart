@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/core/utils/app_validators.dart';
-import 'package:playspot/features/auth/presentation/forgot_password/forgot_password_bottom_sheet.dart';
+import 'package:kazmo/core/utils/app_validators.dart';
+import 'package:kazmo/features/auth/presentation/forgot_password/forgot_password_bottom_sheet.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/app_color_tokens.dart';
@@ -42,7 +42,7 @@ class _SignInFormState extends State<SignInForm> {
             hint: AppStrings.pleaseEnterEmail.tr(),
             validator: AppValidators.validateEmail,
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s16),
           AppTextField(
             controller: cubit.passwordController,
             label: AppStrings.password.tr(),
@@ -53,7 +53,7 @@ class _SignInFormState extends State<SignInForm> {
             textInputType: TextInputType.visiblePassword,
             validator: AppValidators.validatePassword,
           ),
-          const SizedBox(height: AppSpacingTokens.s4),
+          const SizedBox(height: AppSpacingTokens.s8),
           SizedBox(
             width: double.infinity,
             child: Wrap(

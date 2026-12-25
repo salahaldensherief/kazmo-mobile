@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 abstract class SearchRepository {
   Future<Either<Failure, List<LoungeModel>>> searchLounges({

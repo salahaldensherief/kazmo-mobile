@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/router/app_router.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/router/app_router.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
 import 'notification_action_strategy.dart';
 
 class TournamentNotificationStrategy implements NotificationActionStrategy {

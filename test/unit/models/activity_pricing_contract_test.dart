@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/checkout/presentation/checkout_state.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/checkout/presentation/checkout_state.dart';
 
 void main() {
   test(

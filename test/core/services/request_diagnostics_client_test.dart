@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:playspot/core/services/request_diagnostics_client.dart';
+import 'package:kazmo/core/services/request_diagnostics_client.dart';
 
 void main() {
   test(

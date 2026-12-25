@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:playspot/features/booking/data/datasources/remote/booking_remote_data_source.dart';
+import 'package:kazmo/features/booking/data/datasources/remote/booking_remote_data_source.dart';
 
 void main() {
   for (final (method, reference) in [

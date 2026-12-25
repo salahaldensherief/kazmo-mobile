@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/app_status/data/models/app_status_model.dart';
+import 'package:kazmo/features/app_status/data/models/app_status_model.dart';
 
 void main() {
   test('maps canonical app_status columns', () {

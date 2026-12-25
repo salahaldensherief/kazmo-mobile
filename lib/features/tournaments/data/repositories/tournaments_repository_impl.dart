@@ -1,13 +1,13 @@
 import 'package:dartz/dartz.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/core/utils/repository_helper.dart';
-import 'package:playspot/features/tournaments/domain/entities/tournament_entity.dart';
-import 'package:playspot/features/tournaments/domain/entities/user_tournament_participation_entity.dart';
-import 'package:playspot/features/tournaments/data/models/user_tournament_participation_model.dart';
-import 'package:playspot/features/tournaments/domain/repositories/tournaments_repository.dart';
-import 'package:playspot/features/tournaments/data/datasources/remote/tournaments_remote_data_source.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/core/utils/repository_helper.dart';
+import 'package:kazmo/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo/features/tournaments/domain/entities/user_tournament_participation_entity.dart';
+import 'package:kazmo/features/tournaments/data/models/user_tournament_participation_model.dart';
+import 'package:kazmo/features/tournaments/domain/repositories/tournaments_repository.dart';
+import 'package:kazmo/features/tournaments/data/datasources/remote/tournaments_remote_data_source.dart';
 
 class TournamentsRepositoryImpl
     with RepositoryHelper

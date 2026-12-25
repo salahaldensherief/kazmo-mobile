@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/widgets/layout/app_dialog.dart';
+import 'package:kazmo/art_core/widgets/layout/app_dialog.dart';
 
 /// Strategy Pattern interface for Button interaction behaviors.
 /// Encapsulates different tap policies (direct tap, confirmation dialog, debounced double-click protection).

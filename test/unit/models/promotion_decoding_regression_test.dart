@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 void main() {
   test('joined percentage promotion wins over unrelated flat fixed fields', () {

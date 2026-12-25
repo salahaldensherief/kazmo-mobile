@@ -1,16 +1,16 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/active_session/domain/entities/active_session.dart';
-import 'package:playspot/features/active_session/domain/entities/order_item.dart';
-import 'package:playspot/features/active_session/domain/repositories/active_session_repository.dart';
-import 'package:playspot/features/active_session/domain/usecases/extend_session_time_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/get_active_session_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/place_session_order_usecase.dart';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/features/active_session/data/models/canteen_menu_data_model.dart';
-import 'package:playspot/features/active_session/domain/entities/upsell_suggestion.dart';
-import 'package:playspot/features/lounge_details/data/models/extra_model.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/active_session/domain/entities/active_session.dart';
+import 'package:kazmo/features/active_session/domain/entities/order_item.dart';
+import 'package:kazmo/features/active_session/domain/repositories/active_session_repository.dart';
+import 'package:kazmo/features/active_session/domain/usecases/extend_session_time_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/get_active_session_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/place_session_order_usecase.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/features/active_session/data/models/canteen_menu_data_model.dart';
+import 'package:kazmo/features/active_session/domain/entities/upsell_suggestion.dart';
+import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
 
 class FakeActiveSessionRepository implements ActiveSessionRepository {
   ActiveSession? mockSession;

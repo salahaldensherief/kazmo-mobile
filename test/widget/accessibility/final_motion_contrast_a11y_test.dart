@@ -3,17 +3,17 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_motion_tokens.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/widgets/animations/play_spot_entrance.dart';
-import 'package:playspot/art_core/widgets/animations/play_spot_live_pulse.dart';
-import 'package:playspot/art_core/widgets/layout/app_loader.dart';
-import 'package:playspot/art_core/widgets/lists/kazmo_list_row.dart';
-import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
-import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
-import 'package:playspot/art_core/widgets/shimmer/base_shimmer.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/room_card/room_constants.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_motion_tokens.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/widgets/animations/play_spot_entrance.dart';
+import 'package:kazmo/art_core/widgets/animations/play_spot_live_pulse.dart';
+import 'package:kazmo/art_core/widgets/layout/app_loader.dart';
+import 'package:kazmo/art_core/widgets/lists/kazmo_list_row.dart';
+import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
+import 'package:kazmo/art_core/widgets/navigation/kazmo_app_bar.dart';
+import 'package:kazmo/art_core/widgets/shimmer/base_shimmer.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/widgets/room_card/room_constants.dart';
 
 double _channelLinear(double c) {
   return c <= 0.03928

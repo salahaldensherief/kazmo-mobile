@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/widgets/otp/app_otp_field.dart';
+import 'package:kazmo/art_core/widgets/otp/app_otp_field.dart';
 
 void main() {
   testWidgets('backspace in an empty OTP box focuses the previous box', (

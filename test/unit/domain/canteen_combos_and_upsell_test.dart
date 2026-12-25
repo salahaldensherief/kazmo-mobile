@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/active_session/data/models/order_item_model.dart';
-import 'package:playspot/features/active_session/data/models/canteen_combo_model.dart';
-import 'package:playspot/features/lounge_details/data/models/extra_model.dart';
-import 'package:playspot/features/active_session/domain/entities/canteen_combo.dart';
-import 'package:playspot/features/active_session/domain/entities/out_of_stock_item.dart';
-import 'package:playspot/features/active_session/domain/entities/upsell_suggestion.dart';
+import 'package:kazmo/features/active_session/data/models/order_item_model.dart';
+import 'package:kazmo/features/active_session/data/models/canteen_combo_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
+import 'package:kazmo/features/active_session/domain/entities/canteen_combo.dart';
+import 'package:kazmo/features/active_session/domain/entities/out_of_stock_item.dart';
+import 'package:kazmo/features/active_session/domain/entities/upsell_suggestion.dart';
 
 void main() {
   test(

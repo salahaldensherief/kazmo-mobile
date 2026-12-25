@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:playspot/art_core/theme/play_spot_icons.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/art_core/theme/play_spot_icons.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 
 import 'room_archetype.dart';
 import 'room_theme_extension.dart';

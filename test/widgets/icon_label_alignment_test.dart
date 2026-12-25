@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/theme/app_optical_tokens.dart';
-import 'package:playspot/art_core/widgets/layout/app_icon_label.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/theme/app_optical_tokens.dart';
+import 'package:kazmo/art_core/widgets/layout/app_icon_label.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import '../support/optical_fixture.dart';
 
 void main() {

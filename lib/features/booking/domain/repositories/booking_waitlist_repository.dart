@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/error/failures.dart';
+import 'package:kazmo/core/error/failures.dart';
 
 abstract class BookingWaitlistRepository {
   Future<Either<Failure, String?>> activeRequest({

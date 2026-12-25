@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../lounge_details_cubit.dart';
 import '../lounge_details_state.dart';
 import 'lounge_hero_header.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/back_button_widget.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/widgets/buttons/back_button_widget.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'lounge_header_title.dart';
 import 'lounge_gallery_action.dart';
 

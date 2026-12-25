@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/widgets/time/app_clock.dart';
+import 'package:kazmo/art_core/widgets/time/app_clock.dart';
 
 void main() {
   testWidgets('nested clocks share ticks without rebuilding static content', (

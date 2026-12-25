@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:playspot/core/error/failures.dart';
+import 'package:kazmo/core/error/failures.dart';
 import '../repositories/tournaments_repository.dart';
 
 class SubmitMatchResultUseCase {

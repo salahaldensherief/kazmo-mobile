@@ -2,21 +2,21 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/avatar_picker/avatar_picker_widget.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/language_toggle_widget.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/text_field/app_text_field.dart';
-import 'package:playspot/core/utils/app_validators.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/avatar_picker/avatar_picker_widget.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/widgets/text_field/app_text_field.dart';
+import 'package:kazmo/core/utils/app_validators.dart';
 import '../../data/models/user_model.dart';
 import 'signup_cubit.dart';
 import 'signup_state.dart';
@@ -73,7 +73,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           backgroundColor: tokens.canvas,
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(AppSpacingTokens.s24),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacingTokens.s20,
+                vertical: AppSpacingTokens.s16,
+              ),
               child: Form(
                 key: cubit.formKey,
                 child: Column(
@@ -82,12 +85,12 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       alignment: AlignmentDirectional.centerStart,
                       child: LanguageToggleWidget(isCompact: true),
                     ),
-                    const SizedBox(height: AppSpacingTokens.s16),
+                    const SizedBox(height: AppSpacingTokens.s24),
                     const LogoWidget(
                       showWordmark: false,
                       size: KazmoLogoSize.regular,
                     ),
-                    const SizedBox(height: AppSpacingTokens.s12),
+                    const SizedBox(height: AppSpacingTokens.s16),
                     AppText(
                       text: AppStrings.completeProfile.tr(),
                       variant: AppTextVariant.heading,
@@ -95,7 +98,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       color: tokens.ink,
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: AppSpacingTokens.s4),
+                    const SizedBox(height: AppSpacingTokens.s8),
                     AppText(
                       text: AppStrings.completeProfileSubtitle.tr(),
                       variant: AppTextVariant.body,
@@ -109,7 +112,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       onTap: cubit.pickAvatar,
                       radius: 31,
                     ),
-                    const SizedBox(height: AppSpacingTokens.s16),
+                    const SizedBox(height: AppSpacingTokens.s20),
                     PlaySpotSurfaceCard(
                       child: Column(
                         children: [
@@ -122,7 +125,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                             hint: AppStrings.pleaseEnterPhoneNum.tr(),
                             validator: AppValidators.validatePhone,
                           ),
-                          const SizedBox(height: AppSpacingTokens.s16),
+                          const SizedBox(height: AppSpacingTokens.s20),
                           AppButton(
                             variant: AppButtonVariant.primary,
                             block: true,

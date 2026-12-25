@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/mixins/realtime_watcher_mixin.dart';
+import 'package:kazmo/core/mixins/realtime_watcher_mixin.dart';
 
 class Watcher with RealtimeWatcherMixin {}
 

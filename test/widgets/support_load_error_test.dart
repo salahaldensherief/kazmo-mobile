@@ -4,17 +4,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/features/profile/data/datasources/remote/support_remote_data_source.dart';
-import 'package:playspot/features/profile/presentation/support/help_support_screen.dart';
-import 'package:playspot/features/profile/presentation/legal/terms_and_conditions_screen.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/features/profile/data/datasources/remote/support_remote_data_source.dart';
+import 'package:kazmo/features/profile/presentation/support/help_support_screen.dart';
+import 'package:kazmo/features/profile/presentation/legal/terms_and_conditions_screen.dart';
 import '../support/local_translations_loader.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/my_bookings/presentation/quick_rebook_cubit.dart';
-import 'package:playspot/features/my_bookings/presentation/quick_rebook_state.dart';
-import 'package:playspot/features/my_bookings/presentation/widgets/quick_rebook_bottom_sheet.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/presentation/quick_rebook_cubit.dart';
+import 'package:kazmo/features/my_bookings/presentation/quick_rebook_state.dart';
+import 'package:kazmo/features/my_bookings/presentation/widgets/quick_rebook_bottom_sheet.dart';
 
 class FixtureQuickRebook extends Cubit<QuickRebookState>
     implements QuickRebookCubit {

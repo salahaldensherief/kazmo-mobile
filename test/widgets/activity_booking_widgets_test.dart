@@ -6,18 +6,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/features/booking/presentation/booking_cubit.dart';
-import 'package:playspot/features/booking/presentation/booking_state.dart';
-import 'package:playspot/features/booking/presentation/widgets/booking_activity_selection.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/my_bookings/presentation/widgets/booking_activity_summary.dart';
+import 'package:kazmo/features/booking/presentation/booking_cubit.dart';
+import 'package:kazmo/features/booking/presentation/booking_state.dart';
+import 'package:kazmo/features/booking/presentation/widgets/booking_activity_selection.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/presentation/widgets/booking_activity_summary.dart';
 import '../support/local_translations_loader.dart';
-import 'package:playspot/features/checkout/presentation/checkout_cubit.dart';
-import 'package:playspot/features/checkout/presentation/checkout_state.dart';
-import 'package:playspot/features/checkout/presentation/widgets/checkout_bottom_pay_bar.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/features/checkout/presentation/checkout_cubit.dart';
+import 'package:kazmo/features/checkout/presentation/checkout_state.dart';
+import 'package:kazmo/features/checkout/presentation/widgets/checkout_bottom_pay_bar.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 
 class _BookingCubit extends MockCubit<BookingState> implements BookingCubit {}
 

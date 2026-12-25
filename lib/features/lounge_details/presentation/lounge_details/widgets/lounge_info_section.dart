@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/app_sizes.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/text/font_manager.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/art_core/theme/app_sizes.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/widgets/text/font_manager.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 import 'lounge_detail_panel.dart';
 import 'lounge_location_summary.dart';

@@ -2,13 +2,13 @@ import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/features/home/presentation/widgets/kazmo_home_section_header.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/features/home/presentation/widgets/kazmo_home_section_header.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/home/data/models/category_model.dart';
-import 'package:playspot/features/home/presentation/widgets/kazmo_home_activity_filter.dart';
+import 'package:kazmo/features/home/data/models/category_model.dart';
+import 'package:kazmo/features/home/presentation/widgets/kazmo_home_activity_filter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';

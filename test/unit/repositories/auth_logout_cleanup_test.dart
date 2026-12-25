@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/exceptions/app_exceptions.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:kazmo/art_core/exceptions/app_exceptions.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/auth/data/repositories/auth_repository_impl.dart';
 import '../../support/mock_auth_remote_source.dart';
 import '../../support/mock_auth_local_data_source.dart';
 

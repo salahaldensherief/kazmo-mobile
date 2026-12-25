@@ -6,17 +6,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/art_core/widgets/navigation/kazmo_bottom_navigation.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/features/home/presentation/home_cubit.dart';
-import 'package:playspot/features/home/presentation/home_screen.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_cubit.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_state.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_screen.dart';
-import 'package:playspot/features/my_bookings/presentation/my_bookings_screen.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/widgets/navigation/kazmo_bottom_navigation.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:kazmo/features/home/presentation/home_cubit.dart';
+import 'package:kazmo/features/home/presentation/home_screen.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_cubit.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_state.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_screen.dart';
+import 'package:kazmo/features/my_bookings/presentation/my_bookings_screen.dart';
 
 import '../../../art_core/presentation/locale_cubit.dart';
 import '../../../art_core/router/router_keys.dart';

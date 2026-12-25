@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:playspot/art_core/exceptions/app_exceptions.dart';
-import 'package:playspot/features/auth/data/datasources/remote/auth_profile_initializer.dart';
+import 'package:kazmo/art_core/exceptions/app_exceptions.dart';
+import 'package:kazmo/features/auth/data/datasources/remote/auth_profile_initializer.dart';
 
 void main() {
   const userId = '00000000-0000-0000-0000-000000000001';

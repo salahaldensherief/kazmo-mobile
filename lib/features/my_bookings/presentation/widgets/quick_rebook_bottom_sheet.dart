@@ -1,4 +1,4 @@
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -16,7 +16,7 @@ import '../../../../../art_core/widgets/buttons/res/button_style_config.dart';
 import '../../../../../art_core/widgets/layout/app_loader.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import '../../../../../core/di.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
 import '../../data/models/booking_model.dart';
 import '../quick_rebook_cubit.dart';
 import '../quick_rebook_state.dart';

@@ -1,13 +1,13 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/home/domain/repositories/home_repository.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/lounge_details/domain/repositories/lounge_details_repository.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/my_bookings/domain/usecases/prepare_quick_rebook_usecase.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/home/domain/repositories/home_repository.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/domain/repositories/lounge_details_repository.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/domain/usecases/prepare_quick_rebook_usecase.dart';
 
 class _Home extends Mock implements HomeRepository {}
 

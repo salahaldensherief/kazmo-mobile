@@ -1,6 +1,6 @@
 import 'package:image_picker/image_picker.dart' show XFile;
 
-import 'package:playspot/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 abstract class StorageService {

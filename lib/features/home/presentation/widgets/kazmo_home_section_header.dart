@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 
 class KazmoHomeSectionHeader extends StatelessWidget {
   final String text;

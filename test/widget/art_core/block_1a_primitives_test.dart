@@ -2,21 +2,21 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_radius_tokens.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/avatar/kazmo_avatar.dart';
-import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
-import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/text/price_widget.dart';
-import 'package:playspot/art_core/widgets/text_field/app_text_field.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/widgets/avatar/kazmo_avatar.dart';
+import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/chips/play_spot_filter_pill.dart';
+import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/widgets/text/price_widget.dart';
+import 'package:kazmo/art_core/widgets/text_field/app_text_field.dart';
 
 Widget _app(
   Widget child, {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 void main() {
   test(

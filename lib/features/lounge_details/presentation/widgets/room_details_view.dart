@@ -1,23 +1,23 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/controls/kazmo_segmented_control.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/room_rate_presentation.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_amenities.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_section_heading.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/room_details_footer_bar.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/room_details_hero.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/room_players_card.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/room_summary_card.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/controls/kazmo_segmented_control.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/room_rate_presentation.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_amenities.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_section_heading.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_details_footer_bar.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_details_hero.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_players_card.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_summary_card.dart';
 
 /// Room details page composition: hero, identity card, play mode, players and
 /// the sticky room-selection footer.

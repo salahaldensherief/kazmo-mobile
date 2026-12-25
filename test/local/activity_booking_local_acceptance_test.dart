@@ -5,15 +5,15 @@ import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/services/supabase_storage_service.dart';
-import 'package:playspot/features/booking/data/datasources/remote/booking_remote_data_source.dart';
-import 'package:playspot/features/booking/data/repositories/booking_repository_impl.dart';
-import 'package:playspot/features/home/data/datasources/remote/home_remote_data_source_impl.dart';
-import 'package:playspot/features/home/data/models/home_params.dart';
-import 'package:playspot/features/lounge_details/data/datasources/remote/lounge_details_remote_data_source.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/my_bookings/data/datasources/remote/my_bookings_remote_data_source.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/services/supabase_storage_service.dart';
+import 'package:kazmo/features/booking/data/datasources/remote/booking_remote_data_source.dart';
+import 'package:kazmo/features/booking/data/repositories/booking_repository_impl.dart';
+import 'package:kazmo/features/home/data/datasources/remote/home_remote_data_source_impl.dart';
+import 'package:kazmo/features/home/data/models/home_params.dart';
+import 'package:kazmo/features/lounge_details/data/datasources/remote/lounge_details_remote_data_source.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/data/datasources/remote/my_bookings_remote_data_source.dart';
 
 class _LocalTransport extends http.BaseClient {
   final inner = http.Client();

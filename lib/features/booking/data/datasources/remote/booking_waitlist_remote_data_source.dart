@@ -1,4 +1,4 @@
-import 'package:playspot/core/utils/venue_time_converter.dart';
+import 'package:kazmo/core/utils/venue_time_converter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class BookingWaitlistRemoteDataSource {

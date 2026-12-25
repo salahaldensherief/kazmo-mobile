@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Persists the customer-facing PlaySpot theme. Defaults to the existing dark
-/// brand experience so a first launch never flashes an unverified theme.
+/// Persists the customer-facing PlaySpot theme. Defaults to [ThemeMode.system]
+/// so the app automatically follows the device's Light or Dark appearance.
 class ThemeModeController extends ChangeNotifier {
   ThemeModeController._();
 
   static final ThemeModeController instance = ThemeModeController._();
   static const _key = 'playspot.mobile.theme_mode';
 
-  ThemeMode _mode = ThemeMode.dark;
+  ThemeMode _mode = ThemeMode.system;
   bool _loaded = false;
 
   ThemeMode get mode => _mode;
@@ -22,7 +22,7 @@ class ThemeModeController extends ChangeNotifier {
       'light' => ThemeMode.light,
       'system' => ThemeMode.system,
       'dark' => ThemeMode.dark,
-      _ => ThemeMode.dark,
+      _ => ThemeMode.system,
     };
     _loaded = true;
     notifyListeners();

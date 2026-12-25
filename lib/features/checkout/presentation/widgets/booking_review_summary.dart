@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/features/booking/presentation/widgets/booking_date_time_format.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/features/booking/presentation/widgets/booking_date_time_format.dart';
 
 import '../checkout_state.dart';
 import 'checkout_labels.dart';

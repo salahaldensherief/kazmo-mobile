@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:playspot/features/booking/domain/entities/booking_price_quote.dart';
+import 'package:kazmo/features/booking/domain/entities/booking_price_quote.dart';
 
 abstract class Failure extends Equatable {
   final String message;

@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/features/booking/domain/repositories/booking_waitlist_repository.dart';
-import 'package:playspot/features/booking/domain/usecases/join_booking_waitlist_usecase.dart';
+import 'package:kazmo/features/booking/domain/repositories/booking_waitlist_repository.dart';
+import 'package:kazmo/features/booking/domain/usecases/join_booking_waitlist_usecase.dart';
 
 class MockBookingWaitlistRepository extends Mock
     implements BookingWaitlistRepository {}

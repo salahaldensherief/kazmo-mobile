@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import 'room_card_state.dart';
 
 class RoomCard extends StatefulWidget {

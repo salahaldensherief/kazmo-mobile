@@ -2,13 +2,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/layout/app_refresh_indicator.dart';
-import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/my_bookings/presentation/widgets/booking_card.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/layout/app_refresh_indicator.dart';
+import 'package:kazmo/art_core/widgets/layout/app_state_view.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/presentation/widgets/booking_card.dart';
 
 /// Scrollable list for one My Bookings tab with pull-to-refresh, empty state,
 /// and consistent list insets.

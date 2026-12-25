@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/core/constants/booking_status.dart';
+import 'package:kazmo/core/constants/booking_status.dart';
 import '../domain/repositories/my_bookings_repository.dart';
 import 'my_bookings_state.dart';
 

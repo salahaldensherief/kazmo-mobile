@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
 
 /// Locale-aware labels shared by the checkout summary and the booking status
 /// reviews. Values come from the params handed over by the booking screen.

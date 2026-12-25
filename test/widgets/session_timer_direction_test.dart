@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/features/active_session/presentation/widgets/timer_widget.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/features/active_session/presentation/widgets/timer_widget.dart';
 import '../support/local_translations_loader.dart';
 
 void main() {

@@ -1,4 +1,4 @@
-import 'package:playspot/core/services/directions_url_launcher.dart';
+import 'package:kazmo/core/services/directions_url_launcher.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class RecordingDirectionsLauncher implements DirectionsUrlLauncher {

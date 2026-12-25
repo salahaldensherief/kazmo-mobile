@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_animator.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_style_config.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_animator.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_style_config.dart';
 
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_component_tokens.dart';

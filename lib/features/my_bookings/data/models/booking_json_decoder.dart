@@ -1,5 +1,5 @@
-import 'package:playspot/core/constants/booking_status.dart';
-import 'package:playspot/core/models/geo_coordinates.dart';
+import 'package:kazmo/core/constants/booking_status.dart';
+import 'package:kazmo/core/models/geo_coordinates.dart';
 import 'booking_model.dart';
 import 'booking_dates_decoder.dart';
 import 'booking_items_decoder.dart';

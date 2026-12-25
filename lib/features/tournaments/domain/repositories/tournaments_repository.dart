@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/features/tournaments/domain/entities/tournament_entity.dart';
-import 'package:playspot/features/tournaments/domain/entities/user_tournament_participation_entity.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo/features/tournaments/domain/entities/user_tournament_participation_entity.dart';
 
 abstract class TournamentsRepository {
   Future<Either<Failure, List<TournamentEntity>>> getTournaments({

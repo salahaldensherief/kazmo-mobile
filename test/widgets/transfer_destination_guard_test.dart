@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/features/checkout/presentation/widgets/vodafone_cash_bottom_sheet.dart';
-import 'package:playspot/features/profile/data/datasources/remote/support_remote_data_source.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/features/checkout/presentation/widgets/vodafone_cash_bottom_sheet.dart';
+import 'package:kazmo/features/profile/data/datasources/remote/support_remote_data_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';

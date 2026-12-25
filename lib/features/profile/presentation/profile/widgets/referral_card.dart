@@ -4,10 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_plus/share_plus.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/features/profile/presentation/widgets/kazmo_share_card.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:kazmo/features/profile/presentation/widgets/kazmo_share_card.dart';
 
 import '../profile_cubit.dart';
 import '../profile_state.dart';

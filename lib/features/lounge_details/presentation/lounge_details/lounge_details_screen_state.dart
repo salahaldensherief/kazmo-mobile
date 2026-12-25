@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/core/responsive/app_breakpoints.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/core/responsive/app_breakpoints.dart';
 import 'lounge_details_screen.dart';
 import 'lounge_details_cubit.dart';
 import 'widgets/lounge_details_content.dart';

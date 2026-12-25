@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/features/notifications/data/models/notification_model.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/features/notifications/data/models/notification_model.dart';
 import 'strategies/active_session_notification_strategy.dart';
 import 'strategies/announcement_notification_strategy.dart';
 import 'strategies/room_notification_strategy.dart';

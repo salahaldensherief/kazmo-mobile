@@ -1,21 +1,21 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_behavior.dart';
-import 'package:playspot/art_core/widgets/buttons/res/button_content.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/core/services/contact_launcher_service.dart';
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
-import 'package:playspot/features/profile/data/datasources/remote/support_remote_data_source.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/core/services/contact_launcher_service.dart';
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/features/profile/data/datasources/remote/support_remote_data_source.dart';
 
 class BannedAccountScreen extends StatefulWidget {
   final String? reason;

@@ -1,4 +1,4 @@
-import 'package:playspot/core/models/payment_model.dart';
+import 'package:kazmo/core/models/payment_model.dart';
 
 class BookingPaymentDecoder {
   final Map<String, dynamic> json;

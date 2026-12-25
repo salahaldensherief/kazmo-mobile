@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/router/app_router.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_component_tokens.dart';
-import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
-import 'package:playspot/art_core/theme/app_radius_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/router/app_router.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 
 typedef KazmoToast = GameHudToast;
 

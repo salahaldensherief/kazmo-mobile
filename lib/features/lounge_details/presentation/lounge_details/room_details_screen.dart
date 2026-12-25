@@ -2,20 +2,20 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
-import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
-import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/home/domain/repositories/home_repository.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/lounge_details/domain/repositories/lounge_details_repository.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/room_details_view.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/layout/app_state_view.dart';
+import 'package:kazmo/art_core/widgets/navigation/kazmo_app_bar.dart';
+import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/home/domain/repositories/home_repository.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/domain/repositories/lounge_details_repository.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_details_view.dart';
 
 /// Room details deep-link screen: loads the room and its lounge, seeds the
 /// shared lounge cubit and renders the KAZMO room page.

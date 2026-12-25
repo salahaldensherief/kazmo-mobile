@@ -1,12 +1,12 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/cache/caching_key.dart';
-import 'package:playspot/core/datasources/local/app_cache_local_data_source.dart';
-import 'package:playspot/features/home/data/models/category_model.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/lounge_details/data/models/extra_model.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/core/cache/caching_key.dart';
+import 'package:kazmo/core/datasources/local/app_cache_local_data_source.dart';
+import 'package:kazmo/features/home/data/models/category_model.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _MockSecureStorage extends Mock implements FlutterSecureStorage {}

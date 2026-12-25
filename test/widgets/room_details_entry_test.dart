@@ -5,11 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/presentation/locale_cubit.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/features/lounge_details/domain/repositories/lounge_details_repository.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/room_details_screen.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/presentation/locale_cubit.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/features/lounge_details/domain/repositories/lounge_details_repository.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/room_details_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';

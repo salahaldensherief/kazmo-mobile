@@ -1,20 +1,20 @@
 import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
-import 'package:playspot/features/profile/data/models/claim_referral_result.dart';
-import 'package:playspot/features/profile/data/models/loyalty_mission_model.dart';
-import 'package:playspot/features/profile/data/models/loyalty_status_model.dart';
-import 'package:playspot/features/profile/data/models/redemption_option_model.dart';
-import 'package:playspot/features/profile/data/models/user_referral_stats_model.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/features/profile/data/models/claim_referral_result.dart';
+import 'package:kazmo/features/profile/data/models/loyalty_mission_model.dart';
+import 'package:kazmo/features/profile/data/models/loyalty_status_model.dart';
+import 'package:kazmo/features/profile/data/models/redemption_option_model.dart';
+import 'package:kazmo/features/profile/data/models/user_referral_stats_model.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'package:playspot/features/auth/data/models/user_model.dart';
+import 'package:kazmo/features/auth/data/models/user_model.dart';
 import 'profile_state.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {

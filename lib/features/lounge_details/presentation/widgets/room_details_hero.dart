@@ -4,16 +4,16 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
-import 'package:playspot/art_core/widgets/navigation/kazmo_hero_overlay_button.dart';
-import 'package:playspot/features/favorites/presentation/favorites_cubit.dart';
-import 'package:playspot/features/favorites/presentation/favorites_state.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_share.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
+import 'package:kazmo/art_core/widgets/navigation/kazmo_hero_overlay_button.dart';
+import 'package:kazmo/features/favorites/presentation/favorites_cubit.dart';
+import 'package:kazmo/features/favorites/presentation/favorites_state.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_share.dart';
 
 /// 210 px room photo hero with the back, share and favourite actions plus the
 /// photo-count and availability pills.

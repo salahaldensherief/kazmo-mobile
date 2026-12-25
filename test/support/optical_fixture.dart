@@ -4,12 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
-import 'package:playspot/features/auth/presentation/sign_in/signin_cubit.dart';
-import 'package:playspot/features/auth/presentation/sign_in/widgets/signin_form.dart';
-import 'package:playspot/features/auth/presentation/widgets/auth_social_row.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/features/auth/presentation/sign_in/signin_cubit.dart';
+import 'package:kazmo/features/auth/presentation/sign_in/widgets/signin_form.dart';
+import 'package:kazmo/features/auth/presentation/widgets/auth_social_row.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'local_translations_loader.dart';

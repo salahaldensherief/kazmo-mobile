@@ -2,16 +2,16 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/avatar_picker/avatar_picker_widget.dart';
-import 'package:playspot/art_core/widgets/buttons/language_toggle_widget.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/avatar_picker/avatar_picker_widget.dart';
+import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import '../widgets/auth_social_row.dart';
 import 'signup_cubit.dart';
 import 'signup_state.dart';
@@ -33,7 +33,10 @@ class SignUpScreen extends StatelessWidget {
         backgroundColor: tokens.canvas,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacingTokens.s16),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacingTokens.s20,
+              vertical: AppSpacingTokens.s16,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -41,14 +44,14 @@ class SignUpScreen extends StatelessWidget {
                   alignment: AlignmentDirectional.centerStart,
                   child: LanguageToggleWidget(isCompact: true),
                 ),
-                const SizedBox(height: AppSpacingTokens.s12),
+                const SizedBox(height: AppSpacingTokens.s24),
                 const Center(
                   child: LogoWidget(
                     showWordmark: false,
                     size: KazmoLogoSize.regular,
                   ),
                 ),
-                const SizedBox(height: AppSpacingTokens.s12),
+                const SizedBox(height: AppSpacingTokens.s16),
                 AppText(
                   text: AppStrings.createAnAcc.tr(),
                   variant: AppTextVariant.heading,
@@ -56,14 +59,14 @@ class SignUpScreen extends StatelessWidget {
                   color: tokens.ink,
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: AppSpacingTokens.s4),
+                const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
                   text: AppStrings.signUpSubtitle.tr(),
                   variant: AppTextVariant.body,
                   color: tokens.ink2,
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: AppSpacingTokens.s16),
+                const SizedBox(height: AppSpacingTokens.s24),
                 PlaySpotSurfaceCard(
                   child: Column(
                     children: [
@@ -71,13 +74,13 @@ class SignUpScreen extends StatelessWidget {
                         googleOnTap: cubit.signUpWithGoogle,
                         facebookOnTap: cubit.signUpWithFacebook,
                       ),
-                      const SizedBox(height: AppSpacingTokens.s16),
+                      const SizedBox(height: AppSpacingTokens.s20),
                       Row(
                         children: [
                           Expanded(child: Divider(color: tokens.border)),
                           Padding(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacingTokens.s8,
+                              horizontal: AppSpacingTokens.s12,
                             ),
                             child: AppText(
                               text: AppStrings.or.tr(),
@@ -88,7 +91,7 @@ class SignUpScreen extends StatelessWidget {
                           Expanded(child: Divider(color: tokens.border)),
                         ],
                       ),
-                      const SizedBox(height: AppSpacingTokens.s16),
+                      const SizedBox(height: AppSpacingTokens.s20),
                       BlocSelector<SignupCubit, SignupState, String?>(
                         selector: (state) => state.params.avatarUrl,
                         builder: (context, _) {
@@ -100,14 +103,14 @@ class SignUpScreen extends StatelessWidget {
                           );
                         },
                       ),
-                      const SizedBox(height: AppSpacingTokens.s12),
-                      SignUpForm(cubit: cubit),
                       const SizedBox(height: AppSpacingTokens.s16),
+                      SignUpForm(cubit: cubit),
+                      const SizedBox(height: AppSpacingTokens.s20),
                       const SignupButton(),
                     ],
                   ),
                 ),
-                const SizedBox(height: AppSpacingTokens.s16),
+                const SizedBox(height: AppSpacingTokens.s20),
                 Center(
                   child: AppText(
                     text: AppStrings.alreadyHaveAccount.tr(),

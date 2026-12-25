@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 
 void main() {
   test('RoomModel decodes canonical room activity relations', () {

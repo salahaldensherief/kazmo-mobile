@@ -3,16 +3,16 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/features/booking/domain/repositories/booking_repository.dart';
-import 'package:playspot/features/booking/domain/repositories/booking_waitlist_repository.dart';
-import 'package:playspot/features/booking/domain/strategies/booking_slot_strategy.dart';
-import 'package:playspot/features/booking/domain/usecases/join_booking_waitlist_usecase.dart';
-import 'package:playspot/features/booking/presentation/booking_cubit.dart';
-import 'package:playspot/features/booking/presentation/booking_state.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
+import 'package:kazmo/features/booking/domain/repositories/booking_waitlist_repository.dart';
+import 'package:kazmo/features/booking/domain/strategies/booking_slot_strategy.dart';
+import 'package:kazmo/features/booking/domain/usecases/join_booking_waitlist_usecase.dart';
+import 'package:kazmo/features/booking/presentation/booking_cubit.dart';
+import 'package:kazmo/features/booking/presentation/booking_state.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 
 class _Repository extends Mock implements BookingRepository {}
 

@@ -1,5 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
 
 class RemoteNotificationContent {
   final int id;

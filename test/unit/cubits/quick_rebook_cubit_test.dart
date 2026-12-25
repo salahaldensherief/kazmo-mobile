@@ -3,16 +3,16 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/my_bookings/domain/entities/quick_rebook_setup.dart';
-import 'package:playspot/features/my_bookings/domain/usecases/build_quick_rebook_checkout_usecase.dart';
-import 'package:playspot/features/my_bookings/domain/usecases/get_quick_rebook_slots_usecase.dart';
-import 'package:playspot/features/my_bookings/domain/usecases/prepare_quick_rebook_usecase.dart';
-import 'package:playspot/features/my_bookings/presentation/quick_rebook_cubit.dart';
-import 'package:playspot/features/my_bookings/presentation/quick_rebook_state.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/domain/entities/quick_rebook_setup.dart';
+import 'package:kazmo/features/my_bookings/domain/usecases/build_quick_rebook_checkout_usecase.dart';
+import 'package:kazmo/features/my_bookings/domain/usecases/get_quick_rebook_slots_usecase.dart';
+import 'package:kazmo/features/my_bookings/domain/usecases/prepare_quick_rebook_usecase.dart';
+import 'package:kazmo/features/my_bookings/presentation/quick_rebook_cubit.dart';
+import 'package:kazmo/features/my_bookings/presentation/quick_rebook_state.dart';
 
 class MockPrepareQuickRebookUseCase extends Mock
     implements PrepareQuickRebookUseCase {}

@@ -4,14 +4,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/exceptions/app_exceptions.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/services/deep_link_service.dart';
-import 'package:playspot/core/services/secure_auth_value_store.dart';
-import 'package:playspot/core/services/social_auth_service.dart';
-import 'package:playspot/features/auth/data/datasources/remote/auth_profile_initializer.dart';
-import 'package:playspot/features/auth/data/strategies/facebook_auth_strategy.dart';
-import 'package:playspot/features/auth/data/strategies/google_auth_strategy.dart';
+import 'package:kazmo/art_core/exceptions/app_exceptions.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/services/deep_link_service.dart';
+import 'package:kazmo/core/services/secure_auth_value_store.dart';
+import 'package:kazmo/core/services/social_auth_service.dart';
+import 'package:kazmo/features/auth/data/datasources/remote/auth_profile_initializer.dart';
+import 'package:kazmo/features/auth/data/strategies/facebook_auth_strategy.dart';
+import 'package:kazmo/features/auth/data/strategies/google_auth_strategy.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _MockSupabaseClient extends Mock implements SupabaseClient {}
@@ -351,13 +351,13 @@ void main() {
 
         service.handleIncomingUri(
           Uri.parse(
-            'https://playspot.app/open?code=550e8400-e29b-41d4-a716-446655440000',
+            'https://kazmo.app/open?code=550e8400-e29b-41d4-a716-446655440000',
           ),
         );
         verifyNever(() => prefs.savePendingReferralCode(any()));
 
         service.handleIncomingUri(
-          Uri.parse('https://playspot.app/open?ref=PLAY2026'),
+          Uri.parse('https://kazmo.app/open?ref=PLAY2026'),
         );
         verify(() => prefs.savePendingReferralCode('PLAY2026')).called(1);
       },

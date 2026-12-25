@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/active_session/presentation/widgets/lounge_review_bottom_sheet.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/active_session/presentation/widgets/lounge_review_bottom_sheet.dart';
 import '../support/local_translations_loader.dart';
 
 void main() {

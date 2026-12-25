@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/features/booking/domain/entities/booking_price_quote.dart';
-import 'package:playspot/features/booking/presentation/booking_state.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/room_rate_presentation.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/features/booking/domain/entities/booking_price_quote.dart';
+import 'package:kazmo/features/booking/presentation/booking_state.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/room_rate_presentation.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
 
 void main() {
   final a = RoomModel.fromJson({

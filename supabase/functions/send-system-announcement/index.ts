@@ -42,7 +42,7 @@ Deno.serve(async (req: Request) => {
   try {
     return await dispatchAuthorizedAnnouncement(req, isCallerAdmin, async (payload: any) => {
     const topic = payload?.topic ?? "all_users";
-    const title = payload?.title ?? "تنبيه جديد من إدراة PlaySpot";
+    const title = payload?.title ?? "تنبيه جديد من إدارة KAZMO";
     const body = payload?.body ?? "";
     const announcementId = payload?.announcement_id ?? "";
     const extraData = payload?.data ?? {};

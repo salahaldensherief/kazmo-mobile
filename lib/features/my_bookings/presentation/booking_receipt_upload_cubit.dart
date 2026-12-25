@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:playspot/core/services/supabase_storage_service.dart';
-import 'package:playspot/features/booking/domain/repositories/booking_repository.dart';
+import 'package:kazmo/core/services/supabase_storage_service.dart';
+import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
 
 enum ReceiptUploadStatus { idle, uploading, attached, failed }
 

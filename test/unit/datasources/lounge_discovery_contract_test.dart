@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/home/data/datasources/remote/home_remote_data_source.dart';
-import 'package:playspot/features/home/data/models/home_params.dart';
+import 'package:kazmo/features/home/data/datasources/remote/home_remote_data_source.dart';
+import 'package:kazmo/features/home/data/models/home_params.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {

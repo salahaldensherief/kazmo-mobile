@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:playspot/art_core/theme/app_radius_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/shimmer/base_shimmer.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/shimmer/base_shimmer.dart';
 
 /// Shaped first paint for the checkout screen: countdown banner, summary card
 /// and one payment row.

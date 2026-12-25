@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/feedback/kazmo_progress_bar.dart';
-import 'package:playspot/art_core/widgets/rating/rating_display_widget.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/features/lounge_details/data/models/review_model.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/feedback/kazmo_progress_bar.dart';
+import 'package:kazmo/art_core/widgets/rating/rating_display_widget.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/features/lounge_details/data/models/review_model.dart';
 
 /// Rating summary for the reviews surface: score, stars, verified pill and the
 /// five-to-one star distribution bars.

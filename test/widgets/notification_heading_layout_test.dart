@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/features/notifications/data/models/notification_model.dart';
-import 'package:playspot/features/notifications/presentation/widgets/notification_item.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/features/notifications/data/models/notification_model.dart';
+import 'package:kazmo/features/notifications/presentation/widgets/notification_item.dart';
 import '../support/local_translations_loader.dart';
 import '../support/optical_fixture.dart';
 

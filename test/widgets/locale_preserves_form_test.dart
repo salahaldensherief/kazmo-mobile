@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/presentation/locale_cubit.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
+import 'package:kazmo/art_core/presentation/locale_cubit.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
 import '../support/local_translations_loader.dart';
 
 class _Preferences extends Mock implements PreferenceManager {}

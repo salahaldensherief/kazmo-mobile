@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/active_session/domain/entities/active_session.dart';
+import 'package:kazmo/features/active_session/domain/entities/active_session.dart';
 
 void main() {
   ActiveSession session(String extensionStatus) => ActiveSession(

@@ -2,10 +2,10 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/my_bookings/domain/repositories/my_bookings_repository.dart';
-import 'package:playspot/features/my_bookings/presentation/my_bookings_cubit.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/domain/repositories/my_bookings_repository.dart';
+import 'package:kazmo/features/my_bookings/presentation/my_bookings_cubit.dart';
 
 class _Repository extends Mock implements MyBookingsRepository {}
 

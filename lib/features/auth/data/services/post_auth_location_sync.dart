@@ -1,5 +1,5 @@
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Shared post-auth background helper that waits for profile creation before

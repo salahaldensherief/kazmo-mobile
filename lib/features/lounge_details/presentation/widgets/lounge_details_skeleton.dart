@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/shimmer/base_shimmer.dart';
-import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/shimmer/base_shimmer.dart';
+import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
 
 /// Loading shape for the lounge details screen: a 236 px hero band followed by
 /// two skeleton room rows.

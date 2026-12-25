@@ -2,16 +2,16 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/badges/play_spot_status_pill.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/lists/kazmo_summary_row.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/text/price_widget.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/features/booking/presentation/widgets/booking_date_time_format.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/lists/kazmo_summary_row.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/widgets/text/price_widget.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/features/booking/presentation/widgets/booking_date_time_format.dart';
 
 import '../checkout_cubit.dart';
 import '../checkout_state.dart';

@@ -4,11 +4,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 
 class LocaleCubit extends Cubit<Locale> {
   final PreferenceManager _preferences;

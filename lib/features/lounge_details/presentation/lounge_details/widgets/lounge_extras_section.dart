@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/layout/sliver_section_header.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/layout/sliver_section_header.dart';
 import '../lounge_details_cubit.dart';
 import '../lounge_details_state.dart';
 import 'extras_list.dart';

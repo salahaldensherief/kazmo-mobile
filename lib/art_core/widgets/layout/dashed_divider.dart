@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 
 class DashedDivider extends StatelessWidget {
   final double height;

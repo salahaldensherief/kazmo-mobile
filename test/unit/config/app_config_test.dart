@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/constants/app_config.dart';
+import 'package:kazmo/core/constants/app_config.dart';
 
 void main() {
   group('AppConfig Unit Tests', () {

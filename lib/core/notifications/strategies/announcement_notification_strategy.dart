@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/router/app_router.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/features/app_status/presentation/widgets/announcement_dialog.dart';
+import 'package:kazmo/art_core/router/app_router.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/features/app_status/presentation/widgets/announcement_dialog.dart';
 import 'notification_action_strategy.dart';
 
 class AnnouncementNotificationStrategy implements NotificationActionStrategy {

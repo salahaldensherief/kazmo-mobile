@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_elevation_tokens.dart';
-import 'package:playspot/art_core/theme/app_motion_tokens.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
+import 'package:kazmo/art_core/theme/app_motion_tokens.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 
 void main() {
   group('AppTheme Block 0 registration', () {

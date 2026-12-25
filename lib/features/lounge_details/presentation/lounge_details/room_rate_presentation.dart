@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import 'lounge_details_state.dart';
 import '../../../booking/data/models/booking_offer_info.dart';
 

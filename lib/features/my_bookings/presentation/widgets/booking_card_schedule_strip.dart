@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/utils/extensions/date_time_extensions.dart';
-import 'package:playspot/art_core/widgets/cards/kazmo_meta_grid.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/utils/extensions/date_time_extensions.dart';
+import 'package:kazmo/art_core/widgets/cards/kazmo_meta_grid.dart';
 
 import '../../data/models/booking_model.dart';
 

@@ -2,8 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/features/my_bookings/presentation/widgets/cancel_booking_reason_dialog.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/features/my_bookings/presentation/widgets/cancel_booking_reason_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';

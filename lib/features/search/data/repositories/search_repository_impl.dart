@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/home/data/models/home_params.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/home/domain/usecases/discover_lounges_usecase.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/home/data/models/home_params.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/home/domain/usecases/discover_lounges_usecase.dart';
 import '../../domain/repositories/search_repository.dart';
 
 class SearchRepositoryImpl implements SearchRepository {

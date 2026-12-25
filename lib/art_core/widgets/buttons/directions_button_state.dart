@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:playspot/core/models/geo_coordinates.dart';
-import 'package:playspot/core/services/directions_service.dart';
+import 'package:kazmo/core/models/geo_coordinates.dart';
+import 'package:kazmo/core/services/directions_service.dart';
 import '../notifications/game_hud_toast.dart';
 import 'directions_button.dart';
 import 'directions_button_content.dart';

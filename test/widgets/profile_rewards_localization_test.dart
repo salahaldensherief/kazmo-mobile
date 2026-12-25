@@ -5,10 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_cubit.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_state.dart';
-import 'package:playspot/features/profile/presentation/profile/my_vouchers_screen.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_reward_labels.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_cubit.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_state.dart';
+import 'package:kazmo/features/profile/presentation/profile/my_vouchers_screen.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_reward_labels.dart';
 import '../support/local_translations_loader.dart';
 
 class _Profile extends MockCubit<ProfileState> implements ProfileCubit {}

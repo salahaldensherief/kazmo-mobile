@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
 import '../cache/preference_manager.dart';
 
 class DeepLinkService {

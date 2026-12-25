@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/supabase/database_types.g.dart';
-import 'package:playspot/core/supabase/typed_supabase_client.dart';
+import 'package:kazmo/core/supabase/database_types.g.dart';
+import 'package:kazmo/core/supabase/typed_supabase_client.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {

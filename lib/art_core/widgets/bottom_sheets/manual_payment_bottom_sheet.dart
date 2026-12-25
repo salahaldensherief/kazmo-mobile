@@ -8,11 +8,11 @@ import '../../utils/app_logger.dart';
 import '../layout/app_bottom_sheet.dart';
 import '../notifications/game_hud_toast.dart';
 import '../text_field/app_text_field.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/core/services/contact_launcher_service.dart';
-import 'package:playspot/core/utils/image_picker_utils.dart';
-import 'package:playspot/core/utils/payment_form_validators.dart';
-import 'package:playspot/features/profile/data/datasources/remote/support_remote_data_source.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/core/services/contact_launcher_service.dart';
+import 'package:kazmo/core/utils/image_picker_utils.dart';
+import 'package:kazmo/core/utils/payment_form_validators.dart';
+import 'package:kazmo/features/profile/data/datasources/remote/support_remote_data_source.dart';
 
 import 'kazmo_transfer_sheet_body.dart';
 import 'payment_method_selector_row.dart';

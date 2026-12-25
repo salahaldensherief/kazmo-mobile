@@ -6,9 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/widgets/buttons/directions_button.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/core/services/directions_service.dart';
+import 'package:kazmo/art_core/widgets/buttons/directions_button.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:kazmo/core/services/directions_service.dart';
 import '../../support/local_translations_loader.dart';
 import '../../support/mock_directions_service.dart';
 

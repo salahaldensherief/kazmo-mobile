@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
-import 'package:playspot/features/auth/data/models/user_model.dart';
+import 'package:kazmo/features/auth/data/models/user_model.dart';
 
 enum EditProfileStatus {
   initial,

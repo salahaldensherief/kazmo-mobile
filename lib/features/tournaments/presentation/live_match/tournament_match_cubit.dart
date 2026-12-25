@@ -2,8 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/core/error/failures.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/core/error/failures.dart';
 
 import '../../domain/repositories/tournaments_repository.dart';
 import '../../domain/usecases/get_tournament_details_usecase.dart';

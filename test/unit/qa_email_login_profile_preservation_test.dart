@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:playspot/features/auth/data/strategies/email_auth_strategy.dart';
+import 'package:kazmo/features/auth/data/strategies/email_auth_strategy.dart';
 
 void main() {
   for (final field in ['full_name', 'avatar_url']) {

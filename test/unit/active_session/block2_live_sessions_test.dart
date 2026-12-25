@@ -1,21 +1,21 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/features/active_session/data/models/active_session_model.dart';
-import 'package:playspot/features/active_session/data/models/canteen_menu_data_model.dart';
-import 'package:playspot/features/active_session/domain/entities/active_session.dart';
-import 'package:playspot/features/active_session/domain/repositories/active_session_repository.dart';
-import 'package:playspot/features/active_session/domain/usecases/get_active_session_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/get_canteen_menu_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/get_upsell_suggestions_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/place_session_order_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/record_upsell_event_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/request_session_extension_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/request_staff_assistance_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/stream_active_session_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/submit_lounge_review_usecase.dart';
-import 'package:playspot/features/active_session/domain/usecases/watch_user_active_session_usecase.dart';
-import 'package:playspot/features/active_session/presentation/active_session_cubit.dart';
+import 'package:kazmo/features/active_session/data/models/active_session_model.dart';
+import 'package:kazmo/features/active_session/data/models/canteen_menu_data_model.dart';
+import 'package:kazmo/features/active_session/domain/entities/active_session.dart';
+import 'package:kazmo/features/active_session/domain/repositories/active_session_repository.dart';
+import 'package:kazmo/features/active_session/domain/usecases/get_active_session_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/get_canteen_menu_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/get_upsell_suggestions_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/place_session_order_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/record_upsell_event_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/request_session_extension_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/request_staff_assistance_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/stream_active_session_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/submit_lounge_review_usecase.dart';
+import 'package:kazmo/features/active_session/domain/usecases/watch_user_active_session_usecase.dart';
+import 'package:kazmo/features/active_session/presentation/active_session_cubit.dart';
 
 class _MockActiveSessionRepository extends Mock
     implements ActiveSessionRepository {}

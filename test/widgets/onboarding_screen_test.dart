@@ -9,10 +9,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/assets_manager.dart';
-import 'package:playspot/art_core/presentation/locale_cubit.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:kazmo/art_core/assets_manager.dart';
+import 'package:kazmo/art_core/presentation/locale_cubit.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';

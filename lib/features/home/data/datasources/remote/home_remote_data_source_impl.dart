@@ -1,4 +1,4 @@
-import 'package:playspot/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../models/lounge_model.dart';
 import '../../models/promo_model.dart';

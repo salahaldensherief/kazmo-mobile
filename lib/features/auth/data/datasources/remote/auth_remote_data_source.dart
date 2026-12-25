@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:playspot/features/auth/domain/strategies/auth_context.dart';
-import 'package:playspot/features/auth/domain/strategies/auth_strategy.dart';
+import 'package:kazmo/features/auth/domain/strategies/auth_context.dart';
+import 'package:kazmo/features/auth/domain/strategies/auth_strategy.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../../art_core/exceptions/app_exceptions.dart';

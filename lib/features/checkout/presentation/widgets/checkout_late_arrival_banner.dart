@@ -2,9 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/feedback/kazmo_alert.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 import '../checkout_cubit.dart';
 import '../checkout_state.dart';

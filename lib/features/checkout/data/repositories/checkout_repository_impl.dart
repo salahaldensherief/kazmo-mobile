@@ -1,12 +1,12 @@
 import 'package:dartz/dartz.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/services/supabase_storage_service.dart';
-import 'package:playspot/features/booking/domain/repositories/booking_repository.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/services/supabase_storage_service.dart';
+import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import '../../domain/repositories/checkout_repository.dart';
 
 class CheckoutRepositoryImpl implements CheckoutRepository {

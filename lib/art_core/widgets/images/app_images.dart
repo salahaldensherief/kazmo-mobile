@@ -1,10 +1,10 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:shimmer/shimmer.dart';

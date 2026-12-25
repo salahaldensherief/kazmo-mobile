@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/utils/repository_helper.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/utils/repository_helper.dart';
 import '../../domain/repositories/booking_waitlist_repository.dart';
 import '../datasources/remote/booking_waitlist_remote_data_source.dart';
 

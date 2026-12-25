@@ -5,10 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/features/search/presentation/search_cubit.dart';
-import 'package:playspot/features/search/presentation/search_screen.dart';
-import 'package:playspot/features/search/presentation/search_state.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/features/search/presentation/search_cubit.dart';
+import 'package:kazmo/features/search/presentation/search_screen.dart';
+import 'package:kazmo/features/search/presentation/search_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';

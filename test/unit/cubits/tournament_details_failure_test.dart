@@ -2,16 +2,16 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/tournaments/domain/entities/tournament_entity.dart';
-import 'package:playspot/features/tournaments/domain/usecases/check_in_participant_usecase.dart';
-import 'package:playspot/features/tournaments/domain/usecases/get_tournament_details_usecase.dart';
-import 'package:playspot/features/tournaments/domain/usecases/register_tournament_usecase.dart';
-import 'package:playspot/features/tournaments/domain/usecases/submit_tournament_payment_usecase.dart';
-import 'package:playspot/features/tournaments/domain/usecases/watch_tournament_matches_usecase.dart';
-import 'package:playspot/features/tournaments/domain/usecases/withdraw_tournament_usecase.dart';
-import 'package:playspot/features/tournaments/presentation/tournament_details/tournament_details_cubit.dart';
-import 'package:playspot/features/tournaments/presentation/tournament_details/tournament_details_state.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo/features/tournaments/domain/usecases/check_in_participant_usecase.dart';
+import 'package:kazmo/features/tournaments/domain/usecases/get_tournament_details_usecase.dart';
+import 'package:kazmo/features/tournaments/domain/usecases/register_tournament_usecase.dart';
+import 'package:kazmo/features/tournaments/domain/usecases/submit_tournament_payment_usecase.dart';
+import 'package:kazmo/features/tournaments/domain/usecases/watch_tournament_matches_usecase.dart';
+import 'package:kazmo/features/tournaments/domain/usecases/withdraw_tournament_usecase.dart';
+import 'package:kazmo/features/tournaments/presentation/tournament_details/tournament_details_cubit.dart';
+import 'package:kazmo/features/tournaments/presentation/tournament_details/tournament_details_state.dart';
 import '../../support/mock_tournaments_repository.dart';
 
 void main() {

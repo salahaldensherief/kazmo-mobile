@@ -4,17 +4,17 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_component_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
-import 'package:playspot/art_core/widgets/layout/app_bottom_sheet.dart';
-import 'package:playspot/art_core/widgets/layout/app_dialog.dart';
-import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
-import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/chips/play_spot_filter_pill.dart';
+import 'package:kazmo/art_core/widgets/layout/app_bottom_sheet.dart';
+import 'package:kazmo/art_core/widgets/layout/app_dialog.dart';
+import 'package:kazmo/art_core/widgets/layout/app_state_view.dart';
+import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 import '../booking_cubit.dart';
 import '../booking_state.dart';

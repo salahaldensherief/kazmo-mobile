@@ -2,19 +2,19 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_radius_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/controls/kazmo_segmented_control.dart';
-import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
-import 'package:playspot/art_core/widgets/layout/safe_bottom_spacer.dart';
-import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
-import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/features/profile/data/datasources/remote/support_remote_data_source.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/controls/kazmo_segmented_control.dart';
+import 'package:kazmo/art_core/widgets/layout/app_state_view.dart';
+import 'package:kazmo/art_core/widgets/layout/safe_bottom_spacer.dart';
+import 'package:kazmo/art_core/widgets/navigation/kazmo_app_bar.dart';
+import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/features/profile/data/datasources/remote/support_remote_data_source.dart';
 
 class TermsAndConditionsScreen extends StatefulWidget {
   const TermsAndConditionsScreen({super.key});

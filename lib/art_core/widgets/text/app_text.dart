@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/app_strings.dart';
+import 'package:kazmo/art_core/app_strings.dart';
 
 import '../../extension/global_extensions.dart';
 import '../../theme/app_optical_tokens.dart';

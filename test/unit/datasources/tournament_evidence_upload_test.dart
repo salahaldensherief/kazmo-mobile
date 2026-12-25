@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/tournaments/data/datasources/remote/tournament_evidence_upload.dart';
+import 'package:kazmo/features/tournaments/data/datasources/remote/tournament_evidence_upload.dart';
 
 void main() {
   for (final format in {

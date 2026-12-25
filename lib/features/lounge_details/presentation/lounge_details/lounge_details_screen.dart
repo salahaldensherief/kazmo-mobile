@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'lounge_details_screen_state.dart';
 
 /// Lounge details route entry point. The KAZMO hero, facts, date strip, room

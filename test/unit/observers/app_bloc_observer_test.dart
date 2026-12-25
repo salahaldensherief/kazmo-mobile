@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/core/utils/app_bloc_observer.dart';
+import 'package:kazmo/core/utils/app_bloc_observer.dart';
 
 class TestCubit extends Cubit<int> {
   TestCubit() : super(0);

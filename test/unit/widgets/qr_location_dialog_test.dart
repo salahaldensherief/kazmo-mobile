@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/notifications/presentation/widgets/qr_location_dialog.dart';
+import 'package:kazmo/features/notifications/presentation/widgets/qr_location_dialog.dart';
 
 void main() {
   group('QrLocationDialog URL Validation Unit Tests', () {

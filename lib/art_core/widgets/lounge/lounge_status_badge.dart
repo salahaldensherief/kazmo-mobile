@@ -1,8 +1,8 @@
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/presentation/locale_cubit.dart';
+import 'package:kazmo/art_core/presentation/locale_cubit.dart';
 
 import '../../app_strings.dart';
 import '../../theme/play_spot_theme.dart';

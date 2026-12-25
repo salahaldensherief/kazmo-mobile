@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/services/deep_link_service.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/services/deep_link_service.dart';
 
 class _MockPreferenceManager extends Mock implements PreferenceManager {}
 

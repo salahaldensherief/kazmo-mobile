@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/features/notifications/domain/repositories/notifications_repository.dart';
-import 'package:playspot/features/notifications/data/models/notification_model.dart';
-import 'package:playspot/features/notifications/presentation/notifications_cubit.dart';
-import 'package:playspot/features/notifications/presentation/notifications_state.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/features/notifications/domain/repositories/notifications_repository.dart';
+import 'package:kazmo/features/notifications/data/models/notification_model.dart';
+import 'package:kazmo/features/notifications/presentation/notifications_cubit.dart';
+import 'package:kazmo/features/notifications/presentation/notifications_state.dart';
 
 class MockNotificationsRepository extends Mock
     implements NotificationsRepository {}

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/home/presentation/home_city_matcher.dart';
+import 'package:kazmo/features/home/presentation/home_city_matcher.dart';
 
 void main() {
   const cities = ['Cairo', 'Alexandria', 'Giza', 'Mansoura'];

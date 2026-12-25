@@ -2,11 +2,11 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/models/time_range.dart';
-import 'package:playspot/features/booking/domain/repositories/booking_repository.dart';
-import 'package:playspot/features/booking/domain/strategies/booking_slot_strategy.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
-import 'package:playspot/features/my_bookings/domain/usecases/get_quick_rebook_slots_usecase.dart';
+import 'package:kazmo/art_core/models/time_range.dart';
+import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
+import 'package:kazmo/features/booking/domain/strategies/booking_slot_strategy.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/domain/usecases/get_quick_rebook_slots_usecase.dart';
 
 class MockBookingRepository extends Mock implements BookingRepository {}
 

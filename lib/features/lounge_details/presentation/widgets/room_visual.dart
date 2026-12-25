@@ -1,6 +1,6 @@
-import 'package:playspot/art_core/app_strings.dart';
+import 'package:kazmo/art_core/app_strings.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import '../../data/models/room_model.dart';
 
 /// Artwork only. Activity, price and availability stay owned by the booking flow.

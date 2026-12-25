@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/lounge_details/domain/entities/lounge_operating_status.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_booking_selection.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/room_rate_presentation.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/domain/entities/lounge_operating_status.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_booking_selection.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/room_rate_presentation.dart';
 
 void main() {
   RoomModel room(String id, List<String> activities) => RoomModel.fromJson({

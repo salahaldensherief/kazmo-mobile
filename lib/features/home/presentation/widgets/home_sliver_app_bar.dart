@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/core/services/location_service.dart';
-import 'package:playspot/features/home/presentation/home_cubit.dart';
-import 'package:playspot/features/home/presentation/home_state.dart';
-import 'package:playspot/features/home/presentation/widgets/home_header.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/core/services/location_service.dart';
+import 'package:kazmo/features/home/presentation/home_cubit.dart';
+import 'package:kazmo/features/home/presentation/home_state.dart';
+import 'package:kazmo/features/home/presentation/widgets/home_header.dart';
 
 class HomeSliverAppBar extends StatelessWidget {
   final String userName;

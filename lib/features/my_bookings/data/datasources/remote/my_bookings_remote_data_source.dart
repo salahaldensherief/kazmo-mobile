@@ -1,5 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:playspot/core/models/paginated_response.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
 import '../../models/booking_model.dart';
 import '../../models/booking_timeline_item_model.dart';
 

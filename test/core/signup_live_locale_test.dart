@@ -4,16 +4,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/presentation/locale_cubit.dart';
-import 'package:playspot/art_core/router/app_router.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/di.dart' as di;
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
-import 'package:playspot/features/auth/presentation/sign_up/signup_cubit.dart';
-import 'package:playspot/features/auth/presentation/sign_up/widgets/signup_form.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/presentation/locale_cubit.dart';
+import 'package:kazmo/art_core/router/app_router.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/di.dart' as di;
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/features/auth/presentation/sign_up/signup_cubit.dart';
+import 'package:kazmo/features/auth/presentation/sign_up/widgets/signup_form.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import '../support/local_translations_loader.dart';
 
 class _Auth extends Mock implements AuthRepository {}

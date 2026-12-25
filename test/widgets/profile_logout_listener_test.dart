@@ -6,11 +6,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_cubit.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_state.dart';
-import 'package:playspot/features/profile/presentation/profile/widgets/profile_logout_listener.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_cubit.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_state.dart';
+import 'package:kazmo/features/profile/presentation/profile/widgets/profile_logout_listener.dart';
 import '../support/local_translations_loader.dart';
 import '../support/mock_profile_logout_cubit.dart';
 

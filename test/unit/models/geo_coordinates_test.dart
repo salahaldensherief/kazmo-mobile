@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/models/geo_coordinates.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/core/models/geo_coordinates.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 String pointHex(Endian endian, {int srid = 4326, bool hasSrid = true}) {
   final data = ByteData(hasSrid ? 25 : 21);

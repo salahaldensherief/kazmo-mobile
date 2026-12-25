@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import '../lounge_details_cubit.dart';
 import '../lounge_details_state.dart';
 import 'lounge_details_bottom_bar.dart';

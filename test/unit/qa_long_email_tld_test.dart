@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/utils/app_validators.dart';
+import 'package:kazmo/core/utils/app_validators.dart';
 
 void main() {
   for (final suffix in ['travel', 'museum', 'technology']) {

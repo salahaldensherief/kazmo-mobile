@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:playspot/core/models/geo_coordinates.dart';
+import 'package:kazmo/core/models/geo_coordinates.dart';
 
 class GetLoungesParams extends Equatable {
   final double? lat;

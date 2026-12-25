@@ -1,11 +1,11 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import '../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:playspot/art_core/app_strings.dart';
+import 'package:kazmo/art_core/app_strings.dart';
 
 class TimerWidget extends StatelessWidget {
   final Duration remaining;

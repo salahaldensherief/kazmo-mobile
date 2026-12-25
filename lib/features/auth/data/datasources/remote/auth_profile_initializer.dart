@@ -1,5 +1,5 @@
-import 'package:playspot/art_core/exceptions/app_exceptions.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/exceptions/app_exceptions.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../models/user_model.dart';

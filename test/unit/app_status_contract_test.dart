@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/app_status/data/models/app_status_model.dart';
+import 'package:kazmo/features/app_status/data/models/app_status_model.dart';
 
 void main() {
   const payload = <String, dynamic>{

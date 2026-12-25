@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 
 import 'local_notification_service.dart';
 import 'notification_router.dart';

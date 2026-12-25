@@ -1,15 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/layout/app_state_view.dart';
-import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
-import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
-import 'package:playspot/features/lounge_details/data/models/review_model.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/kazmo_review_card.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/reviews_summary_card.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/reviews_trust_note.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/layout/app_state_view.dart';
+import 'package:kazmo/art_core/widgets/navigation/kazmo_app_bar.dart';
+import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
+import 'package:kazmo/features/lounge_details/data/models/review_model.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/kazmo_review_card.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/reviews_summary_card.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/reviews_trust_note.dart';
 
 /// All reviews screen: rating summary, review cards and the trust note, with
 /// loading, empty and error surfaces.

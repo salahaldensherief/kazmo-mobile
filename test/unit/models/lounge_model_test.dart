@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 void main() {
   group('LoungeModel Unit Tests', () {

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/features/auth/data/datasources/local/auth_local_data_source.dart';
-import 'package:playspot/features/auth/data/datasources/remote/auth_remote_data_source.dart';
-import 'package:playspot/features/auth/data/models/user_model.dart';
-import 'package:playspot/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:kazmo/features/auth/data/datasources/local/auth_local_data_source.dart';
+import 'package:kazmo/features/auth/data/datasources/remote/auth_remote_data_source.dart';
+import 'package:kazmo/features/auth/data/models/user_model.dart';
+import 'package:kazmo/features/auth/data/repositories/auth_repository_impl.dart';
 
 class _Remote extends Mock implements AuthRemoteSource {}
 

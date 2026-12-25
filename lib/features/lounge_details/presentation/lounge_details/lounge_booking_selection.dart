@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'lounge_details_state.dart';
 
 class LoungeBookingSelection extends Equatable {

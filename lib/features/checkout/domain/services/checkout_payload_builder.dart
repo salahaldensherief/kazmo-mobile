@@ -1,4 +1,4 @@
-import 'package:playspot/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
 
 /// Builds authoritative server checkout payloads from [CheckoutParams].
 class CheckoutPayloadBuilder {

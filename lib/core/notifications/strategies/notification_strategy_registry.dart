@@ -1,4 +1,4 @@
-import 'package:playspot/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
 import 'notification_action_strategy.dart';
 
 /// Registry / Context manager for Notification Action Strategies.

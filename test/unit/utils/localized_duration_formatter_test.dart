@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/utils/localized_duration_formatter.dart';
+import 'package:kazmo/core/utils/localized_duration_formatter.dart';
 
 void main() {
   group('LocalizedDurationFormatter Tests', () {

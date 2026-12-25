@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/datasources/local/app_cache_local_data_source.dart';
-import 'package:playspot/features/active_session/data/datasources/remote/active_session_remote_data_source.dart';
-import 'package:playspot/features/active_session/data/models/active_session_model.dart';
-import 'package:playspot/features/active_session/data/models/order_item_model.dart';
-import 'package:playspot/features/active_session/data/repositories/active_session_repository_impl.dart';
+import 'package:kazmo/core/datasources/local/app_cache_local_data_source.dart';
+import 'package:kazmo/features/active_session/data/datasources/remote/active_session_remote_data_source.dart';
+import 'package:kazmo/features/active_session/data/models/active_session_model.dart';
+import 'package:kazmo/features/active_session/data/models/order_item_model.dart';
+import 'package:kazmo/features/active_session/data/repositories/active_session_repository_impl.dart';
 
 class MockActiveSessionRemoteDataSource extends Mock
     implements ActiveSessionRemoteDataSource {}

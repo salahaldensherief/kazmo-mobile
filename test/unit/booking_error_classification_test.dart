@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/utils/booking_error_formatter.dart';
+import 'package:kazmo/core/utils/booking_error_formatter.dart';
 
 void main() {
   test('not authorized is a permission denial, not an expired session', () {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/utils/booking_slot_utils.dart';
+import 'package:kazmo/core/utils/booking_slot_utils.dart';
 
 void main() {
   group('BookingSlotUtils Tests', () {

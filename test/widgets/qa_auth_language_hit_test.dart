@@ -7,9 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/presentation/locale_cubit.dart';
-import 'package:playspot/art_core/widgets/buttons/language_toggle_widget.dart';
-import 'package:playspot/features/auth/presentation/widgets/auth_app_bar.dart';
+import 'package:kazmo/art_core/presentation/locale_cubit.dart';
+import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
+import 'package:kazmo/features/auth/presentation/widgets/auth_app_bar.dart';
 import '../support/local_translations_loader.dart';
 
 class _Locale extends MockCubit<Locale> implements LocaleCubit {}

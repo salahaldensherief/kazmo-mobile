@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/core/utils/repository_helper.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/core/utils/repository_helper.dart';
 import '../../domain/repositories/notifications_repository.dart';
 import '../datasources/remote/notifications_remote_data_source.dart';
 import '../models/notification_model.dart';

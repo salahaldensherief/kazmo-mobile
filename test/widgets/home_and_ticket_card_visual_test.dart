@@ -1,4 +1,4 @@
-import 'package:playspot/features/home/presentation/widgets/kazmo_home_activity_filter.dart';
+import 'package:kazmo/features/home/presentation/widgets/kazmo_home_activity_filter.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -6,16 +6,16 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/widgets/cards/lounge_card.dart';
-import 'package:playspot/art_core/widgets/chips/play_spot_filter_pill.dart';
-import 'package:playspot/art_core/widgets/controls/kazmo_segmented_control.dart';
-import 'package:playspot/art_core/widgets/navigation/kazmo_bottom_navigation.dart';
-import 'package:playspot/art_core/widgets/text_field/home_search_bar.dart';
-import 'package:playspot/features/home/presentation/widgets/kazmo_home_header.dart';
-import 'package:playspot/features/home/presentation/widgets/kazmo_home_section_header.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/widgets/cards/lounge_card.dart';
+import 'package:kazmo/art_core/widgets/chips/play_spot_filter_pill.dart';
+import 'package:kazmo/art_core/widgets/controls/kazmo_segmented_control.dart';
+import 'package:kazmo/art_core/widgets/navigation/kazmo_bottom_navigation.dart';
+import 'package:kazmo/art_core/widgets/text_field/home_search_bar.dart';
+import 'package:kazmo/features/home/presentation/widgets/kazmo_home_header.dart';
+import 'package:kazmo/features/home/presentation/widgets/kazmo_home_section_header.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/local_translations_loader.dart';

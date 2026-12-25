@@ -1,17 +1,17 @@
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
-import 'package:playspot/art_core/widgets/time/app_clock.dart';
-import 'package:playspot/core/utils/localized_duration_formatter.dart';
-import 'package:playspot/features/active_session/presentation/active_session_cubit.dart';
-import 'package:playspot/features/active_session/presentation/active_session_state.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/widgets/time/app_clock.dart';
+import 'package:kazmo/core/utils/localized_duration_formatter.dart';
+import 'package:kazmo/features/active_session/presentation/active_session_cubit.dart';
+import 'package:kazmo/features/active_session/presentation/active_session_state.dart';
 
 class ActiveSessionBanner extends StatefulWidget {
   const ActiveSessionBanner({super.key});

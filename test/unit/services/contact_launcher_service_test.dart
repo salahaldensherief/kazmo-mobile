@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/services/contact_launcher_service.dart';
+import 'package:kazmo/core/services/contact_launcher_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

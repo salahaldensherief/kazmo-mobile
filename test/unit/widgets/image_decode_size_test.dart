@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/widgets/images/image_decode_size.dart';
+import 'package:kazmo/art_core/widgets/images/image_decode_size.dart';
 
 void main() {
   test('uses physical pixels and caps oversized card images', () {

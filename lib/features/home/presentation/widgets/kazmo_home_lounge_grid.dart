@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/animations/play_spot_entrance.dart';
-import 'package:playspot/art_core/widgets/cards/lounge_card.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/animations/play_spot_entrance.dart';
+import 'package:kazmo/art_core/widgets/cards/lounge_card.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 class KazmoHomeLoungeGrid extends StatelessWidget {
   final List<LoungeModel> lounges;

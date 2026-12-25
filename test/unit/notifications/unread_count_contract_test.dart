@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:playspot/features/notifications/data/datasources/remote/notifications_remote_data_source.dart';
+import 'package:kazmo/features/notifications/data/datasources/remote/notifications_remote_data_source.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {

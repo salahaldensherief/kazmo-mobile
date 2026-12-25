@@ -2,16 +2,16 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_radius_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/buttons/language_toggle_widget.dart';
-import 'package:playspot/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
+import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import '../widgets/auth_social_row.dart';
 import 'signin_cubit.dart';
 import 'signin_state.dart';
@@ -33,7 +33,10 @@ class SignInScreen extends StatelessWidget {
         backgroundColor: tokens.canvas,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacingTokens.s16),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacingTokens.s20,
+              vertical: AppSpacingTokens.s16,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -48,14 +51,14 @@ class SignInScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSpacingTokens.s12),
+                const SizedBox(height: AppSpacingTokens.s24),
                 const Center(
                   child: LogoWidget(
                     showWordmark: false,
                     size: KazmoLogoSize.regular,
                   ),
                 ),
-                const SizedBox(height: AppSpacingTokens.s12),
+                const SizedBox(height: AppSpacingTokens.s16),
                 AppText(
                   text: AppStrings.signIn.tr(),
                   variant: AppTextVariant.heading,
@@ -63,14 +66,14 @@ class SignInScreen extends StatelessWidget {
                   color: tokens.ink,
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: AppSpacingTokens.s4),
+                const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
                   text: AppStrings.signInSubtitle.tr(),
                   variant: AppTextVariant.body,
                   color: tokens.ink2,
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: AppSpacingTokens.s16),
+                const SizedBox(height: AppSpacingTokens.s24),
                 PlaySpotSurfaceCard(
                   child: Column(
                     children: [
@@ -78,13 +81,13 @@ class SignInScreen extends StatelessWidget {
                         googleOnTap: cubit.signInWithGoogle,
                         facebookOnTap: cubit.signInWithFacebook,
                       ),
-                      const SizedBox(height: AppSpacingTokens.s16),
+                      const SizedBox(height: AppSpacingTokens.s20),
                       Row(
                         children: [
                           Expanded(child: Divider(color: tokens.border)),
                           Padding(
                             padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacingTokens.s8,
+                              horizontal: AppSpacingTokens.s12,
                             ),
                             child: AppText(
                               text: AppStrings.or.tr(),
@@ -95,14 +98,14 @@ class SignInScreen extends StatelessWidget {
                           Expanded(child: Divider(color: tokens.border)),
                         ],
                       ),
-                      const SizedBox(height: AppSpacingTokens.s12),
+                      const SizedBox(height: AppSpacingTokens.s20),
                       const SignInForm(),
-                      const SizedBox(height: AppSpacingTokens.s8),
+                      const SizedBox(height: AppSpacingTokens.s16),
                       const SignInButton(),
                     ],
                   ),
                 ),
-                const SizedBox(height: AppSpacingTokens.s16),
+                const SizedBox(height: AppSpacingTokens.s20),
                 Center(
                   child: InkWell(
                     onTap: () => context.pushNamed(RouterKeys.signUp),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/booking/domain/services/operational_slot_clock.dart';
+import 'package:kazmo/features/booking/domain/services/operational_slot_clock.dart';
 
 void main() {
   const clock = OperationalSlotClock();

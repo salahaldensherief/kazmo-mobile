@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/profile/data/models/loyalty_mission_model.dart';
-import 'package:playspot/features/profile/data/models/loyalty_status_model.dart';
+import 'package:kazmo/features/profile/data/models/loyalty_mission_model.dart';
+import 'package:kazmo/features/profile/data/models/loyalty_status_model.dart';
 
 void main() {
   group('Batch 2 — Loyalty & Referral Models Unit Tests', () {

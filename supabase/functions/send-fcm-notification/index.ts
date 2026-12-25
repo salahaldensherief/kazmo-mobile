@@ -318,8 +318,8 @@ Deno.serve(async (req: Request) => {
       "body_ar",
       "body_en",
       "body",
-      "لديك إشعار جديد من PlaySpot",
-      "You have a new notification from PlaySpot",
+      "لديك إشعار جديد من KAZMO",
+      "You have a new notification from KAZMO",
       profileLanguage,
     );
 

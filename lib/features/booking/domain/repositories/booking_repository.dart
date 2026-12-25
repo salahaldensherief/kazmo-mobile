@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/booking/domain/entities/booking_price_quote.dart';
-import 'package:playspot/features/booking/domain/entities/lounge_price_range.dart';
-import 'package:playspot/features/booking/domain/entities/room_slot_price.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/booking/domain/entities/booking_price_quote.dart';
+import 'package:kazmo/features/booking/domain/entities/lounge_price_range.dart';
+import 'package:kazmo/features/booking/domain/entities/room_slot_price.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 abstract class BookingRepository {
   Future<Either<Failure, List<Map<String, dynamic>>>> getRoomBookingsForDate(

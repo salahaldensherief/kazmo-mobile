@@ -6,13 +6,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
-import 'package:playspot/features/checkout/presentation/checkout_cubit.dart';
-import 'package:playspot/features/checkout/presentation/checkout_state.dart';
-import 'package:playspot/features/checkout/presentation/widgets/checkout_bottom_pay_bar.dart';
-import 'package:playspot/features/checkout/presentation/widgets/vodafone_cash_bottom_sheet.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/features/checkout/presentation/checkout_cubit.dart';
+import 'package:kazmo/features/checkout/presentation/checkout_state.dart';
+import 'package:kazmo/features/checkout/presentation/widgets/checkout_bottom_pay_bar.dart';
+import 'package:kazmo/features/checkout/presentation/widgets/vodafone_cash_bottom_sheet.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import '../support/local_translations_loader.dart';
 
 class _Checkout extends MockCubit<CheckoutState> implements CheckoutCubit {}

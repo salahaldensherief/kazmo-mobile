@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/features/notifications/data/models/notification_model.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/features/notifications/data/models/notification_model.dart';
 
 abstract class NotificationsRepository {
   Future<Either<Failure, PaginatedResponse<NotificationModel>>>

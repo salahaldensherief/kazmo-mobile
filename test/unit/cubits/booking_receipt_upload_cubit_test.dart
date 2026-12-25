@@ -6,11 +6,11 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/services/supabase_storage_service.dart';
-import 'package:playspot/features/booking/data/datasources/remote/booking_remote_data_source.dart';
-import 'package:playspot/features/booking/domain/repositories/booking_repository.dart';
-import 'package:playspot/features/my_bookings/presentation/booking_receipt_upload_cubit.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/services/supabase_storage_service.dart';
+import 'package:kazmo/features/booking/data/datasources/remote/booking_remote_data_source.dart';
+import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
+import 'package:kazmo/features/my_bookings/presentation/booking_receipt_upload_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MockStorage extends Mock implements StorageService {}

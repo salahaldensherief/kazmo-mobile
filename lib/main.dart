@@ -8,24 +8,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:playspot/art_core/helper/screens_size_handler.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/widgets/layout/phone_top_inset.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/helper/screens_size_handler.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/widgets/layout/phone_top_inset.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 
 import 'package:flutter/foundation.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:playspot/firebase_options.dart';
+import 'package:kazmo/firebase_options.dart';
 
 import 'art_core/router/app_router.dart';
-import 'package:playspot/core/services/play_spot_secure_storage.dart';
-import 'package:playspot/core/services/secure_supabase_auth_options.dart';
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/core/services/play_spot_secure_storage.dart';
+import 'package:kazmo/core/services/secure_supabase_auth_options.dart';
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
 import 'core/di.dart';
 import 'core/services/network_connectivity_service.dart';
 import 'art_core/widgets/notifications/network_status_banner.dart';
@@ -34,8 +34,8 @@ import 'core/notifications/local_notification_service.dart';
 import 'core/notifications/push_notification_service.dart';
 import 'core/utils/app_bloc_observer.dart';
 
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
-import 'package:playspot/art_core/theme/theme_mode_controller.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/art_core/theme/theme_mode_controller.dart';
 
 import 'core/services/play_spot_live_activity_service.dart';
 import 'core/services/deep_link_service.dart';

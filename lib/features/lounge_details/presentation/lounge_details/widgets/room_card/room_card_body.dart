@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import '../../room_card_presentation.dart';
 import 'room_archetype.dart';
 import 'room_archetype_banner.dart';

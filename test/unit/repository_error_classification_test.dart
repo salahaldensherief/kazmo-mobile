@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:playspot/core/utils/repository_helper.dart';
-import 'package:playspot/core/error/failures.dart';
+import 'package:kazmo/core/utils/repository_helper.dart';
+import 'package:kazmo/core/error/failures.dart';
 
 class TestRepository with RepositoryHelper {}
 

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/widgets/cards/search_lounge_card.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/art_core/widgets/cards/search_lounge_card.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 import '../support/local_translations_loader.dart';
 

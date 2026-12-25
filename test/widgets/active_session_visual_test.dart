@@ -8,16 +8,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/theme/app_colors.dart';
+import 'package:kazmo/art_core/theme/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/features/active_session/domain/entities/active_session.dart';
-import 'package:playspot/features/active_session/presentation/active_session_cubit.dart';
-import 'package:playspot/features/active_session/presentation/active_session_state.dart';
-import 'package:playspot/features/active_session/presentation/widgets/active_session_body.dart';
+import 'package:kazmo/features/active_session/domain/entities/active_session.dart';
+import 'package:kazmo/features/active_session/presentation/active_session_cubit.dart';
+import 'package:kazmo/features/active_session/presentation/active_session_state.dart';
+import 'package:kazmo/features/active_session/presentation/widgets/active_session_body.dart';
 import '../support/local_translations_loader.dart';
-import 'package:playspot/features/active_session/presentation/widgets/extension_bottom_sheet.dart';
-import 'package:playspot/features/active_session/presentation/widgets/quick_actions.dart';
+import 'package:kazmo/features/active_session/presentation/widgets/extension_bottom_sheet.dart';
+import 'package:kazmo/features/active_session/presentation/widgets/quick_actions.dart';
 import '../support/mock_visual_session_cubit.dart';
 
 void main() {

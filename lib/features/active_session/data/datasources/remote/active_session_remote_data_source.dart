@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:developer' as dev;
 
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/features/lounge_details/data/models/extra_model.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../models/active_session_model.dart';

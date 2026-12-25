@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/debug/kazmo_component_gallery.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/widgets/cards/kazmo_stat_tile.dart';
-import 'package:playspot/art_core/widgets/cards/kazmo_tier_card.dart';
-import 'package:playspot/art_core/widgets/cards/lounge_card.dart';
-import 'package:playspot/art_core/widgets/cards/search_lounge_card.dart';
-import 'package:playspot/art_core/widgets/shimmer/base_shimmer.dart';
-import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
+import 'package:kazmo/art_core/debug/kazmo_component_gallery.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/widgets/cards/kazmo_stat_tile.dart';
+import 'package:kazmo/art_core/widgets/cards/kazmo_tier_card.dart';
+import 'package:kazmo/art_core/widgets/cards/lounge_card.dart';
+import 'package:kazmo/art_core/widgets/cards/search_lounge_card.dart';
+import 'package:kazmo/art_core/widgets/shimmer/base_shimmer.dart';
+import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
 
 Widget _app(
   Widget child, {

@@ -1,23 +1,23 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/layout/app_refresh_indicator.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_booking_action.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_amenities.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_date_section.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_details_error_view.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_details_hero.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_details_skeleton.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_facts_card.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_notice_banners.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_reviews_preview.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_rooms_section.dart';
-import 'package:playspot/features/lounge_details/presentation/widgets/lounge_section_heading.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/layout/app_refresh_indicator.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/widgets/lounge_booking_action.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_amenities.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_date_section.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_details_error_view.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_details_hero.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_details_skeleton.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_facts_card.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_notice_banners.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_reviews_preview.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_rooms_section.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_section_heading.dart';
 
 /// Lounge details body: hero, notices, facts, amenities, dates, rooms and the
 /// reviews preview, with the sticky booking action on top.

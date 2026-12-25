@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:playspot/features/profile/data/datasources/remote/support_remote_data_source.dart';
+import 'package:kazmo/features/profile/data/datasources/remote/support_remote_data_source.dart';
 
 class MockSupabaseClient extends Mock implements SupabaseClient {}
 
@@ -34,14 +34,14 @@ void main() {
         return callback({
           'whatsapp_phone': '01000000000',
           'support_phone': '01000000000',
-          'support_email': 'support@playspot.app',
+          'support_email': 'support@kazmo.app',
         });
       });
 
       final settings = await dataSource.getSupportSettings();
 
       expect(settings['whatsapp_phone'], equals('01000000000'));
-      expect(settings['support_email'], equals('support@playspot.app'));
+      expect(settings['support_email'], equals('support@kazmo.app'));
     });
 
     test('getSupportSettings preserves request failure for retry UI', () async {

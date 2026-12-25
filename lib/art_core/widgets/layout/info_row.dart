@@ -1,5 +1,5 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:flutter/material.dart';
 import '../../theme/play_spot_theme.dart';
 import '../text/app_text.dart';

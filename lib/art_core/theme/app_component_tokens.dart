@@ -10,7 +10,7 @@ abstract final class AppComponentTokens {
   static const double splashMarkCompactStart = 256 * 5 / 12;
   // The painted K occupies 42/64 of its canvas. Match Orbitron's cap height.
   static const double logoMarkToType = 7 / 6;
-  static const double splashWordmarkSize = 48;
+  static const double splashWordmarkSize = 60;
   static const double splashMarkEnd = splashWordmarkSize * logoMarkToType;
 
   static const double phoneTopInset = 40;

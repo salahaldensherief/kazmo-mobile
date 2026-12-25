@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/services/secure_auth_value_store.dart';
+import 'package:kazmo/core/services/secure_auth_value_store.dart';
 import '../../support/mock_auth_secure_storage.dart';
 
 void main() {

@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:playspot/features/auth/data/datasources/remote/auth_remote_data_source.dart';
-import 'package:playspot/features/auth/domain/strategies/auth_context.dart';
-import 'package:playspot/core/services/social_auth_service.dart';
-import 'package:playspot/core/services/supabase_storage_service.dart';
+import 'package:kazmo/features/auth/data/datasources/remote/auth_remote_data_source.dart';
+import 'package:kazmo/features/auth/domain/strategies/auth_context.dart';
+import 'package:kazmo/core/services/social_auth_service.dart';
+import 'package:kazmo/core/services/supabase_storage_service.dart';
 
 class _Client extends Mock implements SupabaseClient {}
 

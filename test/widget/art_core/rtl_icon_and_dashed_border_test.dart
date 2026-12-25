@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/theme/app_color_tokens.dart';
-import 'package:playspot/art_core/theme/app_radius_tokens.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/widgets/bottom_sheets/payment_receipt_picker_card.dart';
-import 'package:playspot/art_core/widgets/layout/kazmo_dashed_border.dart';
-import 'package:playspot/art_core/widgets/lists/kazmo_list_row.dart';
-import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
-import 'package:playspot/art_core/widgets/rating/rating_display_widget.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/widgets/bottom_sheets/payment_receipt_picker_card.dart';
+import 'package:kazmo/art_core/widgets/layout/kazmo_dashed_border.dart';
+import 'package:kazmo/art_core/widgets/lists/kazmo_list_row.dart';
+import 'package:kazmo/art_core/widgets/navigation/kazmo_app_bar.dart';
+import 'package:kazmo/art_core/widgets/rating/rating_display_widget.dart';
 
 /// Walks every rendered [Icon] whose [IconData.matchTextDirection] is true
 /// and asserts that no ancestor [Transform] flips it horizontally a second time.

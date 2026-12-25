@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'booking_json_decoder.dart';
-import 'package:playspot/core/constants/booking_status.dart';
-import 'package:playspot/core/models/payment_model.dart';
+import 'package:kazmo/core/constants/booking_status.dart';
+import 'package:kazmo/core/models/payment_model.dart';
 
 class BookingModel extends Equatable {
   final String? selectedActivityId;

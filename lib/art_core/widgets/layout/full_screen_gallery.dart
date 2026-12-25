@@ -1,7 +1,7 @@
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import '../images/app_images.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/widgets/layout/app_loader.dart';
+import 'package:kazmo/art_core/widgets/layout/app_loader.dart';
 import '../text/app_text.dart';
 
 class FullScreenGallery extends StatefulWidget {

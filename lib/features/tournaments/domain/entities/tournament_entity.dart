@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
-import 'package:playspot/art_core/app_strings.dart';
+import 'package:kazmo/art_core/app_strings.dart';
 
 enum TournamentStatus {
   draft,

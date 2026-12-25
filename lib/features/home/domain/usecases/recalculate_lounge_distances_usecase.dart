@@ -1,4 +1,4 @@
-import 'package:playspot/core/models/geo_coordinates.dart';
+import 'package:kazmo/core/models/geo_coordinates.dart';
 import '../../data/models/lounge_model.dart';
 
 class RecalculateLoungeDistancesUseCase {

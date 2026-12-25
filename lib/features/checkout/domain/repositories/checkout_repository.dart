@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 abstract class CheckoutRepository {
   Future<Either<Failure, int>> getTotalBookingsCount();

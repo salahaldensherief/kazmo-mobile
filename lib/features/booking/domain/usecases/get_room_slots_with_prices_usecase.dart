@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/error/failures.dart';
+import 'package:kazmo/core/error/failures.dart';
 import '../entities/room_slot_price.dart';
 import '../repositories/booking_repository.dart';
 

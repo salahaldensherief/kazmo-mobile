@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:dartz/dartz.dart';
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/auth/data/models/user_model.dart';
-import 'package:playspot/features/profile/data/models/profile_params.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
-import 'package:playspot/features/profile/presentation/edit_profile/edit_profile_cubit.dart';
-import 'package:playspot/features/profile/presentation/edit_profile/edit_profile_state.dart';
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/auth/data/models/user_model.dart';
+import 'package:kazmo/features/profile/data/models/profile_params.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/features/profile/presentation/edit_profile/edit_profile_cubit.dart';
+import 'package:kazmo/features/profile/presentation/edit_profile/edit_profile_state.dart';
 
 class MockProfileRepository extends Mock implements ProfileRepository {}
 

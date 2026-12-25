@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/core/services/location_service.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/core/services/location_service.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import '../../domain/usecases/get_tournaments_usecase.dart';
 import 'tournaments_feed_state.dart';
 

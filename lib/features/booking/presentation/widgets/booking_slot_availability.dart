@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/features/booking/domain/services/operational_slot_clock.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/booking/domain/services/operational_slot_clock.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 import '../booking_state.dart';
 

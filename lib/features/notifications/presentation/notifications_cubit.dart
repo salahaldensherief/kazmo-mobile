@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/features/notifications/data/models/notification_model.dart';
-import 'package:playspot/features/notifications/domain/repositories/notifications_repository.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/features/notifications/data/models/notification_model.dart';
+import 'package:kazmo/features/notifications/domain/repositories/notifications_repository.dart';
 import 'notifications_state.dart';
 
 class NotificationsCubit extends Cubit<NotificationsState> {

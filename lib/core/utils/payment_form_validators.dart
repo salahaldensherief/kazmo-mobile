@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:playspot/art_core/app_strings.dart';
+import 'package:kazmo/art_core/app_strings.dart';
 import 'app_validators.dart';
 
 /// Form validation utilities for manual payment and payment proof submission

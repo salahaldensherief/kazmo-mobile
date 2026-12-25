@@ -1,18 +1,18 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/core/utils/repository_helper.dart';
-import 'package:playspot/features/auth/data/models/user_model.dart';
-import 'package:playspot/features/profile/data/datasources/remote/profile_remote_data_source.dart';
-import 'package:playspot/features/profile/data/models/claim_referral_result.dart';
-import 'package:playspot/features/profile/data/models/loyalty_mission_model.dart';
-import 'package:playspot/features/profile/data/models/loyalty_status_model.dart';
-import 'package:playspot/features/profile/data/models/notification_settings_model.dart';
-import 'package:playspot/features/profile/data/models/profile_params.dart';
-import 'package:playspot/features/profile/data/models/redemption_option_model.dart';
-import 'package:playspot/features/profile/data/models/user_referral_stats_model.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/core/utils/repository_helper.dart';
+import 'package:kazmo/features/auth/data/models/user_model.dart';
+import 'package:kazmo/features/profile/data/datasources/remote/profile_remote_data_source.dart';
+import 'package:kazmo/features/profile/data/models/claim_referral_result.dart';
+import 'package:kazmo/features/profile/data/models/loyalty_mission_model.dart';
+import 'package:kazmo/features/profile/data/models/loyalty_status_model.dart';
+import 'package:kazmo/features/profile/data/models/notification_settings_model.dart';
+import 'package:kazmo/features/profile/data/models/profile_params.dart';
+import 'package:kazmo/features/profile/data/models/redemption_option_model.dart';
+import 'package:kazmo/features/profile/data/models/user_referral_stats_model.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 
 class ProfileRepositoryImpl with RepositoryHelper implements ProfileRepository {
   final ProfileRemoteDataSource _remoteSource;

@@ -3,8 +3,8 @@ import 'package:image_picker/image_picker.dart';
 import 'tournament_evidence_upload.dart';
 import 'tournament_match_roster.dart';
 
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/features/tournaments/domain/entities/tournament_entity.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../models/tournament_model.dart';

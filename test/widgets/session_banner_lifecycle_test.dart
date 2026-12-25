@@ -5,12 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/time/app_clock.dart';
-import 'package:playspot/features/active_session/domain/entities/active_session.dart';
-import 'package:playspot/features/active_session/presentation/active_session_cubit.dart';
-import 'package:playspot/features/active_session/presentation/active_session_state.dart';
-import 'package:playspot/features/home/presentation/widgets/active_session_banner.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/time/app_clock.dart';
+import 'package:kazmo/features/active_session/domain/entities/active_session.dart';
+import 'package:kazmo/features/active_session/presentation/active_session_cubit.dart';
+import 'package:kazmo/features/active_session/presentation/active_session_state.dart';
+import 'package:kazmo/features/home/presentation/widgets/active_session_banner.dart';
 import '../support/local_translations_loader.dart';
 import '../support/mock_visual_session_cubit.dart';
 

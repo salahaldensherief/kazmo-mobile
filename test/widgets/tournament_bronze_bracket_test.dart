@@ -2,10 +2,10 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/features/tournaments/data/models/tournament_model.dart';
-import 'package:playspot/features/tournaments/presentation/bracket/bracket_match_node.dart';
-import 'package:playspot/features/tournaments/presentation/bracket/tournament_bracket_view.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/features/tournaments/data/models/tournament_model.dart';
+import 'package:kazmo/features/tournaments/presentation/bracket/bracket_match_node.dart';
+import 'package:kazmo/features/tournaments/presentation/bracket/tournament_bracket_view.dart';
 
 void main() {
   test(

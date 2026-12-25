@@ -5,10 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/router/app_router.dart';
-import 'package:playspot/art_core/router/router_keys.dart';
-import 'package:playspot/features/auth/data/models/user_model.dart';
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/art_core/router/app_router.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/features/auth/data/models/user_model.dart';
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository {}

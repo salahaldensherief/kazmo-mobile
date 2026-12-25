@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/features/active_session/data/datasources/remote/active_session_watcher.dart';
-import 'package:playspot/features/active_session/data/models/active_session_model.dart';
+import 'package:kazmo/features/active_session/data/datasources/remote/active_session_watcher.dart';
+import 'package:kazmo/features/active_session/data/models/active_session_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _Client extends Mock implements SupabaseClient {}

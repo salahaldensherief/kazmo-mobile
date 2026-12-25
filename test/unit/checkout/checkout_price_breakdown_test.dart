@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/checkout/presentation/widgets/checkout_price_breakdown.dart';
+import 'package:kazmo/features/checkout/presentation/widgets/checkout_price_breakdown.dart';
 
 void main() {
   group('CheckoutPriceBreakdown reconciliation', () {

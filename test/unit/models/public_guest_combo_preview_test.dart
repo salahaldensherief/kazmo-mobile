@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/active_session/data/models/canteen_combo_model.dart';
+import 'package:kazmo/features/active_session/data/models/canteen_combo_model.dart';
 
 void main() {
   test('public combo preview parses safe display fields for guests', () {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/widgets/layout/phone_top_inset.dart';
-import 'package:playspot/art_core/widgets/navigation/kazmo_app_bar.dart';
+import 'package:kazmo/art_core/widgets/layout/phone_top_inset.dart';
+import 'package:kazmo/art_core/widgets/navigation/kazmo_app_bar.dart';
 
 void main() {
   for (final (platform, size, inset, expected) in [

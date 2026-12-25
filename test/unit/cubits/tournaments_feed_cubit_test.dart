@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/services/location_service.dart';
-import 'package:playspot/features/tournaments/domain/entities/tournament_entity.dart';
-import 'package:playspot/features/tournaments/domain/usecases/get_tournaments_usecase.dart';
-import 'package:playspot/features/tournaments/presentation/tournaments_feed/tournaments_feed_cubit.dart';
-import 'package:playspot/features/tournaments/presentation/tournaments_feed/tournaments_feed_state.dart';
+import 'package:kazmo/core/services/location_service.dart';
+import 'package:kazmo/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo/features/tournaments/domain/usecases/get_tournaments_usecase.dart';
+import 'package:kazmo/features/tournaments/presentation/tournaments_feed/tournaments_feed_cubit.dart';
+import 'package:kazmo/features/tournaments/presentation/tournaments_feed/tournaments_feed_state.dart';
 
 class MockGetTournamentsUseCase extends Mock implements GetTournamentsUseCase {}
 

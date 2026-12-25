@@ -5,9 +5,9 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
-import 'package:playspot/art_core/exceptions/app_exceptions.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/core/services/social_auth_service.dart';
+import 'package:kazmo/art_core/exceptions/app_exceptions.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/core/services/social_auth_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../domain/strategies/auth_strategy.dart';

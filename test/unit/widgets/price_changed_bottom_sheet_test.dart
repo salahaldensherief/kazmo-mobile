@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/features/booking/domain/entities/booking_price_quote.dart';
-import 'package:playspot/features/booking/presentation/widgets/price_changed_bottom_sheet.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/features/booking/domain/entities/booking_price_quote.dart';
+import 'package:kazmo/features/booking/presentation/widgets/price_changed_bottom_sheet.dart';
 
 void main() {
   setUpAll(() async {

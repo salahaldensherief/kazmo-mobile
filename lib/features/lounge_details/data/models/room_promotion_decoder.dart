@@ -1,4 +1,4 @@
-import 'package:playspot/core/utils/json_value_reader.dart';
+import 'package:kazmo/core/utils/json_value_reader.dart';
 
 class RoomPromotionDecoder {
   final Map<String, dynamic> json;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
+import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 
 void main() {
   testWidgets('KAZMO wordmark keeps K left of AZMO in Arabic', (tester) async {

@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/booking/data/models/booking_params.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/booking/data/models/booking_params.dart';
 import '../repositories/checkout_repository.dart';
 import '../services/checkout_payload_builder.dart';
 

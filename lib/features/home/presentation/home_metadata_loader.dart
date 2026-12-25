@@ -1,7 +1,7 @@
 import 'dart:convert';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/core/cache/caching_key.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/core/cache/caching_key.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
 import '../domain/repositories/home_repository.dart';
 import '../data/models/lounge_model.dart';
 import '../data/models/category_model.dart';

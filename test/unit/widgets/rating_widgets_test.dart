@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/widgets/rating/rating_widgets.dart';
+import 'package:kazmo/art_core/widgets/rating/rating_widgets.dart';
 
 void main() {
   Widget createWidgetUnderTest(Widget child) {

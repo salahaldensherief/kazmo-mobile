@@ -1,5 +1,5 @@
-import 'package:playspot/art_core/extension/global_extensions.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
+import 'package:kazmo/art_core/extension/global_extensions.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
 import '../../tournaments/domain/usecases/get_tournaments_usecase.dart';
 import '../../tournaments/domain/usecases/get_home_tournament_usecase.dart';
 import '../../tournaments/domain/usecases/get_my_active_tournament_usecase.dart';

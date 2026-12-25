@@ -1,12 +1,12 @@
 import 'package:equatable/equatable.dart';
-import 'package:playspot/art_core/models/time_range.dart';
-import 'package:playspot/features/lounge_details/data/models/extra_model.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/lounge_details/data/models/review_model.dart';
-import 'package:playspot/features/lounge_details/domain/entities/lounge_operating_status.dart';
-import 'package:playspot/features/home/data/models/category_model.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo/art_core/models/time_range.dart';
+import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/review_model.dart';
+import 'package:kazmo/features/lounge_details/domain/entities/lounge_operating_status.dart';
+import 'package:kazmo/features/home/data/models/category_model.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/tournaments/domain/entities/tournament_entity.dart';
 
 enum LoungeDetailsStatus { initial, loading, success, error }
 

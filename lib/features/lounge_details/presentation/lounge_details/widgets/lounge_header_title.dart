@@ -1,8 +1,8 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
-import 'package:playspot/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import '../lounge_details_cubit.dart';
 import '../lounge_details_state.dart';
 

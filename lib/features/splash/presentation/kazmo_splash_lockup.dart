@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/theme/app_motion_tokens.dart';
-import 'package:playspot/art_core/theme/app_component_tokens.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
+import 'package:kazmo/art_core/theme/app_motion_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 
 class KazmoSplashLockup extends StatelessWidget {
   const KazmoSplashLockup({super.key, required this.animation});

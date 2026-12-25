@@ -1,15 +1,15 @@
 import 'dart:async';
-import 'package:playspot/core/models/paginated_response.dart';
-import 'package:playspot/core/error/failures.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
+import 'package:kazmo/core/error/failures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
-import 'package:playspot/features/auth/data/models/user_model.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_cubit.dart';
-import 'package:playspot/features/profile/presentation/profile/profile_state.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/features/auth/data/models/user_model.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_cubit.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_state.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 

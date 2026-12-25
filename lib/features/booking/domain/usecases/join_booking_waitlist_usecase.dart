@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:playspot/core/error/failures.dart';
+import 'package:kazmo/core/error/failures.dart';
 import '../repositories/booking_waitlist_repository.dart';
 
 class JoinBookingWaitlistUseCase {

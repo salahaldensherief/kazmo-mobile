@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/features/booking/data/models/booking_price_quote_model.dart';
-import 'package:playspot/features/booking/data/models/room_slot_price_model.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/booking/data/models/booking_price_quote_model.dart';
+import 'package:kazmo/features/booking/data/models/room_slot_price_model.dart';
 
 void main() {
   group('Unified Pricing Engine Unit Tests', () {

@@ -4,17 +4,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/router/app_router.dart';
-import 'package:playspot/art_core/theme/play_spot_theme.dart';
-import 'package:playspot/art_core/widgets/buttons/back_button_widget.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/error/supabase_error_mapper.dart';
-import 'package:playspot/core/services/deep_link_service.dart';
-import 'package:playspot/features/auth/data/models/user_model.dart';
-import 'package:playspot/features/auth/domain/repositories/auth_repository.dart';
-import 'package:playspot/features/favorites/data/datasources/remote/favorites_remote_data_source.dart';
-import 'package:playspot/features/favorites/data/repositories/favorites_repository_impl.dart';
+import 'package:kazmo/art_core/router/app_router.dart';
+import 'package:kazmo/art_core/theme/play_spot_theme.dart';
+import 'package:kazmo/art_core/widgets/buttons/back_button_widget.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/error/supabase_error_mapper.dart';
+import 'package:kazmo/core/services/deep_link_service.dart';
+import 'package:kazmo/features/auth/data/models/user_model.dart';
+import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
+import 'package:kazmo/features/favorites/data/datasources/remote/favorites_remote_data_source.dart';
+import 'package:kazmo/features/favorites/data/repositories/favorites_repository_impl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -170,7 +170,7 @@ void main() {
       final state = _MockGoRouterState();
       when(
         () => state.uri,
-      ).thenReturn(Uri.parse('https://playspot.app/?ref=PLAY123'));
+      ).thenReturn(Uri.parse('https://kazmo.app/?ref=PLAY123'));
       when(() => state.name).thenReturn(null);
 
       router.evaluateRedirect(_MockBuildContext(), state);
@@ -186,7 +186,7 @@ void main() {
         final prefs = PreferenceManager();
         final service = DeepLinkService(prefs);
 
-        final refUri = Uri.parse('https://playspot.app/?ref=PLAY2026');
+        final refUri = Uri.parse('https://kazmo.app/?ref=PLAY2026');
         expect(service.handleIncomingUri(refUri), isTrue);
         expect(prefs.getPendingReferralCode(), 'PLAY2026');
         // Duplicate evaluation is a no-op

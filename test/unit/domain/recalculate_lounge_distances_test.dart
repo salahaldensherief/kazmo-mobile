@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/models/geo_coordinates.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/home/domain/usecases/recalculate_lounge_distances_usecase.dart';
+import 'package:kazmo/core/models/geo_coordinates.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/home/domain/usecases/recalculate_lounge_distances_usecase.dart';
 
 void main() {
   const calculate = RecalculateLoungeDistancesUseCase();

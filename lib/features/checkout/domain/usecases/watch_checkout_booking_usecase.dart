@@ -1,4 +1,4 @@
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 import '../repositories/checkout_repository.dart';
 
 class WatchCheckoutBookingUseCase {

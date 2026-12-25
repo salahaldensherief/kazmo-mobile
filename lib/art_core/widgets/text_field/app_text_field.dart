@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import '../../assets_manager.dart';
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_component_tokens.dart';
-import '../../theme/app_motion_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
@@ -88,7 +87,6 @@ class AppTextField extends StatefulWidget {
 class _AppTextFieldState extends State<AppTextField> {
   late bool obscureText;
   late FocusNode _focusNode;
-  bool _focused = false;
 
   bool get _isDisabled => !widget.enabled || widget.readOnly;
 
@@ -97,31 +95,22 @@ class _AppTextFieldState extends State<AppTextField> {
     super.initState();
     obscureText = widget.isPassword;
     _focusNode = widget.focusNode ?? FocusNode();
-    _focusNode.addListener(_handleFocus);
   }
 
   @override
   void didUpdateWidget(AppTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.focusNode != widget.focusNode) {
-      _focusNode.removeListener(_handleFocus);
       if (oldWidget.focusNode == null) _focusNode.dispose();
       _focusNode = widget.focusNode ?? FocusNode();
-      _focusNode.addListener(_handleFocus);
-      _focused = _focusNode.hasFocus;
     }
     if (oldWidget.isPassword != widget.isPassword) {
       obscureText = widget.isPassword;
     }
   }
 
-  void _handleFocus() {
-    if (mounted) setState(() => _focused = _focusNode.hasFocus);
-  }
-
   @override
   void dispose() {
-    _focusNode.removeListener(_handleFocus);
     if (widget.focusNode == null) _focusNode.dispose();
     super.dispose();
   }
@@ -178,23 +167,11 @@ class _AppTextFieldState extends State<AppTextField> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AnimatedContainer(
-                  duration: AppMotionTokens.resolveDuration(
-                    context,
-                    AppMotionTokens.standard,
-                  ),
+                Container(
                   margin: widget.margin ?? EdgeInsets.zero,
                   decoration: BoxDecoration(
                     borderRadius: borderRadius,
-                    boxShadow: _focused
-                        ? [
-                            BoxShadow(
-                              color: tokens.accentSoft,
-                              spreadRadius: 3,
-                              blurRadius: 0,
-                            ),
-                          ]
-                        : const [],
+                    boxShadow: widget.boxShadow ?? const [],
                   ),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(minHeight: minHeight),

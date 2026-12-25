@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/widgets/text_field/app_text_field.dart';
+import 'package:kazmo/art_core/widgets/text_field/app_text_field.dart';
 
 void main() {
   testWidgets('single line input keeps its height while typing', (

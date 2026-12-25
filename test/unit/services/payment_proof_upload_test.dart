@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:playspot/core/services/supabase_storage_service.dart';
+import 'package:kazmo/core/services/supabase_storage_service.dart';
 
 void main() {
   test(

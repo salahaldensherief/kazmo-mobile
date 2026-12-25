@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/lounge_details/data/models/room_model.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/lounge_comparison_facts.dart';
+import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_comparison_facts.dart';
 
 void main() {
   test('unknown room specifications do not become fabricated defaults', () {

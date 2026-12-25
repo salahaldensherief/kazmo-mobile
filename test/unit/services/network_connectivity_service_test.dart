@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/services/network_connectivity_service.dart';
+import 'package:kazmo/core/services/network_connectivity_service.dart';
 
 class _Connectivity extends Mock implements Connectivity {}
 

@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/core/utils/app_validators.dart';
+import 'package:kazmo/core/utils/app_validators.dart';
 
 import '../../../../../art_core/app_strings.dart';
 import '../../../../../art_core/theme/app_spacing_tokens.dart';
@@ -29,7 +29,7 @@ class SignUpForm extends StatelessWidget {
             hint: AppStrings.pleaseEnterUsername.tr(),
             validator: AppValidators.validateName,
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s16),
           AppTextField(
             controller: activeCubit.emailController,
             textInputType: TextInputType.emailAddress,
@@ -39,7 +39,7 @@ class SignUpForm extends StatelessWidget {
             hint: AppStrings.pleaseEnterEmail.tr(),
             validator: AppValidators.validateEmail,
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s16),
           AppTextField(
             controller: activeCubit.phoneController,
             label: AppStrings.phone.tr(),
@@ -49,7 +49,7 @@ class SignUpForm extends StatelessWidget {
             hint: AppStrings.pleaseEnterPhoneNum.tr(),
             validator: AppValidators.validatePhone,
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s16),
           AppTextField(
             controller: activeCubit.passwordController,
             label: AppStrings.password.tr(),
@@ -60,7 +60,7 @@ class SignUpForm extends StatelessWidget {
             textInputType: TextInputType.visiblePassword,
             validator: AppValidators.validatePassword,
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
+          const SizedBox(height: AppSpacingTokens.s16),
           AppTextField(
             controller: activeCubit.referralCodeController,
             label: AppStrings.referralCodeOptional.tr(),
@@ -68,7 +68,6 @@ class SignUpForm extends StatelessWidget {
             prefixIcon: Icons.card_giftcard_outlined,
             textInputType: TextInputType.text,
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
         ],
       ),
     );

@@ -1,6 +1,6 @@
 import 'dart:developer' as dev;
-import 'package:playspot/core/utils/venue_time_converter.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/core/utils/venue_time_converter.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 abstract class BookingRemoteDataSource {

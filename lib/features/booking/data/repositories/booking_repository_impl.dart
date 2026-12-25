@@ -2,22 +2,22 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/core/datasources/local/app_cache_local_data_source.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/core/error/failures.dart';
-import 'package:playspot/core/utils/repository_helper.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/core/datasources/local/app_cache_local_data_source.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/core/utils/repository_helper.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
-import 'package:playspot/features/booking/data/models/booking_price_quote_model.dart';
-import 'package:playspot/features/booking/data/models/lounge_price_range_model.dart';
-import 'package:playspot/features/booking/data/models/room_slot_price_model.dart';
-import 'package:playspot/features/booking/domain/entities/booking_price_quote.dart';
-import 'package:playspot/features/booking/domain/entities/lounge_price_range.dart';
-import 'package:playspot/features/booking/domain/entities/room_slot_price.dart';
-import 'package:playspot/features/booking/domain/repositories/booking_repository.dart';
-import 'package:playspot/features/booking/data/datasources/remote/booking_remote_data_source.dart';
-import 'package:playspot/features/my_bookings/data/models/booking_model.dart';
+import 'package:kazmo/features/booking/data/models/booking_price_quote_model.dart';
+import 'package:kazmo/features/booking/data/models/lounge_price_range_model.dart';
+import 'package:kazmo/features/booking/data/models/room_slot_price_model.dart';
+import 'package:kazmo/features/booking/domain/entities/booking_price_quote.dart';
+import 'package:kazmo/features/booking/domain/entities/lounge_price_range.dart';
+import 'package:kazmo/features/booking/domain/entities/room_slot_price.dart';
+import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
+import 'package:kazmo/features/booking/data/datasources/remote/booking_remote_data_source.dart';
+import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 class BookingRepositoryImpl with RepositoryHelper implements BookingRepository {
   final BookingRemoteDataSource _remoteDataSource;

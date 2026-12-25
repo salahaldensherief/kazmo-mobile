@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/widgets/controls/kazmo_segmented_control.dart';
+import 'package:kazmo/art_core/widgets/controls/kazmo_segmented_control.dart';
 
 void main() {
   for (final direction in TextDirection.values) {

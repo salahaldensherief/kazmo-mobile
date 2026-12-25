@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:playspot/core/services/secure_supabase_auth_options.dart';
-import 'package:playspot/core/services/secure_auth_local_storage.dart';
+import 'package:kazmo/core/services/secure_supabase_auth_options.dart';
+import 'package:kazmo/core/services/secure_auth_local_storage.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

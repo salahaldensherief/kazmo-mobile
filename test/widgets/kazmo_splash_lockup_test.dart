@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/art_core/theme/app_theme.dart';
-import 'package:playspot/art_core/widgets/logo/logo_widget.dart';
-import 'package:playspot/features/splash/presentation/kazmo_splash_lockup.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
+import 'package:kazmo/features/splash/presentation/kazmo_splash_lockup.dart';
 
 void main() {
   for (final rtl in [false, true]) {
@@ -77,9 +77,13 @@ void main() {
               if (opacity == 0) {
                 expect(mark.width, closeTo(120, .01));
               } else if (opacity == 1) {
-                expect(mark.width, closeTo(56, .01));
+                if (width >= 390) {
+                  expect(mark.width, closeTo(70, .01));
+                } else {
+                  expect(mark.width, inInclusiveRange(60, 70));
+                }
               } else {
-                expect(mark.width, inExclusiveRange(56, 120));
+                expect(mark.width, inExclusiveRange(60, 120));
               }
               expect(mark.center.dy, closeTo(320, .01));
               if (opacity == 1) {

@@ -1,4 +1,4 @@
-import 'package:playspot/art_core/utils/app_logger.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
 import '../../domain/entities/active_session.dart';
 import '../../domain/entities/order_item.dart';
 import 'order_item_model.dart';

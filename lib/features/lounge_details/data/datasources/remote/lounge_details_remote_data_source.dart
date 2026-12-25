@@ -1,5 +1,5 @@
 import 'dart:developer' as dev;
-import 'package:playspot/core/models/paginated_response.dart';
+import 'package:kazmo/core/models/paginated_response.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../home/data/models/category_model.dart';

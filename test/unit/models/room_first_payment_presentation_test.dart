@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/features/checkout/presentation/checkout_state.dart';
-import 'package:playspot/features/booking/data/models/booking_price_quote_model.dart';
+import 'package:kazmo/features/checkout/presentation/checkout_state.dart';
+import 'package:kazmo/features/booking/data/models/booking_price_quote_model.dart';
 
 void main() {
   test('room-only transfer is the server deposit, not the booking total', () {

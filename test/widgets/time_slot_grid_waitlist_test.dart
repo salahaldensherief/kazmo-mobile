@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/widgets/buttons/app_button.dart';
-import 'package:playspot/features/booking/presentation/booking_cubit.dart';
-import 'package:playspot/features/booking/presentation/booking_state.dart';
-import 'package:playspot/features/booking/presentation/widgets/time_slot_grid.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/features/booking/presentation/booking_cubit.dart';
+import 'package:kazmo/features/booking/presentation/booking_state.dart';
+import 'package:kazmo/features/booking/presentation/widgets/time_slot_grid.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import '../support/mock_booking_cubit.dart';
 
 void main() {

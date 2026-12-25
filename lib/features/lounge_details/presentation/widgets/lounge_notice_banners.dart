@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:playspot/art_core/app_strings.dart';
-import 'package:playspot/art_core/theme/app_spacing_tokens.dart';
-import 'package:playspot/art_core/widgets/feedback/kazmo_alert.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/lounge_details/domain/entities/lounge_operating_status.dart';
-import 'package:playspot/features/lounge_details/presentation/lounge_details/widgets/lounge_technical_issue_banner.dart';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/feedback/kazmo_alert.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/domain/entities/lounge_operating_status.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/widgets/lounge_technical_issue_banner.dart';
 
 /// Closed and technical-issue/unavailable notices for lounge details.
 /// Active offers are rendered as the overlapping dock on `LoungeDetailsHero`.

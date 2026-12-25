@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/features/tournaments/data/datasources/remote/tournaments_remote_data_source.dart';
-import 'package:playspot/features/tournaments/domain/entities/tournament_entity.dart';
+import 'package:kazmo/features/tournaments/data/datasources/remote/tournaments_remote_data_source.dart';
+import 'package:kazmo/features/tournaments/domain/entities/tournament_entity.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MockSupabaseClient extends Mock implements SupabaseClient {}

@@ -440,7 +440,7 @@
     "copyCode":  "Copy Code",
     "shareLink":  "Share Link",
     "codeCopied":  "Referral code copied to clipboard!",
-    "shareMessage":  "Join me on KAZMO and get bonus points! Use my referral link: https://playspot.app/invite?code={}",
+    "shareMessage":  "Join me on KAZMO and get bonus points! Use my referral link: https://kazmo.app/invite?code={}",
     "rewardRedeemedDesc":  "Success! You have a new voucher with code {}, valid for 30 days.",
     "loyaltyDashboard":  "Loyalty \u0026 Points",
     "pointsEarnedToast":  "🎉 +{} Points Earned! Total Points: {}",

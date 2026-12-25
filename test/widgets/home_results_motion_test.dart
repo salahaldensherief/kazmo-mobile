@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/art_core/widgets/animations/play_spot_entrance.dart';
-import 'package:playspot/features/favorites/presentation/favorites_cubit.dart';
-import 'package:playspot/features/favorites/presentation/favorites_state.dart';
-import 'package:playspot/features/home/data/models/lounge_model.dart';
-import 'package:playspot/features/home/presentation/widgets/kazmo_home_lounge_grid.dart';
+import 'package:kazmo/art_core/widgets/animations/play_spot_entrance.dart';
+import 'package:kazmo/features/favorites/presentation/favorites_cubit.dart';
+import 'package:kazmo/features/favorites/presentation/favorites_state.dart';
+import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/home/presentation/widgets/kazmo_home_lounge_grid.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../support/local_translations_loader.dart';
 

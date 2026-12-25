@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:playspot/art_core/utils/app_logger.dart';
-import 'package:playspot/core/cache/preference_manager.dart';
-import 'package:playspot/core/di.dart';
-import 'package:playspot/features/auth/data/services/post_auth_location_sync.dart';
-import 'package:playspot/features/profile/data/models/claim_referral_result.dart';
+import 'package:kazmo/art_core/utils/app_logger.dart';
+import 'package:kazmo/core/cache/preference_manager.dart';
+import 'package:kazmo/core/di.dart';
+import 'package:kazmo/features/auth/data/services/post_auth_location_sync.dart';
+import 'package:kazmo/features/profile/data/models/claim_referral_result.dart';
 import 'signin_state.dart';
 
 import '../../domain/repositories/auth_repository.dart';
-import 'package:playspot/features/profile/domain/repositories/profile_repository.dart';
+import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import '../../../../core/notifications/push_notification_service.dart';
 import '../../../../core/config/local_acceptance.dart';
 

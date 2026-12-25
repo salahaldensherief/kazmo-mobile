@@ -1,4 +1,4 @@
-import 'package:playspot/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:flutter/material.dart';
 
 import '../../../theme/app_motion_tokens.dart';

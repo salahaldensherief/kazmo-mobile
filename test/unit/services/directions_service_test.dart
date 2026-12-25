@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playspot/core/services/directions_service_impl.dart';
+import 'package:kazmo/core/services/directions_service_impl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../support/recording_directions_launcher.dart';
 

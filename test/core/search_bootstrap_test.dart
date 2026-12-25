@@ -4,11 +4,11 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:playspot/core/di.dart' as di;
-import 'package:playspot/features/home/data/models/home_params.dart';
-import 'package:playspot/features/home/domain/usecases/discover_lounges_usecase.dart';
-import 'package:playspot/features/search/presentation/search_cubit.dart';
-import 'package:playspot/features/search/presentation/search_state.dart';
+import 'package:kazmo/core/di.dart' as di;
+import 'package:kazmo/features/home/data/models/home_params.dart';
+import 'package:kazmo/features/home/domain/usecases/discover_lounges_usecase.dart';
+import 'package:kazmo/features/search/presentation/search_cubit.dart';
+import 'package:kazmo/features/search/presentation/search_state.dart';
 
 import '../support/mock_discover_lounges_usecase.dart';
 
