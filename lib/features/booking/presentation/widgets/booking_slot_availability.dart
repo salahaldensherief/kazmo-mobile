@@ -12,11 +12,16 @@ import '../booking_state.dart';
 abstract final class BookingSlotAvailability {
   static const OperationalSlotClock _clock = OperationalSlotClock();
 
-  static List<TimeOfDay> futureSlots(BookingState state, LoungeModel lounge) {
+  static List<TimeOfDay> futureSlots(
+    BookingState state,
+    LoungeModel lounge, {
+    DateTime? nowInstant,
+  }) {
     final candidates = _clock.generateAvailableSlots(
       selectedDate: state.selectedDate,
       opensAt: lounge.openingTime,
       closesAt: lounge.closingTime,
+      nowInstant: nowInstant,
     );
 
     if (state.slotPrices.isEmpty) return candidates;
@@ -27,6 +32,47 @@ abstract final class BookingSlotAvailability {
           return slotPrice == null || slotPrice.isValidPriced;
         })
         .toList(growable: false);
+  }
+
+  /// Slots shown in the picker, including upcoming slots within the 60-minute
+  /// lead-time cutoff so they can be rendered as disabled with the reason
+  /// instead of being silently hidden.
+  static List<TimeOfDay> visibleSlots(
+    BookingState state,
+    LoungeModel lounge, {
+    DateTime? nowInstant,
+  }) {
+    final candidates = _clock.generateAvailableSlots(
+      selectedDate: state.selectedDate,
+      opensAt: lounge.openingTime,
+      closesAt: lounge.closingTime,
+      nowInstant: nowInstant,
+      includeLeadTimeBlockedSlots: true,
+    );
+
+    if (state.slotPrices.isEmpty) return candidates;
+
+    return candidates
+        .where((slot) {
+          final slotPrice = state.getSlotPrice(slot);
+          return slotPrice == null || slotPrice.isValidPriced;
+        })
+        .toList(growable: false);
+  }
+
+  static bool isLeadTimeBlocked(
+    BookingState state,
+    LoungeModel lounge,
+    TimeOfDay slot, {
+    DateTime? nowInstant,
+  }) {
+    return _clock.isBeforeMinimumLeadTime(
+      businessDate: state.selectedDate,
+      slot: slot,
+      opensAt: lounge.openingTime,
+      closesAt: lounge.closingTime,
+      nowInstant: nowInstant,
+    );
   }
 
   static bool isBooked(BookingState state, TimeOfDay slot) =>

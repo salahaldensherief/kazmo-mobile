@@ -966,6 +966,8 @@
     "bookingSlotsOpen":  "{} متاح",
     "bookingNoSlotsTitle":  "لا توجد مواعيد متاحة",
     "bookingNoSlotsBody":  "هذا اليوم ممتلئ بالكامل. اختر يومًا آخر أو انضم إلى قائمة الانتظار.",
+    "bookingLeadTimeTooShort":  "يجب أن يكون موعد بداية الحجز بعد ساعة واحدة على الأقل من الوقت الحالي.",
+    "bookingLeadTimeCutoffNotice":  "لا يمكن الحجز قبل أقل من ساعة من الوقت الحالي؛ المواعيد القريبة غير متاحة للاختيار.",
     "bookingJoinWaitlist":  "قائمة الانتظار",
     "bookingDurationLimitOneHour":  "الصالة محجوزة بعد ساعة، فالمتاح ساعة واحدة بس.",
     "bookingDurationLimitHours":  "الصالة محجوزة بعد {}، فالمتاح {} كحد أقصى.",

@@ -80,6 +80,10 @@ String getBookingErrorMessage(Object error, bool isEnglish) {
         : 'إحدى الإضافات المختارة لم تعد متاحة حالياً.';
   }
 
+  if (message.contains('booking_lead_time_too_short')) {
+    return 'يجب أن يكون موعد بداية الحجز بعد ساعة واحدة على الأقل من الوقت الحالي.';
+  }
+
   if (message.contains('booking_start_in_past')) {
     return isEnglish
         ? 'This time has already passed. Please pick another time slot.'
