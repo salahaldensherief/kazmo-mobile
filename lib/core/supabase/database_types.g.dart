@@ -76,7 +76,8 @@ enum DbBookingStatus {
   pending('pending'),
   inProgress('in_progress'),
   rejected('rejected'),
-  expired('expired');
+  expired('expired'),
+  noShow('no_show');
 
   final String dbValue;
   const DbBookingStatus(this.dbValue);
@@ -1835,6 +1836,12 @@ class BookingsRow extends Equatable {
     'manual_review_requested_at',
     'expiry_warning_sent_at',
     'transaction_reference',
+    'no_show_reason',
+    'no_show_recorded_at',
+    'no_show_recorded_by',
+    'deposit_forfeited',
+    'deposit_forfeited_at',
+    'deposit_forfeited_reason',
   ];
 
   final String id;
@@ -1906,6 +1913,12 @@ class BookingsRow extends Equatable {
   final DateTime? manualReviewRequestedAt;
   final DateTime? expiryWarningSentAt;
   final String? transactionReference;
+  final String? noShowReason;
+  final DateTime? noShowRecordedAt;
+  final String? noShowRecordedBy;
+  final bool depositForfeited;
+  final DateTime? depositForfeitedAt;
+  final String? depositForfeitedReason;
 
   const BookingsRow({
     required this.id,
@@ -1977,6 +1990,12 @@ class BookingsRow extends Equatable {
     this.manualReviewRequestedAt,
     this.expiryWarningSentAt,
     this.transactionReference,
+    this.noShowReason,
+    this.noShowRecordedAt,
+    this.noShowRecordedBy,
+    required this.depositForfeited,
+    this.depositForfeitedAt,
+    this.depositForfeitedReason,
   });
 
   factory BookingsRow.fromJson(Map<String, dynamic> json) {
@@ -2058,6 +2077,14 @@ class BookingsRow extends Equatable {
       ),
       expiryWarningSentAt: _asNullableDateTime(json['expiry_warning_sent_at']),
       transactionReference: _asNullableString(json['transaction_reference']),
+      noShowReason: _asNullableString(json['no_show_reason']),
+      noShowRecordedAt: _asNullableDateTime(json['no_show_recorded_at']),
+      noShowRecordedBy: _asNullableString(json['no_show_recorded_by']),
+      depositForfeited: _asBool(json['deposit_forfeited']),
+      depositForfeitedAt: _asNullableDateTime(json['deposit_forfeited_at']),
+      depositForfeitedReason: _asNullableString(
+        json['deposit_forfeited_reason'],
+      ),
     );
   }
 
@@ -2133,6 +2160,12 @@ class BookingsRow extends Equatable {
         .toIso8601String(),
     'expiry_warning_sent_at': expiryWarningSentAt?.toUtc().toIso8601String(),
     'transaction_reference': transactionReference,
+    'no_show_reason': noShowReason,
+    'no_show_recorded_at': noShowRecordedAt?.toUtc().toIso8601String(),
+    'no_show_recorded_by': noShowRecordedBy,
+    'deposit_forfeited': depositForfeited,
+    'deposit_forfeited_at': depositForfeitedAt?.toUtc().toIso8601String(),
+    'deposit_forfeited_reason': depositForfeitedReason,
   };
 
   @override
@@ -2206,6 +2239,12 @@ class BookingsRow extends Equatable {
     manualReviewRequestedAt,
     expiryWarningSentAt,
     transactionReference,
+    noShowReason,
+    noShowRecordedAt,
+    noShowRecordedBy,
+    depositForfeited,
+    depositForfeitedAt,
+    depositForfeitedReason,
   ];
 }
 
@@ -3733,6 +3772,7 @@ class LoungesRow extends Equatable {
     'require_deposit_for_future',
     'future_deposit_percentage',
     'open_time_hourly_rate',
+    'no_show_grace_minutes',
   ];
 
   final String id;
@@ -3789,6 +3829,7 @@ class LoungesRow extends Equatable {
   final bool requireDepositForFuture;
   final int futureDepositPercentage;
   final double? openTimeHourlyRate;
+  final int noShowGraceMinutes;
 
   const LoungesRow({
     required this.id,
@@ -3845,6 +3886,7 @@ class LoungesRow extends Equatable {
     required this.requireDepositForFuture,
     required this.futureDepositPercentage,
     this.openTimeHourlyRate,
+    required this.noShowGraceMinutes,
   });
 
   factory LoungesRow.fromJson(Map<String, dynamic> json) {
@@ -3907,6 +3949,7 @@ class LoungesRow extends Equatable {
       requireDepositForFuture: _asBool(json['require_deposit_for_future']),
       futureDepositPercentage: _asInt(json['future_deposit_percentage']),
       openTimeHourlyRate: _asNullableDouble(json['open_time_hourly_rate']),
+      noShowGraceMinutes: _asInt(json['no_show_grace_minutes']),
     );
   }
 
@@ -3965,6 +4008,7 @@ class LoungesRow extends Equatable {
     'require_deposit_for_future': requireDepositForFuture,
     'future_deposit_percentage': futureDepositPercentage,
     'open_time_hourly_rate': openTimeHourlyRate,
+    'no_show_grace_minutes': noShowGraceMinutes,
   };
 
   @override
@@ -4023,6 +4067,7 @@ class LoungesRow extends Equatable {
     requireDepositForFuture,
     futureDepositPercentage,
     openTimeHourlyRate,
+    noShowGraceMinutes,
   ];
 }
 
