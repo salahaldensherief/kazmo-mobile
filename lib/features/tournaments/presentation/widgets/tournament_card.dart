@@ -1,4 +1,5 @@
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
+import 'package:kazmo/art_core/theme/app_artwork_palette.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -104,14 +105,12 @@ class TournamentCard extends StatelessWidget {
                 gradient: const LinearGradient(
                   begin: AlignmentDirectional.topStart,
                   end: AlignmentDirectional.bottomEnd,
-                  colors: [
-                    Color(0xFF111827),
-                    Color(0xFF1E293B),
-                    Color(0xFF0F172A),
-                  ],
+                  colors: AppArtworkPalette.tournamentCardGradient,
                 ),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFF242F45)),
+                border: Border.all(
+                  color: AppArtworkPalette.tournamentCardBorder,
+                ),
                 boxShadow: colors.cardShadow,
               ),
               child: Column(
@@ -141,12 +140,12 @@ class TournamentCard extends StatelessWidget {
                             PlaySpotSvgIcon(
                               PlaySpotIcons.trophy,
                               size: 14,
-                              color: const Color(0xFFFBBF24),
+                              color: AppColorTokens.dark.warning,
                             ),
                             const SizedBox(width: AppSpacingTokens.s4),
                             AppText(
                               text: prizeText,
-                              color: const Color(0xFFFBBF24),
+                              color: AppColorTokens.dark.warning,
                               variant: AppTextVariant.overline,
                               fontWeight: FontWeight.w700,
                               maxLines: 1,
@@ -335,7 +334,6 @@ class TournamentCard extends StatelessWidget {
                           foregroundColor: colors.inkSecondary,
                           backgroundColor: colors.surfaceSubtle,
                           borderColor: colors.border,
-                          fontSize: AppTypographyTokens.overlineSize,
                         ),
                       ),
                     ],
@@ -419,7 +417,6 @@ class TournamentCard extends StatelessWidget {
                       ? colors.secondaryAccent
                       : colors.accent,
                   backgroundColor: colors.accentSoft,
-                  fontSize: AppTypographyTokens.overlineSize,
                 ),
               ],
             ),

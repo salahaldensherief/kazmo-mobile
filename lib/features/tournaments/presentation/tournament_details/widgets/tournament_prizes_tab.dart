@@ -102,7 +102,7 @@ class TournamentPrizesTab extends StatelessWidget {
                 AppText(
                   text:
                       '${totalAmount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
-                  color: const Color(0xFFFBBF24),
+                  color: colors.gold,
                   variant: AppTextVariant.heading,
                   fontWeight: FontWeight.w700,
                 ),

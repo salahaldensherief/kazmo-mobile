@@ -1,4 +1,3 @@
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -92,7 +91,6 @@ class AvatarPickerWidget extends StatelessWidget {
                   ? colors.secondaryAccent
                   : colors.accent,
               backgroundColor: colors.accentSoft,
-              fontSize: AppTypographyTokens.overlineSize,
             ),
           ),
         ],

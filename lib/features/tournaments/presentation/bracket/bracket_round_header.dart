@@ -1,4 +1,3 @@
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -55,11 +54,9 @@ class BracketRoundHeader extends StatelessWidget {
         textAlign: TextAlign.center,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: isFinal ? colors.gold : colors.accent,
-          fontWeight: FontWeight.bold,
-          fontSize: AppTypographyTokens.overlineSize,
-        ),
+        variant: AppTextVariant.overline,
+        color: isFinal ? colors.gold : colors.accent,
+        fontWeight: FontWeight.bold,
       ),
     );
   }
@@ -79,11 +76,9 @@ class BracketEmptyState extends StatelessWidget {
         const SizedBox(height: AppSpacingTokens.s16),
         AppText(
           text: AppStrings.tournamentBracket.tr(),
-          style: TextStyle(
-            color: colors.inkSecondary,
-            fontSize: AppTypographyTokens.titleSize,
-            fontWeight: FontWeight.bold,
-          ),
+          variant: AppTextVariant.subheading,
+          color: colors.inkSecondary,
+          fontWeight: FontWeight.bold,
         ),
       ],
     );

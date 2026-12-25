@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -133,7 +134,7 @@ class TournamentBracketView extends StatelessWidget {
                     for (var rIdx = 0; rIdx < rounds.length; rIdx++) ...[
                       if (rIdx > 0)
                         SizedBox(
-                          width: 22,
+                          width: AppComponentTokens.bracketConnectorWidth,
                           child: Center(
                             child: Container(color: colors.borderStrong),
                           ),
@@ -174,7 +175,7 @@ class TournamentBracketView extends StatelessWidget {
               final bronzeMatch = bronze;
               if (bronzeMatch == null) return const SizedBox.shrink();
               return SizedBox(
-                width: 196,
+                width: AppComponentTokens.bracketColumnWidth,
                 child: BracketMatchNode(
                   match: bronzeMatch,
                   onTap: () => onMatchTap?.call(bronzeMatch),

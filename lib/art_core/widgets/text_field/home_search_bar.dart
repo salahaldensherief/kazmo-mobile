@@ -95,9 +95,8 @@ class HomeSearchBar extends StatelessWidget {
                 child: InkResponse(
                   onTap: onFilterTap,
                   radius: 24,
-                  child: SizedBox(
-                    width: 48,
-                    height: 48,
+                  child: SizedBox.square(
+                    dimension: AppSpacingTokens.s48,
                     child: Center(
                       child: Container(
                         width: 28,

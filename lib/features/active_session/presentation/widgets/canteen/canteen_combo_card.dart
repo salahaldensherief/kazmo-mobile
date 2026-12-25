@@ -1,5 +1,4 @@
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../../../../art_core/app_strings.dart';
@@ -201,11 +200,9 @@ class CanteenComboCard extends StatelessWidget {
                 AppText(
                   text:
                       "${combo.separateItemsPrice.toStringAsFixed(2)} ${AppStrings.egpSymbol.tr()}",
-                  style: TextStyle(
-                    fontSize: AppTypographyTokens.captionSize,
-                    color: colors.inkMuted,
-                    decoration: TextDecoration.lineThrough,
-                  ),
+                  variant: AppTextVariant.caption,
+                  color: colors.inkMuted,
+                  textDecoration: TextDecoration.lineThrough,
                 ),
             ],
           ),

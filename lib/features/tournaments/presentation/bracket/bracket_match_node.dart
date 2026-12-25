@@ -49,15 +49,7 @@ class BracketMatchNode extends StatelessWidget {
               color: borderColor,
               width: (isLive || isGrandFinal) ? 1.5 : 1.0,
             ),
-            boxShadow: isLive
-                ? [
-                    BoxShadow(
-                      color: colors.accent.withValues(alpha: 0.16),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                : colors.cardShadow,
+            boxShadow: colors.cardShadow,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

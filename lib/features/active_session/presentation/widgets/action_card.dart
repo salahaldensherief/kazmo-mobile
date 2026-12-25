@@ -85,11 +85,9 @@ class ActionCard extends StatelessWidget {
                         height: 46,
                         backgroundColor: colors.surfaceSubtle,
                         borderRadius: 999,
-                        textStyle: TextStyle(
+                        textStyle: AppTypographyTokens.label(
                           color: colors.ink,
-                          fontSize: AppTypographyTokens.labelSize,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        ).copyWith(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ),

@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
 import 'package:kazmo/art_core/theme/app_motion_tokens.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
@@ -79,7 +80,7 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
             if (showBanner)
               Material(
                 color: Colors.transparent,
-                elevation: 6,
+                elevation: 0,
                 child: AnimatedContainer(
                   duration: AppMotionTokens.resolveDuration(
                     context,
@@ -93,13 +94,7 @@ class _NetworkStatusWrapperState extends State<NetworkStatusWrapper> {
                   ),
                   decoration: BoxDecoration(
                     color: bannerColor.withAlpha((255 * 0.92).round()),
-                    boxShadow: [
-                      BoxShadow(
-                        color: bannerColor.withAlpha((255 * 0.4).round()),
-                        blurRadius: 10,
-                        spreadRadius: 2,
-                      ),
-                    ],
+                    boxShadow: AppElevationTokens.shadowCard,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,

@@ -17,6 +17,22 @@ abstract final class AppComponentTokens {
   static const double stepperDetailsWidth = 152;
   static const double roomArtworkWidth = 112;
   static const double roomArtworkHeight = 88;
+  static const double searchCardThumbnailSize = 92;
+  static const double orderSummaryCompactRowHeight = 34;
+  static const double circleCategoryShimmerHeight = 100;
+  static const double promoBannerHeight = 160;
+  static const double bookingContinueButtonWidth = 156;
+  static const double dateSelectorHeight = 104;
+  static const double voucherActionButtonWidth = 96;
+  static const double activityCategoriesMinHeight = 118;
+  static const double activityCategoriesMaxHeight = 122;
+  static const double roomArchetypeBannerHeight = 54;
+  static const double roomDetailsGalleryHeight = 168;
+  static const double timelineCtaWidth = 120;
+  static const double quickRebookListHeight = 280;
+  static const double bracketConnectorWidth = 22;
+  static const double bracketColumnWidth = 196;
+  static const double liveClockRingSize = 220;
 
   // Shared primitives.
   static const double buttonHeight = 48.0;

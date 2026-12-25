@@ -58,4 +58,13 @@ abstract final class AppElevationTokens {
     BoxShadow(color: colors.surface, spreadRadius: focusRingInnerSpread),
     BoxShadow(color: colors.accent, spreadRadius: focusRingOuterSpread),
   ];
+
+  /// Subtle ambient glow for live-session HUD and pull-to-refresh indicators.
+  static List<BoxShadow> glow(
+    Color color, {
+    double blurRadius = 10.0,
+    double spreadRadius = 1.5,
+  }) => [
+    BoxShadow(color: color, blurRadius: blurRadius, spreadRadius: spreadRadius),
+  ];
 }

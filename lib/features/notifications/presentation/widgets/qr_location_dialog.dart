@@ -120,11 +120,9 @@ class QrLocationDialog extends StatelessWidget {
                 borderColor: colors.border,
                 isOutlined: true,
                 borderRadius: 999,
-                textStyle: TextStyle(
+                textStyle: AppTypographyTokens.label(
                   color: colors.ink,
-                  fontWeight: FontWeight.w700,
-                  fontSize: AppTypographyTokens.labelSize,
-                ),
+                ).copyWith(fontWeight: FontWeight.w700),
               ),
             ),
           ],

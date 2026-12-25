@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:kazmo/art_core/theme/app_artwork_palette.dart';
 
 class PromoModel extends Equatable {
   final String id;
@@ -59,8 +60,8 @@ class PromoModel extends Equatable {
     // ... existing colors getter logic ...
     if (hexColors.isEmpty) {
       return [
-        const Color(0xFF00F2FE),
-        const Color(0xFF4FACFE),
+        AppArtworkPalette.promoDefaultGradient[0],
+        AppArtworkPalette.promoDefaultGradient[1],
       ]; // Default gradient
     }
     final mappedColors = hexColors.map((hex) {

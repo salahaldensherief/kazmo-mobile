@@ -1,4 +1,3 @@
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
@@ -31,20 +30,16 @@ class LoungePaymentSummary extends StatelessWidget {
             text: AppStrings.loungePaymentMethods.tr(
               namedArgs: {'methods': methods.join(' · ')},
             ),
-            style: TextStyle(
-              fontSize: AppTypographyTokens.captionSize,
-              color: colors.inkSecondary,
-            ),
+            variant: AppTextVariant.caption,
+            color: colors.inkSecondary,
           ),
         if (lounge.requirePrepaidFirstTime)
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: AppText(
               text: AppStrings.loungeFirstBookingPrepaid.tr(),
-              style: TextStyle(
-                fontSize: AppTypographyTokens.captionSize,
-                color: colors.inkSecondary,
-              ),
+              variant: AppTextVariant.caption,
+              color: colors.inkSecondary,
             ),
           ),
       ],

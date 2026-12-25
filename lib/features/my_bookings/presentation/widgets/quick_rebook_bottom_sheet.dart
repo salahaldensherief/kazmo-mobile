@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'dart:async';
 
@@ -148,7 +149,7 @@ class QuickRebookBottomSheet extends StatelessWidget {
 
   Widget _buildLoading(PlaySpotColors colors) {
     return SizedBox(
-      height: 280,
+      height: AppComponentTokens.quickRebookListHeight,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

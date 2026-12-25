@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
+import '../../theme/app_artwork_palette.dart';
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
@@ -43,10 +44,10 @@ class KazmoTierCard extends StatelessWidget {
   });
 
   Color? _tierAccentColor() => switch (tierStyle) {
-    KazmoLoyaltyTier.bronze => const Color(0xFFCD7F32),
-    KazmoLoyaltyTier.silver => const Color(0xFFCBD5E1),
-    KazmoLoyaltyTier.gold => const Color(0xFFF59E0B),
-    KazmoLoyaltyTier.platinum => const Color(0xFF38BDF8),
+    KazmoLoyaltyTier.bronze => AppArtworkPalette.tierBronze,
+    KazmoLoyaltyTier.silver => AppArtworkPalette.tierSilver,
+    KazmoLoyaltyTier.gold => AppArtworkPalette.tierGold,
+    KazmoLoyaltyTier.platinum => AppArtworkPalette.tierPlatinum,
     null => null,
   };
 

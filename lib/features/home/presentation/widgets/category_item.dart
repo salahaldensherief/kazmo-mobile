@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../art_core/theme/play_spot_theme.dart';
 import '../../../../art_core/widgets/animations/play_spot_pressable.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
@@ -126,8 +127,8 @@ class CategoryItem extends StatelessWidget {
                           stops: const [0.25, 0.65, 1.0],
                           colors: [
                             Colors.transparent,
-                            const Color(0xFF0F172A).withValues(alpha: 0.35),
-                            const Color(0xFF090D16).withValues(alpha: 0.90),
+                            AppColorTokens.dark.surface.withValues(alpha: 0.35),
+                            AppColorTokens.dark.live.withValues(alpha: 0.90),
                           ],
                         ),
                       ),

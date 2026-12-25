@@ -191,7 +191,7 @@ class _LogoWidgetState extends State<LogoWidget>
               });
     final kColor =
         widget.iconColor ??
-        (isDark ? const Color(0xFFF8FAFC) : const Color(0xFF11121A));
+        (isDark ? AppColorTokens.dark.ink : AppColorTokens.light.ink);
 
     return Directionality(
       textDirection: TextDirection.ltr,
@@ -221,7 +221,6 @@ class _LogoWidgetState extends State<LogoWidget>
         text: text,
         fontFamily: AppTypographyTokens.wordmarkFontFamily,
         fontSize: fontSize,
-        height: 1.05,
         letterSpacing: fontSize * 0.05,
         fontWeight: FontWeight.w700,
         color: ink,

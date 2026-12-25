@@ -212,15 +212,6 @@ class _HeroOfferDock extends StatelessWidget {
         color: tokens.surface,
         borderRadius: AppRadiusTokens.cardBorderRadius,
         border: Border.all(color: isDark ? tokens.accentBorder : tokens.border),
-        boxShadow: [
-          BoxShadow(
-            color: isDark
-                ? Colors.black.withValues(alpha: 0.45)
-                : const Color(0xFF111827).withValues(alpha: 0.10),
-            blurRadius: 26,
-            offset: const Offset(0, 10),
-          ),
-        ],
       ),
       child: Row(
         children: [

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
@@ -315,7 +316,7 @@ class _DialogPhotoHeader extends StatelessWidget {
     final available = room.isEnabledForBooking && !booked;
 
     return SizedBox(
-      height: 168,
+      height: AppComponentTokens.roomDetailsGalleryHeight,
       child: Stack(
         fit: StackFit.expand,
         children: [

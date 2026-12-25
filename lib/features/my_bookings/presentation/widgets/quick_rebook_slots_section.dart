@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -44,11 +45,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
             backgroundColor: colors.surfaceSubtle,
             borderColor: colors.border,
             borderRadius: 999,
-            textStyle: TextStyle(
-              color: colors.ink,
-              fontSize: AppTypographyTokens.labelSize,
-              fontWeight: FontWeight.w600,
-            ),
+            textStyle: AppTypographyTokens.label(color: colors.ink),
           ),
           behavior: ButtonBehavior.tap(
             onTap: () async {
@@ -74,7 +71,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacingTokens.s8),
           SizedBox(
-            height: 40,
+            height: AppComponentTokens.buttonCompactHeight,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.suggestedDates.length,
@@ -158,7 +155,7 @@ class QuickRebookSlotsSection extends StatelessWidget {
           )
         else
           SizedBox(
-            height: 44,
+            height: AppComponentTokens.searchHeight,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: state.availableSlots.length,

@@ -1,4 +1,3 @@
-import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -72,20 +71,14 @@ class RoomActionArea extends StatelessWidget {
               if (rate.hasOffer) ...[
                 AppText(
                   text: '${rate.original.toInt()} ${AppStrings.egp.tr()}',
-                  style: TextStyle(
-                    color: colors.inkMuted,
-                    fontSize: AppTypographyTokens.overlineSize,
-                    fontWeight: FontWeight.w600,
-                    decoration: TextDecoration.lineThrough,
-                  ),
+                  variant: AppTextVariant.overline,
+                  color: colors.inkMuted,
+                  fontWeight: FontWeight.w600,
+                  textDecoration: TextDecoration.lineThrough,
                 ),
                 2.verticalSpace,
               ],
-              PriceWidget(
-                price: rate.effective,
-                fontSize: AppTypographyTokens.titleSize,
-                color: priceColor,
-              ),
+              PriceWidget(price: rate.effective, color: priceColor),
               AppText(
                 text: AppStrings.perHour.tr(),
                 variant: AppTextVariant.overline,

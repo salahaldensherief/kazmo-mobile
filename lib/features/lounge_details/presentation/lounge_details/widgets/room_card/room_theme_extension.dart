@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kazmo/art_core/theme/app_artwork_palette.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import 'room_archetype.dart';
@@ -47,13 +48,21 @@ extension RoomThemeX on RoomModel {
   Color archetypeAccent(PlaySpotColors colors) {
     return switch (archetype) {
       RoomArchetype.vip =>
-        colors.isDark ? const Color(0xFFFBBF24) : const Color(0xFFB45309),
+        colors.isDark
+            ? AppArtworkPalette.roomVipDark
+            : AppArtworkPalette.roomVipLight,
       RoomArchetype.billiards =>
-        colors.isDark ? const Color(0xFF34D399) : const Color(0xFF047857),
+        colors.isDark
+            ? AppArtworkPalette.roomBilliardsDark
+            : AppArtworkPalette.roomBilliardsLight,
       RoomArchetype.pingPong =>
-        colors.isDark ? const Color(0xFF818CF8) : const Color(0xFF4F46E5),
+        colors.isDark
+            ? AppArtworkPalette.roomConsoleDark
+            : AppArtworkPalette.roomConsoleLight,
       RoomArchetype.pc =>
-        colors.isDark ? const Color(0xFFA5B4FC) : const Color(0xFF312E81),
+        colors.isDark
+            ? AppArtworkPalette.roomStandardDark
+            : AppArtworkPalette.roomStandardLight,
       RoomArchetype.standard => colors.accent,
     };
   }
@@ -62,11 +71,17 @@ extension RoomThemeX on RoomModel {
   Color archetypeSoftBg(PlaySpotColors colors) {
     return switch (archetype) {
       RoomArchetype.vip =>
-        colors.isDark ? const Color(0xFF451A03) : const Color(0xFFFEF3C7),
+        colors.isDark
+            ? AppArtworkPalette.roomVipTintDark
+            : AppArtworkPalette.roomVipTintLight,
       RoomArchetype.billiards =>
-        colors.isDark ? const Color(0xFF064E3B) : const Color(0xFFECFDF5),
+        colors.isDark
+            ? AppArtworkPalette.roomBilliardsTintDark
+            : AppArtworkPalette.roomBilliardsTintLight,
       RoomArchetype.pingPong =>
-        colors.isDark ? const Color(0xFF0C4A6E) : const Color(0xFFE0F2FE),
+        colors.isDark
+            ? AppArtworkPalette.roomPingPongTintDark
+            : AppArtworkPalette.roomPingPongTintLight,
       RoomArchetype.pc => colors.surfaceSunken,
       RoomArchetype.standard => colors.accentSoft,
     };

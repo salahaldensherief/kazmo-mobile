@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/app_artwork_palette.dart';
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_typography_tokens.dart';
 import '../text/app_text.dart';
@@ -54,7 +55,6 @@ class KazmoAvatar extends StatelessWidget {
         overflow: TextOverflow.clip,
         fontFamily: AppTypographyTokens.uiFontFamily,
         fontSize: fontSize,
-        height: 1.0,
         fontWeight: FontWeight.w700,
         color: foreground,
       ),
@@ -80,7 +80,7 @@ class KazmoAvatar extends StatelessWidget {
                       ? const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Color(0xFF4338CA), Color(0xFF8B5CF6)],
+                          colors: AppArtworkPalette.avatarGradient,
                         )
                       : null,
                 ),

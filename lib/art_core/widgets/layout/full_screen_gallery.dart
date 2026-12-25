@@ -101,7 +101,9 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  const SizedBox(width: 40), // Spacer for balance
+                  const SizedBox(
+                    width: AppSpacingTokens.s48,
+                  ), // Spacer for balance
                 ],
               ),
             ),

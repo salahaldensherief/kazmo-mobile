@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
@@ -172,7 +173,10 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                     children: [
                       Expanded(child: totalSummary),
                       const SizedBox(width: AppSpacingTokens.s12),
-                      SizedBox(width: 156, child: continueButton),
+                      SizedBox(
+                        width: AppComponentTokens.bookingContinueButtonWidth,
+                        child: continueButton,
+                      ),
                     ],
                   );
                 },

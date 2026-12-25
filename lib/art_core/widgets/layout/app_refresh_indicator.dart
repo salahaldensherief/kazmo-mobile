@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/widgets/layout/app_loader.dart';
 
@@ -165,15 +166,11 @@ class _AppRefreshIndicatorState extends State<AppRefreshIndicator> {
                                   ),
                                   width: 1.2,
                                 ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: colors.accent.withValues(
-                                      alpha: ready ? 0.45 : 0.3 * progress,
-                                    ),
-                                    blurRadius: 10,
-                                    spreadRadius: 1.5,
+                                boxShadow: AppElevationTokens.glow(
+                                  colors.accent.withValues(
+                                    alpha: ready ? 0.45 : 0.3 * progress,
                                   ),
-                                ],
+                                ),
                               ),
                               child: const AppLoader(
                                 size: 22,

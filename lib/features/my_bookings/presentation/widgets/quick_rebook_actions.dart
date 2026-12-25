@@ -69,11 +69,9 @@ class QuickRebookActions extends StatelessWidget {
             gradient: canCheckout ? colors.primaryGradient : null,
             backgroundColor: colors.surfaceSubtle,
             borderRadius: 999,
-            textStyle: TextStyle(
+            textStyle: AppTypographyTokens.body(
               color: canCheckout ? colors.onAccent : colors.inkMuted,
-              fontSize: AppTypographyTokens.bodySize,
-              fontWeight: FontWeight.w700,
-            ),
+            ).copyWith(fontWeight: FontWeight.w700),
           ),
           behavior: ButtonBehavior.tap(
             isEnabled: canCheckout,
@@ -89,11 +87,9 @@ class QuickRebookActions extends StatelessWidget {
             borderColor: colors.borderStrong,
             isOutlined: true,
             borderRadius: 999,
-            textStyle: TextStyle(
+            textStyle: AppTypographyTokens.label(
               color: colors.ink,
-              fontSize: AppTypographyTokens.labelSize,
-              fontWeight: FontWeight.w700,
-            ),
+            ).copyWith(fontWeight: FontWeight.w700),
           ),
           behavior: ButtonBehavior.tap(onTap: onCustomize),
         ),
