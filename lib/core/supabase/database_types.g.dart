@@ -399,6 +399,12 @@ abstract final class Database {
         columns: ClientRequestsRow.columns,
         fromJson: ClientRequestsRow.fromJson,
       );
+  static const DatabaseTable<CustomerRefundRequestsRow> customerRefundRequests =
+      DatabaseTable<CustomerRefundRequestsRow>(
+        name: 'customer_refund_requests',
+        columns: CustomerRefundRequestsRow.columns,
+        fromJson: CustomerRefundRequestsRow.fromJson,
+      );
   static const DatabaseTable<EventCatalogRow> eventCatalog =
       DatabaseTable<EventCatalogRow>(
         name: 'event_catalog',
@@ -450,6 +456,12 @@ abstract final class Database {
         name: 'lounge_categories',
         columns: LoungeCategoriesRow.columns,
         fromJson: LoungeCategoriesRow.fromJson,
+      );
+  static const DatabaseTable<LoungeCreditLedgerRow> loungeCreditLedger =
+      DatabaseTable<LoungeCreditLedgerRow>(
+        name: 'lounge_credit_ledger',
+        columns: LoungeCreditLedgerRow.columns,
+        fromJson: LoungeCreditLedgerRow.fromJson,
       );
   static const DatabaseTable<LoungeReviewsRow> loungeReviews =
       DatabaseTable<LoungeReviewsRow>(
@@ -767,6 +779,7 @@ abstract final class Database {
     'categories': CategoriesRow.columns,
     'cities': CitiesRow.columns,
     'client_requests': ClientRequestsRow.columns,
+    'customer_refund_requests': CustomerRefundRequestsRow.columns,
     'event_catalog': EventCatalogRow.columns,
     'extras': ExtrasRow.columns,
     'faqs': FaqsRow.columns,
@@ -776,6 +789,7 @@ abstract final class Database {
     'legal_policies': LegalPoliciesRow.columns,
     'lounge_banned_users': LoungeBannedUsersRow.columns,
     'lounge_categories': LoungeCategoriesRow.columns,
+    'lounge_credit_ledger': LoungeCreditLedgerRow.columns,
     'lounge_reviews': LoungeReviewsRow.columns,
     'lounge_role_permissions': LoungeRolePermissionsRow.columns,
     'lounge_staff': LoungeStaffRow.columns,
@@ -1842,6 +1856,7 @@ class BookingsRow extends Equatable {
     'deposit_forfeited',
     'deposit_forfeited_at',
     'deposit_forfeited_reason',
+    'credit_applied',
   ];
 
   final String id;
@@ -1919,6 +1934,7 @@ class BookingsRow extends Equatable {
   final bool depositForfeited;
   final DateTime? depositForfeitedAt;
   final String? depositForfeitedReason;
+  final double creditApplied;
 
   const BookingsRow({
     required this.id,
@@ -1996,6 +2012,7 @@ class BookingsRow extends Equatable {
     required this.depositForfeited,
     this.depositForfeitedAt,
     this.depositForfeitedReason,
+    required this.creditApplied,
   });
 
   factory BookingsRow.fromJson(Map<String, dynamic> json) {
@@ -2085,6 +2102,7 @@ class BookingsRow extends Equatable {
       depositForfeitedReason: _asNullableString(
         json['deposit_forfeited_reason'],
       ),
+      creditApplied: _asDouble(json['credit_applied']),
     );
   }
 
@@ -2166,6 +2184,7 @@ class BookingsRow extends Equatable {
     'deposit_forfeited': depositForfeited,
     'deposit_forfeited_at': depositForfeitedAt?.toUtc().toIso8601String(),
     'deposit_forfeited_reason': depositForfeitedReason,
+    'credit_applied': creditApplied,
   };
 
   @override
@@ -2245,6 +2264,7 @@ class BookingsRow extends Equatable {
     depositForfeited,
     depositForfeitedAt,
     depositForfeitedReason,
+    creditApplied,
   ];
 }
 
@@ -2944,6 +2964,119 @@ class ClientRequestsRow extends Equatable {
   ];
 }
 
+/// Typed row model for `public.customer_refund_requests`.
+class CustomerRefundRequestsRow extends Equatable {
+  static const String tableName = 'customer_refund_requests';
+  static const List<String> columns = [
+    'id',
+    'booking_id',
+    'user_id',
+    'lounge_id',
+    'amount',
+    'refund_method',
+    'reason',
+    'status',
+    'last_prompted_at',
+    'reprompt_count',
+    'resolved_by',
+    'resolved_at',
+    'rejection_reason',
+    'created_at',
+    'updated_at',
+  ];
+
+  final String id;
+  final String bookingId;
+  final String userId;
+  final String loungeId;
+  final double amount;
+  final String refundMethod;
+  final String reason;
+  final String status;
+  final DateTime? lastPromptedAt;
+  final int repromptCount;
+  final String? resolvedBy;
+  final DateTime? resolvedAt;
+  final String? rejectionReason;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  const CustomerRefundRequestsRow({
+    required this.id,
+    required this.bookingId,
+    required this.userId,
+    required this.loungeId,
+    required this.amount,
+    required this.refundMethod,
+    required this.reason,
+    required this.status,
+    this.lastPromptedAt,
+    required this.repromptCount,
+    this.resolvedBy,
+    this.resolvedAt,
+    this.rejectionReason,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory CustomerRefundRequestsRow.fromJson(Map<String, dynamic> json) {
+    return CustomerRefundRequestsRow(
+      id: _asString(json['id']),
+      bookingId: _asString(json['booking_id']),
+      userId: _asString(json['user_id']),
+      loungeId: _asString(json['lounge_id']),
+      amount: _asDouble(json['amount']),
+      refundMethod: _asString(json['refund_method']),
+      reason: _asString(json['reason']),
+      status: _asString(json['status']),
+      lastPromptedAt: _asNullableDateTime(json['last_prompted_at']),
+      repromptCount: _asInt(json['reprompt_count']),
+      resolvedBy: _asNullableString(json['resolved_by']),
+      resolvedAt: _asNullableDateTime(json['resolved_at']),
+      rejectionReason: _asNullableString(json['rejection_reason']),
+      createdAt: _asDateTime(json['created_at']),
+      updatedAt: _asDateTime(json['updated_at']),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'booking_id': bookingId,
+    'user_id': userId,
+    'lounge_id': loungeId,
+    'amount': amount,
+    'refund_method': refundMethod,
+    'reason': reason,
+    'status': status,
+    'last_prompted_at': lastPromptedAt?.toUtc().toIso8601String(),
+    'reprompt_count': repromptCount,
+    'resolved_by': resolvedBy,
+    'resolved_at': resolvedAt?.toUtc().toIso8601String(),
+    'rejection_reason': rejectionReason,
+    'created_at': createdAt.toUtc().toIso8601String(),
+    'updated_at': updatedAt.toUtc().toIso8601String(),
+  };
+
+  @override
+  List<Object?> get props => [
+    id,
+    bookingId,
+    userId,
+    loungeId,
+    amount,
+    refundMethod,
+    reason,
+    status,
+    lastPromptedAt,
+    repromptCount,
+    resolvedBy,
+    resolvedAt,
+    rejectionReason,
+    createdAt,
+    updatedAt,
+  ];
+}
+
 /// Typed row model for `public.event_catalog`.
 class EventCatalogRow extends Equatable {
   static const String tableName = 'event_catalog';
@@ -3541,6 +3674,83 @@ class LoungeCategoriesRow extends Equatable {
 
   @override
   List<Object?> get props => [loungeId, categoryId];
+}
+
+/// Typed row model for `public.lounge_credit_ledger`.
+class LoungeCreditLedgerRow extends Equatable {
+  static const String tableName = 'lounge_credit_ledger';
+  static const List<String> columns = [
+    'id',
+    'user_id',
+    'lounge_id',
+    'booking_id',
+    'refund_request_id',
+    'movement_type',
+    'delta_amount',
+    'balance_after',
+    'created_at',
+  ];
+
+  final String id;
+  final String userId;
+  final String loungeId;
+  final String? bookingId;
+  final String? refundRequestId;
+  final String movementType;
+  final double deltaAmount;
+  final double balanceAfter;
+  final DateTime createdAt;
+
+  const LoungeCreditLedgerRow({
+    required this.id,
+    required this.userId,
+    required this.loungeId,
+    this.bookingId,
+    this.refundRequestId,
+    required this.movementType,
+    required this.deltaAmount,
+    required this.balanceAfter,
+    required this.createdAt,
+  });
+
+  factory LoungeCreditLedgerRow.fromJson(Map<String, dynamic> json) {
+    return LoungeCreditLedgerRow(
+      id: _asString(json['id']),
+      userId: _asString(json['user_id']),
+      loungeId: _asString(json['lounge_id']),
+      bookingId: _asNullableString(json['booking_id']),
+      refundRequestId: _asNullableString(json['refund_request_id']),
+      movementType: _asString(json['movement_type']),
+      deltaAmount: _asDouble(json['delta_amount']),
+      balanceAfter: _asDouble(json['balance_after']),
+      createdAt: _asDateTime(json['created_at']),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'user_id': userId,
+    'lounge_id': loungeId,
+    'booking_id': bookingId,
+    'refund_request_id': refundRequestId,
+    'movement_type': movementType,
+    'delta_amount': deltaAmount,
+    'balance_after': balanceAfter,
+    'created_at': createdAt.toUtc().toIso8601String(),
+  };
+
+  @override
+  List<Object?> get props => [
+    id,
+    userId,
+    loungeId,
+    bookingId,
+    refundRequestId,
+    movementType,
+    deltaAmount,
+    balanceAfter,
+    createdAt,
+  ];
 }
 
 /// Typed row model for `public.lounge_reviews`.

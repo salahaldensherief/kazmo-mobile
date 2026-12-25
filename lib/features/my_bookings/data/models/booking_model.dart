@@ -32,6 +32,7 @@ class BookingModel extends Equatable {
   final DateTime startDateTime;
   final List<Map<String, dynamic>> canteenItems;
   final String? paymentMethod;
+  final bool depositPaid;
   final bool? isFirstBooking;
   final DateTime? checkedInAt;
   final String? cancellationReason;
@@ -71,6 +72,7 @@ class BookingModel extends Equatable {
     required this.startDateTime,
     this.canteenItems = const [],
     this.paymentMethod,
+    this.depositPaid = false,
     this.isFirstBooking,
     this.checkedInAt,
     this.cancellationReason,
@@ -116,6 +118,7 @@ class BookingModel extends Equatable {
     startDateTime,
     canteenItems,
     paymentMethod,
+    depositPaid,
     isFirstBooking,
     checkedInAt,
     cancellationReason,

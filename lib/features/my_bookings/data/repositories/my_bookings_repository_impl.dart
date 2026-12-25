@@ -9,6 +9,7 @@ import '../../domain/entities/booking_timeline_item.dart';
 import '../../domain/repositories/my_bookings_repository.dart';
 import '../datasources/remote/my_bookings_remote_data_source.dart';
 import '../models/booking_model.dart';
+import '../models/refund_request_model.dart';
 
 class MyBookingsRepositoryImpl
     with RepositoryHelper
@@ -77,10 +78,15 @@ class MyBookingsRepositoryImpl
   @override
   Future<Either<Failure, void>> cancelBooking(
     String bookingId,
-    String reason,
-  ) async {
+    String reason, {
+    String refundMethod = 'cash_at_lounge',
+  }) async {
     final result = await callRepository(
-      () => _remoteDataSource.cancelBooking(bookingId, reason),
+      () => _remoteDataSource.cancelBooking(
+        bookingId,
+        reason,
+        refundMethod: refundMethod,
+      ),
     );
     if (result.isRight()) {
       await _cacheLocalDataSource.invalidateMyBookings();
@@ -95,5 +101,10 @@ class MyBookingsRepositoryImpl
     return await callRepository(
       () => _remoteDataSource.getBookingTimeline(bookingId),
     );
+  }
+
+  @override
+  Future<Either<Failure, List<RefundRequestModel>>> getMyRefundRequests() {
+    return callRepository(() => _remoteDataSource.getMyRefundRequests());
   }
 }

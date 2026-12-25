@@ -56,6 +56,7 @@ class BookingJsonDecoder {
       startDateTime: dates.startDateTime,
       canteenItems: BookingItemsDecoder.decode(json),
       paymentMethod: json['payment_method']?.toString(),
+      depositPaid: json['deposit_paid'] == true,
       isFirstBooking: json['is_first_booking'] as bool?,
       checkedInAt: dates.optional('checked_in_at'),
       cancellationReason: json['cancellation_reason']?.toString(),

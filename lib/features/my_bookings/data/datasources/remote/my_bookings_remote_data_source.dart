@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:playspot/core/models/paginated_response.dart';
 import '../../models/booking_model.dart';
 import '../../models/booking_timeline_item_model.dart';
+import '../../models/refund_request_model.dart';
 
 abstract class MyBookingsRemoteDataSource {
   Future<List<BookingModel>> getMyBookings();
@@ -10,8 +11,13 @@ abstract class MyBookingsRemoteDataSource {
     int page = 1,
     int pageSize = 20,
   });
-  Future<void> cancelBooking(String bookingId, String reason);
+  Future<void> cancelBooking(
+    String bookingId,
+    String reason, {
+    String refundMethod = 'cash_at_lounge',
+  });
   Future<List<BookingTimelineItemModel>> getBookingTimeline(String bookingId);
+  Future<List<RefundRequestModel>> getMyRefundRequests();
 }
 
 class MyBookingsRemoteDataSourceImpl implements MyBookingsRemoteDataSource {
@@ -60,14 +66,44 @@ class MyBookingsRemoteDataSourceImpl implements MyBookingsRemoteDataSource {
   }
 
   @override
-  Future<void> cancelBooking(String bookingId, String reason) async {
+  Future<void> cancelBooking(
+    String bookingId,
+    String reason, {
+    String refundMethod = 'cash_at_lounge',
+  }) async {
     final userId = _client.auth.currentUser?.id;
     if (userId == null) throw const AuthException("User not logged in");
 
     await _client.rpc(
       'cancel_my_booking',
-      params: {'p_booking_id': bookingId, 'p_reason': reason.trim()},
+      params: {
+        'p_booking_id': bookingId,
+        'p_reason': reason.trim(),
+        'p_refund_method': refundMethod,
+      },
     );
+  }
+
+  @override
+  Future<List<RefundRequestModel>> getMyRefundRequests() async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) throw const AuthException("User not logged in");
+
+    final response = await _client
+        .from('customer_refund_requests')
+        .select(
+          'id, booking_id, amount, refund_method, status, rejection_reason, created_at',
+        )
+        .eq('user_id', userId)
+        .order('created_at', ascending: false)
+        .limit(50);
+
+    return (response as List)
+        .map(
+          (e) =>
+              RefundRequestModel.fromJson(Map<String, dynamic>.from(e as Map)),
+        )
+        .toList();
   }
 
   @override

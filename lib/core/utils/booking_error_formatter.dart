@@ -80,6 +80,12 @@ String getBookingErrorMessage(Object error, bool isEnglish) {
         : 'إحدى الإضافات المختارة لم تعد متاحة حالياً.';
   }
 
+  if (message.contains('active_bookings_cap_reached')) {
+    return isEnglish
+        ? 'You can have at most 2 active bookings at a time. Cancel or complete one of your current bookings (see My Bookings) before creating a new one.'
+        : 'الحد الأقصى حجزان نشطان (2) في الوقت نفسه. لديك حجوزات نشطة بالفعل — يُرجى إلغاء أحدها أو إتمامه من صفحة حجوزاتي قبل إنشاء حجز جديد.';
+  }
+
   if (message.contains('booking_lead_time_too_short')) {
     return 'يجب أن يكون موعد بداية الحجز بعد ساعة واحدة على الأقل من الوقت الحالي.';
   }

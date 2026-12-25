@@ -15,6 +15,7 @@ import 'package:playspot/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:playspot/art_core/widgets/shimmer/kazmo_skeleton.dart';
 import 'package:playspot/features/my_bookings/presentation/widgets/cancel_booking_reason_dialog.dart';
 import 'package:playspot/features/my_bookings/presentation/widgets/my_bookings_list.dart';
+import 'package:playspot/features/my_bookings/presentation/widgets/refund_requests_section.dart';
 
 import 'my_bookings_cubit.dart';
 import 'my_bookings_state.dart';
@@ -138,12 +139,32 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     BuildContext context,
     String bookingId,
   ) async {
+    final cubit = context.read<MyBookingsCubit>();
+    final matching = cubit.state.upcomingBookings.where(
+      (b) => b.id == bookingId,
+    );
+    final booking = matching.isNotEmpty ? matching.first : null;
+    // Only ask the refund question when money was actually paid.
+    final isPrepaid =
+        booking != null &&
+        (booking.depositPaid ||
+            booking.paymentStatus == 'paid' ||
+            booking.paymentStatus == 'partial');
+    var chosenRefundMethod = 'cash_at_lounge';
+
     final reason = await showDialog<String>(
       context: context,
-      builder: (_) => const CancelBookingReasonDialog(),
+      builder: (_) => CancelBookingReasonDialog(
+        isPrepaid: isPrepaid,
+        onRefundMethodSelected: (method) => chosenRefundMethod = method,
+      ),
     );
     if (!context.mounted || reason == null) return;
-    await context.read<MyBookingsCubit>().cancelBooking(bookingId, reason);
+    await cubit.cancelBooking(
+      bookingId,
+      reason,
+      refundMethod: isPrepaid ? chosenRefundMethod : 'cash_at_lounge',
+    );
   }
 
   @override
@@ -232,7 +253,8 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                           current.cancellingBookingId ||
                       previous.upcomingBookings != current.upcomingBookings ||
                       previous.pastBookings != current.pastBookings ||
-                      previous.cancelledBookings != current.cancelledBookings,
+                      previous.cancelledBookings != current.cancelledBookings ||
+                      previous.refundRequests != current.refundRequests,
                   builder: (context, state) {
                     final allEmpty =
                         state.upcomingBookings.isEmpty &&
@@ -287,7 +309,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                       ),
                     };
 
-                    return MyBookingsList(
+                    final list = MyBookingsList(
                       bookings: bookings,
                       emptyTitle: emptyTitle,
                       emptyIcon: emptyIcon,
@@ -302,6 +324,17 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
                       onCancelBooking: (id) =>
                           _showCancelConfirmation(context, id),
                     );
+
+                    if (_selectedTab == 2 && state.refundRequests.isNotEmpty) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          RefundRequestsSection(requests: state.refundRequests),
+                          Expanded(child: list),
+                        ],
+                      );
+                    }
+                    return list;
                   },
                 ),
               ),
