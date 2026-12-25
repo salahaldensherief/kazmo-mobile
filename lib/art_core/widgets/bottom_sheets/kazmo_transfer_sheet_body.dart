@@ -30,6 +30,7 @@ class KazmoTransferSheetBody extends StatelessWidget {
   final VoidCallback? onCopy;
   final double amount;
   final double? originalAmount;
+  final String? depositNote;
   final Widget senderField;
   final Widget referenceField;
   final Widget uploadBox;
@@ -50,6 +51,7 @@ class KazmoTransferSheetBody extends StatelessWidget {
     this.methodSelector,
     this.onCopy,
     this.originalAmount,
+    this.depositNote,
     this.onWhatsApp,
     this.onSubmit,
     this.submitEnabled = true,
@@ -62,6 +64,7 @@ class KazmoTransferSheetBody extends StatelessWidget {
     final banner = holdBanner;
     final selector = methodSelector;
     final original = originalAmount;
+    final note = depositNote;
     final hasDiscount = original != null && original > amount;
 
     return SingleChildScrollView(
@@ -147,6 +150,14 @@ class KazmoTransferSheetBody extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (note != null && note.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacingTokens.s8),
+                  AppText(
+                    text: note,
+                    variant: AppTextVariant.caption,
+                    color: tokens.ink2,
+                  ),
+                ],
               ],
             ),
           ),
