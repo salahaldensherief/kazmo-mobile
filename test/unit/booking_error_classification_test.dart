@@ -32,4 +32,26 @@ void main() {
       contains('session is invalid'),
     );
   });
+
+  test(
+    'LOUNGE_PAYMENT_DESTINATION_NOT_CONFIGURED returns plain Arabic Fusha message',
+    () {
+      const expected =
+          'لم تُكمل الصالة إعداد بيانات الدفع بعد، ولا يمكنها استقبال التحويلات حالياً.';
+      expect(
+        getBookingErrorMessage(
+          'PostgrestException: LOUNGE_PAYMENT_DESTINATION_NOT_CONFIGURED',
+          false,
+        ),
+        expected,
+      );
+      expect(
+        getBookingErrorMessage(
+          'PostgrestException: LOUNGE_PAYMENT_DESTINATION_NOT_CONFIGURED',
+          true,
+        ),
+        expected,
+      );
+    },
+  );
 }

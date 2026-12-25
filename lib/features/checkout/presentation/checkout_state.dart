@@ -19,6 +19,8 @@ class CheckoutState extends Equatable {
   final bool hasVodafoneCash;
   final bool hasInstaPay;
   final int completedBookingsCount;
+  final int cashUnlockThreshold;
+  final int remainingBookingsForCash;
   final String? cashDisabledReason;
   final String? senderWalletNumber;
   final String? transactionReference;
@@ -45,6 +47,12 @@ class CheckoutState extends Equatable {
       serverQuote?['reservation_deposit']?['required'] == true;
   bool get serverPaymentAfterPlayAllowed =>
       serverQuote?['payment_after_play_allowed'] == true;
+  double? get serverLoungeCreditBalance =>
+      (serverQuote?['lounge_credit_balance'] as num?)?.toDouble();
+  double? get serverCreditApplied =>
+      (serverQuote?['credit_applied'] as num?)?.toDouble();
+  double? get serverPayableAfterCredit =>
+      (serverQuote?['payable_after_credit'] as num?)?.toDouble();
 
   bool get hasAnyTransferChannel => hasVodafoneCash || hasInstaPay;
 
@@ -54,19 +62,27 @@ class CheckoutState extends Equatable {
     PaymentMethod.cash => allowCashPayment && isCashEnabled,
   };
 
-  /// Transfer instructions use the accepted server deposit even for room-only
-  /// bookings. Missing/invalid required deposits must never become full payment.
+  /// Transfer instructions use the accepted server deposit (capped at the
+  /// payable amount after lounge credit), or the payable amount after lounge
+  /// credit when no deposit is required. Missing/invalid required deposits must
+  /// never become full payment.
   double? get serverTransferAmount {
     final total = serverFinalTotal;
     if (total == null || !total.isFinite || total < 0) return null;
-    if (!serverDepositRequired) return total;
+    final rawPayable = serverPayableAfterCredit;
+    final payable = rawPayable != null && rawPayable.isFinite && rawPayable >= 0
+        ? (rawPayable <= total ? rawPayable : total)
+        : total;
+    if (!serverDepositRequired) return payable;
+    if (payable == 0) return 0;
     final deposit = serverDeposit;
-    return deposit != null &&
-            deposit.isFinite &&
-            deposit > 0 &&
-            deposit <= total
-        ? deposit
-        : null;
+    if (deposit == null ||
+        !deposit.isFinite ||
+        deposit <= 0 ||
+        deposit > total) {
+      return null;
+    }
+    return deposit <= payable ? deposit : payable;
   }
 
   // Hold Timer fields
@@ -91,10 +107,12 @@ class CheckoutState extends Equatable {
     this.selectedVoucher,
     this.discountAmount = 0,
     this.allowCashPayment = true,
-    this.isCashEnabled = true,
+    this.isCashEnabled = false,
     this.hasVodafoneCash = true,
     this.hasInstaPay = true,
     this.completedBookingsCount = 0,
+    this.cashUnlockThreshold = 3,
+    this.remainingBookingsForCash = 3,
     this.cashDisabledReason,
     this.senderWalletNumber,
     this.transactionReference,
@@ -135,6 +153,8 @@ class CheckoutState extends Equatable {
     bool? hasVodafoneCash,
     bool? hasInstaPay,
     int? completedBookingsCount,
+    int? cashUnlockThreshold,
+    int? remainingBookingsForCash,
     String? cashDisabledReason,
     String? senderWalletNumber,
     String? transactionReference,
@@ -180,6 +200,9 @@ class CheckoutState extends Equatable {
       hasInstaPay: hasInstaPay ?? this.hasInstaPay,
       completedBookingsCount:
           completedBookingsCount ?? this.completedBookingsCount,
+      cashUnlockThreshold: cashUnlockThreshold ?? this.cashUnlockThreshold,
+      remainingBookingsForCash:
+          remainingBookingsForCash ?? this.remainingBookingsForCash,
       cashDisabledReason: cashDisabledReason ?? this.cashDisabledReason,
       senderWalletNumber: clearTransferDraft
           ? null
@@ -236,6 +259,8 @@ class CheckoutState extends Equatable {
     hasVodafoneCash,
     hasInstaPay,
     completedBookingsCount,
+    cashUnlockThreshold,
+    remainingBookingsForCash,
     cashDisabledReason,
     senderWalletNumber,
     transactionReference,

@@ -14,7 +14,14 @@ import 'package:kazmo/art_core/widgets/text_field/app_text_field.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 
 class CancelBookingReasonDialog extends StatefulWidget {
-  const CancelBookingReasonDialog({super.key});
+  final bool isPrepaid;
+  final ValueChanged<String>? onRefundMethodSelected;
+
+  const CancelBookingReasonDialog({
+    super.key,
+    this.isPrepaid = false,
+    this.onRefundMethodSelected,
+  });
 
   @override
   State<CancelBookingReasonDialog> createState() =>
@@ -24,7 +31,10 @@ class CancelBookingReasonDialog extends StatefulWidget {
 class _CancelBookingReasonDialogState extends State<CancelBookingReasonDialog> {
   final _detailsController = TextEditingController();
   String? _selectedReason;
+  // Never preselect: the player must explicitly choose credit or cash.
+  String? _selectedRefundMethod;
   bool _showError = false;
+  bool _showRefundError = false;
 
   static const _reasons = [
     AppStrings.cancelReasonEmergency,
@@ -47,6 +57,14 @@ class _CancelBookingReasonDialogState extends State<CancelBookingReasonDialog> {
     if (reason == null || reason.isEmpty) {
       setState(() => _showError = true);
       return;
+    }
+    if (widget.isPrepaid) {
+      final refundMethod = _selectedRefundMethod;
+      if (refundMethod == null) {
+        setState(() => _showRefundError = true);
+        return;
+      }
+      widget.onRefundMethodSelected?.call(refundMethod);
     }
     Navigator.of(context).pop(reason);
   }
@@ -142,6 +160,47 @@ class _CancelBookingReasonDialogState extends State<CancelBookingReasonDialog> {
                           variant: AppTextVariant.caption,
                           color: tokens.danger,
                         ),
+                        const SizedBox(height: AppSpacingTokens.s8),
+                      ],
+                      if (widget.isPrepaid) ...[
+                        const SizedBox(height: AppSpacingTokens.s8),
+                        AppText(
+                          text: AppStrings.cancelRefundMethodQuestion.tr(),
+                          variant: AppTextVariant.bodyStrong,
+                          color: tokens.ink,
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s4),
+                        AppText(
+                          text: AppStrings.cancelRefundLoungeNotice.tr(),
+                          variant: AppTextVariant.caption,
+                          color: tokens.ink2,
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s8),
+                        _ReasonOption(
+                          reasonKey: AppStrings.cancelRefundMethodCredit,
+                          selected: _selectedRefundMethod == 'lounge_credit',
+                          onTap: () => setState(() {
+                            _selectedRefundMethod = 'lounge_credit';
+                            _showRefundError = false;
+                          }),
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s8),
+                        _ReasonOption(
+                          reasonKey: AppStrings.cancelRefundMethodCash,
+                          selected: _selectedRefundMethod == 'cash_at_lounge',
+                          onTap: () => setState(() {
+                            _selectedRefundMethod = 'cash_at_lounge';
+                            _showRefundError = false;
+                          }),
+                        ),
+                        if (_showRefundError) ...[
+                          const SizedBox(height: AppSpacingTokens.s8),
+                          AppText(
+                            text: AppStrings.cancelRefundMethodRequired.tr(),
+                            variant: AppTextVariant.caption,
+                            color: tokens.danger,
+                          ),
+                        ],
                         const SizedBox(height: AppSpacingTokens.s8),
                       ],
                     ],

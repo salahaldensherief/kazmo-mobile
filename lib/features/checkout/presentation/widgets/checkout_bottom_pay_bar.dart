@@ -67,6 +67,7 @@ class _PayBarContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final finalPrice =
+        state.serverPayableAfterCredit ??
         state.serverFinalTotal ??
         params.calculateFinalPrice(state.discountAmount);
     final transferAmount = state.serverTransferAmount;

@@ -19,7 +19,6 @@ import 'package:kazmo/features/booking/data/models/booking_params.dart';
 import 'package:kazmo/features/booking/data/repositories/booking_repository_impl.dart';
 import 'package:kazmo/features/booking/presentation/widgets/price_changed_bottom_sheet.dart';
 import 'package:kazmo/features/checkout/data/repositories/checkout_repository_impl.dart';
-import 'package:kazmo/features/checkout/domain/usecases/get_checkout_bookings_count_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/manage_checkout_hold_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/quote_checkout_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/submit_checkout_usecase.dart';
@@ -30,7 +29,6 @@ import 'package:kazmo/features/checkout/presentation/widgets/checkout_bottom_pay
 import 'package:kazmo/features/checkout/presentation/widgets/vodafone_cash_bottom_sheet.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
-import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -43,8 +41,6 @@ class _MockParams extends Mock implements CheckoutParams {}
 
 class _MockBookingRemoteDataSource extends Mock
     implements BookingRemoteDataSource {}
-
-class _MockProfileRepository extends Mock implements ProfileRepository {}
 
 class _MockPreferenceManager extends Mock implements PreferenceManager {}
 
@@ -395,19 +391,12 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       final remote = _MockBookingRemoteDataSource();
-      final profileRepo = _MockProfileRepository();
       final prefs = _MockPreferenceManager();
       final storage = _MockStorageService();
 
       final bookingRepo = BookingRepositoryImpl(remote);
-      final checkoutRepo = CheckoutRepositoryImpl(
-        bookingRepo,
-        profileRepo,
-        prefs,
-        storage,
-      );
+      final checkoutRepo = CheckoutRepositoryImpl(bookingRepo, prefs, storage);
       final cubit = CheckoutCubit(
-        GetCheckoutBookingsCountUseCase(checkoutRepo),
         QuoteCheckoutUseCase(checkoutRepo),
         SubmitCheckoutUseCase(checkoutRepo),
         ManageCheckoutHoldUseCase(checkoutRepo),
@@ -525,7 +514,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
       await tester.pump();
       expect(cubit.state.serverFinalTotal, 120);
 

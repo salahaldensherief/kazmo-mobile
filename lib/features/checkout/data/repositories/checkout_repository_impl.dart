@@ -6,25 +6,18 @@ import 'package:kazmo/core/error/failures.dart';
 import 'package:kazmo/core/services/supabase_storage_service.dart';
 import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
 import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
-import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import '../../domain/repositories/checkout_repository.dart';
 
 class CheckoutRepositoryImpl implements CheckoutRepository {
   final BookingRepository _bookingRepository;
-  final ProfileRepository _profileRepository;
   final PreferenceManager _preferenceManager;
   final StorageService _storageService;
 
   const CheckoutRepositoryImpl(
     this._bookingRepository,
-    this._profileRepository,
     this._preferenceManager,
     this._storageService,
   );
-
-  @override
-  Future<Either<Failure, int>> getTotalBookingsCount() =>
-      _profileRepository.getTotalBookingsCount();
 
   @override
   Future<Either<Failure, Map<String, dynamic>>> quoteBookingCheckout({

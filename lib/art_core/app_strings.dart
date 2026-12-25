@@ -215,6 +215,26 @@ class AppStrings {
   // New Strings
   static const String cancelBookingTitle = "cancelBookingTitle";
   static const String cancelBookingSubtitle = "cancelBookingSubtitle";
+  static const String cancelRefundMethodQuestion = "cancelRefundMethodQuestion";
+  static const String cancelRefundLoungeNotice = "cancelRefundLoungeNotice";
+  static const String cancelRefundMethodCredit = "cancelRefundMethodCredit";
+  static const String cancelRefundMethodCash = "cancelRefundMethodCash";
+  static const String cancelRefundMethodRequired = "cancelRefundMethodRequired";
+  static const String refundRequestsSectionTitle = "refundRequestsSectionTitle";
+  static const String refundRequestsLoungeNotice = "refundRequestsLoungeNotice";
+  static const String refundStatusPending = "refundStatusPending";
+  static const String refundStatusSettledByCredit =
+      "refundStatusSettledByCredit";
+  static const String refundStatusReturned = "refundStatusReturned";
+  static const String refundStatusRejected = "refundStatusRejected";
+  static const String refundMethodCreditLabel = "refundMethodCreditLabel";
+  static const String refundMethodCashLabel = "refundMethodCashLabel";
+  static const String refundRejectionReasonLabel = "refundRejectionReasonLabel";
+  static const String checkoutLoungeCreditBalance =
+      "checkoutLoungeCreditBalance";
+  static const String checkoutCreditAppliedLabel = "checkoutCreditAppliedLabel";
+  static const String checkoutPayableAfterCreditLabel =
+      "checkoutPayableAfterCreditLabel";
   static const String cancelReasonPrompt = "cancelReasonPrompt";
   static const String cancelReasonEmergency = "cancelReasonEmergency";
   static const String cancelReasonCannotArrive = "cancelReasonCannotArrive";
@@ -259,6 +279,11 @@ class AppStrings {
   static const String sendBookingRequestWithPrice =
       "sendBookingRequestWithPrice";
   static const String cashDisabledFirstTime = "cashDisabledFirstTime";
+  static const String cashDisabledRemainingOne = "cashDisabledRemainingOne";
+  static const String cashDisabledRemainingTwo = "cashDisabledRemainingTwo";
+  static const String cashDisabledRemainingMany = "cashDisabledRemainingMany";
+  static const String cashDisabledByLounge = "cashDisabledByLounge";
+  static const String loungeRequiresPrepayment = "loungeRequiresPrepayment";
   static const String prepaidLatePolicyNotice = "prepaidLatePolicyNotice";
   static const String cashLatePolicyNotice = "cashLatePolicyNotice";
   static const String loungeWalletNumber = "loungeWalletNumber";
@@ -978,6 +1003,9 @@ class AppStrings {
   static const String bookingSlotsOpen = "bookingSlotsOpen";
   static const String bookingNoSlotsTitle = "bookingNoSlotsTitle";
   static const String bookingNoSlotsBody = "bookingNoSlotsBody";
+  static const String bookingLeadTimeTooShort = "bookingLeadTimeTooShort";
+  static const String bookingLeadTimeCutoffNotice =
+      "bookingLeadTimeCutoffNotice";
   static const String bookingJoinWaitlist = "bookingJoinWaitlist";
   static const String bookingDurationLimitOneHour =
       "bookingDurationLimitOneHour";
@@ -1165,6 +1193,10 @@ class AppStrings {
   static const String openTimeUnavailable = "openTimeUnavailable";
   static const String openTimeBookingFailed = "openTimeBookingFailed";
   static const String extensionEstimateHint = "extensionEstimateHint";
+  static const String checkoutRemainingAtLoungeLabel =
+      "checkoutRemainingAtLoungeLabel";
+  static const String checkoutDepositDeductedNote =
+      "checkoutDepositDeductedNote";
   static const String openTimeRateNotSet = "openTimeRateNotSet";
   static const String openTimePayAtCloseNote = "openTimePayAtCloseNote";
   static const String openTimeRatePerHour = "openTimeRatePerHour";

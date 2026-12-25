@@ -455,7 +455,9 @@ class BookingCubit extends Cubit<BookingState> {
         time,
       );
 
-      if (slotDateTime.isBefore(venueNow.add(const Duration(minutes: 5)))) {
+      if (slotDateTime.isBefore(
+        venueNow.add(OperationalSlotClock.minimumBookingLeadTime),
+      )) {
         return;
       }
     }

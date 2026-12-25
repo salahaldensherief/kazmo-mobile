@@ -11,7 +11,6 @@ import 'package:kazmo/core/services/supabase_storage_service.dart';
 import 'package:kazmo/features/booking/data/models/booking_params.dart';
 import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
 import 'package:kazmo/features/checkout/data/repositories/checkout_repository_impl.dart';
-import 'package:kazmo/features/checkout/domain/usecases/get_checkout_bookings_count_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/manage_checkout_hold_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/quote_checkout_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/submit_checkout_usecase.dart';
@@ -21,11 +20,8 @@ import 'package:kazmo/features/checkout/presentation/checkout_state.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
-import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 
 class MockBookingRepository extends Mock implements BookingRepository {}
-
-class MockProfileRepository extends Mock implements ProfileRepository {}
 
 class MockPreferenceManager extends Mock implements PreferenceManager {}
 
@@ -47,24 +43,20 @@ void main() {
   });
 
   late MockBookingRepository bookingRepository;
-  late MockProfileRepository profileRepository;
   late MockPreferenceManager preferenceManager;
   late MockStorageService storageService;
   late CheckoutCubit cubit;
 
   setUp(() {
     bookingRepository = MockBookingRepository();
-    profileRepository = MockProfileRepository();
     preferenceManager = MockPreferenceManager();
     storageService = MockStorageService();
     final repository = CheckoutRepositoryImpl(
       bookingRepository,
-      profileRepository,
       preferenceManager,
       storageService,
     );
     cubit = CheckoutCubit(
-      GetCheckoutBookingsCountUseCase(repository),
       QuoteCheckoutUseCase(repository),
       SubmitCheckoutUseCase(repository),
       ManageCheckoutHoldUseCase(repository),
@@ -129,7 +121,7 @@ void main() {
         if (voucher == 'SECOND') return second.future;
         return Future.value(const Right({'final_total': 100}));
       });
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
       final older = cubit.applyVoucher('FIRST');
       final newer = cubit.applyVoucher('SECOND');
       second.complete(
@@ -467,6 +459,7 @@ void main() {
         () => bookingRepository.releaseBookingHold(any()),
       ).thenAnswer((_) async => const Right(null));
       final quote = Completer<Either<Failure, Map<String, dynamic>>>();
+      final quote2 = Completer<Either<Failure, Map<String, dynamic>>>();
       when(
         () => bookingRepository.quoteBookingCheckout(
           holdToken: any(named: 'holdToken'),
@@ -477,18 +470,14 @@ void main() {
       ).thenAnswer(
         (invocation) => invocation.namedArguments[#holdToken] == 'hold-token'
             ? quote.future
-            : Future.value(const Right({'final_total': 200})),
+            : quote2.future,
       );
-      final profile = Completer<Either<Failure, int>>();
-      when(
-        () => profileRepository.getTotalBookingsCount(),
-      ).thenAnswer((_) => profile.future);
-      final oldInit = cubit.initCheckout(first, completedBookingsCount: 1);
+      final oldInit = cubit.initCheckout(first);
       final newInit = cubit.initCheckout(second);
       quote.complete(const Right({'final_total': 100}));
       await oldInit;
       final staleTotal = cubit.state.serverFinalTotal;
-      profile.complete(const Right(1));
+      quote2.complete(const Right({'final_total': 200}));
       await newInit;
       expect(staleTotal, isNull);
       expect(cubit.state.serverFinalTotal, 200);
@@ -524,10 +513,10 @@ void main() {
         voucherCode: any(named: 'voucherCode'),
       ),
     ).thenAnswer((_) async => const Right({'final_total': 100}));
-    await cubit.initCheckout(first, completedBookingsCount: 1);
+    await cubit.initCheckout(first);
     await Future<void>.delayed(const Duration(milliseconds: 1100));
     verify(() => bookingRepository.releaseBookingHold('hold-token')).called(1);
-    await cubit.initCheckout(second, completedBookingsCount: 1);
+    await cubit.initCheckout(second);
     release.complete(const Right(null));
     await Future<void>.delayed(Duration.zero);
     expect(cubit.state.holdToken, 'replacement-hold');
@@ -599,7 +588,7 @@ void main() {
         when(
           () => bookingRepository.watchBookingStatus('existing'),
         ).thenAnswer((_) => const Stream<BookingModel>.empty());
-        await cubit.initCheckout(params, completedBookingsCount: 1);
+        await cubit.initCheckout(params);
         await cubit.processPayment(
           params,
           paymentMethod: 'manual_transfer',
@@ -660,7 +649,7 @@ void main() {
         when(
           () => bookingRepository.watchBookingStatus('postpay-booking'),
         ).thenAnswer((_) => const Stream<BookingModel>.empty());
-        await cubit.initCheckout(params, completedBookingsCount: 1);
+        await cubit.initCheckout(params);
         expect(cubit.state.serverPaymentAfterPlayAllowed, isTrue);
         await cubit.processPayment(params, paymentMethod: 'manual_transfer');
         expect(cubit.state.createdBookingId, 'postpay-booking');
@@ -714,7 +703,7 @@ void main() {
         when(
           () => bookingRepository.watchBookingStatus('new-price'),
         ).thenAnswer((_) => const Stream<BookingModel>.empty());
-        await cubit.initCheckout(params, completedBookingsCount: 1);
+        await cubit.initCheckout(params);
         await cubit.processPayment(params, paymentMethod: 'cash');
         await cubit.processPayment(params, paymentMethod: 'cash');
         expect(confirms, 1);
@@ -814,7 +803,7 @@ void main() {
           () => bookingRepository.watchBookingStatus('booking-ok'),
         ).thenAnswer((_) => const Stream<BookingModel>.empty());
 
-        await cubit.initCheckout(params, completedBookingsCount: 1);
+        await cubit.initCheckout(params);
         await cubit.extendHoldForTransfer(params);
 
         expect(cubit.state.holdToken, 'extended-token-30m');
@@ -904,7 +893,7 @@ void main() {
           () => bookingRepository.watchBookingStatus('booking-reacquired'),
         ).thenAnswer((_) => const Stream<BookingModel>.empty());
 
-        await cubit.initCheckout(params, completedBookingsCount: 1);
+        await cubit.initCheckout(params);
         await Future<void>.delayed(const Duration(milliseconds: 1200));
         expect(cubit.state.isHoldExpired, isTrue);
 
@@ -960,7 +949,7 @@ void main() {
           }),
         );
 
-        await cubit.initCheckout(params, completedBookingsCount: 1);
+        await cubit.initCheckout(params);
         await Future<void>.delayed(const Duration(milliseconds: 1200));
         expect(cubit.state.isHoldExpired, isTrue);
 
@@ -1046,7 +1035,7 @@ void main() {
         () => bookingRepository.watchBookingStatus('reconciled-booking-1'),
       ).thenAnswer((_) => const Stream<BookingModel>.empty());
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
       await cubit.processPayment(params, paymentMethod: 'cash');
 
       expect(cubit.state.status, CheckoutStatus.success);
@@ -1104,7 +1093,7 @@ void main() {
         ),
       ).thenAnswer((_) async => const Right(null));
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
       await cubit.processPayment(params, paymentMethod: 'cash');
 
       expect(cubit.state.status, CheckoutStatus.failure);

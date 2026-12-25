@@ -8,7 +8,6 @@ import 'package:kazmo/core/services/supabase_storage_service.dart';
 import 'package:kazmo/features/booking/data/models/booking_params.dart';
 import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
 import 'package:kazmo/features/checkout/data/repositories/checkout_repository_impl.dart';
-import 'package:kazmo/features/checkout/domain/usecases/get_checkout_bookings_count_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/manage_checkout_hold_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/quote_checkout_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/submit_checkout_usecase.dart';
@@ -17,12 +16,9 @@ import 'package:kazmo/features/checkout/presentation/checkout_cubit.dart';
 import 'package:kazmo/features/checkout/presentation/checkout_state.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
-import 'package:kazmo/features/profile/domain/repositories/profile_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _MockBookingRepository extends Mock implements BookingRepository {}
-
-class _MockProfileRepository extends Mock implements ProfileRepository {}
 
 class _MockPreferenceManager extends Mock implements PreferenceManager {}
 
@@ -39,25 +35,21 @@ void main() {
   });
 
   late _MockBookingRepository bookingRepository;
-  late _MockProfileRepository profileRepository;
   late _MockPreferenceManager preferenceManager;
   late _MockStorageService storageService;
   late CheckoutCubit cubit;
 
   setUp(() {
     bookingRepository = _MockBookingRepository();
-    profileRepository = _MockProfileRepository();
     preferenceManager = _MockPreferenceManager();
     storageService = _MockStorageService();
 
     final repository = CheckoutRepositoryImpl(
       bookingRepository,
-      profileRepository,
       preferenceManager,
       storageService,
     );
     cubit = CheckoutCubit(
-      GetCheckoutBookingsCountUseCase(repository),
       QuoteCheckoutUseCase(repository),
       SubmitCheckoutUseCase(repository),
       ManageCheckoutHoldUseCase(repository),
@@ -71,7 +63,14 @@ void main() {
         extraItems: any(named: 'extraItems'),
         voucherCode: any(named: 'voucherCode'),
       ),
-    ).thenAnswer((_) async => const Right({'final_total': 100.0}));
+    ).thenAnswer(
+      (_) async => const Right({
+        'final_total': 100.0,
+        'completed_bookings_at_lounge': 3,
+        'remaining_bookings_for_cash': 0,
+        'cash_available': true,
+      }),
+    );
     when(
       () => bookingRepository.releaseBookingHold(any()),
     ).thenAnswer((_) async => const Right(null));
@@ -133,7 +132,7 @@ void main() {
         allowCashPayment: false,
       );
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
 
       expect(cubit.state.selectedMethod, PaymentMethod.instaPay);
       expect(cubit.state.hasVodafoneCash, isFalse);
@@ -153,7 +152,7 @@ void main() {
         allowCashPayment: false,
       );
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
 
       expect(cubit.state.selectedMethod, PaymentMethod.vodafoneCash);
       expect(cubit.state.hasVodafoneCash, isTrue);
@@ -173,7 +172,7 @@ void main() {
         allowCashPayment: false,
       );
 
-      await cubit.initCheckout(params, completedBookingsCount: 1);
+      await cubit.initCheckout(params);
 
       expect(cubit.state.selectedMethod, PaymentMethod.vodafoneCash);
       expect(cubit.state.hasVodafoneCash, isTrue);
@@ -196,7 +195,7 @@ void main() {
         allowCashPayment: true,
       );
 
-      await cubit.initCheckout(cashParams, completedBookingsCount: 1);
+      await cubit.initCheckout(cashParams);
       expect(cubit.state.hasAnyTransferChannel, isFalse);
       expect(cubit.state.selectedMethod, PaymentMethod.vodafoneCash);
       expect(cubit.state.isMethodSupported(PaymentMethod.vodafoneCash), isTrue);
@@ -212,7 +211,7 @@ void main() {
         instaPayAccount: null,
         allowCashPayment: false,
       );
-      await cubit.initCheckout(noCashParams, completedBookingsCount: 1);
+      await cubit.initCheckout(noCashParams);
       expect(cubit.state.hasAnyTransferChannel, isFalse);
       expect(cubit.state.allowCashPayment, isFalse);
       expect(cubit.state.selectedMethod, PaymentMethod.vodafoneCash);

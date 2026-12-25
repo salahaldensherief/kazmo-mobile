@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
+import 'package:kazmo/core/utils/booking_error_formatter.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 import '../checkout_cubit.dart';
@@ -28,6 +29,8 @@ class CheckoutPaymentMethodsSection extends StatelessWidget {
           previous.isCashEnabled != current.isCashEnabled ||
           previous.hasVodafoneCash != current.hasVodafoneCash ||
           previous.hasInstaPay != current.hasInstaPay ||
+          previous.remainingBookingsForCash !=
+              current.remainingBookingsForCash ||
           previous.cashDisabledReason != current.cashDisabledReason,
       builder: (context, state) {
         final disabledReason = state.cashDisabledReason;
@@ -89,9 +92,15 @@ class CheckoutPaymentMethodsSection extends StatelessWidget {
         }
 
         if (state.allowCashPayment) {
-          final reason = disabledReason != null && disabledReason.isNotEmpty
+          final reason = disabledReason == null || disabledReason.isEmpty
+              ? formatCashRemainingBookingsMessage(
+                  state.remainingBookingsForCash,
+                )
+              : (disabledReason == AppStrings.activityDepositTransferReason ||
+                    disabledReason == AppStrings.cashDisabledByLounge ||
+                    disabledReason == AppStrings.loungeRequiresPrepayment)
               ? disabledReason.tr()
-              : AppStrings.cashDisabledFirstTime.tr();
+              : disabledReason;
           addCard(
             CheckoutPaymentMethodCard(
               title: AppStrings.cashAtLounge.tr(),
