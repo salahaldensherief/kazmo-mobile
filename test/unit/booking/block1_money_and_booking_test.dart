@@ -19,7 +19,6 @@ import 'package:playspot/features/booking/domain/strategies/booking_slot_strateg
 import 'package:playspot/features/booking/domain/usecases/join_booking_waitlist_usecase.dart';
 import 'package:playspot/features/booking/presentation/booking_cubit.dart';
 import 'package:playspot/features/checkout/domain/repositories/checkout_repository.dart';
-import 'package:playspot/features/checkout/domain/usecases/get_checkout_bookings_count_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/manage_checkout_hold_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/quote_checkout_usecase.dart';
 import 'package:playspot/features/checkout/domain/usecases/submit_checkout_usecase.dart';
@@ -83,9 +82,6 @@ void main() {
           addTearDown(streamController.close);
 
           when(
-            () => repo.getTotalBookingsCount(),
-          ).thenAnswer((_) async => const Right(1));
-          when(
             () => repo.quoteBookingCheckout(
               holdToken: any(named: 'holdToken'),
               roomRequests: any(named: 'roomRequests'),
@@ -123,7 +119,6 @@ void main() {
           ).thenAnswer((_) => streamController.stream);
 
           final cubit = CheckoutCubit(
-            GetCheckoutBookingsCountUseCase(repo),
             QuoteCheckoutUseCase(repo),
             SubmitCheckoutUseCase(repo),
             ManageCheckoutHoldUseCase(repo),
@@ -151,7 +146,7 @@ void main() {
             holdExpiresAt: DateTime.now().add(const Duration(minutes: 10)),
           );
 
-          await cubit.initCheckout(params, completedBookingsCount: 1);
+          await cubit.initCheckout(params);
           await cubit.processPayment(
             params,
             isArabic: false,

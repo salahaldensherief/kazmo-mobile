@@ -1,3 +1,15 @@
+/// Plain Arabic (Fusha) explanation of how many completed bookings remain
+/// before cash payment unlocks at the current lounge.
+String formatCashRemainingBookingsMessage(int remaining) {
+  if (remaining <= 1) {
+    return 'يتبقّى حجز مكتمل واحد في هذه الصالة لتفعيل الدفع نقداً.';
+  }
+  if (remaining == 2) {
+    return 'يتبقّى حجزان مكتملان في هذه الصالة لتفعيل الدفع نقداً.';
+  }
+  return 'يتبقّى $remaining حجوزات مكتملة في هذه الصالة لتفعيل الدفع نقداً.';
+}
+
 /// Translates database and booking errors into localized user-friendly messages.
 String getBookingErrorMessage(Object error, bool isEnglish) {
   final message = error.toString().toLowerCase();
@@ -29,11 +41,22 @@ String getBookingErrorMessage(Object error, bool isEnglish) {
         : 'هذه الصالة موقوفة حالياً.';
   }
 
-  if (message.contains('cash payment is disabled for this lounge') ||
+  if (message.contains('cash_payment_disabled') ||
+      message.contains('cash payment is disabled for this lounge') ||
       message.contains('cash_disabled')) {
-    return isEnglish
-        ? 'Cash payment is disabled for this lounge.'
-        : 'الدفع الكاش غير متاح في هذه الصالة.';
+    return 'الدفع نقداً غير متاح في هذه الصالة.';
+  }
+
+  if (message.contains('cash_requires_prepayment')) {
+    return 'هذه الصالة تتطلب الدفع المسبق دائماً، ولا يتاح الدفع نقداً فيها.';
+  }
+
+  if (message.contains('cash_requires_completed_bookings')) {
+    final match = RegExp(
+      r'cash_requires_completed_bookings[:\s]+(\d+)',
+    ).firstMatch(message);
+    final remaining = int.tryParse(match?.group(1) ?? '') ?? 3;
+    return formatCashRemainingBookingsMessage(remaining);
   }
 
   if (message.contains('booking_hold_expired') ||
