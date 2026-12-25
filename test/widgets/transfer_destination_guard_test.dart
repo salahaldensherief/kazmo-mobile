@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -80,22 +78,25 @@ void main() {
     );
 
     testWidgets(
-      'pending settings stay disabled then enable configured destination $language',
+      'never falls back to platform support settings when lounge destination is missing $language',
       (tester) async {
-        final pending = Completer<Map<String, dynamic>>();
         final support = _Support();
-        when(
-          () => support.getSupportSettings(),
-        ).thenAnswer((_) => pending.future);
+        when(() => support.getSupportSettings()).thenAnswer(
+          (_) async => {
+            'vodafone_cash_number': '01000000000',
+            'instapay_account': 'platform@instapay',
+          },
+        );
         sl.registerSingleton<SupportRemoteDataSource>(support);
         await _show(tester, language);
         expect(_submitButton(tester).behavior.isEnabled, isFalse);
-        pending.complete({
-          'instapay_account': 'local-synthetic@example.invalid',
-        });
-        await tester.pumpAndSettle();
-        expect(_submitButton(tester).behavior.isEnabled, isTrue);
-        expect(find.text('local-synthetic@example.invalid'), findsOneWidget);
+        expect(find.text('01000000000'), findsNothing);
+        expect(find.text('platform@instapay'), findsNothing);
+        expect(
+          find.text(AppStrings.transferDestinationUnavailable.tr()),
+          findsOneWidget,
+        );
+        verifyNever(() => support.getSupportSettings());
       },
     );
   }

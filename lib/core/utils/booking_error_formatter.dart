@@ -76,6 +76,10 @@ String getBookingErrorMessage(Object error, bool isEnglish) {
         : 'أول حجز يجب تأكيده بتحويل مسبق عبر المحفظة أو InstaPay.';
   }
 
+  if (message.contains('lounge_payment_destination_not_configured')) {
+    return 'لم تُكمل الصالة إعداد بيانات الدفع بعد، ولا يمكنها استقبال التحويلات حالياً.';
+  }
+
   if (message.contains('sender_wallet_phone is required for manual_transfer') ||
       message.contains('sender_wallet_phone_required')) {
     return isEnglish
