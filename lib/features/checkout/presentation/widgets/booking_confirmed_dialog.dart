@@ -75,7 +75,13 @@ class BookingConfirmedDialog extends StatelessWidget {
             onViewBookings ??
             () {
               if (routerContext.mounted) {
-                routerContext.goNamed(RouterKeys.home, extra: 1);
+                routerContext.goNamed(
+                  RouterKeys.home,
+                  extra: <String, dynamic>{
+                    'tabIndex': 1,
+                    'highlightedBookingId': booking.id,
+                  },
+                );
               }
             },
         onClose:

@@ -37,10 +37,12 @@ import '../../app_status/presentation/widgets/maintenance_banner.dart';
 class MainScreen extends StatefulWidget {
   final int initialIndex;
   final int tabRequestVersion;
+  final String? highlightedBookingId;
   const MainScreen({
     super.key,
     this.initialIndex = 0,
     this.tabRequestVersion = 0,
+    this.highlightedBookingId,
   });
 
   @override
@@ -199,7 +201,10 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
             )
           : const SizedBox.shrink(),
       _visitedTabs.contains(1)
-          ? const MyBookingsScreen(isTab: true)
+          ? MyBookingsScreen(
+              isTab: true,
+              highlightedBookingId: widget.highlightedBookingId,
+            )
           : const SizedBox.shrink(),
       _visitedTabs.contains(2)
           ? const ProfileScreen()
