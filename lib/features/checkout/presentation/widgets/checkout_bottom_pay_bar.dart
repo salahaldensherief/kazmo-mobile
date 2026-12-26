@@ -115,7 +115,11 @@ class _PayBarContent extends StatelessWidget {
                 children: [
                   AppText(
                     text:
-                        (state.serverFinalTotal == null
+                        (!isCashOrPostPay &&
+                                    state.serverDepositRequired &&
+                                    transferAmount != null
+                                ? AppStrings.reservationDeposit
+                                : state.serverFinalTotal == null
                                 ? AppStrings.bookingEstimatedTotal
                                 : AppStrings.checkoutTotalLabel)
                             .tr(),
@@ -129,7 +133,12 @@ class _PayBarContent extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
                     child: PriceWidget(
-                      price: finalPrice,
+                      price:
+                          !isCashOrPostPay &&
+                              state.serverDepositRequired &&
+                              transferAmount != null
+                          ? transferAmount
+                          : finalPrice,
                       size: KazmoMoneySize.price,
                       color: tokens.accentText,
                     ),

@@ -40,34 +40,40 @@ class BookingActivitySelection extends StatelessWidget {
           previous.playMode != current.playMode ||
           previous.status != current.status,
       builder: (context, state) {
+        if (roomsWithActivities.isEmpty) {
+          return Padding(
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpacingTokens.s4,
+            ),
+            child: _PlayModeRow(playMode: state.playMode),
+          );
+        }
         return PlaySpotSurfaceCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (roomsWithActivities.isNotEmpty) ...[
-                const _ActivityHeader(),
-                const SizedBox(height: AppSpacingTokens.s8),
-                for (var index = 0; index < roomsWithActivities.length; index++)
-                  _ActivityRoomChips(
-                    room: roomsWithActivities[index],
-                    showRoomName: roomsWithActivities.length > 1,
-                    selectedActivityId:
-                        state.roomActivityIds[roomsWithActivities[index].id],
-                    playMode: state.playMode,
-                    enabled: state.status != BookingStatus.loading,
-                    isArabic: isArabic,
-                  ),
-                const SizedBox(height: AppSpacingTokens.s8),
-                AppText(
-                  text: AppStrings.activityBaseRateNote.tr(),
-                  variant: AppTextVariant.caption,
-                  color: tokens.ink2,
+              const _ActivityHeader(),
+              const SizedBox(height: AppSpacingTokens.s8),
+              for (var index = 0; index < roomsWithActivities.length; index++)
+                _ActivityRoomChips(
+                  room: roomsWithActivities[index],
+                  showRoomName: roomsWithActivities.length > 1,
+                  selectedActivityId:
+                      state.roomActivityIds[roomsWithActivities[index].id],
+                  playMode: state.playMode,
+                  enabled: state.status != BookingStatus.loading,
+                  isArabic: isArabic,
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s8),
-                  child: Divider(height: 1),
-                ),
-              ],
+              const SizedBox(height: AppSpacingTokens.s8),
+              AppText(
+                text: AppStrings.activityBaseRateNote.tr(),
+                variant: AppTextVariant.caption,
+                color: tokens.ink2,
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s8),
+                child: Divider(height: 1),
+              ),
               _PlayModeRow(playMode: state.playMode),
             ],
           ),

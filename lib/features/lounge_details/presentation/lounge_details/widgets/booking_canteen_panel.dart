@@ -497,24 +497,26 @@ class _OfferFooter extends StatelessWidget {
               ).copyWith(fontWeight: FontWeight.w700),
             ),
           ),
-          const SizedBox(height: AppSpacingTokens.s8),
-          AppButton(
-            content: ButtonContent(
-              label: AppStrings.bookingCanteenOfferNoThanks.tr(),
+          if (count > 0) ...[
+            const SizedBox(height: AppSpacingTokens.s8),
+            AppButton(
+              content: ButtonContent(
+                label: AppStrings.bookingCanteenOfferNoThanks.tr(),
+              ),
+              behavior: ButtonBehavior.tap(onTap: () => onClose(false)),
+              buttonConfig: ButtonConfig(
+                width: double.infinity,
+                height: AppComponentTokens.buttonHeight,
+                backgroundColor: colors.surfaceSubtle,
+                borderColor: colors.border,
+                borderRadius: AppRadiusTokens.pill,
+                textStyle: AppTypographyTokens.label(
+                  color: colors.inkSecondary,
+                  isArabic: context.locale.languageCode == 'ar',
+                ).copyWith(fontWeight: FontWeight.w700),
+              ),
             ),
-            behavior: ButtonBehavior.tap(onTap: () => onClose(false)),
-            buttonConfig: ButtonConfig(
-              width: double.infinity,
-              height: AppComponentTokens.buttonHeight,
-              backgroundColor: colors.surfaceSubtle,
-              borderColor: colors.border,
-              borderRadius: AppRadiusTokens.pill,
-              textStyle: AppTypographyTokens.label(
-                color: colors.inkSecondary,
-                isArabic: context.locale.languageCode == 'ar',
-              ).copyWith(fontWeight: FontWeight.w700),
-            ),
-          ),
+          ],
         ],
       ),
     );
