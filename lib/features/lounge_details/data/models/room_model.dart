@@ -25,6 +25,13 @@ class RoomModel extends Equatable {
   final bool requiresScreen;
   final bool requiresControllers;
   final String pricingModel;
+  final String descriptionAr;
+  final String descriptionEn;
+  final String? deviceType;
+  final String? roomType;
+  final String? resourceType;
+  final Map<String, dynamic> resourceAttributes;
+  final int minCapacity;
   final bool hasActivePromo;
   final String? promoTagAr;
   final String? promoTagEn;
@@ -32,6 +39,12 @@ class RoomModel extends Equatable {
   final String? promoDiscountType;
   final bool openTimeEnabled;
   final double? openTimeCustomHourlyRate;
+  final String? openTimePricingMode;
+  final double? openTimePriceMultiplier;
+  final int? openTimeMinimumMinutes;
+  final int? openTimeRoundingMinutes;
+  final int? openTimeMaxMinutes;
+  final int? openTimeBufferBeforeBookingMinutes;
 
   const RoomModel({
     required this.id,
@@ -43,6 +56,7 @@ class RoomModel extends Equatable {
     this.spaceType,
     this.spaceTypeName,
     required this.maxCapacity,
+    this.minCapacity = 0,
     required this.hourlyRateSingle,
     required this.hourlyRateMulti,
     this.extraControllerPrice = 0.0,
@@ -55,7 +69,13 @@ class RoomModel extends Equatable {
     this.screenSize = '',
     this.requiresScreen = true,
     this.requiresControllers = true,
-    this.pricingModel = 'single_multi_hour',
+    this.pricingModel = 'per_room_hour',
+    this.descriptionAr = '',
+    this.descriptionEn = '',
+    this.deviceType,
+    this.roomType,
+    this.resourceType,
+    this.resourceAttributes = const {},
     this.hasActivePromo = false,
     this.promoTagAr,
     this.promoTagEn,
@@ -63,6 +83,12 @@ class RoomModel extends Equatable {
     this.promoDiscountType,
     this.openTimeEnabled = false,
     this.openTimeCustomHourlyRate,
+    this.openTimePricingMode,
+    this.openTimePriceMultiplier,
+    this.openTimeMinimumMinutes,
+    this.openTimeRoundingMinutes,
+    this.openTimeMaxMinutes,
+    this.openTimeBufferBeforeBookingMinutes,
   });
 
   @override
@@ -76,6 +102,7 @@ class RoomModel extends Equatable {
     spaceType,
     spaceTypeName,
     maxCapacity,
+    minCapacity,
     hourlyRateSingle,
     hourlyRateMulti,
     extraControllerPrice,
@@ -89,6 +116,12 @@ class RoomModel extends Equatable {
     requiresScreen,
     requiresControllers,
     pricingModel,
+    descriptionAr,
+    descriptionEn,
+    deviceType,
+    roomType,
+    resourceType,
+    resourceAttributes,
     hasActivePromo,
     promoTagAr,
     promoTagEn,
@@ -96,11 +129,45 @@ class RoomModel extends Equatable {
     promoDiscountType,
     openTimeEnabled,
     openTimeCustomHourlyRate,
+    openTimePricingMode,
+    openTimePriceMultiplier,
+    openTimeMinimumMinutes,
+    openTimeRoundingMinutes,
+    openTimeMaxMinutes,
+    openTimeBufferBeforeBookingMinutes,
   ];
 
   String getName(bool isArabic) => isArabic
       ? (nameAr.isEmpty ? nameEn : nameAr)
       : (nameEn.isEmpty ? nameAr : nameEn);
+
+  String getDescription(bool isArabic) => isArabic
+      ? (descriptionAr.isEmpty ? descriptionEn : descriptionAr)
+      : (descriptionEn.isEmpty ? descriptionAr : descriptionEn);
+
+  String? get equipmentSummary {
+    final device = deviceType?.trim();
+    if (device != null && device.isNotEmpty) return device;
+    final type = roomType?.trim();
+    if (type != null && type.isNotEmpty) return type;
+    final resource = resourceType?.trim();
+    if (resource != null && resource.isNotEmpty) return resource;
+    return null;
+  }
+
+  double? get effectiveOpenTimeHourlyRate {
+    if (!openTimeEnabled) return null;
+    if (openTimeCustomHourlyRate != null && openTimeCustomHourlyRate! > 0) {
+      return openTimeCustomHourlyRate;
+    }
+    if (openTimePriceMultiplier != null &&
+        openTimePriceMultiplier! > 0 &&
+        hourlyRateSingle > 0) {
+      return hourlyRateSingle * openTimePriceMultiplier!;
+    }
+    return hourlyRateSingle > 0 ? hourlyRateSingle : null;
+  }
+
   List<String> getFeatures(bool isArabic) {
     final primary = isArabic ? featuresAr : featuresEn;
     final fallback = isArabic ? featuresEn : featuresAr;
@@ -154,12 +221,19 @@ class RoomModel extends Equatable {
     return hourlyRateMulti;
   }
 
+  bool get hasDistinctPlayModeRates =>
+      hourlyRateSingle > 0 &&
+      hourlyRateMulti > 0 &&
+      (hourlyRateMulti - hourlyRateSingle).abs() >= 0.01;
+
   double calculateEffectiveRate({
     required String playMode,
     int extraControllers = 0,
     double loungeDiscountPercentage = 0,
   }) {
-    final base = (supportsPlayModePricing && playMode == 'multi')
+    final base =
+        ((supportsPlayModePricing || hasDistinctPlayModeRates) &&
+            playMode == 'multi')
         ? hourlyRateMulti
         : hourlyRateSingle;
 
@@ -181,7 +255,9 @@ class RoomModel extends Equatable {
     required String playMode,
     int extraControllers = 0,
   }) {
-    final base = (supportsPlayModePricing && playMode == 'multi')
+    final base =
+        ((supportsPlayModePricing || hasDistinctPlayModeRates) &&
+            playMode == 'multi')
         ? hourlyRateMulti
         : hourlyRateSingle;
     return base + (extraControllers * extraControllerPrice);
