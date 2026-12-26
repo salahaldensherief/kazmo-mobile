@@ -30,6 +30,7 @@ class DurationSelector extends StatelessWidget {
       buildWhen: (previous, current) =>
           previous.durationMinutes != current.durationMinutes ||
           previous.isOpenTime != current.isOpenTime ||
+          previous.playMode != current.playMode ||
           previous.startTime != current.startTime ||
           previous.bookedTimeSlots != current.bookedTimeSlots ||
           previous.selectedDate != current.selectedDate,

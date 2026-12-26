@@ -185,14 +185,17 @@ class _RoomEntry extends StatelessWidget {
       if (room.capacity > 0) capacityText,
     ].join(' · ');
     final description = room.getDescription(isArabic);
-    final openTimeRate = room.effectiveOpenTimeHourlyRate;
+    final currentPlayMode = state.roomPlayModes[room.id] ?? 'single';
+    final openTimeRate = room.openTimeRateFor(
+      playMode: currentPlayMode,
+      activityId: state.selectedActivityForRoom(room),
+    );
     final openTimeLabel = room.openTimeEnabled
         ? (openTimeRate != null
-              ? '${AppStrings.openTimeDuration.tr()} · ${openTimeRate.toStringAsFixed(0)} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}'
+              ? '${AppStrings.openTimeDuration.tr()} · ${openTimeRate.toStringAsFixed(2)} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}'
               : AppStrings.openTimeDuration.tr())
         : null;
     final showPlayMode = room.hasDistinctPlayModeRates;
-    final currentPlayMode = state.roomPlayModes[room.id] ?? 'single';
 
     return KazmoRoomCard(
       key: ValueKey(room.id),

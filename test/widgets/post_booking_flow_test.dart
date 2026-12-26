@@ -129,7 +129,7 @@ void main() {
   );
 
   testWidgets(
-    '2a: MyBookingsScreen forces refresh and highlights target booking when highlightedBookingId is passed',
+    '2a: MyBookingsScreen forces refresh for a distant target and highlights target booking when highlightedBookingId is passed',
     (tester) async {
       final cubit = _MockMyBookingsCubit();
       final other = _sampleBooking(id: 'bk-other-1', loungeName: 'Other Club');
@@ -139,7 +139,12 @@ void main() {
       );
       final loadedState = MyBookingsState(
         status: MyBookingsStatus.success,
-        upcomingBookings: [other, target],
+        upcomingBookings: [
+          other,
+          for (var index = 0; index < 35; index++)
+            _sampleBooking(id: 'distant-$index'),
+          target,
+        ],
       );
 
       when(() => cubit.state).thenReturn(loadedState);
@@ -168,6 +173,7 @@ void main() {
       verify(() => cubit.refreshBookingsIfStale(force: true)).called(1);
 
       final cards = tester.widgetList<BookingCard>(find.byType(BookingCard));
+      expect(cards.first.booking.id, 'bk-target-99');
       final targetCard = cards.firstWhere(
         (c) => c.booking.id == 'bk-target-99',
       );

@@ -11,6 +11,23 @@ separate_demo_supabase_ref: tmqhncduzlavgqoyjcmn
 
 # PlaySpot permanent agent handover
 
+## KAZMO Blocks 1–4 independent review — 26 December 2026
+
+**RELEASE HOLD.** Mobile dev 7ce6c7a3b894960cf31064f65344373a4c18ae4c (#150 and #151) and Dashboard dev 16d66e33777a636dcf1db9454569a7169d1adc4a (#95). Changes below are local working-tree edits only. No commit, push, merge, hosted migration, deployment or authenticated UI acceptance. Earlier hosted prohibitions were superseded only for this owner's isolated retest. No continuing authorization.
+
+**IMPLEMENTED locally.** Dashboard cash writes check booking credit first and refuse settlement when credit exists or cannot be verified. This client guard cannot protect old clients or close a race. It must remain until locked server settlement handles credit, partial receipts, refunds, discounts, shifts, commissions and replay. A capped deposit differing from the stored amount is blocked. Financial displays cap gross due against net due. Shift detail no longer synthesizes collections from prices. The no-show control is disabled before the scheduled start. Mobile tracks the pending route, waits for target refresh, brings a distant target to the top of its list, carries per-room mode to checkout, preserves room metadata across serialization and uses mode-aware rates and net deposit previews.
+
+**TESTED.** Baseline Flutter runs with --no-pub passed Mobile 1096 (4 skipped) and Dashboard 1587 (6 skipped). Mobile analyzer clean, design token violations 0. Dashboard 299 infos. After fixes Dashboard 1589 (6 skipped), 298 infos and no warnings/errors. Mobile 1099 (4 skipped) after correcting a queued refresh disposal timeout, analyzer clean and tokens passed. The final room serialization adjustment separately passed 42 focused tests. Format check found unrelated differences in 1 Mobile and 160 Dashboard files. Changed Dart files formatted.
+
+**Hosted evidence.** Production catalog 157 migrations through 20261225151729. Fresh synthetic KAZMO_ISOLATED_QA_ROLLBACK lounges, invalid test transfer destinations and synthetic Auth rows in exception-rolled-back subtransactions. Scoped authenticated role and synthetic JWT claims for user RPCs. No trigger disabling or persistent cleanup writes. Checked generated IDs after rollback, zero residual actors and lounges, also checked profiles, rooms, bookings, shifts and shift payments in expanded probes. No comparison against real tenants. No HTTP signup, device, real payment or API gateway acceptance.
+
+- **P0** Verified EGP 20 deposit, cancellation to 20 lounge credit, applied 20 on a 100 booking. Null-amount checkout_booking_cash_atomic still posted 100 in shift_payments. record_booking_no_show accepted a booking two days early and set deposit_forfeited true.
+- **P1** Deposit verification yielded pending/partial with deposit_paid true. A second operation failed closed. Starting with an open shift failed PAYMENT_REQUIRED_BEFORE_SESSION_START. Public verify_booking_no_deposit_transfer and create_my_open_time_booking were absent. get_lounge_bookings_page failed 42703 on b.user_email and get_all_bookings_admin failed 42846 mixing timestamp and time. Staff profile created a tournament. Cancellation with unpaid participant failed 23514.
+- Account insert awarded 100 signup points. Discovery returned one synthetic lounge and room. Cash blocked at zero and allowed at three synthetic completed bookings with prepayment disabled. A 15-minute lead failed against the 60-minute minimum. Blind close returned closed. Favorite and notifications present. Walk-in created one open-time booking. Offline bootstrap with p_online=false returned complete, matching shift, authority and test room. Offline device replay unverified.
+- Direct review INSERT failed 42501 after completion but the Mobile four-argument submit_lounge_review wrote one row. add_session_extra denied 42501 but the clients' place_canteen_order wrote one order, stock 5 to 3 and total 100 to 120. Preserve these boundaries.
+
+**NEXT.** Review server-side fixes in isolation with accounting, concurrency, privilege and replay tests. Verify supported recovery and obtain separate rollout approval before deploying. Confirm HTTP signup 504 separately with an isolated Auth lifecycle and cleanup capability.
+
 ## RC continuation checkpoint — 30 November–1 December 2026 (Antigravity)
 
 Protected integration branch in both clones remains `codex/verified-integration-20261111`.

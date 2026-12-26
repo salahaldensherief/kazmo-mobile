@@ -48,6 +48,7 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
           previous.durationMinutes != current.durationMinutes ||
           previous.isOpenTime != current.isOpenTime ||
           previous.playMode != current.playMode ||
+          previous.roomPlayModes != current.roomPlayModes ||
           previous.priceQuote != current.priceQuote ||
           previous.extraControllersCount != current.extraControllersCount ||
           previous.bookedTimeSlots != current.bookedTimeSlots ||
@@ -271,7 +272,7 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
       totalPrice: totalPrice,
       originalTotalPrice: originalTotalPrice,
       addOns: params.extras,
-      playMode: currentState.playMode == PlayMode.single ? 'single' : 'multi',
+      playMode: params.rooms.length == 1 ? currentState.playMode.name : null,
       extraControllers: currentState.extraControllersCount,
       extraControllerPrice: params.room.extraControllerPrice,
       appliedHourlyRate: offerInfo.discountedHourlyRate,

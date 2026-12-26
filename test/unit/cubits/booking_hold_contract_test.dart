@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/checkout/domain/services/checkout_payload_builder.dart';
 import 'package:kazmo/features/booking/data/models/booking_params.dart';
 import 'package:kazmo/features/booking/domain/repositories/booking_repository.dart';
 import 'package:kazmo/features/booking/domain/repositories/booking_waitlist_repository.dart';
@@ -96,6 +97,66 @@ void main() {
       ),
     ).thenAnswer((_) async => Right(payload));
   }
+
+  test(
+    'changing only the second room updates its quote and checkout payload',
+    () async {
+      final params = BookingDetailsParams(
+        lounge: LoungeModel.fromJson({
+          'id': 'l',
+          'opening_time': '10:00:00',
+          'closing_time': '23:00:00',
+        }),
+        rooms: [
+          for (final id in ['a', 'b'])
+            RoomModel.fromJson({
+              'id': id,
+              'lounge_id': 'l',
+              'hourly_rate_single': 100,
+              'hourly_rate_multi': 150,
+            }),
+        ],
+        selectedDate: date,
+        extras: const [],
+        roomPlayModes: const {'a': 'single', 'b': 'single'},
+      );
+      final multi = BookingCubit(
+        repository,
+        slots,
+        params,
+        joinWaitlist: JoinBookingWaitlistUseCase(waitlist),
+        waitlistRepository: waitlist,
+      );
+      addTearDown(multi.close);
+      await Future<void>.delayed(Duration.zero);
+      multi.selectPlayMode(PlayMode.multi, forRoom: 'b');
+      final prices = multi.state.getCalculatedSubtotals(params, false);
+      expect(prices['totalPrice'], 250);
+      final requests = CheckoutPayloadBuilder.buildRoomRequests(
+        CheckoutParams(
+          lounge: params.lounge,
+          rooms: params.rooms,
+          roomsBreakdown:
+              prices['roomsBreakdown'] as List<Map<String, dynamic>>,
+          date: date,
+          startTime: const TimeOfDay(hour: 14, minute: 0),
+          duration: 60,
+          originalRoomSubtotal: 250,
+          discountedRoomSubtotal: 250,
+          discountAmount: 0,
+          discountPercentage: 0,
+          addonsTotal: 0,
+          totalPrice: 250,
+          originalTotalPrice: 250,
+          addOns: const [],
+        ),
+      );
+      expect(requests.map((request) => request['play_mode']), [
+        'single',
+        'multi',
+      ]);
+    },
+  );
 
   test('open time is cleared when switching to a future date', () async {
     final timed = BookingCubit(

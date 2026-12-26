@@ -26,6 +26,33 @@ void main() {
       () => repository.getMyBookings(forceRefresh: any(named: 'forceRefresh')),
     ).called(1);
   });
+  test('forced highlight refresh waits for the queued request', () async {
+    final repository = _Repository();
+    final first = Completer<Either<Failure, List<BookingModel>>>();
+    final second = Completer<Either<Failure, List<BookingModel>>>();
+    var calls = 0;
+    when(
+      () => repository.getMyBookings(forceRefresh: true),
+    ).thenAnswer((_) => ++calls == 1 ? first.future : second.future);
+    when(
+      () => repository.getMyRefundRequests(),
+    ).thenAnswer((_) async => const Right([]));
+    final cubit = MyBookingsCubit(repository);
+    addTearDown(cubit.close);
+    final load = cubit.getMyBookings();
+    var done = false;
+    final target = cubit.refreshBookingsIfStale(force: true).then((_) {
+      done = true;
+    });
+    first.complete(const Right([]));
+    await load;
+    expect(calls, 2);
+    expect(done, isFalse);
+    second.complete(const Right([]));
+    await target;
+    expect(done, isTrue);
+  });
+
   test('late cancellation failure is ignored after disposal', () async {
     final repository = _Repository();
     final pending = Completer<Either<Failure, void>>();

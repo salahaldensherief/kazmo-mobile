@@ -21,6 +21,10 @@ class BookingState extends Equatable {
   final List<RoomSlotPrice> slotPrices;
   final BookingPriceQuote? priceQuote;
   final PlayMode playMode;
+  final Map<String, String> roomPlayModes;
+
+  PlayMode modeFor(String id) =>
+      roomPlayModes[id] == 'multi' ? PlayMode.multi : PlayMode.single;
   final int extraControllersCount;
   final String? errorMessage;
   final String? holdToken;
@@ -38,6 +42,7 @@ class BookingState extends Equatable {
     this.slotPrices = const [],
     this.priceQuote,
     this.playMode = PlayMode.single,
+    this.roomPlayModes = const {},
     this.extraControllersCount = 0,
     this.errorMessage,
     this.holdToken,
@@ -58,6 +63,7 @@ class BookingState extends Equatable {
     BookingPriceQuote? priceQuote,
     bool clearPriceQuote = false,
     PlayMode? playMode,
+    Map<String, String>? roomPlayModes,
     int? extraControllersCount,
     String? errorMessage,
     String? holdToken,
@@ -76,6 +82,7 @@ class BookingState extends Equatable {
       slotPrices: slotPrices ?? this.slotPrices,
       priceQuote: clearPriceQuote ? null : (priceQuote ?? this.priceQuote),
       playMode: playMode ?? this.playMode,
+      roomPlayModes: roomPlayModes ?? this.roomPlayModes,
       extraControllersCount:
           extraControllersCount ?? this.extraControllersCount,
       errorMessage: errorMessage,
@@ -211,10 +218,7 @@ class BookingState extends Equatable {
     final List<Map<String, dynamic>> roomsBreakdown = [];
     for (final r in params.rooms) {
       final mode =
-          params.roomPlayModes[r.id] ??
-          (r.isOpenArea
-              ? (playMode == PlayMode.single ? 'single' : 'multi')
-              : 'single');
+          roomPlayModes[r.id] ?? params.roomPlayModes[r.id] ?? 'single';
       final controllers = params.roomExtraControllers[r.id] ?? 0;
 
       final roomOffer = _offerForRoom(r, params, mode, isArabic);
@@ -352,6 +356,7 @@ class BookingState extends Equatable {
     slotPrices,
     priceQuote,
     playMode,
+    roomPlayModes,
     extraControllersCount,
     errorMessage,
     holdToken,

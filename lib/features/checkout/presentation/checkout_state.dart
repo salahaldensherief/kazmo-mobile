@@ -85,6 +85,32 @@ class CheckoutState extends Equatable {
     return deposit <= payable ? deposit : payable;
   }
 
+  double? get remainingAfterDeposit {
+    if (!serverDepositRequired) return null;
+    final deposit = serverTransferAmount;
+    final payable = serverPayableAfterCredit ?? serverFinalTotal;
+    if (deposit == null ||
+        payable == null ||
+        !payable.isFinite ||
+        payable < 0) {
+      return null;
+    }
+    final remaining =
+        (serverQuote?['reservation_deposit']?['remaining_at_lounge'] as num?)
+            ?.toDouble();
+    if (remaining != null &&
+        remaining.isFinite &&
+        remaining >= 0 &&
+        remaining <= payable) {
+      return remaining;
+    }
+    return ((payable * 100).round() - (deposit * 100).round()).clamp(
+          0,
+          (payable * 100).round(),
+        ) /
+        100;
+  }
+
   // Hold Timer fields
   final int remainingSeconds;
   final bool isHoldExpired;
