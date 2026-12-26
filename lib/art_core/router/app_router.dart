@@ -470,13 +470,23 @@ class AppRouter {
                 path: RouterKeys.home,
                 name: RouterKeys.home,
                 pageBuilder: (context, state) {
-                  final explicitIndex = state.extra is int
-                      ? state.extra as int
-                      : null;
+                  int? explicitIndex;
+                  String? highlightedBookingId;
+                  if (state.extra is int) {
+                    explicitIndex = state.extra as int;
+                  } else if (state.extra is Map<String, dynamic>) {
+                    final map = state.extra as Map<String, dynamic>;
+                    explicitIndex =
+                        (map['tabIndex'] ?? map['initialIndex']) as int?;
+                    highlightedBookingId =
+                        map['highlightedBookingId'] as String?;
+                  }
                   final index = explicitIndex ?? 0;
                   if (!identical(state, _lastHomeState)) {
                     _lastHomeState = state;
-                    if (explicitIndex != null) {
+                    if (explicitIndex != null ||
+                        (highlightedBookingId != null &&
+                            highlightedBookingId.isNotEmpty)) {
                       _homeTabRequestVersion++;
                     }
                   }
@@ -486,6 +496,7 @@ class AppRouter {
                     child: MainScreen(
                       initialIndex: index,
                       tabRequestVersion: _homeTabRequestVersion,
+                      highlightedBookingId: highlightedBookingId,
                     ),
                   );
                 },

@@ -36,6 +36,7 @@ class CheckoutScreen extends StatefulWidget {
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final _voucherController = TextEditingController();
   bool _allowPop = false;
+  bool _isPostBookingDialogOpen = false;
 
   @override
   void initState() {
@@ -98,12 +99,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final confirmedBooking = state.confirmedBooking;
     if (state.liveBookingStatus == BookingStatus.upcoming &&
         confirmedBooking != null) {
+      if (_isPostBookingDialogOpen) {
+        Navigator.of(context, rootNavigator: true).maybePop();
+      }
+      _isPostBookingDialogOpen = true;
       BookingConfirmedDialog.showConfirmed(
         context,
         confirmedBooking,
-        onViewBookings: _goToMyBookings,
+        onViewBookings: () => _goToMyBookings(bookingId: confirmedBooking.id),
         onClose: _goToHome,
-      );
+      ).whenComplete(() {
+        if (mounted) _isPostBookingDialogOpen = false;
+      });
       return;
     }
 
@@ -158,6 +165,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   void _showPendingRequestDialog(CheckoutState state) {
+    if (_isPostBookingDialogOpen) return;
+    _isPostBookingDialogOpen = true;
     final isMultiRoom = widget.params.rooms.length > 1;
     final descriptionKey = state.paymentProofUploadFailed
         ? AppStrings.bookingCreatedProofUploadFailed
@@ -176,9 +185,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       uploadFailed: state.paymentProofUploadFailed,
       description: descriptionKey.tr(),
       slotLabel: _slotLabel(),
-      onViewBookings: _goToMyBookings,
+      onViewBookings: () => _goToMyBookings(bookingId: state.createdBookingId),
       onClose: _goToHome,
-    );
+    ).whenComplete(() {
+      if (mounted) _isPostBookingDialogOpen = false;
+    });
   }
 
   String _slotLabel() {
@@ -190,8 +201,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return '$date \u00b7 $time';
   }
 
-  void _goToMyBookings() {
+  void _goToMyBookings({String? bookingId}) {
     final navContext = AppRouter.navigatorKey.currentContext ?? context;
+    if (bookingId != null && bookingId.isNotEmpty) {
+      navContext.goNamed(
+        RouterKeys.home,
+        extra: <String, dynamic>{
+          'tabIndex': 1,
+          'highlightedBookingId': bookingId,
+        },
+      );
+      return;
+    }
     navContext.goNamed(RouterKeys.home, extra: 1);
   }
 

@@ -8,7 +8,6 @@ import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/utils/app_logger.dart';
-import 'package:kazmo/art_core/utils/extensions/date_time_extensions.dart';
 import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
@@ -22,14 +21,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../data/models/booking_model.dart';
 import '../../domain/usecases/get_booking_timeline_usecase.dart';
 import '../booking_timeline_cubit.dart';
-import 'booking_activity_summary.dart';
 import 'booking_receipt_upload.dart';
 import 'booking_timeline_widget.dart';
 
 class BookingReceiptDialog extends StatefulWidget {
   final BookingModel booking;
+  final Future<String?> Function(BookingModel booking)? receiptUrlResolver;
+  final bool showTimeline;
 
-  const BookingReceiptDialog({super.key, required this.booking});
+  const BookingReceiptDialog({
+    super.key,
+    required this.booking,
+    this.receiptUrlResolver,
+    this.showTimeline = true,
+  });
 
   static Future<void> show(BuildContext context, BookingModel booking) {
     return showDialog(
@@ -57,6 +62,18 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
   }
 
   Future<void> _loadReceiptUrl() async {
+    final resolver = widget.receiptUrlResolver;
+    if (resolver != null) {
+      final resolved = await resolver(widget.booking);
+      if (mounted) {
+        setState(() {
+          _resolvedReceiptUrl = resolved?.trim();
+          _isLoadingUrl = false;
+        });
+      }
+      return;
+    }
+
     String? raw = widget.booking.proofImageUrl;
     if (raw == null ||
         raw.trim().isEmpty ||
@@ -315,7 +332,6 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                   ],
                 ),
 
-                BookingActivitySummary(booking: booking),
                 const SizedBox(height: AppSpacingTokens.s16),
 
                 // Receipt Proof Card (Loaded / Image / Clean Dropzone)
@@ -465,79 +481,47 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                   ),
                 ],
 
-                const SizedBox(height: AppSpacingTokens.s16),
-
-                // High-Contrast Booking Summary Card
-                Container(
-                  padding: EdgeInsets.all(AppSpacingTokens.s16),
-                  decoration: BoxDecoration(
-                    color: colors.surfaceSubtle,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: colors.border),
-                  ),
-                  child: Column(
-                    children: [
-                      _buildDetailRow(
-                        colors: colors,
-                        icon: Icons.storefront_rounded,
-                        label: AppStrings.loungeVenue.tr(),
-                        value: booking.loungeName,
-                      ),
-                      Divider(color: colors.border, height: 18),
-                      _buildDetailRow(
-                        colors: colors,
-                        icon: Icons.confirmation_number_outlined,
-                        label: AppStrings.bookingId.tr(),
-                        value:
-                            '#${booking.id.substring(0, booking.id.length > 8 ? 8 : booking.id.length)}',
-                      ),
-                      if (senderAccount != null &&
-                          senderAccount.isNotEmpty) ...[
-                        Divider(color: colors.border, height: 18),
-                        _buildDetailRow(
-                          colors: colors,
-                          icon: Icons.phone_android_rounded,
-                          label: AppStrings.senderAccount.tr(),
-                          value: senderAccount,
-                        ),
+                if ((senderAccount != null && senderAccount.isNotEmpty) ||
+                    (txRef != null && txRef.isNotEmpty)) ...[
+                  const SizedBox(height: AppSpacingTokens.s16),
+                  Container(
+                    padding: EdgeInsets.all(AppSpacingTokens.s16),
+                    decoration: BoxDecoration(
+                      color: colors.surfaceSubtle,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: colors.border),
+                    ),
+                    child: Column(
+                      children: [
+                        if (senderAccount != null && senderAccount.isNotEmpty)
+                          _buildDetailRow(
+                            colors: colors,
+                            icon: Icons.phone_android_rounded,
+                            label: AppStrings.senderAccount.tr(),
+                            value: senderAccount,
+                          ),
+                        if (senderAccount != null &&
+                            senderAccount.isNotEmpty &&
+                            txRef != null &&
+                            txRef.isNotEmpty)
+                          Divider(color: colors.border, height: 18),
+                        if (txRef != null && txRef.isNotEmpty)
+                          _buildDetailRow(
+                            colors: colors,
+                            icon: Icons.pin_outlined,
+                            label: AppStrings.transferReference.tr(),
+                            value: txRef,
+                          ),
                       ],
-                      if (txRef != null && txRef.isNotEmpty) ...[
-                        Divider(color: colors.border, height: 18),
-                        _buildDetailRow(
-                          colors: colors,
-                          icon: Icons.pin_outlined,
-                          label: AppStrings.transferReference.tr(),
-                          value: txRef,
-                        ),
-                      ],
-                      Divider(color: colors.border, height: 18),
-                      _buildDetailRow(
-                        colors: colors,
-                        icon: Icons.payments_outlined,
-                        label: AppStrings.receiptTotalAmount.tr(),
-                        value:
-                            '${booking.totalPrice.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
-                        valueColor: colors.accent,
-                        isBold: true,
-                        valueSize: 14,
-                      ),
-                      Divider(color: colors.border, height: 18),
-                      _buildDetailRow(
-                        colors: colors,
-                        icon: Icons.calendar_today_outlined,
-                        label: AppStrings.date.tr(),
-                        value: booking.date.toAppDateString(
-                          locale: context.locale.languageCode,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
+                ],
 
-                const SizedBox(height: AppSpacingTokens.s16),
-
-                // Booking Timeline Section
-                BookingTimelineWidget(bookingId: booking.id),
+                if (widget.showTimeline) ...[
+                  const SizedBox(height: AppSpacingTokens.s16),
+                  // Booking Timeline Section
+                  BookingTimelineWidget(bookingId: booking.id),
+                ],
 
                 const SizedBox(height: AppSpacingTokens.s16),
 

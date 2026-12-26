@@ -53,7 +53,10 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final cubit = context.read<MyBookingsCubit>();
-      cubit.refreshBookingsIfStale();
+      final hasHighlightTarget =
+          widget.highlightedBookingId != null &&
+          widget.highlightedBookingId!.isNotEmpty;
+      cubit.refreshBookingsIfStale(force: hasHighlightTarget);
       _checkAndHighlightBooking(cubit.state);
     });
   }
