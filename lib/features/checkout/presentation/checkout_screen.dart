@@ -36,7 +36,13 @@ class CheckoutScreen extends StatefulWidget {
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final _voucherController = TextEditingController();
   bool _allowPop = false;
-  bool _isPostBookingDialogOpen = false;
+  DialogRoute<void>? _pendingRoute;
+  bool _terminalOpen = false;
+
+  void _dismissPending() {
+    final route = _pendingRoute;
+    if (route != null && route.isActive) route.navigator?.removeRoute(route);
+  }
 
   @override
   void initState() {
@@ -99,17 +105,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final confirmedBooking = state.confirmedBooking;
     if (state.liveBookingStatus == BookingStatus.upcoming &&
         confirmedBooking != null) {
-      if (_isPostBookingDialogOpen) {
-        Navigator.of(context, rootNavigator: true).maybePop();
-      }
-      _isPostBookingDialogOpen = true;
+      if (_terminalOpen) return;
+      _terminalOpen = true;
+      _dismissPending();
       BookingConfirmedDialog.showConfirmed(
         context,
         confirmedBooking,
         onViewBookings: () => _goToMyBookings(bookingId: confirmedBooking.id),
         onClose: _goToHome,
       ).whenComplete(() {
-        if (mounted) _isPostBookingDialogOpen = false;
+        if (mounted) _terminalOpen = false;
       });
       return;
     }
@@ -117,6 +122,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final rejectionReason = state.rejectionReason;
     if (state.liveBookingStatus == BookingStatus.cancelled &&
         rejectionReason != null) {
+      if (_terminalOpen) return;
+      _terminalOpen = true;
+      _dismissPending();
       BookingRejectedDialog.show(
         context: context,
         rejectionReason: rejectionReason,
@@ -127,7 +135,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         ),
         onRetry: () => context.read<CheckoutCubit>().retryAfterRejection(),
         onCancel: () => context.goNamed(RouterKeys.home, extra: 1),
-      );
+      ).whenComplete(() {
+        if (mounted) _terminalOpen = false;
+      });
       return;
     }
 
@@ -165,8 +175,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   void _showPendingRequestDialog(CheckoutState state) {
-    if (_isPostBookingDialogOpen) return;
-    _isPostBookingDialogOpen = true;
+    if (_pendingRoute != null || _terminalOpen) return;
     final isMultiRoom = widget.params.rooms.length > 1;
     final descriptionKey = state.paymentProofUploadFailed
         ? AppStrings.bookingCreatedProofUploadFailed
@@ -181,6 +190,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               : AppStrings.bookingRequestNoPayment);
 
     BookingConfirmedDialog.showPending(
+      onRoute: (route) => _pendingRoute = route,
       context: context,
       uploadFailed: state.paymentProofUploadFailed,
       description: descriptionKey.tr(),
@@ -188,7 +198,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       onViewBookings: () => _goToMyBookings(bookingId: state.createdBookingId),
       onClose: _goToHome,
     ).whenComplete(() {
-      if (mounted) _isPostBookingDialogOpen = false;
+      if (mounted) _pendingRoute = null;
     });
   }
 

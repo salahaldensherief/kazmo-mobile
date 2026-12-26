@@ -50,13 +50,22 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     _selectedTab = (requested != null && requested >= 0 && requested <= 2)
         ? requested
         : 0;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
+    _refreshTarget();
+  }
+
+  int _refreshVersion = 0;
+  bool _refreshingTarget = false;
+
+  void _refreshTarget() {
+    final version = ++_refreshVersion;
+    final force = widget.highlightedBookingId?.isNotEmpty ?? false;
+    _refreshingTarget = force;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || version != _refreshVersion) return;
       final cubit = context.read<MyBookingsCubit>();
-      final hasHighlightTarget =
-          widget.highlightedBookingId != null &&
-          widget.highlightedBookingId!.isNotEmpty;
-      cubit.refreshBookingsIfStale(force: hasHighlightTarget);
+      await cubit.refreshBookingsIfStale(force: force);
+      if (!mounted || version != _refreshVersion) return;
+      _refreshingTarget = false;
       _checkAndHighlightBooking(cubit.state);
     });
   }
@@ -75,11 +84,12 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
           _selectedTab != requested) {
         setState(() => _selectedTab = requested);
       }
-      _checkAndHighlightBooking(context.read<MyBookingsCubit>().state);
+      _refreshTarget();
     }
   }
 
   void _checkAndHighlightBooking(MyBookingsState state) {
+    if (_refreshingTarget) return;
     final targetId = widget.highlightedBookingId;
     var targetTab = -1;
     if (targetId != null && targetId.isNotEmpty) {
@@ -101,7 +111,8 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
     }
 
     final requested = widget.initialTabIndex;
-    if (targetTab == -1 &&
+    if ((targetId == null || targetId.isEmpty) &&
+        targetTab == -1 &&
         requested != null &&
         requested >= 0 &&
         requested <= 2) {
@@ -115,7 +126,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
       }
       if (targetId != null && targetId.isNotEmpty) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!mounted) return;
+          if (!mounted || targetId != widget.highlightedBookingId) return;
           final key =
               _cardKeys['${_selectedTab}_$targetId'] ?? _cardKeys[targetId];
           final cardContext = key?.currentContext;
@@ -128,6 +139,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
             );
           }
         });
+        WidgetsBinding.instance.ensureVisualUpdate();
       }
     }
   }

@@ -177,6 +177,7 @@ void main() {
         },
       );
       expect(stateWithSmallRemaining.serverTransferAmount, 10);
+      expect(stateWithSmallRemaining.remainingAfterDeposit, 0);
 
       const stateFullyCoveredByCredit = CheckoutState(
         serverQuote: {

@@ -40,6 +40,10 @@ class MyBookingsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final target = highlightedBookingId;
+    final pinned = target == null
+        ? -1
+        : bookings.indexWhere((booking) => booking.id == target);
     return AppRefreshIndicator(
       onRefresh: onRefresh,
       child: bookings.isEmpty
@@ -68,6 +72,7 @@ class MyBookingsList extends StatelessWidget {
               ),
             )
           : ListView.separated(
+              key: ValueKey((tabIndex, target, pinned >= 0)),
               physics: const AlwaysScrollableScrollPhysics(),
               padding: EdgeInsetsDirectional.fromSTEB(
                 AppSpacingTokens.s16,
@@ -79,7 +84,13 @@ class MyBookingsList extends StatelessWidget {
               separatorBuilder: (_, _) =>
                   const SizedBox(height: AppSpacingTokens.s12),
               itemBuilder: (context, index) {
-                final booking = bookings[index];
+                // Keep a distant target mounted even when the list is lazy.
+                final source = pinned <= 0 || index > pinned
+                    ? index
+                    : index == 0
+                    ? pinned
+                    : index - 1;
+                final booking = bookings[source];
                 final cardKey = cardKeys.putIfAbsent(
                   '${tabIndex}_${booking.id}',
                   () => GlobalKey(),

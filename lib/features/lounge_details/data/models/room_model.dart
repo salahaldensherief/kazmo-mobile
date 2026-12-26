@@ -155,17 +155,29 @@ class RoomModel extends Equatable {
     return null;
   }
 
-  double? get effectiveOpenTimeHourlyRate {
+  double? get effectiveOpenTimeHourlyRate =>
+      openTimeRateFor(playMode: 'single');
+
+  double? openTimeRateFor({required String playMode, String? activityId}) {
     if (!openTimeEnabled) return null;
-    if (openTimeCustomHourlyRate != null && openTimeCustomHourlyRate! > 0) {
-      return openTimeCustomHourlyRate;
-    }
-    if (openTimePriceMultiplier != null &&
-        openTimePriceMultiplier! > 0 &&
-        hourlyRateSingle > 0) {
-      return hourlyRateSingle * openTimePriceMultiplier!;
-    }
-    return hourlyRateSingle > 0 ? hourlyRateSingle : null;
+    final activity = activityOptions
+        .where((a) => a.id == activityId)
+        .firstOrNull;
+    final single = activity?.singleRate ?? hourlyRateSingle;
+    final base = playMode == 'multi'
+        ? activity?.multiRate ??
+              (activity == null && hourlyRateMulti > 0
+                  ? hourlyRateMulti
+                  : single)
+        : single;
+    final rate = switch (openTimePricingMode) {
+      'custom_hourly' => openTimeCustomHourlyRate ?? base,
+      'hourly_plus_percentage' ||
+      'multiplier' => base * (openTimePriceMultiplier ?? 1),
+      _ => base,
+    };
+    if (!rate.isFinite || rate <= 0) return null;
+    return (rate * 100).round() / 100;
   }
 
   List<String> getFeatures(bool isArabic) {
@@ -306,6 +318,13 @@ class RoomModel extends Equatable {
       'space_type_name': spaceType,
       'space_type_slug': spaceTypeName,
       'max_capacity': maxCapacity,
+      'min_capacity': minCapacity,
+      'description_ar': descriptionAr,
+      'description_en': descriptionEn,
+      'device_type': ?deviceType,
+      'room_type': ?roomType,
+      'resource_type': ?resourceType,
+      'resource_attributes': resourceAttributes,
       'hourly_rate_single': hourlyRateSingle,
       'hourly_rate_multi': hourlyRateMulti,
       'extra_controller_price': extraControllerPrice,
@@ -325,6 +344,13 @@ class RoomModel extends Equatable {
       'promo_discount_value': promoDiscountValue,
       if (promoDiscountType != null) 'promo_discount_type': promoDiscountType,
       'open_time_enabled': openTimeEnabled,
+      'open_time_pricing_mode': ?openTimePricingMode,
+      'open_time_price_multiplier': ?openTimePriceMultiplier,
+      'open_time_minimum_minutes': ?openTimeMinimumMinutes,
+      'open_time_rounding_minutes': ?openTimeRoundingMinutes,
+      'open_time_max_minutes': ?openTimeMaxMinutes,
+      'open_time_buffer_before_booking_minutes':
+          ?openTimeBufferBeforeBookingMinutes,
       if (openTimeCustomHourlyRate != null)
         'open_time_custom_hourly_rate': openTimeCustomHourlyRate,
     };

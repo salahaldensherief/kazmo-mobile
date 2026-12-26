@@ -33,13 +33,22 @@ class BookingSessionSummary extends StatelessWidget {
           previous.startTime != current.startTime ||
           previous.durationMinutes != current.durationMinutes ||
           previous.playMode != current.playMode ||
+          previous.roomPlayModes != current.roomPlayModes ||
           previous.extraControllersCount != current.extraControllersCount,
       builder: (context, state) {
         final startTime = state.startTime;
         final duration = state.getFormattedDuration(isArabic);
-        final mode = state.playMode == PlayMode.single
+        String modeLabel(PlayMode value) => value == PlayMode.single
             ? AppStrings.singlePlay.tr()
             : AppStrings.multiPlay.tr();
+        final mode = params.rooms.length == 1
+            ? modeLabel(state.playMode)
+            : params.rooms
+                  .map(
+                    (room) =>
+                        '${room.getDisplayTitle(isArabic)} · ${modeLabel(state.modeFor(room.id))}',
+                  )
+                  .join(' / ');
         final controllers = state.extraControllersCount > 0
             ? AppStrings.bookingExtraControllersCount.tr(
                 args: [state.extraControllersCount.toString()],

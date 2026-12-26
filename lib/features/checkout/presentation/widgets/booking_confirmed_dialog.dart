@@ -96,6 +96,7 @@ class BookingConfirmedDialog extends StatelessWidget {
   }
 
   static Future<void> showPending({
+    ValueChanged<DialogRoute<void>>? onRoute,
     required BuildContext context,
     required bool uploadFailed,
     required String description,
@@ -103,7 +104,7 @@ class BookingConfirmedDialog extends StatelessWidget {
     required VoidCallback onViewBookings,
     VoidCallback? onClose,
   }) {
-    return showDialog<void>(
+    final route = DialogRoute<void>(
       context: context,
       barrierDismissible: false,
       barrierColor: AppColorTokens.of(context).scrim,
@@ -118,6 +119,8 @@ class BookingConfirmedDialog extends StatelessWidget {
         onClose: onClose,
       ),
     );
+    onRoute?.call(route);
+    return Navigator.of(context, rootNavigator: true).push(route);
   }
 
   bool get _isConfirmed => variant == BookingConfirmedVariant.confirmed;

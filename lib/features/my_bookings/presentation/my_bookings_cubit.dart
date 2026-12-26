@@ -8,7 +8,7 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
   final MyBookingsRepository _repository;
   DateTime? _lastFetchTime;
   bool _isFetching = false;
-  bool _hasPendingFetch = false;
+  Completer<void>? _pendingFetch;
 
   MyBookingsCubit(this._repository) : super(const MyBookingsState());
 
@@ -27,6 +27,9 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
       return;
     }
 
+    if (force && _isFetching && !isClosed) {
+      return (_pendingFetch ??= Completer<void>()).future;
+    }
     await getMyBookings(force: force);
   }
 
@@ -36,7 +39,7 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
       // Only queue a follow-up fetch when an explicit forced refresh/mutation
       // arrives mid-flight; passive stale checks coalesce with the active load.
       if (force) {
-        _hasPendingFetch = true;
+        _pendingFetch ??= Completer<void>();
       }
       return;
     }
@@ -54,6 +57,7 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
       }
 
       final result = await _repository.getMyBookings(forceRefresh: force);
+      if (isClosed) return;
       final refundsResult = await _repository.getMyRefundRequests();
       if (isClosed) return;
 
@@ -116,9 +120,10 @@ class MyBookingsCubit extends Cubit<MyBookingsState> {
       );
     } finally {
       _isFetching = false;
-      if (!isClosed && _hasPendingFetch) {
-        _hasPendingFetch = false;
-        unawaited(getMyBookings(force: true));
+      final pending = _pendingFetch;
+      _pendingFetch = null;
+      if (pending != null) {
+        pending.complete(isClosed ? null : getMyBookings(force: true));
       }
     }
   }

@@ -474,12 +474,14 @@ class AppRouter {
                   String? highlightedBookingId;
                   if (state.extra is int) {
                     explicitIndex = state.extra as int;
-                  } else if (state.extra is Map<String, dynamic>) {
-                    final map = state.extra as Map<String, dynamic>;
-                    explicitIndex =
-                        (map['tabIndex'] ?? map['initialIndex']) as int?;
-                    highlightedBookingId =
-                        map['highlightedBookingId'] as String?;
+                  } else if (state.extra case final Map<Object?, Object?> map) {
+                    final tab = map['tabIndex'] ?? map['initialIndex'];
+                    if (tab is int) explicitIndex = tab;
+                    final target = map['highlightedBookingId'];
+                    if (target is String && target.trim().isNotEmpty) {
+                      highlightedBookingId = target.trim();
+                      explicitIndex ??= 1;
+                    }
                   }
                   final index = explicitIndex ?? 0;
                   if (!identical(state, _lastHomeState)) {

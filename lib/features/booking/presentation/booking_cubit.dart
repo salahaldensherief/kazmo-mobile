@@ -29,7 +29,7 @@ class BookingCubit extends Cubit<BookingState> {
   final String loungeOpeningTime;
   final String loungeClosingTime;
   final bool _supportsOpenTime;
-  final double? _openTimeRate;
+  final BookingDetailsParams _params;
   bool _startingOpenTime = false;
 
   bool get supportsOpenTime =>
@@ -39,7 +39,7 @@ class BookingCubit extends Cubit<BookingState> {
         const OperationalSlotClock().nowInVenue(instant: _nowProvider()),
       );
   double? get effectiveOpenTimeHourlyRate =>
-      supportsOpenTime ? _openTimeRate : null;
+      supportsOpenTime ? _resolveOpenTimeRate(_params) : null;
 
   String get roomId => roomIds.isNotEmpty ? roomIds.first : '';
 
@@ -58,12 +58,23 @@ class BookingCubit extends Cubit<BookingState> {
        loungeOpeningTime = params.lounge.openingTime,
        loungeClosingTime = params.lounge.closingTime,
        _supportsOpenTime = params.supportsOpenTime,
-       _openTimeRate = _resolveOpenTimeRate(params),
+       _params = params,
        super(
          BookingState(
            selectedDate: params.selectedDate,
            roomActivityIds: params.roomActivityIds,
-           playMode: params.playMode == 'multi'
+           roomPlayModes: {
+             for (final room in params.rooms)
+               room.id:
+                   params.roomPlayModes[room.id] ??
+                   (room.id == params.room.id ? params.playMode : 'single'),
+           },
+           playMode:
+               (params.rooms.isEmpty
+                       ? params.playMode
+                       : params.roomPlayModes[params.room.id] ??
+                             params.playMode) ==
+                   'multi'
                ? PlayMode.multi
                : PlayMode.single,
            extraControllersCount: params.extraControllers,
@@ -475,9 +486,9 @@ class BookingCubit extends Cubit<BookingState> {
     fetchPriceQuote();
   }
 
-  static double? _resolveOpenTimeRate(BookingDetailsParams params) {
+  double? _resolveOpenTimeRate(BookingDetailsParams params) {
     if (!params.supportsOpenTime) return null;
-    final roomRate = params.room.openTimeCustomHourlyRate;
+    final roomRate = params.room.openTimeRateFor(playMode: state.playMode.name);
     if (roomRate != null && roomRate.isFinite && roomRate > 0) return roomRate;
     final loungeRate = params.lounge.openTimeHourlyRate;
     if (loungeRate != null && loungeRate.isFinite && loungeRate > 0) {
@@ -549,13 +560,24 @@ class BookingCubit extends Cubit<BookingState> {
     }
   }
 
-  void selectPlayMode(PlayMode mode) {
-    if (state.playMode == mode) return;
+  void selectPlayMode(PlayMode mode, {String? forRoom}) {
+    final id = forRoom ?? roomId;
+    if (!roomIds.contains(id) ||
+        state.status == BookingStatus.loading ||
+        _startingOpenTime ||
+        state.modeFor(id) == mode) {
+      return;
+    }
     HapticFeedback.lightImpact();
     _releaseActiveHoldIfAny();
     ++_holdRequestVersion;
     emit(
-      state.copyWith(playMode: mode, clearHold: true, clearPriceQuote: true),
+      state.copyWith(
+        playMode: id == roomId ? mode : state.playMode,
+        roomPlayModes: {...state.roomPlayModes, id: mode.name},
+        clearHold: true,
+        clearPriceQuote: true,
+      ),
     );
     fetchPriceQuote();
   }

@@ -87,6 +87,27 @@ void main() {
         expect(room.openTimeMaxMinutes, 240);
         expect(room.openTimeBufferBeforeBookingMinutes, 10);
         expect(room.effectiveOpenTimeHourlyRate, 120.0);
+        final restored = RoomJsonDecoder(room.toJson()).decode();
+        expect(restored, room);
+        expect(restored.openTimeRateFor(playMode: 'multi'), 168);
+      },
+    );
+
+    test(
+      'open time honors the selected mode and ignores inactive custom prices',
+      () {
+        final room = RoomJsonDecoder({
+          'id': 'qa',
+          'lounge_id': 'l',
+          'hourly_rate_single': 80,
+          'hourly_rate_multi': 105.25,
+          'open_time_enabled': true,
+          'open_time_pricing_mode': 'same_hourly',
+          'open_time_custom_hourly_rate': 999,
+          'open_time_price_multiplier': 2,
+        }).decode();
+        expect(room.openTimeRateFor(playMode: 'multi'), 105.25);
+        expect(room.effectiveOpenTimeHourlyRate, 80);
       },
     );
 
@@ -109,11 +130,21 @@ void main() {
   testWidgets(
     '3a/3b KazmoRoomCard renders description, open-time label, and interactive collapsed play mode',
     (tester) async {
+      tester.view.physicalSize = const Size(320, 860);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
       String? pickedMode;
 
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.lightTheme,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: const TextScaler.linear(1.6)),
+            child: child ?? const SizedBox.shrink(),
+          ),
           home: Scaffold(
             body: KazmoRoomCard(
               name: 'VIP Room 1',

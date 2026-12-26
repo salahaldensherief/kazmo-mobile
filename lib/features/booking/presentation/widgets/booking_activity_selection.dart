@@ -38,6 +38,7 @@ class BookingActivitySelection extends StatelessWidget {
       buildWhen: (previous, current) =>
           previous.roomActivityIds != current.roomActivityIds ||
           previous.playMode != current.playMode ||
+          previous.roomPlayModes != current.roomPlayModes ||
           previous.status != current.status,
       builder: (context, state) {
         return PlaySpotSurfaceCard(
@@ -53,7 +54,9 @@ class BookingActivitySelection extends StatelessWidget {
                     showRoomName: roomsWithActivities.length > 1,
                     selectedActivityId:
                         state.roomActivityIds[roomsWithActivities[index].id],
-                    playMode: state.playMode,
+                    playMode: rooms.length == 1
+                        ? state.playMode
+                        : state.modeFor(roomsWithActivities[index].id),
                     enabled: state.status != BookingStatus.loading,
                     isArabic: isArabic,
                   ),
@@ -68,13 +71,28 @@ class BookingActivitySelection extends StatelessWidget {
                   child: Divider(height: 1),
                 ),
               ],
-              _PlayModeRow(
-                playMode: state.playMode,
-                interactive: rooms.any((r) => r.hasDistinctPlayModeRates),
-                enabled: state.status != BookingStatus.loading,
-                onChanged: (mode) =>
-                    context.read<BookingCubit>().selectPlayMode(mode),
-              ),
+              for (final room in rooms) ...[
+                if (rooms.length > 1)
+                  AppText(
+                    text: room.getDisplayTitle(isArabic),
+                    variant: AppTextVariant.caption,
+                  ),
+                _PlayModeRow(
+                  playMode: rooms.length == 1
+                      ? state.playMode
+                      : state.modeFor(room.id),
+                  interactive: room.hasDistinctPlayModeRates,
+                  enabled: state.status != BookingStatus.loading,
+                  onChanged: (mode) {
+                    final cubit = context.read<BookingCubit>();
+                    if (rooms.length == 1) {
+                      cubit.selectPlayMode(mode);
+                    } else {
+                      cubit.selectPlayMode(mode, forRoom: room.id);
+                    }
+                  },
+                ),
+              ],
             ],
           ),
         );
