@@ -615,6 +615,7 @@ class AppStrings {
   static const String rebook = "rebook";
   static const String rejectionReason = "rejectionReason";
   static const String rejected = "rejected";
+  static const String refundPending = "refundPending";
   static const String refunded = "refunded";
   static const String tournamentFinal = "tournamentFinal";
   static const String tournamentSemiFinal = "tournamentSemiFinal";

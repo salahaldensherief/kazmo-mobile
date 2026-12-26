@@ -175,6 +175,7 @@ enum PaymentStatus {
   pending,
   approved,
   rejected,
+  refundPending,
   refunded;
 
   String toDbString() {
@@ -187,6 +188,8 @@ enum PaymentStatus {
         return 'approved';
       case PaymentStatus.rejected:
         return 'rejected';
+      case PaymentStatus.refundPending:
+        return 'refund_pending';
       case PaymentStatus.refunded:
         return 'refunded';
     }
@@ -202,6 +205,8 @@ enum PaymentStatus {
         return AppStrings.confirmed.tr();
       case PaymentStatus.rejected:
         return AppStrings.rejected.tr();
+      case PaymentStatus.refundPending:
+        return AppStrings.refundPending.tr();
       case PaymentStatus.refunded:
         return AppStrings.refunded.tr();
     }
@@ -217,6 +222,8 @@ enum PaymentStatus {
         return PaymentStatus.pending;
       case 'rejected':
         return PaymentStatus.rejected;
+      case 'refund_pending':
+        return PaymentStatus.refundPending;
       case 'refunded':
         return PaymentStatus.refunded;
       case 'unpaid':

@@ -54,6 +54,19 @@ class CheckoutState extends Equatable {
   double? get serverPayableAfterCredit =>
       (serverQuote?['payable_after_credit'] as num?)?.toDouble();
 
+  double? get remainingAtLounge {
+    if (!serverDepositRequired) return null;
+    final payable = serverPayableAfterCredit ?? serverFinalTotal;
+    final due = serverTransferAmount;
+    if (payable == null || due == null || !payable.isFinite || payable < 0) {
+      return null;
+    }
+    final remaining =
+        (serverQuote?['reservation_deposit']?['remaining_at_lounge'] as num?)
+            ?.toDouble();
+    return remaining ?? (payable - due).clamp(0.0, payable).toDouble();
+  }
+
   bool get hasAnyTransferChannel => hasVodafoneCash || hasInstaPay;
 
   bool isMethodSupported(PaymentMethod method) => switch (method) {

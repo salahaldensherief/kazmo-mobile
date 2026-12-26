@@ -37,7 +37,8 @@ class TournamentHistoryCard extends StatelessWidget {
   PlaySpotStatusTone _paymentTone(PaymentStatus status) {
     return switch (status) {
       PaymentStatus.approved => PlaySpotStatusTone.success,
-      PaymentStatus.pending => PlaySpotStatusTone.warning,
+      PaymentStatus.pending ||
+      PaymentStatus.refundPending => PlaySpotStatusTone.warning,
       PaymentStatus.rejected => PlaySpotStatusTone.danger,
       PaymentStatus.unpaid ||
       PaymentStatus.refunded => PlaySpotStatusTone.neutral,

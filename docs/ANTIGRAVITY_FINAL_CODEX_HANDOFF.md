@@ -11,6 +11,14 @@ separate_demo_supabase_ref: tmqhncduzlavgqoyjcmn
 
 # PlaySpot permanent agent handover
 
+## 26 December 2026 — local release review fixes
+
+**IMPLEMENTED locally, uncommitted.** Branch `codex/release-review-fixes` in D:/flutter_projects/kazmo-mobile (base 54682438) and D:/flutter_projects/kazmo-dashboard-block6 (base 559baab0). The older dirty D:/playspot_V2 checkout was left intact. Nine forward migrations dated 20261226 cover deposit persistence and quoting by room, the cross-lounge player cap lock, distinct booking-credit reversal and verified net tender refund, movement-based balances, RLS reads and protected debit writer, active hold actors, cash authorization, tournament cancellation, and canonical Open Time close and room availability. Mobile uses capped transfer amounts and distinguishes pending refunds. Dashboard ignores stale branch results and requires a status refresh after ambiguous cashier responses.
+
+**TESTED locally.** Network-isolated PostgreSQL 17.11, schema-only restore from the existing offline backup, no customer rows, cron off. The reviewed 61 prior migrations plus nine forward migrations replayed together in a second disposable instance. All 11 release_*.sql rollback fixtures passed. A separate two-connection race with one active booking and two checkouts across distinct lounges reproduced three rows before the lock and two after (one ACTIVE_BOOKINGS_CAP_REACHED). Verified EGP 90 credit plus EGP 10 attested deposit returns the credit separately and requests only EGP 10 in cash. A two-room EGP 200 checkout with EGP 90 credit quoted and persisted EGP 30 deposit. Reproduced duplicate end_time assignment on completion before correction. Mobile full Flutter 1090 passed/4 skipped, fatal-info analysis clean, token and type checks passed. Changed Dart files formatted. Repository-wide dry format also flagged unrelated test/unit/auth/block3_auth_social_test.dart, left untouched. Dashboard 26 focused tests and changed-file analysis passed.
+
+**NOT INTEGRATED, DEPLOYED OR ACCEPTED.** No hosted access, push or merge. This was a selected schema upgrade rehearsal, not an all-history Supabase reset. Legacy duplicate IDs 20260927000010 and 20261021120000 and missing original foundations remain. No historical money repair performed. Before rollout reconcile actual target definitions and migration ledger, check historical cancellations/debits and tournament status data, verify the intended staff versus player Open Time flow and run authenticated device/browser acceptance against an isolated compatible stack. Do not replay historical migrations on a hosted project.
+
 ## RC continuation checkpoint — 30 November–1 December 2026 (Antigravity)
 
 Protected integration branch in both clones remains `codex/verified-integration-20261111`.

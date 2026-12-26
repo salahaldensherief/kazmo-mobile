@@ -403,12 +403,7 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
   String? _depositNote() {
     final state = _cubit?.state;
     if (state == null || !state.serverDepositRequired) return null;
-    final quote = state.serverQuote;
-    final total = state.serverFinalTotal;
-    final remaining =
-        (quote?['reservation_deposit']?['remaining_at_lounge'] as num?)
-            ?.toDouble() ??
-        (total != null ? (total - widget.amount).clamp(0.0, total) : null);
+    final remaining = state.remainingAtLounge;
     if (remaining == null) return null;
     return AppStrings.checkoutDepositDeductedNote.tr(
       args: [remaining.toStringAsFixed(2)],
