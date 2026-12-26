@@ -217,7 +217,7 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
 
   String _label(LoungeDetailsState state, bool isActive) {
     if (_checkingMenu) return AppStrings.bookingCanteenCheckingMenu.tr();
-    if (isActive) return AppStrings.continueToBooking.tr();
+    if (isActive) return AppStrings.continueText.tr();
     if (state.status == LoungeDetailsStatus.loading || state.isDateLoading) {
       return AppStrings.selectRoomsPrompt.tr();
     }

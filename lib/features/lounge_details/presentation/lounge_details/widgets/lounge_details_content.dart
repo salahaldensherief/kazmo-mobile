@@ -134,8 +134,8 @@ class LoungeDetailsContent extends StatelessWidget {
                 ],
               ),
             ),
-            LoungeBookingAction(initialLounge: initialLounge),
             _LoungeScrolledAppBar(controller: controller, title: lounge.name),
+            LoungeBookingAction(initialLounge: initialLounge),
           ],
         );
       },
