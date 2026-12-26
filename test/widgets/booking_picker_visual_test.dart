@@ -202,7 +202,7 @@ void main() {
   for (final width in [320.0, 390.0]) {
     for (final language in ['ar', 'en']) {
       for (final dark in [true, false]) {
-        testWidgets('read-only booking mode $width $language $dark', (
+        testWidgets('interactive booking play mode $width $language $dark', (
           tester,
         ) async {
           addTearDown(tester.view.resetPhysicalSize);
@@ -217,7 +217,7 @@ void main() {
                 of: mode,
                 matching: find.byType(PlaySpotFilterPill),
               ),
-              findsNothing,
+              findsNWidgets(2),
             );
           }
           expect(tester.takeException(), isNull);

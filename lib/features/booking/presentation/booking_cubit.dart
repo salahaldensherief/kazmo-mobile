@@ -549,6 +549,17 @@ class BookingCubit extends Cubit<BookingState> {
     }
   }
 
+  void selectPlayMode(PlayMode mode) {
+    if (state.playMode == mode) return;
+    HapticFeedback.lightImpact();
+    _releaseActiveHoldIfAny();
+    ++_holdRequestVersion;
+    emit(
+      state.copyWith(playMode: mode, clearHold: true, clearPriceQuote: true),
+    );
+    fetchPriceQuote();
+  }
+
   void setDurationMinutes(int minutes) {
     final maxAllowed = getMaxAvailableDurationMinutes();
     final cappedMinutes = minutes.clamp(15, maxAllowed);

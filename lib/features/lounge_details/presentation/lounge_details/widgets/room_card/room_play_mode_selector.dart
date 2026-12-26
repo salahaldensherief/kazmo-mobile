@@ -41,8 +41,9 @@ class RoomPlayModeSelector extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: colors.border),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
+          child: Wrap(
+            spacing: AppSpacingTokens.s4,
+            runSpacing: AppSpacingTokens.s4,
             children: [
               _buildOption(
                 context: context,
@@ -51,7 +52,6 @@ class RoomPlayModeSelector extends StatelessWidget {
                 icon: Icons.person_rounded,
                 label: AppStrings.singlePlay.tr(),
               ),
-              const SizedBox(width: AppSpacingTokens.s4),
               _buildOption(
                 context: context,
                 colors: colors,

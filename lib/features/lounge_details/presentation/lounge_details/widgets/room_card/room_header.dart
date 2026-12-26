@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/theme/play_spot_icons.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
@@ -60,7 +60,7 @@ class RoomHeader extends StatelessWidget {
             child: PlaySpotSvgIcon(_archetypeSvg(room.archetype), size: 22),
           ),
         ),
-        10.horizontalSpace,
+        const SizedBox(width: AppSpacingTokens.s8),
         Expanded(
           child: AppText(
             text: room.getDisplayTitle(isArabic),
