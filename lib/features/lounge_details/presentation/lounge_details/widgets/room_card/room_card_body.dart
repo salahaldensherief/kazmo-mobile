@@ -4,7 +4,6 @@ import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import '../../room_card_presentation.dart';
 import 'room_archetype.dart';
-import 'room_archetype_banner.dart';
 import 'room_constants.dart';
 import 'room_expanded_details.dart';
 import 'room_main_content.dart';
@@ -65,7 +64,6 @@ class RoomCardBody extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            RoomArchetypeBanner(archetype: room.archetype),
             RoomMainContent(room: room, data: data, expanded: expanded),
             RoomExpandedDetails(
               room: room,

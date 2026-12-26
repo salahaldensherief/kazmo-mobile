@@ -163,15 +163,19 @@ class _RoomEntry extends StatelessWidget {
       'standard_room' => AppStrings.standardRoom.tr(),
       _ => room.spaceType?.trim() ?? '',
     };
+    final capacityCount =
+        room.minCapacity > 0 && room.minCapacity < room.capacity
+        ? '${room.minCapacity}–${room.capacity}'
+        : '${room.capacity}';
     final capacityText = AppStrings.roomCapacity.tr(
-      namedArgs: {'count': '${room.capacity}'},
+      namedArgs: {'count': capacityCount},
     );
     final visual = RoomVisual.resolve(
       room,
       state.selectedActivityForRoom(room),
     );
     final name = room.getName(isArabic);
-    final equipment = visual.labelKey?.tr();
+    final equipment = room.equipmentSummary ?? visual.labelKey?.tr();
     final subtitle = [
       if (equipment != null &&
           !name.toLowerCase().contains(equipment.toLowerCase()) &&
@@ -180,12 +184,30 @@ class _RoomEntry extends StatelessWidget {
       if (roomType.isNotEmpty) roomType,
       if (room.capacity > 0) capacityText,
     ].join(' · ');
+    final description = room.getDescription(isArabic);
+    final openTimeRate = room.effectiveOpenTimeHourlyRate;
+    final openTimeLabel = room.openTimeEnabled
+        ? (openTimeRate != null
+              ? '${AppStrings.openTimeDuration.tr()} · ${openTimeRate.toStringAsFixed(0)} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}'
+              : AppStrings.openTimeDuration.tr())
+        : null;
+    final showPlayMode = room.hasDistinctPlayModeRates;
+    final currentPlayMode = state.roomPlayModes[room.id] ?? 'single';
 
     return KazmoRoomCard(
       key: ValueKey(room.id),
       visual: visual,
       name: name,
       subtitle: subtitle,
+      description: description.isNotEmpty ? description : null,
+      openTimeLabel: openTimeLabel,
+      playMode: showPlayMode ? currentPlayMode : null,
+      onPlayModeChanged: showPlayMode
+          ? (mode) => context.read<LoungeDetailsCubit>().setRoomPlayMode(
+              room.id,
+              mode,
+            )
+          : null,
       imageUrl: room.images.isEmpty ? null : room.images.first,
       price: rate.effective,
       originalPrice: rate.hasOffer ? rate.original : null,

@@ -2,7 +2,6 @@ import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
@@ -76,7 +75,7 @@ class RoomActionArea extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                   textDecoration: TextDecoration.lineThrough,
                 ),
-                2.verticalSpace,
+                const SizedBox(height: AppSpacingTokens.s4),
               ],
               PriceWidget(price: rate.effective, color: priceColor),
               AppText(

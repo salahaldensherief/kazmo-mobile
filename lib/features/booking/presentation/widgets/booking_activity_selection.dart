@@ -68,7 +68,13 @@ class BookingActivitySelection extends StatelessWidget {
                   child: Divider(height: 1),
                 ),
               ],
-              _PlayModeRow(playMode: state.playMode),
+              _PlayModeRow(
+                playMode: state.playMode,
+                interactive: rooms.any((r) => r.hasDistinctPlayModeRates),
+                enabled: state.status != BookingStatus.loading,
+                onChanged: (mode) =>
+                    context.read<BookingCubit>().selectPlayMode(mode),
+              ),
             ],
           ),
         );
@@ -182,30 +188,64 @@ class _ActivityRoomChips extends StatelessWidget {
 
 class _PlayModeRow extends StatelessWidget {
   final PlayMode playMode;
+  final bool interactive;
+  final bool enabled;
+  final ValueChanged<PlayMode> onChanged;
 
-  const _PlayModeRow({required this.playMode});
+  const _PlayModeRow({
+    required this.playMode,
+    required this.interactive,
+    required this.enabled,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final mode = playMode == PlayMode.single
-        ? AppStrings.singlePlay.tr()
-        : AppStrings.multiPlay.tr();
+    if (!interactive) {
+      final mode = playMode == PlayMode.single
+          ? AppStrings.singlePlay.tr()
+          : AppStrings.multiPlay.tr();
+      return Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacingTokens.s8,
+        runSpacing: AppSpacingTokens.s4,
+        children: [
+          AppText(
+            text: AppStrings.playMode.tr(),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
+          ),
+          AppText(
+            text: mode,
+            variant: AppTextVariant.caption,
+            fontWeight: FontWeight.w700,
+            color: tokens.ink,
+          ),
+        ],
+      );
+    }
+
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: AppSpacingTokens.s8,
-      runSpacing: AppSpacingTokens.s4,
+      runSpacing: AppSpacingTokens.s8,
       children: [
         AppText(
           text: AppStrings.playMode.tr(),
           variant: AppTextVariant.caption,
           color: tokens.ink2,
+          fontWeight: FontWeight.w600,
         ),
-        AppText(
-          text: mode,
-          variant: AppTextVariant.caption,
-          fontWeight: FontWeight.w700,
-          color: tokens.ink,
+        PlaySpotFilterPill(
+          label: AppStrings.singlePlay.tr(),
+          selected: playMode == PlayMode.single,
+          onTap: enabled ? () => onChanged(PlayMode.single) : null,
+        ),
+        PlaySpotFilterPill(
+          label: AppStrings.multiPlay.tr(),
+          selected: playMode == PlayMode.multi,
+          onTap: enabled ? () => onChanged(PlayMode.multi) : null,
         ),
       ],
     );

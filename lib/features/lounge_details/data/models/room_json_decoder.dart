@@ -25,6 +25,7 @@ class RoomJsonDecoder {
                 json['space_type_name'])
             ?.toString(),
     maxCapacity: (json['max_capacity'] as num?)?.toInt() ?? 0,
+    minCapacity: (json['min_capacity'] as num?)?.toInt() ?? 0,
     hourlyRateSingle: (json['hourly_rate_single'] as num?)?.toDouble() ?? 0,
     hourlyRateMulti: (json['hourly_rate_multi'] as num?)?.toDouble() ?? 0,
     extraControllerPrice:
@@ -40,7 +41,19 @@ class RoomJsonDecoder {
     screenSize: '${json['screen_size'] ?? ''}',
     requiresScreen: json['requires_screen'] as bool? ?? true,
     requiresControllers: json['requires_controllers'] as bool? ?? true,
-    pricingModel: json['pricing_model']?.toString() ?? 'single_multi_hour',
+    pricingModel: json['pricing_model']?.toString() ?? 'per_room_hour',
+    descriptionAr:
+        '${json['description_ar'] ?? json['description'] ?? json['description_en'] ?? ''}'
+            .trim(),
+    descriptionEn:
+        '${json['description_en'] ?? json['description'] ?? json['description_ar'] ?? ''}'
+            .trim(),
+    deviceType: _optionalString(json['device_type']),
+    roomType: _optionalString(json['room_type']),
+    resourceType: _optionalString(json['resource_type']),
+    resourceAttributes: json['resource_attributes'] is Map
+        ? Map<String, dynamic>.from(json['resource_attributes'] as Map)
+        : const {},
     hasActivePromo: promotion.hasActivePromo,
     promoTagAr: promotion.tag('ar'),
     promoTagEn: promotion.tag('en'),
@@ -49,7 +62,22 @@ class RoomJsonDecoder {
     openTimeEnabled: json['open_time_enabled'] == true,
     openTimeCustomHourlyRate: (json['open_time_custom_hourly_rate'] as num?)
         ?.toDouble(),
+    openTimePricingMode: _optionalString(json['open_time_pricing_mode']),
+    openTimePriceMultiplier: (json['open_time_price_multiplier'] as num?)
+        ?.toDouble(),
+    openTimeMinimumMinutes: (json['open_time_minimum_minutes'] as num?)
+        ?.toInt(),
+    openTimeRoundingMinutes: (json['open_time_rounding_minutes'] as num?)
+        ?.toInt(),
+    openTimeMaxMinutes: (json['open_time_max_minutes'] as num?)?.toInt(),
+    openTimeBufferBeforeBookingMinutes:
+        (json['open_time_buffer_before_booking_minutes'] as num?)?.toInt(),
   );
+
+  String? _optionalString(Object? value) {
+    final text = value?.toString().trim();
+    return (text == null || text.isEmpty) ? null : text;
+  }
 
   String? _spaceType(String field) {
     final raw = json['space_types'];

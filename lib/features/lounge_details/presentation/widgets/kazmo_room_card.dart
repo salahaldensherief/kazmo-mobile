@@ -25,6 +25,10 @@ class KazmoRoomCard extends StatelessWidget {
   final bool selectable;
   final String statusLabel;
   final String? nextSlotLabel;
+  final String? description;
+  final String? openTimeLabel;
+  final String? playMode;
+  final ValueChanged<String>? onPlayModeChanged;
   final VoidCallback? onTap;
   final VoidCallback? onSelect;
 
@@ -41,6 +45,10 @@ class KazmoRoomCard extends StatelessWidget {
     this.booked = false,
     this.selectable = true,
     this.nextSlotLabel,
+    this.description,
+    this.openTimeLabel,
+    this.playMode,
+    this.onPlayModeChanged,
     this.onTap,
     this.onSelect,
   });
@@ -107,6 +115,42 @@ class KazmoRoomCard extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ],
+                          if (description != null &&
+                              description!.trim().isNotEmpty) ...[
+                            const SizedBox(height: AppSpacingTokens.s4),
+                            AppText(
+                              text: description!.trim(),
+                              variant: AppTextVariant.caption,
+                              color: tokens.inkMuted,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                          if (openTimeLabel != null &&
+                              openTimeLabel!.trim().isNotEmpty) ...[
+                            const SizedBox(height: AppSpacingTokens.s4),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.timer_outlined,
+                                  size: 13,
+                                  color: tokens.accentText,
+                                ),
+                                const SizedBox(width: AppSpacingTokens.s4),
+                                Flexible(
+                                  child: AppText(
+                                    text: openTimeLabel!.trim(),
+                                    variant: AppTextVariant.caption,
+                                    color: tokens.accentText,
+                                    fontWeight: FontWeight.w600,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                           if (booked &&
                               nextSlot != null &&
                               nextSlot.isNotEmpty) ...[
@@ -159,7 +203,84 @@ class KazmoRoomCard extends StatelessWidget {
                 ],
               ),
             ),
+            if (playMode != null && onPlayModeChanged != null)
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  AppSpacingTokens.s16,
+                  0,
+                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s8,
+                ),
+                child: _InlinePlayModeToggle(
+                  mode: playMode!,
+                  onChanged: onPlayModeChanged!,
+                ),
+              ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _InlinePlayModeToggle extends StatelessWidget {
+  final String mode;
+  final ValueChanged<String> onChanged;
+
+  const _InlinePlayModeToggle({required this.mode, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacingTokens.s8,
+      runSpacing: AppSpacingTokens.s4,
+      children: [
+        AppText(
+          text: AppStrings.playMode.tr(),
+          variant: AppTextVariant.caption,
+          color: tokens.ink2,
+          fontWeight: FontWeight.w600,
+        ),
+        _modeChip(
+          tokens: tokens,
+          value: 'single',
+          label: AppStrings.singlePlay.tr(),
+        ),
+        _modeChip(
+          tokens: tokens,
+          value: 'multi',
+          label: AppStrings.multiPlay.tr(),
+        ),
+      ],
+    );
+  }
+
+  Widget _modeChip({
+    required AppColorTokens tokens,
+    required String value,
+    required String label,
+  }) {
+    final isSelected = mode == value;
+    return InkWell(
+      onTap: () => onChanged(value),
+      borderRadius: AppRadiusTokens.pillBorderRadius,
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacingTokens.s12,
+          vertical: AppSpacingTokens.s4,
+        ),
+        decoration: BoxDecoration(
+          color: isSelected ? tokens.accent : tokens.surface2,
+          borderRadius: AppRadiusTokens.pillBorderRadius,
+          border: Border.all(color: isSelected ? tokens.accent : tokens.border),
+        ),
+        child: AppText(
+          text: label,
+          variant: AppTextVariant.caption,
+          fontWeight: FontWeight.w700,
+          color: isSelected ? tokens.onAccent : tokens.ink2,
         ),
       ),
     );
