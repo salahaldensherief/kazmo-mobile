@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,6 +16,7 @@ import 'package:kazmo/core/utils/booking_error_formatter.dart';
 import 'package:kazmo/features/booking/data/models/booking_params.dart';
 import 'package:kazmo/features/booking/presentation/widgets/booking_date_time_format.dart';
 import 'package:kazmo/features/booking/presentation/widgets/price_changed_bottom_sheet.dart';
+import 'package:kazmo/features/my_bookings/presentation/my_bookings_cubit.dart';
 import 'package:kazmo/features/profile/presentation/profile/profile_cubit.dart';
 
 import 'checkout_cubit.dart';
@@ -36,6 +38,7 @@ class CheckoutScreen extends StatefulWidget {
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final _voucherController = TextEditingController();
   bool _allowPop = false;
+  bool _resultDialogOpen = false;
 
   @override
   void initState() {
@@ -94,15 +97,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
+  void _dismissActiveResultDialog() {
+    if (!_resultDialogOpen || !mounted) return;
+    _resultDialogOpen = false;
+    Navigator.of(context, rootNavigator: true).maybePop();
+  }
+
   void _handleStateChange(BuildContext context, CheckoutState state) {
     final confirmedBooking = state.confirmedBooking;
     if (state.liveBookingStatus == BookingStatus.upcoming &&
         confirmedBooking != null) {
-      BookingConfirmedDialog.showConfirmed(
-        context,
-        confirmedBooking,
-        onViewBookings: _goToMyBookings,
-        onClose: _goToHome,
+      _dismissActiveResultDialog();
+      _resultDialogOpen = true;
+      unawaited(
+        BookingConfirmedDialog.showConfirmed(
+          context,
+          confirmedBooking,
+          onViewBookings: _goToMyBookings,
+          onClose: _goToHome,
+        ).whenComplete(() => _resultDialogOpen = false),
       );
       return;
     }
@@ -110,16 +123,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final rejectionReason = state.rejectionReason;
     if (state.liveBookingStatus == BookingStatus.cancelled &&
         rejectionReason != null) {
-      BookingRejectedDialog.show(
-        context: context,
-        rejectionReason: rejectionReason,
-        summary: BookingReviewSummary.fromCheckout(
+      _dismissActiveResultDialog();
+      _resultDialogOpen = true;
+      unawaited(
+        BookingRejectedDialog.show(
           context: context,
-          params: widget.params,
-          state: state,
-        ),
-        onRetry: () => context.read<CheckoutCubit>().retryAfterRejection(),
-        onCancel: () => context.goNamed(RouterKeys.home, extra: 1),
+          rejectionReason: rejectionReason,
+          summary: BookingReviewSummary.fromCheckout(
+            context: context,
+            params: widget.params,
+            state: state,
+          ),
+          onRetry: () => context.read<CheckoutCubit>().retryAfterRejection(),
+          onCancel: _goToMyBookings,
+        ).whenComplete(() => _resultDialogOpen = false),
       );
       return;
     }
@@ -171,13 +188,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ? AppStrings.bookingRequestNoPaymentWithMultiRoomNote
               : AppStrings.bookingRequestNoPayment);
 
-    BookingConfirmedDialog.showPending(
-      context: context,
-      uploadFailed: state.paymentProofUploadFailed,
-      description: descriptionKey.tr(),
-      slotLabel: _slotLabel(),
-      onViewBookings: _goToMyBookings,
-      onClose: _goToHome,
+    _dismissActiveResultDialog();
+    _resultDialogOpen = true;
+    unawaited(
+      BookingConfirmedDialog.showPending(
+        context: context,
+        uploadFailed: state.paymentProofUploadFailed,
+        description: descriptionKey.tr(),
+        slotLabel: _slotLabel(),
+        onViewBookings: _goToMyBookings,
+        onClose: _goToHome,
+      ).whenComplete(() => _resultDialogOpen = false),
     );
   }
 
@@ -191,11 +212,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   void _goToMyBookings() {
+    _resultDialogOpen = false;
+    try {
+      unawaited(context.read<MyBookingsCubit>().getMyBookings(force: true));
+    } on Object catch (_) {}
     final navContext = AppRouter.navigatorKey.currentContext ?? context;
     navContext.goNamed(RouterKeys.home, extra: 1);
   }
 
   void _goToHome() {
+    _resultDialogOpen = false;
     final navContext = AppRouter.navigatorKey.currentContext ?? context;
     navContext.goNamed(RouterKeys.home, extra: 0);
   }

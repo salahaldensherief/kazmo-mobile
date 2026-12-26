@@ -13,6 +13,7 @@ import '../checkout_cubit.dart';
 import '../checkout_state.dart';
 import 'checkout_bottom_pay_bar.dart';
 import 'checkout_countdown_timer_widget.dart';
+import 'checkout_inline_extras_carousel.dart';
 import 'checkout_late_arrival_banner.dart';
 import 'checkout_payment_methods_section.dart';
 import 'checkout_realtime_banner.dart';
@@ -73,6 +74,7 @@ class CheckoutBody extends StatelessWidget {
                         const SizedBox(height: AppSpacingTokens.s12),
                         CheckoutSummaryCard(params: params),
                         const SizedBox(height: AppSpacingTokens.s12),
+                        const CheckoutInlineExtrasCarousel(),
                         CheckoutVoucherSection(
                           voucherController: voucherController,
                         ),

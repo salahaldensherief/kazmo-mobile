@@ -82,26 +82,16 @@ class DurationSelector extends StatelessWidget {
                           !openSelected && state.durationMinutes == minutes,
                       onTap: () => bookingCubit.setDurationMinutes(minutes),
                     ),
-                  _DurationChip(
-                    label: AppStrings.openTimeDuration.tr(),
-                    bookable: openBookable,
-                    selected: openSelected,
-                    onTap: bookingCubit.selectOpenTime,
-                  ),
+                  if (openBookable)
+                    _DurationChip(
+                      label: AppStrings.openTimeDuration.tr(),
+                      bookable: openBookable,
+                      selected: openSelected,
+                      onTap: bookingCubit.selectOpenTime,
+                    ),
                 ],
               ),
-              if (!openBookable) ...[
-                const SizedBox(height: AppSpacingTokens.s8),
-                AppText(
-                  text:
-                      (bookingCubit.supportsOpenTime
-                              ? AppStrings.openTimeRateNotSet
-                              : AppStrings.openTimeUnavailable)
-                          .tr(),
-                  variant: AppTextVariant.caption,
-                  color: tokens.ink2,
-                ),
-              ] else if (openSelected) ...[
+              if (openBookable && openSelected) ...[
                 const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
                   text: AppStrings.openTimeRatePerHour.tr(

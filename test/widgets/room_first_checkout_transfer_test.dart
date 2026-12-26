@@ -177,6 +177,7 @@ void main() {
         },
       );
       expect(stateWithSmallRemaining.serverTransferAmount, 10);
+      expect(stateWithSmallRemaining.remainingAtLounge, 0);
 
       const stateFullyCoveredByCredit = CheckoutState(
         serverQuote: {
@@ -188,6 +189,7 @@ void main() {
         },
       );
       expect(stateFullyCoveredByCredit.serverTransferAmount, 0);
+      expect(stateFullyCoveredByCredit.remainingAtLounge, 0);
     },
   );
 }

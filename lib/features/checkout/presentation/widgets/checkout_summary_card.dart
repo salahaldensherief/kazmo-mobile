@@ -62,7 +62,7 @@ class CheckoutSummaryCard extends StatelessWidget {
             (quote?['final_total'] as num?)?.toDouble() ??
             params.calculateFinalPrice(voucherDiscount);
         final depositDue = state.serverDepositRequired
-            ? state.serverDeposit
+            ? state.serverTransferAmount
             : null;
         final breakdown = CheckoutPriceBreakdown.fromAmounts(
           baseLabel: params.roomActivityIds.isNotEmpty
@@ -171,12 +171,7 @@ class CheckoutSummaryCard extends StatelessWidget {
                       KazmoSummaryRow(
                         label: AppStrings.checkoutRemainingAtLoungeLabel.tr(),
                         valueWidget: PriceWidget(
-                          price:
-                              (quote?['reservation_deposit']?['remaining_at_lounge']
-                                      as num?)
-                                  ?.toDouble() ??
-                              (breakdown.total - (breakdown.depositDueNow ?? 0))
-                                  .clamp(0.0, breakdown.total),
+                          price: state.remainingAtLounge ?? 0,
                           size: KazmoMoneySize.compact,
                           color: tokens.ink,
                         ),

@@ -33,6 +33,8 @@ abstract final class AppComponentTokens {
   static const double bracketConnectorWidth = 22;
   static const double bracketColumnWidth = 196;
   static const double liveClockRingSize = 220;
+  static const double checkoutExtraCardWidth = 156;
+  static const double checkoutExtraCarouselHeight = 128;
 
   // Shared primitives.
   static const double buttonHeight = 48.0;

@@ -7,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
-import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
@@ -45,6 +44,7 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
             a.selectedRoomIds != b.selectedRoomIds ||
             a.rooms != b.rooms ||
             a.extras != b.extras ||
+            a.selectedExtras != b.selectedExtras ||
             a.lounge != b.lounge ||
             a.operatingStatus != b.operatingStatus ||
             a.isDateLoading != b.isDateLoading ||
@@ -69,25 +69,37 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
           final lounge = state.lounge ?? widget.lounge;
           final selection = LoungeBookingSelection(state, lounge);
           final isActive = selection.isEnabled && !_checkingMenu;
+          final selectedRooms = state.rooms
+              .where((r) => state.selectedRoomIds.contains(r.id))
+              .toList();
+          final displayPrice = selectedRooms.isNotEmpty
+              ? selectedRooms.fold<double>(
+                  0,
+                  (sum, r) => sum + r.effectivePrice,
+                )
+              : lounge.pricePerHour;
+          final summaryCaption = selectedRooms.isNotEmpty
+              ? '${selectedRooms.length} ${AppStrings.selectedRooms.tr()}'
+              : AppStrings.startsAt.tr();
           return KazmoFooterBar(
             summary: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (lounge.pricePerHour > 0)
+                if (displayPrice > 0)
                   AppText(
-                    text: AppStrings.startsAt.tr(),
+                    text: summaryCaption,
                     variant: AppTextVariant.overline,
                     color: tokens.ink2,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                if (lounge.pricePerHour > 0)
+                if (displayPrice > 0)
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
                     child: PriceWidget(
-                      price: lounge.pricePerHour,
+                      price: displayPrice,
                       size: KazmoMoneySize.price,
                       color: tokens.ink,
                     ),
@@ -102,39 +114,23 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
                   ),
               ],
             ),
-            primaryAction: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AppButton(
-                  variant: AppButtonVariant.primary,
-                  loading: _checkingMenu,
-                  content: ButtonContent(
-                    label: _label(state, isActive),
-                    trailingIcon: isActive && !_checkingMenu
-                        ? Icon(
-                            Icons.arrow_forward_rounded,
-                            size: 16,
-                            color: tokens.onAccent,
-                          )
-                        : null,
-                  ),
-                  behavior: ButtonBehavior.tap(
-                    isEnabled: isActive,
-                    onTap: () => _book(context),
-                  ),
-                ),
-                if (isActive &&
-                    state.extras.any((extra) => extra.isAvailable)) ...[
-                  const SizedBox(height: AppSpacingTokens.s8),
-                  AppButton(
-                    variant: AppButtonVariant.secondary,
-                    content: ButtonContent(label: AppStrings.extras.tr()),
-                    behavior: ButtonBehavior.tap(
-                      onTap: () => _book(context, openMenu: true),
-                    ),
-                  ),
-                ],
-              ],
+            primaryAction: AppButton(
+              variant: AppButtonVariant.primary,
+              loading: _checkingMenu,
+              content: ButtonContent(
+                label: _label(state, isActive),
+                trailingIcon: isActive && !_checkingMenu
+                    ? Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 16,
+                        color: tokens.onAccent,
+                      )
+                    : null,
+              ),
+              behavior: ButtonBehavior.tap(
+                isEnabled: isActive,
+                onTap: () => _book(context),
+              ),
             ),
           );
         },
@@ -142,7 +138,10 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
 
   String _label(LoungeDetailsState state, bool isActive) {
     if (_checkingMenu) return AppStrings.bookingCanteenCheckingMenu.tr();
-    if (isActive) return AppStrings.continueToBooking.tr();
+    if (isActive) return AppStrings.continueText.tr();
+    if (state.status == LoungeDetailsStatus.loading || state.isDateLoading) {
+      return AppStrings.selectRoomsPrompt.tr();
+    }
     final opStatus = state.operatingStatus;
     if (opStatus == null || opStatus.status == 'unavailable') {
       return AppStrings.temporarilyUnavailable.tr();

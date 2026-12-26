@@ -2,8 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/buttons/back_button_widget.dart';
 import 'package:kazmo/art_core/widgets/layout/app_refresh_indicator.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
 import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_state.dart';
@@ -130,6 +134,7 @@ class LoungeDetailsContent extends StatelessWidget {
                 ],
               ),
             ),
+            _LoungeScrolledAppBar(controller: controller, title: lounge.name),
             LoungeBookingAction(initialLounge: initialLounge),
           ],
         );
@@ -144,5 +149,68 @@ class LoungeDetailsContent extends StatelessWidget {
       if (values.length >= 10) break;
     }
     return values.take(10).toList();
+  }
+}
+
+/// Fades in a pinned status-bar + title bar once the user scrolls past the hero
+/// so content never collides with the OS status bar.
+class _LoungeScrolledAppBar extends StatelessWidget {
+  final ScrollController controller;
+  final String title;
+
+  const _LoungeScrolledAppBar({required this.controller, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Positioned(
+      top: 0,
+      left: 0,
+      right: 0,
+      child: AnimatedBuilder(
+        animation: controller,
+        builder: (context, child) {
+          final offset = controller.hasClients ? controller.offset : 0.0;
+          final opacity = ((offset - 140.0) / 80.0).clamp(0.0, 1.0);
+          if (opacity <= 0.01) return const SizedBox.shrink();
+          return IgnorePointer(
+            ignoring: opacity < 0.5,
+            child: Opacity(opacity: opacity, child: child),
+          );
+        },
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            border: Border(bottom: BorderSide(color: tokens.border)),
+          ),
+          child: SafeArea(
+            bottom: false,
+            child: SizedBox(
+              height: AppComponentTokens.mobileAppBarHeight,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.symmetric(
+                  horizontal: AppSpacingTokens.s12,
+                ),
+                child: Row(
+                  children: [
+                    const BackButtonWidget(),
+                    const SizedBox(width: AppSpacingTokens.s8),
+                    Expanded(
+                      child: AppText(
+                        text: title,
+                        variant: AppTextVariant.subheading,
+                        color: tokens.ink,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

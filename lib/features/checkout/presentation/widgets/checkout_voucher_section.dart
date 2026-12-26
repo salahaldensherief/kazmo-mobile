@@ -21,12 +21,20 @@ import '../checkout_cubit.dart';
 import '../checkout_state.dart';
 import 'checkout_voucher_sheet.dart';
 
-/// Voucher entry: canonical 56 px field, `Apply` soft action and the `View`
-/// entry point to the saved-coupon sheet.
-class CheckoutVoucherSection extends StatelessWidget {
+/// Voucher entry: collapsed by default so payment methods stay above the fold;
+/// expands on tap (or automatically when a voucher is applied) to reveal the
+/// canonical 56 px field, `Apply` soft action, and saved-coupon sheet.
+class CheckoutVoucherSection extends StatefulWidget {
   final TextEditingController voucherController;
 
   const CheckoutVoucherSection({super.key, required this.voucherController});
+
+  @override
+  State<CheckoutVoucherSection> createState() => _CheckoutVoucherSectionState();
+}
+
+class _CheckoutVoucherSectionState extends State<CheckoutVoucherSection> {
+  bool _expanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -45,33 +53,37 @@ class CheckoutVoucherSection extends StatelessWidget {
               previous.status != current.status,
           builder: (context, checkoutState) {
             final appliedVoucher = checkoutState.selectedVoucher;
+            final isOpen =
+                _expanded ||
+                appliedVoucher != null ||
+                widget.voucherController.text.trim().isNotEmpty;
             return PlaySpotSurfaceCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _VoucherHeader(applied: appliedVoucher != null),
-                  const SizedBox(height: AppSpacingTokens.s8),
-                  if (appliedVoucher != null)
-                    _AppliedVoucherCard(
-                      code: appliedVoucher['code']?.toString() ?? '',
-                      discountAmount: checkoutState.discountAmount,
-                    )
-                  else
-                    _VoucherField(
-                      controller: voucherController,
-                      isBusy: checkoutState.status == CheckoutStatus.loading,
-                    ),
-                  if (appliedVoucher == null) ...[
+                  _VoucherHeader(
+                    applied: appliedVoucher != null,
+                    expanded: isOpen,
+                    onToggle: appliedVoucher == null
+                        ? () => setState(() => _expanded = !_expanded)
+                        : null,
+                  ),
+                  if (isOpen) ...[
+                    const SizedBox(height: AppSpacingTokens.s8),
+                    if (appliedVoucher != null)
+                      _AppliedVoucherCard(
+                        code: appliedVoucher['code']?.toString() ?? '',
+                        discountAmount: checkoutState.discountAmount,
+                      )
+                    else
+                      _VoucherField(
+                        controller: widget.voucherController,
+                        isBusy: checkoutState.status == CheckoutStatus.loading,
+                      ),
                     const SizedBox(height: AppSpacingTokens.s12),
                     _SavedCouponsHint(
                       vouchers: availableVouchers,
-                      hasAppliedVoucher: false,
-                    ),
-                  ] else ...[
-                    const SizedBox(height: AppSpacingTokens.s12),
-                    _SavedCouponsHint(
-                      vouchers: availableVouchers,
-                      hasAppliedVoucher: true,
+                      hasAppliedVoucher: appliedVoucher != null,
                     ),
                   ],
                 ],
@@ -86,8 +98,14 @@ class CheckoutVoucherSection extends StatelessWidget {
 
 class _VoucherHeader extends StatelessWidget {
   final bool applied;
+  final bool expanded;
+  final VoidCallback? onToggle;
 
-  const _VoucherHeader({required this.applied});
+  const _VoucherHeader({
+    required this.applied,
+    required this.expanded,
+    this.onToggle,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +121,7 @@ class _VoucherHeader extends StatelessWidget {
           )
         : null;
 
-    return Row(
+    final row = Row(
       children: [
         Expanded(
           child: AppText(
@@ -115,13 +133,33 @@ class _VoucherHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacingTokens.s8),
-        removeButton ??
-            AppText(
-              text: AppStrings.checkoutOptional.tr(),
-              variant: AppTextVariant.caption,
-              color: tokens.ink2,
-            ),
+        if (removeButton != null)
+          removeButton
+        else ...[
+          AppText(
+            text: AppStrings.checkoutOptional.tr(),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
+          ),
+          const SizedBox(width: AppSpacingTokens.s4),
+          Icon(
+            expanded
+                ? Icons.keyboard_arrow_up_rounded
+                : Icons.keyboard_arrow_down_rounded,
+            size: 20,
+            color: tokens.ink2,
+          ),
+        ],
       ],
+    );
+
+    if (onToggle == null) return row;
+    return InkWell(
+      onTap: onToggle,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 32),
+        child: row,
+      ),
     );
   }
 }

@@ -1,0 +1,49 @@
+BEGIN;
+DO $test$
+DECLARE
+  u uuid := gen_random_uuid();
+  l uuid := gen_random_uuid();
+  r uuid := gen_random_uuid();
+  h uuid := gen_random_uuid();
+  t timestamp := current_date + 3 + time '14:00';
+  result jsonb;
+  b public.bookings%rowtype;
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub',u::text,true);
+  INSERT INTO auth.users(id,email) VALUES(u,u::text||'@example.invalid');
+  INSERT INTO public.profiles(id,full_name) VALUES(u,'Test') ON CONFLICT DO NOTHING;
+  INSERT INTO public.lounges(id,name,status,is_active,vodafone_cash_number,require_deposit_for_future,future_deposit_percentage)
+    VALUES(l,'Fixture','active',true,'01000000000',true,20);
+  INSERT INTO public.shifts(lounge_id,status) VALUES(l,'open');
+  INSERT INTO public.rooms(id,name,lounge_id,hourly_rate_single,status,is_available,is_active)
+    VALUES(r,'Fixture',l,100,'available',true,true);
+  INSERT INTO public.booking_holds(hold_token,user_id,lounge_id,room_id,start_at,end_at,expires_at)
+    VALUES(h,u,l,r,t,t+interval '1 hour',now()+interval '10 minutes');
+  INSERT INTO public.bookings(room_id,lounge_id,user_id,date,start_time,end_time,room_price,total_price,status,payment_method,sender_wallet_phone)
+    VALUES(r,l,u,current_date+2,'12:00','13:00',100,100,'cancelled','manual_transfer','01000000000') RETURNING * INTO b;
+  WITH req AS (
+    INSERT INTO public.customer_refund_requests(booking_id,user_id,lounge_id,amount,refund_method,reason,status)
+    VALUES(b.id,u,l,90,'lounge_credit','fixture','settled_by_credit') RETURNING id
+  )
+  INSERT INTO public.lounge_credit_ledger(user_id,lounge_id,booking_id,refund_request_id,movement_type,delta_amount,balance_after,created_at)
+    SELECT u,l,b.id,id,'credit_from_cancellation',90,90,now()-interval '1 day' FROM req;
+  result := public.create_my_booking_checkout(h,jsonb_build_array(jsonb_build_object('room_id',r)), '[]',null,'manual_transfer','01000000000',null,'TX12345678');
+  SELECT * INTO STRICT b FROM public.bookings WHERE id=(result->>'primary_booking_id')::uuid;
+  IF b.deposit_required IS DISTINCT FROM true OR b.deposit_amount IS DISTINCT FROM 10 OR b.credit_applied <> 90 THEN
+    RAISE EXCEPTION 'wrong deposit: % %',b.deposit_required,b.deposit_amount;
+  END IF;
+  result := public.cancel_my_booking(b.id);
+  IF (SELECT sum(delta_amount) FROM public.lounge_credit_ledger WHERE user_id=u) IS DISTINCT FROM 90::numeric
+     OR EXISTS (SELECT FROM public.customer_refund_requests WHERE booking_id=b.id) THEN
+    RAISE EXCEPTION 'credit not restored separately';
+  END IF;
+  BEGIN
+    PERFORM public.cancel_my_booking(b.id);
+    RAISE EXCEPTION 'duplicate accepted';
+  EXCEPTION WHEN SQLSTATE '55000' THEN NULL;
+  END;
+  UPDATE public.lounge_credit_ledger SET id=CASE WHEN delta_amount<0 THEN 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid ELSE gen_random_uuid() END
+    WHERE booking_id=b.id;
+  IF public.get_player_lounge_credit_balance(u,l) <> 90 THEN RAISE EXCEPTION 'stale ledger balance'; END IF;
+END $test$;
+ROLLBACK;
