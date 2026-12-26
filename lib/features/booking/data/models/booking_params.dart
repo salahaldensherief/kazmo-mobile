@@ -366,6 +366,38 @@ class CheckoutParams extends Equatable {
   factory CheckoutParams.fromJson(Map<String, dynamic> json) {
     return CheckoutParams.fromMap(json);
   }
+
+  CheckoutParams copyWithAddOns(
+    List<Map<String, dynamic>> nextAddOns,
+    double nextAddonsTotal,
+  ) {
+    return CheckoutParams(
+      lounge: lounge,
+      roomActivityIds: roomActivityIds,
+      rooms: rooms,
+      roomsBreakdown: roomsBreakdown,
+      date: date,
+      startTime: startTime,
+      duration: duration,
+      originalRoomSubtotal: originalRoomSubtotal,
+      discountedRoomSubtotal: discountedRoomSubtotal,
+      discountAmount: discountAmount,
+      discountPercentage: discountPercentage,
+      discountLabel: discountLabel,
+      discountSource: discountSource,
+      addonsTotal: nextAddonsTotal,
+      totalPrice: discountedRoomSubtotal + nextAddonsTotal,
+      originalTotalPrice: originalRoomSubtotal + nextAddonsTotal,
+      addOns: nextAddOns,
+      playMode: playMode,
+      appliedHourlyRate: appliedHourlyRate,
+      extraControllers: extraControllers,
+      extraControllerPrice: extraControllerPrice,
+      holdToken: holdToken,
+      holdExpiresAt: holdExpiresAt,
+      resolvedStartAt: resolvedStartAt,
+    );
+  }
 }
 
 /// Consolidated pricing extensions for [CheckoutParams] across UI and submission flows

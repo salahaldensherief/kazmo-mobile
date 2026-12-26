@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:kazmo/core/constants/booking_status.dart';
 import 'package:kazmo/core/error/failures.dart';
+import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
 import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 enum PaymentMethod { vodafoneCash, instaPay, cash }
@@ -31,6 +32,8 @@ class CheckoutState extends Equatable {
   final bool paymentProofAttached;
   final bool isSlotTaken;
   final bool isReconciledPending;
+  final List<ExtraModel> availableExtras;
+  final Map<String, int> selectedExtras;
 
   double? get serverFinalTotal =>
       (serverQuote?['final_total'] as num?)?.toDouble();
@@ -136,6 +139,8 @@ class CheckoutState extends Equatable {
     this.paymentProofAttached = false,
     this.isSlotTaken = false,
     this.isReconciledPending = false,
+    this.availableExtras = const [],
+    this.selectedExtras = const {},
     this.remainingSeconds = 600,
     this.isHoldExpired = false,
     this.holdExpiresAt,
@@ -180,6 +185,8 @@ class CheckoutState extends Equatable {
     bool? paymentProofAttached,
     bool? isSlotTaken,
     bool? isReconciledPending,
+    List<ExtraModel>? availableExtras,
+    Map<String, int>? selectedExtras,
     bool clearVoucher = false,
     int? remainingSeconds,
     bool? isHoldExpired,
@@ -235,6 +242,8 @@ class CheckoutState extends Equatable {
       paymentProofAttached: paymentProofAttached ?? this.paymentProofAttached,
       isSlotTaken: isSlotTaken ?? this.isSlotTaken,
       isReconciledPending: isReconciledPending ?? this.isReconciledPending,
+      availableExtras: availableExtras ?? this.availableExtras,
+      selectedExtras: selectedExtras ?? this.selectedExtras,
       remainingSeconds: remainingSeconds ?? this.remainingSeconds,
       isHoldExpired: isHoldExpired ?? this.isHoldExpired,
       holdExpiresAt: clearHold ? null : (holdExpiresAt ?? this.holdExpiresAt),
@@ -284,6 +293,8 @@ class CheckoutState extends Equatable {
     paymentProofAttached,
     isSlotTaken,
     isReconciledPending,
+    availableExtras,
+    selectedExtras,
     remainingSeconds,
     isHoldExpired,
     holdExpiresAt,

@@ -174,43 +174,33 @@ class KazmoTransferSheetBody extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.s12),
           uploadBox,
           const SizedBox(height: AppSpacingTokens.s12),
-          Row(
-            children: [
-              Expanded(
-                child: AppButton(
-                  variant: AppButtonVariant.secondary,
-                  block: true,
-                  content: ButtonContent(
-                    label: AppStrings.transferWhatsApp.tr(),
-                    icon: Icon(
-                      TablerIcons.brand_whatsapp,
-                      size: 18,
-                      color: tokens.success,
-                    ),
-                  ),
-                  behavior: ButtonBehavior.tap(
-                    isEnabled: onWhatsApp != null,
-                    onTap: onWhatsApp,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              Expanded(
-                child: AppButton(
-                  variant: AppButtonVariant.primary,
-                  block: true,
-                  loading: isSubmitting,
-                  content: ButtonContent(
-                    label: AppStrings.submitTransferProof.tr(),
-                  ),
-                  behavior: ButtonBehavior.tap(
-                    isEnabled: submitEnabled && !isSubmitting,
-                    onTap: onSubmit,
-                  ),
-                ),
-              ),
-            ],
+          AppButton(
+            variant: AppButtonVariant.primary,
+            block: true,
+            loading: isSubmitting,
+            content: ButtonContent(label: AppStrings.submitTransferProof.tr()),
+            behavior: ButtonBehavior.tap(
+              isEnabled: submitEnabled && !isSubmitting,
+              onTap: onSubmit,
+            ),
           ),
+          if (onWhatsApp != null) ...[
+            const SizedBox(height: AppSpacingTokens.s8),
+            AppButton(
+              variant: AppButtonVariant.ghost,
+              size: AppButtonSize.compact,
+              block: true,
+              content: ButtonContent(
+                label: AppStrings.transferWhatsApp.tr(),
+                icon: Icon(
+                  TablerIcons.brand_whatsapp,
+                  size: 16,
+                  color: tokens.success,
+                ),
+              ),
+              behavior: ButtonBehavior.tap(onTap: onWhatsApp),
+            ),
+          ],
           const SizedBox(height: AppSpacingTokens.s8),
           AppText(
             text: AppStrings.transferReviewDisclaimer.tr(),

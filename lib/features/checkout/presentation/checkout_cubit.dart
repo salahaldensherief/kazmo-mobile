@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/utils/app_logger.dart';
 import 'package:kazmo/core/constants/booking_status.dart';
+import 'package:kazmo/core/di.dart';
 import 'package:kazmo/core/error/failures.dart';
 import 'package:kazmo/core/utils/booking_error_formatter.dart';
 import 'package:kazmo/features/booking/data/models/booking_params.dart';
@@ -14,6 +15,8 @@ import 'package:kazmo/features/checkout/domain/usecases/quote_checkout_usecase.d
 import 'package:kazmo/features/checkout/domain/usecases/submit_checkout_usecase.dart';
 import 'package:kazmo/features/checkout/domain/usecases/watch_checkout_booking_usecase.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
+import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
+import 'package:kazmo/features/lounge_details/domain/repositories/lounge_details_repository.dart';
 import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 import 'checkout_state.dart';
@@ -132,8 +135,10 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       CheckoutState(
         status: CheckoutStatus.loading,
         selectedMethod: state.selectedMethod,
+        selectedExtras: _extractSelectedExtras(params.addOns),
       ),
     );
+    unawaited(_loadAvailableExtras(params.lounge.id));
 
     final lounge = params.lounge;
     final holdToken = params.holdToken;
@@ -206,8 +211,69 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       return;
     }
 
-    HapticFeedback.selectionClick();
+    unawaited(HapticFeedback.selectionClick());
     emit(state.copyWith(selectedMethod: method));
+  }
+
+  Map<String, int> _extractSelectedExtras(List<Map<String, dynamic>> addOns) {
+    final map = <String, int>{};
+    for (final item in addOns) {
+      final id = (item['extra_id'] ?? item['id'])?.toString() ?? '';
+      final qty = (item['quantity'] as num?)?.toInt() ?? 0;
+      if (id.isNotEmpty && qty > 0) {
+        map[id] = qty;
+      }
+    }
+    return map;
+  }
+
+  Future<void> _loadAvailableExtras(String loungeId) async {
+    if (!sl.isRegistered<LoungeDetailsRepository>()) return;
+    final res = await sl<LoungeDetailsRepository>().getExtras(loungeId);
+    if (_inactive) return;
+    res.fold((_) {}, (extras) {
+      final available = extras.where((e) => e.isAvailable).toList();
+      emit(state.copyWith(availableExtras: available));
+    });
+  }
+
+  Future<void> updateExtraQuantity(ExtraModel extra, int delta) async {
+    if (_inactive || _paymentInFlight || state.createdBookingId != null) return;
+    final currentParams = _checkoutParams;
+    if (currentParams == null) return;
+
+    final nextMap = Map<String, int>.from(state.selectedExtras);
+    final nextQty = ((nextMap[extra.id] ?? 0) + delta).clamp(0, 20);
+    if (nextQty == 0) {
+      nextMap.remove(extra.id);
+    } else {
+      nextMap[extra.id] = nextQty;
+    }
+
+    final nextAddOns = <Map<String, dynamic>>[];
+    double nextAddonsTotal = 0;
+    for (final entry in nextMap.entries) {
+      final match = state.availableExtras.cast<ExtraModel?>().firstWhere(
+        (e) => e?.id == entry.key,
+        orElse: () => null,
+      );
+      if (match != null) {
+        nextAddOns.add({
+          'id': match.id,
+          'extra_id': match.id,
+          'name': match.name,
+          'name_ar': match.nameAr,
+          'price': match.price,
+          'quantity': entry.value,
+        });
+        nextAddonsTotal += match.price * entry.value;
+      }
+    }
+
+    _checkoutParams = currentParams.copyWithAddOns(nextAddOns, nextAddonsTotal);
+    unawaited(HapticFeedback.selectionClick());
+    emit(state.copyWith(selectedExtras: nextMap));
+    await _refreshServerQuote();
   }
 
   void updateSenderWalletNumber(String value) {

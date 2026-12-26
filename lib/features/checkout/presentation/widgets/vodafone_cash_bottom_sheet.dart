@@ -438,7 +438,9 @@ class _TransferHoldBanner extends StatelessWidget {
                   ? AppStrings.checkoutHoldExpiredLabel.tr()
                   : AppStrings.transferHoldTimerLabel.tr(),
               timerText: expired ? '00:00' : state.formattedRemainingTime,
-              note: AppStrings.transferHoldExtendedNote.tr(),
+              note: state.remainingSeconds > 600
+                  ? AppStrings.transferHoldExtendedNote.tr()
+                  : AppStrings.checkoutHoldTransferNote.tr(),
               expired: expired,
             ),
             if (state.isSlotTaken) ...[

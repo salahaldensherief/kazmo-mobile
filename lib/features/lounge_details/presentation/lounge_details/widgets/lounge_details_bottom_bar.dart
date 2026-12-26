@@ -7,9 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
-import 'package:kazmo/art_core/theme/app_component_tokens.dart';
-import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
-import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
@@ -72,12 +69,6 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
           final lounge = state.lounge ?? widget.lounge;
           final selection = LoungeBookingSelection(state, lounge);
           final isActive = selection.isEnabled && !_checkingMenu;
-          final hasExtras =
-              isActive && state.extras.any((extra) => extra.isAvailable);
-          final selectedExtrasCount = state.selectedExtras.values.fold<int>(
-            0,
-            (sum, qty) => sum + qty,
-          );
           final selectedRooms = state.rooms
               .where((r) => state.selectedRoomIds.contains(r.id))
               .toList();
@@ -123,93 +114,23 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
                   ),
               ],
             ),
-            primaryAction: Row(
-              children: [
-                if (hasExtras) ...[
-                  Semantics(
-                    button: true,
-                    label: AppStrings.extras.tr(),
-                    child: Tooltip(
-                      message: AppStrings.extras.tr(),
-                      child: Material(
-                        color: selectedExtrasCount > 0
-                            ? tokens.accentSoft
-                            : tokens.surfaceSubtle,
-                        borderRadius: AppRadiusTokens.controlBorderRadius,
-                        child: InkWell(
-                          borderRadius: AppRadiusTokens.controlBorderRadius,
-                          onTap: () => _book(context, openMenu: true),
-                          child: Container(
-                            width: AppComponentTokens.buttonHeight,
-                            height: AppComponentTokens.buttonHeight,
-                            decoration: BoxDecoration(
-                              borderRadius: AppRadiusTokens.controlBorderRadius,
-                              border: Border.all(
-                                color: selectedExtrasCount > 0
-                                    ? tokens.accent
-                                    : tokens.borderControl,
-                              ),
-                            ),
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                Icon(
-                                  Icons.local_cafe_outlined,
-                                  size: 20,
-                                  color: selectedExtrasCount > 0
-                                      ? tokens.accent
-                                      : tokens.ink,
-                                ),
-                                if (selectedExtrasCount > 0)
-                                  PositionedDirectional(
-                                    top: 4,
-                                    end: 4,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: AppSpacingTokens.s4,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: tokens.accent,
-                                        borderRadius:
-                                            AppRadiusTokens.pillBorderRadius,
-                                      ),
-                                      child: AppText(
-                                        text: '$selectedExtrasCount',
-                                        variant: AppTextVariant.overline,
-                                        color: tokens.onAccent,
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacingTokens.s8),
-                ],
-                Expanded(
-                  child: AppButton(
-                    variant: AppButtonVariant.primary,
-                    loading: _checkingMenu,
-                    content: ButtonContent(
-                      label: _label(state, isActive),
-                      trailingIcon: isActive && !_checkingMenu
-                          ? Icon(
-                              Icons.arrow_forward_rounded,
-                              size: 16,
-                              color: tokens.onAccent,
-                            )
-                          : null,
-                    ),
-                    behavior: ButtonBehavior.tap(
-                      isEnabled: isActive,
-                      onTap: () => _book(context),
-                    ),
-                  ),
-                ),
-              ],
+            primaryAction: AppButton(
+              variant: AppButtonVariant.primary,
+              loading: _checkingMenu,
+              content: ButtonContent(
+                label: _label(state, isActive),
+                trailingIcon: isActive && !_checkingMenu
+                    ? Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 16,
+                        color: tokens.onAccent,
+                      )
+                    : null,
+              ),
+              behavior: ButtonBehavior.tap(
+                isEnabled: isActive,
+                onTap: () => _book(context),
+              ),
             ),
           );
         },
