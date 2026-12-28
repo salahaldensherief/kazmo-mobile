@@ -49,7 +49,7 @@ if (releaseTaskRequested && !hasReleaseSigning && !allowDebugReleaseSigning) {
 }
 
 android {
-    namespace = "com.playspot.app"
+    namespace = "com.kazmo.app"
     compileSdk = 37
     ndkVersion = "28.2.13676358"
 
@@ -63,7 +63,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.playspot.client"
+        applicationId = "com.kazmo.app"
         if (localAcceptanceBuild) applicationIdSuffix = ".local"
         manifestPlaceholders["firebaseInitEnabled"] = (!localAcceptanceBuild).toString()
         // You can update the following values to match your application needs.
@@ -87,6 +87,9 @@ android {
 
     buildTypes {
         release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = if (hasReleaseSigning) {
                 signingConfigs.getByName("release")
             } else {

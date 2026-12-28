@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
@@ -19,6 +19,9 @@ class KazmoRoomCard extends StatelessWidget {
   final String subtitle;
   final String? imageUrl;
   final double price;
+  final bool isStartingPrice;
+  final String screenSize;
+  final int controllers;
   final double? originalPrice;
   final bool selected;
   final bool booked;
@@ -38,6 +41,9 @@ class KazmoRoomCard extends StatelessWidget {
     required this.name,
     required this.subtitle,
     required this.price,
+    this.isStartingPrice = false,
+    this.screenSize = '',
+    this.controllers = 0,
     required this.statusLabel,
     this.imageUrl,
     this.originalPrice,
@@ -56,6 +62,8 @@ class KazmoRoomCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
+    final mode = playMode;
+    final changeMode = onPlayModeChanged;
     final nextSlot = nextSlotLabel?.trim();
     return Semantics(
       button: onTap != null || selectable,
@@ -86,9 +94,9 @@ class KazmoRoomCard extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
                   AppSpacingTokens.s16,
-                  AppSpacingTokens.s4,
                   AppSpacingTokens.s8,
-                  AppSpacingTokens.s4,
+                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s8,
                 ),
                 child: Row(
                   children: [
@@ -172,27 +180,72 @@ class KazmoRoomCard extends StatelessWidget {
                 ),
               ),
             ),
+            if (controllers > 0 || screenSize.isNotEmpty)
+              Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s12,
+                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s4,
+                ),
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppSpacingTokens.s16,
+                  runSpacing: AppSpacingTokens.s8,
+                  children: [
+                    if (controllers > 0)
+                      _EquipmentFact(
+                        icon: Icons.sports_esports_outlined,
+                        label: AppStrings.controllers.tr(),
+                        value: controllers.toString(),
+                      ),
+                    if (screenSize.isNotEmpty)
+                      _EquipmentFact(
+                        icon: Icons.tv_rounded,
+                        label: AppStrings.screen.tr(),
+                        value: screenSize,
+                      ),
+                  ],
+                ),
+              ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(
                 AppSpacingTokens.s16,
-                AppSpacingTokens.s4,
                 AppSpacingTokens.s8,
-                AppSpacingTokens.s4,
+                AppSpacingTokens.s16,
+                AppSpacingTokens.s8,
               ),
               child: Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: AppSpacingTokens.s8,
-                runSpacing: AppSpacingTokens.s4,
+                runSpacing: AppSpacingTokens.s12,
                 children: [
-                  PriceWidget(
-                    price: price,
-                    originalAmount: originalPrice,
-                    variant: originalPrice == null
-                        ? KazmoMoneyVariant.amount
-                        : KazmoMoneyVariant.discountPair,
-                    size: KazmoMoneySize.price,
-                    color: tokens.ink,
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        text:
+                            (isStartingPrice
+                                    ? AppStrings.roomHourlyFrom
+                                    : AppStrings.roomHourlyPrice)
+                                .tr(),
+                        variant: AppTextVariant.caption,
+                        color: tokens.ink2,
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s4),
+                      PriceWidget(
+                        price: price,
+                        originalAmount: originalPrice,
+                        variant: originalPrice == null
+                            ? KazmoMoneyVariant.amount
+                            : KazmoMoneyVariant.discountPair,
+                        size: KazmoMoneySize.price,
+                        color: tokens.ink,
+                      ),
+                    ],
                   ),
                   _TrailingAction(
                     selected: selected,
@@ -203,7 +256,7 @@ class KazmoRoomCard extends StatelessWidget {
                 ],
               ),
             ),
-            if (playMode != null && onPlayModeChanged != null)
+            if (mode != null && changeMode != null)
               Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
                   AppSpacingTokens.s16,
@@ -211,10 +264,7 @@ class KazmoRoomCard extends StatelessWidget {
                   AppSpacingTokens.s16,
                   AppSpacingTokens.s8,
                 ),
-                child: _InlinePlayModeToggle(
-                  mode: playMode!,
-                  onChanged: onPlayModeChanged!,
-                ),
+                child: _InlinePlayModeToggle(mode: mode, onChanged: changeMode),
               ),
           ],
         ),
@@ -430,6 +480,50 @@ class _RoomThumb extends StatelessWidget {
                 errorWidget: (_, url, error) => art,
               ),
       ),
+    );
+  }
+}
+
+class _EquipmentFact extends StatelessWidget {
+  const _EquipmentFact({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+  final String value;
+  final IconData icon;
+  final String label;
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: AppSpacingTokens.s16, color: tokens.accentText),
+        const SizedBox(width: AppSpacingTokens.s8),
+        Flexible(
+          child: Wrap(
+            spacing: AppSpacingTokens.s8,
+            runSpacing: AppSpacingTokens.s4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              AppText(
+                text: label,
+                variant: AppTextVariant.caption,
+                color: tokens.ink2,
+              ),
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: AppText(
+                  text: value,
+                  variant: AppTextVariant.label,
+                  color: tokens.ink,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

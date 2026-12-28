@@ -332,7 +332,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             if (row is String) {
                               return Padding(
                                 padding: EdgeInsetsDirectional.only(
-                                  top: index == 0 ? 0 : AppSpacingTokens.s12,
+                                  top: index == 0 ? 0 : AppSpacingTokens.s16,
                                   bottom: AppSpacingTokens.s8,
                                 ),
                                 child: AppText(
@@ -381,12 +381,16 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   List<Object> _groupNotifications(List<NotificationModel> notifications) {
     final now = DateTime.now();
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    final yesterdayItems = <NotificationModel>[];
     final todayItems = <NotificationModel>[];
     final earlierItems = <NotificationModel>[];
     for (final item in notifications) {
       final d = item.createdAt.toLocal();
       if (d.year == now.year && d.month == now.month && d.day == now.day) {
         todayItems.add(item);
+      } else if (DateUtils.isSameDay(d, yesterday)) {
+        yesterdayItems.add(item);
       } else {
         earlierItems.add(item);
       }
@@ -395,6 +399,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       if (todayItems.isNotEmpty) ...[
         AppStrings.today.tr().toUpperCase(),
         ...todayItems,
+      ],
+      if (yesterdayItems.isNotEmpty) ...[
+        AppStrings.notificationYesterday.tr().toUpperCase(),
+        ...yesterdayItems,
       ],
       if (earlierItems.isNotEmpty) ...[
         AppStrings.earlier.tr().toUpperCase(),

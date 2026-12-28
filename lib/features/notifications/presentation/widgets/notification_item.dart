@@ -33,7 +33,7 @@ class NotificationItem extends StatelessWidget {
     final relativeTime = _formatRelativeTime(notification.createdAt, lang);
 
     return Padding(
-      padding: const EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s8),
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s12),
       child: PlaySpotSurfaceCard(
         onTap: onTap,
         borderColor: isUnread ? tokens.accentBorder : null,
@@ -60,7 +60,7 @@ class NotificationItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _NotificationHeading(title: displayTitle, time: relativeTime),
-                  const SizedBox(height: AppSpacingTokens.s4),
+                  const SizedBox(height: AppSpacingTokens.s8),
                   AppText(
                     text: displayBody,
                     variant: AppTextVariant.caption,
@@ -87,15 +87,19 @@ class NotificationItem extends StatelessWidget {
   String _formatRelativeTime(DateTime createdAt, String lang) {
     final local = createdAt.toLocal();
     final diff = DateTime.now().difference(local);
-    if (diff.inMinutes < 1) return lang == 'ar' ? 'الآن' : 'now';
+    if (diff.inMinutes < 1) return AppStrings.notificationNow.tr();
     if (diff.inMinutes < 60) {
-      return lang == 'ar' ? 'منذ ${diff.inMinutes}د' : '${diff.inMinutes}m';
+      return AppStrings.notificationMinutesAgo.tr(
+        args: [diff.inMinutes.toString()],
+      );
     }
     if (diff.inHours < 24) {
-      return lang == 'ar' ? 'منذ ${diff.inHours}س' : '${diff.inHours}h';
+      return AppStrings.notificationHoursAgo.tr(
+        args: [diff.inHours.toString()],
+      );
     }
     if (diff.inDays < 7) {
-      return lang == 'ar' ? 'منذ ${diff.inDays}ي' : '${diff.inDays}d';
+      return AppStrings.notificationDaysAgo.tr(args: [diff.inDays.toString()]);
     }
     return DateFormat('dd MMM', lang).format(local);
   }

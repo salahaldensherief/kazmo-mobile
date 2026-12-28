@@ -518,7 +518,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                 ],
 
                 if (widget.showTimeline) ...[
-                  const SizedBox(height: AppSpacingTokens.s16),
+                  const SizedBox(height: AppSpacingTokens.s24),
                   // Booking Timeline Section
                   BookingTimelineWidget(bookingId: booking.id),
                 ],

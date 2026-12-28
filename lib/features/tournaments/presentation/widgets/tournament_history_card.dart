@@ -1,3 +1,6 @@
+import 'dart:ui' as ui;
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -64,11 +67,23 @@ class TournamentHistoryCard extends StatelessWidget {
     final isChampion =
         tournament?.championParticipantId != null &&
         tournament?.championParticipantId == participant.id;
-    final isEnded =
-        tournament?.status == TournamentStatus.completed ||
-        tournament?.status == TournamentStatus.cancelled;
+    final isRtl = Directionality.of(context) == ui.TextDirection.rtl;
+    final bannerUrl =
+        (tournament?.bannerUrl ??
+                tournament?.imageUrl ??
+                tournament?.thumbnailUrl)
+            ?.trim();
+    final trophyFallback = Container(
+      width: AppSpacingTokens.s48,
+      height: AppSpacingTokens.s48,
+      decoration: BoxDecoration(
+        color: tokens.warningSoft,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
+      ),
+      child: Icon(Icons.emoji_events_rounded, size: 20, color: tokens.warning),
+    );
 
-    final card = PlaySpotSurfaceCard(
+    return PlaySpotSurfaceCard(
       tone: PlaySpotCardTone.padded,
       borderColor: isChampion ? tokens.warning.withValues(alpha: 0.45) : null,
       onTap: onTap,
@@ -100,19 +115,24 @@ class TournamentHistoryCard extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.s12),
           Row(
             children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: tokens.warningSoft,
+              if (bannerUrl == null || bannerUrl.isEmpty)
+                trophyFallback
+              else
+                ClipRRect(
                   borderRadius: AppRadiusTokens.controlBorderRadius,
+                  child: SizedBox(
+                    width: AppSpacingTokens.s48,
+                    height: AppSpacingTokens.s48,
+                    child: CachedNetworkImage(
+                      imageUrl: bannerUrl,
+                      fit: BoxFit.cover,
+                      memCacheWidth: 160,
+                      fadeInDuration: const Duration(milliseconds: 120),
+                      placeholder: (context, url) => trophyFallback,
+                      errorWidget: (context, url, error) => trophyFallback,
+                    ),
+                  ),
                 ),
-                child: Icon(
-                  Icons.emoji_events_rounded,
-                  size: 20,
-                  color: tokens.warning,
-                ),
-              ),
               const SizedBox(width: AppSpacingTokens.s12),
               Expanded(
                 child: Column(
@@ -162,7 +182,9 @@ class TournamentHistoryCard extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacingTokens.s4),
                   Icon(
-                    Icons.chevron_right_rounded,
+                    isRtl
+                        ? Icons.chevron_left_rounded
+                        : Icons.chevron_right_rounded,
                     size: 16,
                     color: tokens.accent,
                   ),
@@ -173,10 +195,5 @@ class TournamentHistoryCard extends StatelessWidget {
         ],
       ),
     );
-
-    if (isEnded) {
-      return Opacity(opacity: 0.60, child: card);
-    }
-    return card;
   }
 }

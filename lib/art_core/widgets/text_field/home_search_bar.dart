@@ -39,7 +39,7 @@ class HomeSearchBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: tokens.surface,
         borderRadius: AppRadiusTokens.pillBorderRadius,
-        border: Border.all(color: tokens.borderControl),
+        border: Border.all(color: tokens.border),
       ),
       child: Row(
         children: [

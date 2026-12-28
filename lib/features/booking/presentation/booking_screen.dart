@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/presentation/refresh_on_resume.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,24 +24,10 @@ class BookingScreen extends StatefulWidget {
 }
 
 class _BookingScreenState extends State<BookingScreen>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, RefreshOnResume<BookingScreen> {
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && mounted) {
-      context.read<BookingCubit>().refreshAvailability();
-    }
+  void refreshAfterResume() {
+    context.read<BookingCubit>().refreshAvailability();
   }
 
   @override

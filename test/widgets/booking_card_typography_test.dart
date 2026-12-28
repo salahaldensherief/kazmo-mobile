@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/helper/screens_size_handler.dart';
 import 'package:kazmo/art_core/theme/app_colors.dart';
 import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
@@ -109,6 +110,16 @@ void main() {
           expect(tester.takeException(), isNull);
           final grid = find.byKey(const ValueKey('kazmo-meta-grid'));
           expect(grid, findsOneWidget);
+          if (width >= 390 && scale == 1.0) {
+            double labelTop(String key) => tester
+                .getTopLeft(
+                  find.descendant(of: grid, matching: find.text(key.tr())),
+                )
+                .dy;
+            final dateTop = labelTop(AppStrings.bookingDate);
+            expect(labelTop(AppStrings.startTime), closeTo(dateTop, 1));
+            expect(labelTop(AppStrings.selectedRooms), closeTo(dateTop, 1));
+          }
           for (final paragraph in tester.renderObjectList<RenderParagraph>(
             find.descendant(of: grid, matching: find.byType(RichText)),
           )) {

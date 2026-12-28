@@ -1,4 +1,7 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/widgets/feedback/kazmo_progress_bar.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,7 +9,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
-import 'package:kazmo/core/utils/booking_error_formatter.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 import '../checkout_cubit.dart';
@@ -25,6 +27,9 @@ class CheckoutPaymentMethodsSection extends StatelessWidget {
     return BlocBuilder<CheckoutCubit, CheckoutState>(
       buildWhen: (previous, current) =>
           previous.selectedMethod != current.selectedMethod ||
+          previous.serverQuote != current.serverQuote ||
+          previous.cashUnlockThreshold != current.cashUnlockThreshold ||
+          previous.completedBookingsCount != current.completedBookingsCount ||
           previous.allowCashPayment != current.allowCashPayment ||
           previous.isCashEnabled != current.isCashEnabled ||
           previous.hasVodafoneCash != current.hasVodafoneCash ||
@@ -91,21 +96,57 @@ class CheckoutPaymentMethodsSection extends StatelessWidget {
           );
         }
 
-        if (state.allowCashPayment) {
-          final reason = disabledReason == null || disabledReason.isEmpty
-              ? formatCashRemainingBookingsMessage(
-                  state.remainingBookingsForCash,
-                )
-              : (disabledReason == AppStrings.activityDepositTransferReason ||
-                    disabledReason == AppStrings.cashDisabledByLounge ||
-                    disabledReason == AppStrings.loungeRequiresPrepayment)
-              ? disabledReason.tr()
-              : disabledReason;
+        if (state.selectedMethod != PaymentMethod.cash &&
+            (hasVodafoneCash || hasInstaPay)) {
+          addCard(
+            AppText(
+              text: AppStrings.checkoutProofReview.tr(),
+              variant: AppTextVariant.caption,
+            ),
+          );
+        }
+        if (state.allowCashPayment ||
+            state.serverQuote?['cash_block_reason'] ==
+                'CASH_PAYMENT_DISABLED') {
+          final grace = state.serverQuote?['no_show_grace_minutes'];
+          if (state.isCashEnabled &&
+              state.serverQuote?['cash_trust_status'] == 'warned' &&
+              state.serverQuote?['require_prepaid_first_time'] != true) {
+            addCard(
+              AppText(
+                text: AppStrings.cashStrikeWarning.tr(),
+                variant: AppTextVariant.body,
+                color: AppColorTokens.of(context).warning,
+              ),
+            );
+          }
+          final reason = switch (disabledReason) {
+            AppStrings.cashRehab => AppStrings.cashRehab.tr(
+              args: [state.remainingBookingsForCash.toString()],
+            ),
+            AppStrings.cashMultiDeposit ||
+            AppStrings.cashActiveLimit ||
+            AppStrings.activityDepositTransferReason ||
+            AppStrings.cashDisabledByLounge ||
+            AppStrings.loungeRequiresPrepayment => disabledReason?.tr() ?? '',
+            _ => switch (state.remainingBookingsForCash) {
+              1 => AppStrings.cashDisabledRemainingOne.tr(),
+              2 => AppStrings.cashDisabledRemainingTwo.tr(),
+              <= 0 => AppStrings.loungeRequiresPrepayment.tr(),
+              final count => AppStrings.cashDisabledRemainingMany.tr(
+                args: [count.toString()],
+              ),
+            },
+          };
           addCard(
             CheckoutPaymentMethodCard(
               title: AppStrings.cashAtLounge.tr(),
               subtitle: state.isCashEnabled
-                  ? AppStrings.cashAtLoungeSubtitle.tr()
+                  ? grace is int
+                        ? AppStrings.cashGraceNotice.tr(
+                            args: [grace.toString()],
+                          )
+                        : AppStrings.cashAtLoungeSubtitle.tr()
                   : reason,
               badge: CheckoutMethodBadge.cash,
               selected: state.selectedMethod == PaymentMethod.cash,
@@ -120,6 +161,40 @@ class CheckoutPaymentMethodsSection extends StatelessWidget {
               },
             ),
           );
+          final completed = state.completedBookingsCount;
+          final threshold = state.cashUnlockThreshold;
+          if (!state.isCashEnabled &&
+              (state.serverQuote?['cash_block_reason'] == null ||
+                  state.serverQuote?['cash_block_reason'] ==
+                      'CASH_REQUIRES_COMPLETED_BOOKINGS') &&
+              state.serverQuote?['completed_bookings_at_lounge'] == completed &&
+              completed >= 0 &&
+              completed < threshold &&
+              state.remainingBookingsForCash > 0 &&
+              disabledReason != AppStrings.cashDisabledByLounge &&
+              disabledReason != AppStrings.activityDepositTransferReason) {
+            addCard(
+              Row(
+                children: [
+                  Expanded(
+                    child: AppText(
+                      text: AppStrings.checkoutCashProgress.tr(),
+                      variant: AppTextVariant.caption,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacingTokens.s8),
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: AppText(
+                      text: '$completed / $threshold',
+                      variant: AppTextVariant.label,
+                    ),
+                  ),
+                ],
+              ),
+            );
+            addCard(KazmoProgressBar(value: completed / threshold));
+          }
         }
 
         return Column(children: cards);

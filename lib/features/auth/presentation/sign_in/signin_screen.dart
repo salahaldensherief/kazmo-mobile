@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
@@ -33,8 +34,8 @@ class SignInScreen extends StatelessWidget {
         backgroundColor: tokens.canvas,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacingTokens.s20,
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpacingTokens.s16,
               vertical: AppSpacingTokens.s16,
             ),
             child: Column(
@@ -44,10 +45,27 @@ class SignInScreen extends StatelessWidget {
                   children: [
                     const LanguageToggleWidget(isCompact: true),
                     const Spacer(),
-                    AppText(
-                      text: AppStrings.signInNewHere.tr(),
-                      variant: AppTextVariant.caption,
-                      color: tokens.inkMuted,
+                    InkWell(
+                      onTap: () => context.pushNamed(RouterKeys.signUp),
+                      borderRadius: AppRadiusTokens.pillBorderRadius,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(
+                          minHeight: AppComponentTokens.minHitTarget,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.symmetric(
+                            horizontal: AppSpacingTokens.s12,
+                          ),
+                          child: Center(
+                            child: AppText(
+                              text: AppStrings.signInNewHere.tr(),
+                              variant: AppTextVariant.caption,
+                              fontWeight: FontWeight.w600,
+                              color: tokens.accentText,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -110,29 +128,36 @@ class SignInScreen extends StatelessWidget {
                   child: InkWell(
                     onTap: () => context.pushNamed(RouterKeys.signUp),
                     borderRadius: AppRadiusTokens.pillBorderRadius,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacingTokens.s8,
-                        vertical: AppSpacingTokens.s8,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: AppComponentTokens.minHitTarget,
                       ),
-                      child: Wrap(
-                        alignment: WrapAlignment.center,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        spacing: AppSpacingTokens.s4,
-                        children: [
-                          AppText(
-                            text: AppStrings.dontHaveAccount.tr(),
-                            variant: AppTextVariant.caption,
-                            color: tokens.ink2,
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: AppSpacingTokens.s12,
+                          vertical: AppSpacingTokens.s8,
+                        ),
+                        child: Center(
+                          widthFactor: 1,
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: AppSpacingTokens.s4,
+                            children: [
+                              AppText(
+                                text: AppStrings.dontHaveAccount.tr(),
+                                variant: AppTextVariant.caption,
+                                color: tokens.ink2,
+                              ),
+                              AppText(
+                                text: AppStrings.signInCreateOne.tr(),
+                                variant: AppTextVariant.caption,
+                                fontWeight: FontWeight.w700,
+                                color: tokens.accentText,
+                              ),
+                            ],
                           ),
-
-                          AppText(
-                            text: AppStrings.signInCreateOne.tr(),
-                            variant: AppTextVariant.caption,
-                            fontWeight: FontWeight.w700,
-                            color: tokens.accentText,
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),

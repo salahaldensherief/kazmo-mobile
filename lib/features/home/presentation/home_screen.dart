@@ -30,9 +30,12 @@ import 'package:kazmo/features/home/presentation/widgets/kazmo_home_empty_view.d
 import 'package:kazmo/features/home/presentation/widgets/kazmo_home_header.dart';
 import 'package:kazmo/features/home/presentation/widgets/kazmo_home_lounge_grid.dart';
 import 'package:kazmo/features/home/presentation/widgets/kazmo_home_search_row.dart';
+import 'package:kazmo/features/home/presentation/widgets/home_promotions.dart';
 import 'package:kazmo/features/home/presentation/widgets/kazmo_home_section_header.dart';
 import 'package:kazmo/features/home/presentation/widgets/kazmo_live_banner.dart';
 import 'package:kazmo/features/notifications/presentation/notifications_cubit.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_cubit.dart';
+import 'package:kazmo/features/profile/presentation/profile/profile_state.dart';
 
 class HomeScreen extends StatelessWidget {
   final bool isActive;
@@ -61,6 +64,7 @@ class _HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<_HomeView> {
   late final String userName;
+  late final String? cachedAvatarUrl;
   late final String currentLocation;
   final ScrollController _scrollController = ScrollController();
   late final HomeCubit _homeCubit;
@@ -75,6 +79,7 @@ class _HomeViewState extends State<_HomeView> {
     _homeCubit = context.read<HomeCubit>();
     final pref = sl<PreferenceManager>();
     userName = pref.fullName() ?? '';
+    cachedAvatarUrl = pref.getUserData()?.avatarUrl;
     currentLocation = pref.getValue('CURRENT_ADDRESS');
 
     _scrollController.addListener(_onScroll);
@@ -192,6 +197,7 @@ class _HomeViewState extends State<_HomeView> {
                 state: state,
                 scrollController: _scrollController,
                 userName: userName,
+                cachedAvatarUrl: cachedAvatarUrl,
                 currentLocation: currentLocation,
                 onProfileTap: widget.onProfileTap,
               );
@@ -237,6 +243,7 @@ class _HomeScrollView extends StatelessWidget {
   final HomeState state;
   final ScrollController scrollController;
   final String userName;
+  final String? cachedAvatarUrl;
   final String currentLocation;
   final VoidCallback? onProfileTap;
 
@@ -244,6 +251,7 @@ class _HomeScrollView extends StatelessWidget {
     required this.state,
     required this.scrollController,
     required this.userName,
+    this.cachedAvatarUrl,
     required this.currentLocation,
     this.onProfileTap,
   });
@@ -278,25 +286,71 @@ class _HomeScrollView extends StatelessWidget {
               ),
             ),
           SliverToBoxAdapter(
-            child: KazmoHomeHeader(
-              greeting: AppStrings.heyUser.tr(args: [displayName]),
-              locationText: showLocationAction
-                  ? '${AppStrings.turnOnLocation.tr()} \u00B7 $locationText'
-                  : locationText,
-              showLocationAction: showLocationAction,
-              onLocationTap: showLocationAction
-                  ? () => context.read<HomeCubit>().openLocationSettings()
-                  : null,
-              pointsBalance: state.pointsBalance,
-              initials: _initials(userName),
-              onProfileTap: onProfileTap,
+            child: Builder(
+              builder: (context) {
+                final profileCubit = context.read<ProfileCubit?>();
+                if (profileCubit == null) {
+                  return KazmoHomeHeader(
+                    greeting: AppStrings.heyUser.tr(args: [displayName]),
+                    locationText: showLocationAction
+                        ? '${AppStrings.turnOnLocation.tr()} \u00B7 $locationText'
+                        : locationText,
+                    showLocationAction: showLocationAction,
+                    onLocationTap: showLocationAction
+                        ? () => context.read<HomeCubit>().openLocationSettings()
+                        : null,
+                    pointsBalance: state.pointsBalance,
+                    initials: _initials(userName),
+                    avatarUrl: cachedAvatarUrl,
+                    onProfileTap: onProfileTap,
+                  );
+                }
+                return BlocSelector<
+                  ProfileCubit,
+                  ProfileState,
+                  (String?, String?)
+                >(
+                  bloc: profileCubit,
+                  selector: (pState) =>
+                      (pState.user?.name, pState.user?.avatarUrl),
+                  builder: (context, profileInfo) {
+                    final pName = profileInfo.$1?.trim();
+                    final activeName = (pName != null && pName.isNotEmpty)
+                        ? pName
+                        : userName;
+                    final resolvedDisplay = _displayName(activeName);
+                    final pAvatar = profileInfo.$2?.trim();
+                    final resolvedAvatar =
+                        (pAvatar != null && pAvatar.isNotEmpty)
+                        ? pAvatar
+                        : cachedAvatarUrl;
+                    return KazmoHomeHeader(
+                      greeting: AppStrings.heyUser.tr(args: [resolvedDisplay]),
+                      locationText: showLocationAction
+                          ? '${AppStrings.turnOnLocation.tr()} \u00B7 $locationText'
+                          : locationText,
+                      showLocationAction: showLocationAction,
+                      onLocationTap: showLocationAction
+                          ? () =>
+                                context.read<HomeCubit>().openLocationSettings()
+                          : null,
+                      pointsBalance: state.pointsBalance,
+                      initials: _initials(activeName),
+                      avatarUrl: resolvedAvatar,
+                      onProfileTap: onProfileTap,
+                    );
+                  },
+                );
+              },
             ),
           ),
+          const SliverToBoxAdapter(child: KazmoLiveBanner()),
           SliverToBoxAdapter(
             child: KazmoHomeSearchRow(
               onSearchTap: () => context.pushNamed(RouterKeys.search),
             ),
           ),
+          const SliverToBoxAdapter(child: HomePromotions()),
           if (state.availableCities.isNotEmpty || state.isManualCitySelection)
             SliverToBoxAdapter(
               child: KazmoHomeCityPills(
@@ -309,31 +363,13 @@ class _HomeScrollView extends StatelessWidget {
                     context.read<HomeCubit>().enableAutoCity(),
               ),
             ),
-          const SliverToBoxAdapter(child: KazmoLiveBanner()),
-          SliverToBoxAdapter(
-            child: KazmoHomeSectionHeader(
-              text: AppStrings.allLounges.tr(),
-              trailing: lounges.isNotEmpty
-                  ? AppStrings.loungesCountLabel.tr(
-                      args: [lounges.length.toString()],
-                    )
-                  : null,
-              action: state.categories.isNotEmpty
-                  ? KazmoHomeActivityFilter(
-                      categories: state.categories,
-                      selectedCategoryIds: state.selectedCategoryIds,
-                      isArabic: isArabic,
-                      onChanged: context
-                          .read<HomeCubit>()
-                          .setActivityCategories,
-                    )
-                  : null,
-            ),
-          ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacingTokens.s16,
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacingTokens.s16,
+                AppSpacingTokens.s12,
+                AppSpacingTokens.s16,
+                0,
               ),
               child: KazmoSegmentedControl(
                 fixedPrimary: true,
@@ -352,6 +388,26 @@ class _HomeScrollView extends StatelessWidget {
                   index == 0 ? LoungeSortType.nearest : LoungeSortType.topRated,
                 ),
               ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: KazmoHomeSectionHeader(
+              text: AppStrings.allLounges.tr(),
+              trailing: lounges.isNotEmpty
+                  ? AppStrings.loungesCountLabel.tr(
+                      args: [lounges.length.toString()],
+                    )
+                  : null,
+              action: state.categories.isNotEmpty
+                  ? KazmoHomeActivityFilter(
+                      categories: state.categories,
+                      selectedCategoryIds: state.selectedCategoryIds,
+                      isArabic: isArabic,
+                      onChanged: context
+                          .read<HomeCubit>()
+                          .setActivityCategories,
+                    )
+                  : null,
             ),
           ),
           if (lounges.isEmpty)

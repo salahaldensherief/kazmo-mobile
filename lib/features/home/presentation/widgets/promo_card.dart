@@ -1,13 +1,11 @@
 import 'package:kazmo/art_core/widgets/images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kazmo/art_core/presentation/locale_cubit.dart';
-import 'package:kazmo/art_core/theme/app_sizes.dart';
-import 'package:kazmo/art_core/utils/extensions/spacing_extensions.dart';
-import 'package:kazmo/art_core/widgets/layout/app_loader.dart';
-
-import '../../../../art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import '../../data/models/promo_model.dart';
 
 class PromoCard extends StatelessWidget {
@@ -18,130 +16,97 @@ class PromoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.watch<LocaleCubit>();
+    final tokens = AppColorTokens.of(context);
     final isArabic = context.locale.languageCode == 'ar';
     final imageUrl = promo.imageUrl?.trim() ?? '';
     final hasImage = imageUrl.isNotEmpty;
     final tag = promo.getTag(isArabic);
     final title = promo.getTitle(isArabic);
 
+    final colors = promo.colors;
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        margin: 2.horizontalPadding,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppSizes.r24),
-          gradient: LinearGradient(
-            colors: promo.colors,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
+      child: ClipRRect(
+        borderRadius: AppRadiusTokens.cardBorderRadius,
         child: Stack(
+          fit: StackFit.expand,
           children: [
-            if (hasImage) ...[
-              // Background Image when image_url is available
-              Positioned.fill(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppSizes.r24),
-                  child: AppImage(
-                    borderRadius: 0,
-                    urlImg: imageUrl,
-                    fit: BoxFit.cover,
-                    placeholderWidget: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: promo.colors,
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                      ),
-                      child: const Center(
-                        child: AppLoader(size: 28, strokeWidth: 2),
-                      ),
-                    ),
-                    errorWidget: Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: promo.colors,
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                      ),
-                      child: Stack(
-                        children: [
-                          Positioned(
-                            right: -20,
-                            bottom: -20,
-                            child: Icon(
-                              promo.icon,
-                              size: 150,
-                              color: Colors.white.withValues(alpha: 0.1),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: colors,
+                  begin: AlignmentDirectional.topStart,
+                  end: AlignmentDirectional.bottomEnd,
                 ),
               ),
-              // Dark Vignette Overlay for readable text over image
-              Positioned.fill(
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppSizes.r24),
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.black.withValues(alpha: 0.2),
-                        Colors.black.withValues(alpha: 0.75),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ] else ...[
-              // Fallback color template with icon background when image_url is null
-              Positioned(
-                right: -20,
-                bottom: -20,
+            ),
+            PositionedDirectional(
+              end: -AppSpacingTokens.s16,
+              bottom: -AppSpacingTokens.s20,
+              child: ExcludeSemantics(
                 child: Icon(
                   promo.icon,
-                  size: 150,
-                  color: Colors.white.withValues(alpha: 0.1),
+                  size: AppComponentTokens.promoBannerHeight,
+                  color: tokens.onAccent.withValues(alpha: 0.20),
                 ),
               ),
-            ],
-            // Content: Tag and Title
+            ),
+            if (hasImage)
+              AppImage(
+                urlImg: imageUrl,
+                fit: BoxFit.cover,
+                borderRadius: 0,
+                placeholderWidget: const SizedBox.shrink(),
+                errorWidget: const SizedBox.shrink(),
+              ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: AlignmentDirectional.centerStart,
+                  end: AlignmentDirectional.centerEnd,
+                  colors: [
+                    tokens.scrim.withValues(alpha: 0.68),
+                    tokens.scrim.withValues(alpha: 0.22),
+                  ],
+                ),
+              ),
+            ),
             Padding(
-              padding: 20.allPadding,
+              padding: const EdgeInsets.all(AppSpacingTokens.s16),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (tag.isNotEmpty) ...[
                     Container(
-                      padding: 8.horizontalPadding + 4.verticalPadding,
+                      padding: const EdgeInsetsDirectional.symmetric(
+                        horizontal: AppSpacingTokens.s8,
+                        vertical: AppSpacingTokens.s4,
+                      ),
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.3),
-                        borderRadius: BorderRadius.circular(AppSizes.r8),
+                        color: tokens.scrim,
+                        borderRadius: AppRadiusTokens.controlBorderRadius,
                       ),
                       child: AppText(
-                        text: tag.toUpperCase(),
+                        text: tag,
                         variant: AppTextVariant.overline,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: tokens.onAccent,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    SizedBox(height: 8),
+                    const SizedBox(height: AppSpacingTokens.s8),
                   ],
                   if (title.isNotEmpty)
-                    AppText(
-                      text: title,
-                      variant: AppTextVariant.heading,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                    Flexible(
+                      child: AppText(
+                        text: title,
+                        variant: AppTextVariant.heading,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.onAccent,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                 ],
               ),

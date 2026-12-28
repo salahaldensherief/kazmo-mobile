@@ -483,6 +483,7 @@ class _SearchResults extends StatelessWidget {
         }
 
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _ResultsHeader(
               count: lounges.length,
@@ -525,28 +526,26 @@ class _ResultsHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacingTokens.s16,
+        AppSpacingTokens.s24,
         AppSpacingTokens.s16,
-        AppSpacingTokens.s16,
-        AppSpacingTokens.s12,
+        AppSpacingTokens.s8,
       ),
-      child: Row(
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacingTokens.s8,
+        runSpacing: AppSpacingTokens.s4,
         children: [
-          Expanded(
-            child: AppText(
-              text: AppStrings.loungesFoundCount.tr(args: ['$count']),
-              variant: AppTextVariant.bodyStrong,
-              fontWeight: FontWeight.w600,
-              color: tokens.ink,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+          AppText(
+            text: AppStrings.loungesFoundCount.tr(args: ['$count']),
+            variant: AppTextVariant.bodyStrong,
+            fontWeight: FontWeight.w600,
+            color: tokens.ink,
           ),
-          const SizedBox(width: AppSpacingTokens.s8),
           AppText(
             text: AppStrings.sortedByLabel.tr(args: [sortLabel]),
             variant: AppTextVariant.caption,
             color: tokens.ink2,
-            maxLines: 1,
           ),
         ],
       ),
@@ -658,6 +657,18 @@ class _SearchFilterSheetState extends State<_SearchFilterSheet> {
                   onSelected: (value) => setState(() => _city = value),
                 ),
               ),
+            _SheetSection(
+              title: AppStrings.visibilityScopeRadius.tr(),
+              child: KazmoSegmentedControl(
+                labels: [
+                  AppStrings.all.tr(),
+                  for (final option in _SearchFilterSheet._distanceOptions)
+                    '${option.toInt()} ${AppStrings.km.tr()}',
+                ],
+                selectedIndex: _distanceIndex,
+                onChanged: _selectDistance,
+              ),
+            ),
             if (widget.activities.isNotEmpty)
               _SheetSection(
                 title: AppStrings.filterByActivity.tr(),
@@ -674,18 +685,6 @@ class _SearchFilterSheetState extends State<_SearchFilterSheet> {
                   onSelected: (value) => setState(() => _activity = value),
                 ),
               ),
-            _SheetSection(
-              title: AppStrings.visibilityScopeRadius.tr(),
-              child: KazmoSegmentedControl(
-                labels: [
-                  AppStrings.all.tr(),
-                  for (final option in _SearchFilterSheet._distanceOptions)
-                    '${option.toInt()} ${AppStrings.km.tr()}',
-                ],
-                selectedIndex: _distanceIndex,
-                onChanged: _selectDistance,
-              ),
-            ),
             const SizedBox(height: AppSpacingTokens.s8),
             KazmoToggle(
               kind: KazmoToggleKind.switchToggle,

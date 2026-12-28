@@ -70,7 +70,7 @@ class DeepLinkService {
 
     // Supabase OAuth/PKCE callbacks may contain an authorization "code".
     // That credential must never be saved or logged as a referral code.
-    if (uri.scheme == 'com.playspot.client' && uri.host == 'login-callback') {
+    if (uri.scheme == 'com.kazmo.app' && uri.host == 'login-callback') {
       _handledUris.add(uriKey);
       return false;
     }

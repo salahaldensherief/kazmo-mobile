@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -19,12 +20,27 @@ import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import '../lounge_booking_selection.dart';
 import '../lounge_details_cubit.dart';
 import '../lounge_details_state.dart';
+import '../room_rate_presentation.dart';
 import 'booking_canteen_panel.dart';
 
-/// Sticky booking footer: `Starts at` price summary plus the continue action.
+/// Sticky booking footer: live selected room + extras price summary plus the
+/// continue action.
 class LoungeDetailsBottomBar extends StatefulWidget {
+  /// A bounded panel replaces the inline footer while the menu is open.
+  final double? panelHeight;
   final LoungeModel lounge;
-  const LoungeDetailsBottomBar({super.key, required this.lounge});
+  final ValueListenable<int>? openMenuSignal;
+  final bool showSecondaryExtrasButton;
+  final bool autoPromptExtrasOnContinue;
+
+  const LoungeDetailsBottomBar({
+    super.key,
+    required this.lounge,
+    this.panelHeight,
+    this.openMenuSignal,
+    this.showSecondaryExtrasButton = true,
+    this.autoPromptExtrasOnContinue = false,
+  });
 
   @override
   State<LoungeDetailsBottomBar> createState() => _LoungeDetailsBottomBarState();
@@ -32,10 +48,96 @@ class LoungeDetailsBottomBar extends StatefulWidget {
 
 class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
   bool _checkingMenu = false;
+  bool _bookingRouteOpen = false;
+
+  Future<void> _openBooking() async {
+    if (!mounted ||
+        _bookingRouteOpen ||
+        ModalRoute.of(context)?.isCurrent == false) {
+      return;
+    }
+    final state = context.read<LoungeDetailsCubit>().state;
+    final params = LoungeBookingSelection(
+      state,
+      state.lounge ?? widget.lounge,
+    ).params;
+    if (params == null) return;
+    _bookingRouteOpen = true;
+    try {
+      var next = params;
+      while (mounted) {
+        final result = await context.pushNamed<Object?>(
+          RouterKeys.booking,
+          extra: next,
+        );
+        if (!mounted ||
+            result is! ({String? removeId, Map<String, String> modes})) {
+          return;
+        }
+        final cubit = context.read<LoungeDetailsCubit>();
+        for (final entry in result.modes.entries) {
+          if (cubit.state.selectedRoomIds.contains(entry.key)) {
+            cubit.setRoomPlayMode(entry.key, entry.value);
+          }
+        }
+        final id = result.removeId;
+        if (id == null || !cubit.state.selectedRoomIds.contains(id)) return;
+        cubit.toggleRoomSelection(id);
+        final updated = LoungeBookingSelection(
+          cubit.state,
+          cubit.state.lounge ?? widget.lounge,
+        ).params;
+        if (updated == null) return;
+        next = updated;
+      }
+    } finally {
+      _bookingRouteOpen = false;
+    }
+  }
+
   bool _menuOpen = false;
+  bool _menuContinueMode = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.openMenuSignal?.addListener(_onOpenMenuSignal);
+  }
+
+  @override
+  void didUpdateWidget(covariant LoungeDetailsBottomBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.openMenuSignal != widget.openMenuSignal) {
+      oldWidget.openMenuSignal?.removeListener(_onOpenMenuSignal);
+      widget.openMenuSignal?.addListener(_onOpenMenuSignal);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.openMenuSignal?.removeListener(_onOpenMenuSignal);
+    super.dispose();
+  }
+
+  void _onOpenMenuSignal() {
+    if (!mounted || _menuOpen || _checkingMenu) return;
+    unawaited(_openFullMenuDirectly(context));
+  }
+
   void _closeMenu(bool keepExtras) {
     if (!keepExtras) context.read<LoungeDetailsCubit>().clearSelectedExtras();
-    setState(() => _menuOpen = false);
+    setState(() {
+      _menuOpen = false;
+      _menuContinueMode = false;
+    });
+  }
+
+  void _continueFromMenu() {
+    setState(() {
+      _menuOpen = false;
+      _menuContinueMode = false;
+    });
+    unawaited(_openBooking());
   }
 
   @override
@@ -43,6 +145,10 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
       BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
         buildWhen: (a, b) =>
             a.selectedRoomIds != b.selectedRoomIds ||
+            a.selectedExtras != b.selectedExtras ||
+            a.roomPlayModes != b.roomPlayModes ||
+            a.selectedCategory != b.selectedCategory ||
+            a.discoverySelectionCleared != b.discoverySelectionCleared ||
             a.rooms != b.rooms ||
             a.extras != b.extras ||
             a.lounge != b.lounge ||
@@ -53,54 +159,96 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
             a.bookedRoomIds != b.bookedRoomIds,
         builder: (context, state) {
           if (_menuOpen) {
-            return Positioned.fill(
-              child: PopScope<Object?>(
-                canPop: false,
-                onPopInvokedWithResult: (didPop, result) {
-                  if (!didPop && mounted) _closeMenu(true);
-                },
-                child: BlockSemantics(
-                  child: BookingCanteenPanel(onClose: _closeMenu),
+            final panel = PopScope<Object?>(
+              canPop: false,
+              onPopInvokedWithResult: (didPop, result) {
+                if (!didPop && mounted) _closeMenu(true);
+              },
+              child: BlockSemantics(
+                child: BookingCanteenPanel(
+                  onClose: _closeMenu,
+                  onContinue: _menuContinueMode ? _continueFromMenu : null,
                 ),
               ),
             );
+            final height = widget.panelHeight;
+            return height == null
+                ? Positioned.fill(child: panel)
+                : SizedBox(height: height, child: panel);
           }
           final tokens = AppColorTokens.of(context);
           final lounge = state.lounge ?? widget.lounge;
           final selection = LoungeBookingSelection(state, lounge);
           final isActive = selection.isEnabled && !_checkingMenu;
-          return KazmoFooterBar(
-            summary: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (lounge.pricePerHour > 0)
-                  AppText(
-                    text: AppStrings.startsAt.tr(),
-                    variant: AppTextVariant.overline,
-                    color: tokens.ink2,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                if (lounge.pricePerHour > 0)
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: PriceWidget(
-                      price: lounge.pricePerHour,
-                      size: KazmoMoneySize.price,
-                      color: tokens.ink,
+          final availableExtras = state.extras
+              .where((extra) => extra.isAvailable)
+              .toList();
+          final selectedExtrasCount = availableExtras.fold<int>(
+            0,
+            (sum, extra) => sum + (state.selectedExtras[extra.id] ?? 0),
+          );
+          final selectedExtrasTotal = availableExtras.fold<double>(
+            0,
+            (sum, extra) =>
+                sum + extra.price * (state.selectedExtras[extra.id] ?? 0),
+          );
+          final extrasLabel = selectedExtrasCount > 0
+              ? '${AppStrings.extras.tr()} ($selectedExtrasCount)'
+              : AppStrings.extras.tr();
+
+          final isArabic = context.locale.languageCode == 'ar';
+          final selectedHeader = state.selectedRooms.isEmpty
+              ? null
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          for (final room in state.selectedRooms)
+                            Padding(
+                              padding: const EdgeInsetsDirectional.only(
+                                end: AppSpacingTokens.s8,
+                              ),
+                              child: InputChip(
+                                label: AppText(
+                                  text: room.getName(isArabic),
+                                  variant: AppTextVariant.label,
+                                ),
+                                deleteButtonTooltipMessage: AppStrings
+                                    .removeSelectedRoom
+                                    .tr(args: [room.getName(isArabic)]),
+                                onDeleted: () => context
+                                    .read<LoungeDetailsCubit>()
+                                    .toggleRoomSelection(room.id),
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
-                  )
-                else
-                  AppText(
-                    text: AppStrings.priceOnRequest.tr(),
-                    variant: AppTextVariant.label,
-                    color: tokens.ink2,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-              ],
+                    if (state.selectedRooms.length == 1 &&
+                        state.rooms.length > 1) ...[
+                      const SizedBox(height: AppSpacingTokens.s4),
+                      AppText(
+                        text: AppStrings.roomHint.tr(),
+                        variant: AppTextVariant.caption,
+                        color: tokens.ink2,
+                      ),
+                    ],
+                  ],
+                );
+
+          return KazmoFooterBar(
+            overlay: widget.panelHeight == null,
+            header: selectedHeader,
+            summary: _FooterSummary(
+              state: state,
+              lounge: lounge,
+              selectedExtrasCount: selectedExtrasCount,
+              selectedExtrasTotal: selectedExtrasTotal,
+              tokens: tokens,
             ),
             primaryAction: Column(
               mainAxisSize: MainAxisSize.min,
@@ -123,12 +271,13 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
                     onTap: () => _book(context),
                   ),
                 ),
-                if (isActive &&
-                    state.extras.any((extra) => extra.isAvailable)) ...[
+                if (widget.showSecondaryExtrasButton &&
+                    isActive &&
+                    availableExtras.isNotEmpty) ...[
                   const SizedBox(height: AppSpacingTokens.s8),
                   AppButton(
                     variant: AppButtonVariant.secondary,
-                    content: ButtonContent(label: AppStrings.extras.tr()),
+                    content: ButtonContent(label: extrasLabel),
                     behavior: ButtonBehavior.tap(
                       onTap: () => _book(context, openMenu: true),
                     ),
@@ -162,15 +311,46 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
     return AppStrings.selectRoomsPrompt.tr();
   }
 
+  Future<void> _openFullMenuDirectly(BuildContext context) async {
+    if (_checkingMenu || _bookingRouteOpen) return;
+    final cubit = context.read<LoungeDetailsCubit>();
+    final lounge = cubit.state.lounge ?? widget.lounge;
+    setState(() => _checkingMenu = true);
+    final bool? hasCanteen;
+    try {
+      hasCanteen = await cubit.refreshBookingCanteen(lounge.id);
+    } finally {
+      if (mounted) setState(() => _checkingMenu = false);
+    }
+    if (!context.mounted) return;
+    if (hasCanteen == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: AppText(text: AppStrings.canteenRefreshError.tr())),
+      );
+      return;
+    }
+    if (hasCanteen && mounted) {
+      setState(() {
+        _menuOpen = true;
+        _menuContinueMode = false;
+      });
+    }
+  }
+
   Future<void> _book(BuildContext context, {bool openMenu = false}) async {
-    if (_checkingMenu) return;
+    if (_checkingMenu || _bookingRouteOpen) return;
     final cubit = context.read<LoungeDetailsCubit>();
     final state = cubit.state;
     final lounge = state.lounge ?? widget.lounge;
     if (LoungeBookingSelection(state, lounge).params == null) {
       return;
     }
-    if (openMenu || state.selectedExtras.isNotEmpty) {
+    final shouldAutoPrompt =
+        !openMenu &&
+        widget.autoPromptExtrasOnContinue &&
+        state.selectedExtras.isEmpty &&
+        state.extras.any((extra) => extra.isAvailable);
+    if (openMenu || shouldAutoPrompt || state.selectedExtras.isNotEmpty) {
       setState(() => _checkingMenu = true);
       final bool? hasCanteen;
       try {
@@ -185,13 +365,16 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
         );
         return;
       }
-      if (openMenu && hasCanteen) {
+      if ((openMenu || shouldAutoPrompt) && hasCanteen) {
         if (LoungeBookingSelection(
               cubit.state,
               cubit.state.lounge ?? widget.lounge,
             ).params !=
             null) {
-          setState(() => _menuOpen = true);
+          setState(() {
+            _menuOpen = true;
+            _menuContinueMode = shouldAutoPrompt;
+          });
         }
         return;
       }
@@ -199,13 +382,153 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
       if (openMenu) return;
     }
 
-    final currentState = cubit.state;
-    final params = LoungeBookingSelection(
-      currentState,
-      currentState.lounge ?? widget.lounge,
-    ).params;
-    if (params != null && context.mounted) {
-      unawaited(context.pushNamed(RouterKeys.booking, extra: params));
+    await _openBooking();
+  }
+}
+
+class _FooterSummary extends StatelessWidget {
+  final LoungeDetailsState state;
+  final LoungeModel lounge;
+  final int selectedExtrasCount;
+  final double selectedExtrasTotal;
+  final AppColorTokens tokens;
+
+  const _FooterSummary({
+    required this.state,
+    required this.lounge,
+    required this.selectedExtrasCount,
+    required this.selectedExtrasTotal,
+    required this.tokens,
+  });
+
+  String _formatAmount(double value) {
+    return value == value.roundToDouble()
+        ? value.toInt().toString()
+        : value.toStringAsFixed(2);
+  }
+
+  double _startingPrice() {
+    if (lounge.pricePerHour > 0) return lounge.pricePerHour;
+    double? lowest;
+    for (final room in state.rooms) {
+      final rate = RoomRatePresentation.fromState(room, state).effective;
+      if (rate > 0 && (lowest == null || rate < lowest)) {
+        lowest = rate;
+      }
     }
+    return lowest ?? 0;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isArabic = context.locale.languageCode == 'ar';
+    final selectedRooms = state.selectedRooms;
+    final extrasNote = selectedExtrasCount > 0 && selectedExtrasTotal > 0
+        ? AppStrings.inlineExtrasFooterSummary.tr(
+            namedArgs: {
+              'amount': _formatAmount(selectedExtrasTotal),
+              'currency': AppStrings.egpSymbol.tr(),
+              'count': '$selectedExtrasCount',
+            },
+          )
+        : null;
+
+    if (selectedRooms.isNotEmpty) {
+      final roomsHourlyRate = selectedRooms.fold<double>(
+        0,
+        (sum, room) =>
+            sum + RoomRatePresentation.fromState(room, state).effective,
+      );
+      final roomLabel = selectedRooms.length > 1
+          ? AppStrings.selectedRoomsSummary.tr(
+              namedArgs: {'count': '${selectedRooms.length}'},
+            )
+          : selectedRooms.first.getName(isArabic);
+
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (selectedRooms.length > 1)
+            AppText(
+              text: roomLabel,
+              variant: AppTextVariant.overline,
+              color: tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          if (roomsHourlyRate > 0)
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: PriceWidget(
+                price: roomsHourlyRate,
+                size: KazmoMoneySize.price,
+                color: tokens.ink,
+              ),
+            )
+          else
+            AppText(
+              text: AppStrings.priceOnRequest.tr(),
+              variant: AppTextVariant.label,
+              color: tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          if (extrasNote != null)
+            AppText(
+              text: extrasNote,
+              variant: AppTextVariant.overline,
+              fontWeight: FontWeight.w700,
+              color: tokens.accentText,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+        ],
+      );
+    }
+
+    final startingPrice = _startingPrice();
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (startingPrice > 0)
+          AppText(
+            text: AppStrings.startsAt.tr(),
+            variant: AppTextVariant.overline,
+            color: tokens.ink2,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        if (startingPrice > 0)
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: PriceWidget(
+              price: startingPrice,
+              size: KazmoMoneySize.price,
+              color: tokens.ink,
+            ),
+          )
+        else
+          AppText(
+            text: AppStrings.priceOnRequest.tr(),
+            variant: AppTextVariant.label,
+            color: tokens.ink2,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+        if (extrasNote != null)
+          AppText(
+            text: extrasNote,
+            variant: AppTextVariant.overline,
+            fontWeight: FontWeight.w700,
+            color: tokens.accentText,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+      ],
+    );
   }
 }

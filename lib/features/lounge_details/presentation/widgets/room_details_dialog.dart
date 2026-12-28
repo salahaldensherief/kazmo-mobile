@@ -127,7 +127,7 @@ class RoomDetailsDialog extends StatelessWidget {
                             originalPrice: rate.hasOffer ? rate.original : null,
                           ),
                           if (showPlayMode) ...[
-                            const SizedBox(height: AppSpacingTokens.s16),
+                            const SizedBox(height: AppSpacingTokens.s24),
                             LoungeSectionHeading(
                               title: AppStrings.playMode.tr(),
                             ),
@@ -154,7 +154,7 @@ class RoomDetailsDialog extends StatelessWidget {
                                 .updateRoomExtraControllers(room.id, delta),
                           ),
                           if (features.isNotEmpty) ...[
-                            const SizedBox(height: AppSpacingTokens.s16),
+                            const SizedBox(height: AppSpacingTokens.s24),
                             LoungeSectionHeading(
                               title: AppStrings.roomIncluded.tr(),
                             ),

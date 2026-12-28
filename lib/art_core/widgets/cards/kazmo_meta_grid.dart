@@ -38,18 +38,18 @@ class KazmoMetaGrid extends StatelessWidget {
                     context,
                   ).scale(AppTypographyTokens.overlineSize) *
                   9;
-          return Table(
-            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-            border: TableBorder.symmetric(
-              inside: BorderSide(color: tokens.border),
-            ),
-            children: [
-              if (stacked)
+          if (stacked) {
+            return Table(
+              defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+              border: TableBorder(
+                horizontalInside: BorderSide(color: tokens.border),
+              ),
+              children: [
                 for (final (label, value) in cells)
                   TableRow(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(AppSpacingTokens.s8),
+                        padding: const EdgeInsets.all(AppSpacingTokens.s12),
                         child: AppText(
                           text: label,
                           variant: AppTextVariant.overline,
@@ -58,7 +58,7 @@ class KazmoMetaGrid extends StatelessWidget {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.all(AppSpacingTokens.s8),
+                        padding: const EdgeInsets.all(AppSpacingTokens.s12),
                         child: AppText(
                           text: value,
                           variant: AppTextVariant.bodyStrong,
@@ -67,53 +67,61 @@ class KazmoMetaGrid extends StatelessWidget {
                         ),
                       ),
                     ],
-                  )
-              else
+                  ),
+              ],
+            );
+          }
+          return Padding(
+            padding: const EdgeInsetsDirectional.symmetric(
+              vertical: AppSpacingTokens.s12,
+            ),
+            child: Table(
+              defaultVerticalAlignment: TableCellVerticalAlignment.top,
+              border: TableBorder(
+                verticalInside: BorderSide(color: tokens.border),
+              ),
+              children: [
                 TableRow(
                   children: [
-                    for (final (label, value) in cells)
+                    for (final (label, _) in cells)
                       Padding(
-                        padding: const EdgeInsets.all(AppSpacingTokens.s8),
-                        child: _MetaCell(label: label, value: value),
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          AppSpacingTokens.s8,
+                          0,
+                          AppSpacingTokens.s8,
+                          AppSpacingTokens.s8,
+                        ),
+                        child: AppText(
+                          text: label,
+                          variant: AppTextVariant.overline,
+                          fontWeight: FontWeight.w700,
+                          color: tokens.ink2,
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                   ],
                 ),
-            ],
+                TableRow(
+                  children: [
+                    for (final (_, value) in cells)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: AppSpacingTokens.s8,
+                        ),
+                        child: AppText(
+                          text: value,
+                          variant: AppTextVariant.bodyStrong,
+                          color: tokens.ink,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
           );
         },
       ),
-    );
-  }
-}
-
-class _MetaCell extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _MetaCell({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AppText(
-          text: label,
-          variant: AppTextVariant.overline,
-          fontWeight: FontWeight.w700,
-          color: tokens.ink2,
-        ),
-        const SizedBox(height: AppSpacingTokens.s4),
-        AppText(
-          text: value,
-          variant: AppTextVariant.bodyStrong,
-          color: tokens.ink,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ],
     );
   }
 }

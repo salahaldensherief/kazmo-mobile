@@ -30,6 +30,7 @@ class RoomDetailsFooterBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final slot = nextSlotLabel;
     return KazmoFooterBar(
+      overlay: false,
       summary: booked
           ? Column(
               mainAxisSize: MainAxisSize.min,

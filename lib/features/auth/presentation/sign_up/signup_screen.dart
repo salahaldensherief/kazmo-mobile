@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/avatar_picker/avatar_picker_widget.dart';
 import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
@@ -33,8 +35,8 @@ class SignUpScreen extends StatelessWidget {
         backgroundColor: tokens.canvas,
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacingTokens.s20,
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpacingTokens.s16,
               vertical: AppSpacingTokens.s16,
             ),
             child: Column(
@@ -110,16 +112,32 @@ class SignUpScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: AppSpacingTokens.s20),
+                const SizedBox(height: AppSpacingTokens.s16),
                 Center(
-                  child: AppText(
-                    text: AppStrings.alreadyHaveAccount.tr(),
-                    variant: AppTextVariant.label,
-                    fontWeight: FontWeight.w600,
-                    color: tokens.accentText,
+                  child: InkWell(
                     onTap: () => context.canPop()
                         ? context.pop()
                         : context.goNamed(RouterKeys.signIn),
+                    borderRadius: AppRadiusTokens.pillBorderRadius,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: AppComponentTokens.minHitTarget,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: AppSpacingTokens.s16,
+                        ),
+                        child: Center(
+                          widthFactor: 1,
+                          child: AppText(
+                            text: AppStrings.alreadyHaveAccount.tr(),
+                            variant: AppTextVariant.label,
+                            fontWeight: FontWeight.w600,
+                            color: tokens.accentText,
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ],

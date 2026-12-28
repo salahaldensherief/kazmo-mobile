@@ -232,10 +232,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   void _popNow() {
-    if (!mounted) return;
+    if (!mounted || _allowPop) return;
     setState(() => _allowPop = true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) Navigator.of(context).pop();
+      if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        _goToHome();
+      }
     });
   }
 

@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
-import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
@@ -19,6 +18,7 @@ import 'package:kazmo/features/home/data/models/lounge_model.dart';
 
 import '../checkout_cubit.dart';
 import '../checkout_state.dart';
+import 'checkout_value_pair.dart';
 import 'vodafone_cash_bottom_sheet.dart';
 
 /// Sticky checkout footer: server total and hold countdown on the top line, one
@@ -49,9 +49,7 @@ class CheckoutBottomPayBar extends StatelessWidget {
           previous.isSlotTaken != current.isSlotTaken,
       builder: (context, state) {
         final content = _PayBarContent(params: params, state: state);
-        return overlay
-            ? StickyBottomBar(child: content)
-            : _EmbeddedFooter(child: content);
+        return StickyBottomBar(overlay: overlay, child: content);
       },
     );
   }
@@ -72,6 +70,14 @@ class _PayBarContent extends StatelessWidget {
         params.calculateFinalPrice(state.discountAmount);
     final transferAmount = state.serverTransferAmount;
     final isCashOrPostPay = state.selectedMethod == PaymentMethod.cash;
+    final balance = isCashOrPostPay ? null : state.remainingAfterDeposit;
+    final showDeposit =
+        balance != null &&
+        transferAmount != null &&
+        transferAmount > 0 &&
+        !state.isHoldExpired &&
+        !state.isSlotTaken &&
+        state.priceChangedFailure == null;
     final quoteFailed =
         (state.serverFinalTotal != null && transferAmount == null ||
             state.status == CheckoutStatus.failure &&
@@ -94,9 +100,10 @@ class _PayBarContent extends StatelessWidget {
         ? AppStrings.retryPriceCalculation.tr()
         : isCashOrPostPay
         ? AppStrings.sendBookingRequest.tr()
-        : AppStrings.checkoutPayNowWithAmount.tr(
-            args: [(transferAmount ?? 0).toStringAsFixed(2)],
-          );
+        : (showDeposit
+                  ? AppStrings.checkoutDepositAction
+                  : AppStrings.checkoutPayNowWithAmount)
+              .tr(args: [(transferAmount ?? 0).toStringAsFixed(2)]);
     final buttonLabel = state.isSlotTaken
         ? AppStrings.holdExpiredLabel.tr()
         : label;
@@ -105,43 +112,23 @@ class _PayBarContent extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    text:
-                        (state.serverFinalTotal == null
-                                ? AppStrings.bookingEstimatedTotal
-                                : AppStrings.checkoutTotalLabel)
-                            .tr(),
-                    variant: AppTextVariant.overline,
-                    color: tokens.ink2,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s4),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: PriceWidget(
-                      price: finalPrice,
-                      size: KazmoMoneySize.price,
-                      color: tokens.accentText,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: AppSpacingTokens.s12),
-            Flexible(child: _HoldCountdown(expired: expired)),
-          ],
+        CheckoutValuePair(
+          firstLabel:
+              (showDeposit
+                      ? AppStrings.checkoutBalanceAtVenue
+                      : state.serverFinalTotal == null
+                      ? AppStrings.bookingEstimatedTotal
+                      : AppStrings.checkoutTotalLabel)
+                  .tr(),
+          firstValue: PriceWidget(
+            price: showDeposit ? balance : finalPrice,
+            size: KazmoMoneySize.price,
+            color: tokens.accentText,
+          ),
+          secondLabel: AppStrings.checkoutTimeLeft.tr(),
+          secondValue: _HoldCountdown(expired: expired),
         ),
-        const SizedBox(height: AppSpacingTokens.s12),
+        const SizedBox(height: AppSpacingTokens.s16),
         AppButton(
           variant: AppButtonVariant.primary,
           block: true,
@@ -235,60 +222,12 @@ class _HoldCountdown extends StatelessWidget {
     return BlocSelector<CheckoutCubit, CheckoutState, String>(
       selector: (state) =>
           state.isHoldExpired ? '00:00' : state.formattedRemainingTime,
-      builder: (context, remaining) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          AppText(
-            text: AppStrings.checkoutTimeLeft.tr(),
-            variant: AppTextVariant.overline,
-            color: tokens.ink2,
-            textAlign: TextAlign.end,
-          ),
-          const SizedBox(height: AppSpacingTokens.s4),
-          AppText(
-            text: remaining,
-            textDirection: ui.TextDirection.ltr,
-            variant: AppTextVariant.bodyStrong,
-            color: expired ? tokens.danger : tokens.warning,
-            maxLines: 1,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Same surface treatment as the shared sticky bar, rendered in normal flow so
-/// embedded hosts do not need a `Stack` ancestor.
-class _EmbeddedFooter extends StatelessWidget {
-  final Widget child;
-
-  const _EmbeddedFooter({required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      decoration: BoxDecoration(
-        color: tokens.surface,
-        border: Border(top: BorderSide(color: tokens.border)),
-        boxShadow: isDark
-            ? AppElevationTokens.shadowBarDark
-            : AppElevationTokens.shadowBarLight,
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpacingTokens.s16,
-            AppSpacingTokens.s12,
-            AppSpacingTokens.s16,
-            AppSpacingTokens.s16,
-          ),
-          child: child,
-        ),
+      builder: (context, remaining) => AppText(
+        text: remaining,
+        textDirection: ui.TextDirection.ltr,
+        variant: AppTextVariant.price,
+        color: expired ? tokens.danger : tokens.warning,
+        maxLines: 1,
       ),
     );
   }

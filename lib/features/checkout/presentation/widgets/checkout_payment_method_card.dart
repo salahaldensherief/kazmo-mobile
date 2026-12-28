@@ -39,43 +39,36 @@ class CheckoutPaymentMethodCard extends StatelessWidget {
       selected: selected,
       backgroundColor: selected ? tokens.accentSoft : tokens.surface,
       onTap: onTap,
-      child: Opacity(
-        opacity: enabled ? 1 : 0.55,
-        child: Row(
-          children: [
-            _MethodBadge(kind: badge),
-            const SizedBox(width: AppSpacingTokens.s12),
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  AppText(
-                    text: title,
-                    variant: AppTextVariant.bodyStrong,
-                    color: tokens.ink,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s4),
-                  AppText(
-                    text: subtitle,
-                    variant: AppTextVariant.caption,
-                    color: enabled ? tokens.ink2 : tokens.warning,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
+      child: Row(
+        children: [
+          _MethodBadge(kind: badge),
+          const SizedBox(width: AppSpacingTokens.s12),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: title,
+                  variant: AppTextVariant.bodyStrong,
+                  color: tokens.ink,
+                ),
+                const SizedBox(height: AppSpacingTokens.s4),
+                AppText(
+                  text: subtitle,
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                ),
+              ],
             ),
-            const SizedBox(width: AppSpacingTokens.s12),
-            KazmoToggle(
-              kind: KazmoToggleKind.radio,
-              value: selected,
-              onChanged: enabled ? (_) => onTap() : null,
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(width: AppSpacingTokens.s12),
+          KazmoToggle(
+            kind: KazmoToggleKind.radio,
+            value: selected,
+            onChanged: enabled ? (_) => onTap() : null,
+          ),
+        ],
       ),
     );
   }

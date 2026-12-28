@@ -233,6 +233,28 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
 
         final lowerContent = [
           const SizedBox(height: AppSpacingTokens.s16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var index = 0; index < data.length; index++)
+                AnimatedContainer(
+                  duration: AppMotionTokens.resolveDuration(
+                    context,
+                    AppMotionTokens.fast,
+                  ),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  width: index == _currentIndex ? 24 : 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: index == _currentIndex
+                        ? tokens.accent
+                        : tokens.borderStrong,
+                    borderRadius: AppRadiusTokens.pillBorderRadius,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacingTokens.s16),
           AnimatedSwitcher(
             duration: AppMotionTokens.resolveDuration(
               context,
@@ -278,29 +300,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacingTokens.s16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var index = 0; index < data.length; index++)
-                AnimatedContainer(
-                  duration: AppMotionTokens.resolveDuration(
-                    context,
-                    AppMotionTokens.fast,
-                  ),
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  width: index == _currentIndex ? 24 : 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: index == _currentIndex
-                        ? tokens.accent
-                        : tokens.borderStrong,
-                    borderRadius: AppRadiusTokens.pillBorderRadius,
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: AppSpacingTokens.s16),
+          const SizedBox(height: AppSpacingTokens.s24),
           AppButton(
             variant: AppButtonVariant.primary,
             block: true,

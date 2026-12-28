@@ -21,10 +21,17 @@ import 'package:kazmo/art_core/widgets/canteen/canteen_category_bar.dart';
 import '../lounge_details_cubit.dart';
 import '../lounge_details_state.dart';
 
-/// Inline extras editor. Closing keeps the current selection unless explicitly cleared.
+/// Inline extras editor. When [onContinue] is provided (automatic upsell step),
+/// the player can add items or skip and proceed directly to booking in one tap.
 class BookingCanteenPanel extends StatefulWidget {
-  const BookingCanteenPanel({super.key, required this.onClose});
+  const BookingCanteenPanel({
+    super.key,
+    required this.onClose,
+    this.onContinue,
+  });
+
   final ValueChanged<bool> onClose;
+  final VoidCallback? onContinue;
 
   @override
   State<BookingCanteenPanel> createState() => _BookingCanteenPanelState();
@@ -50,11 +57,23 @@ class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
                 final items = state.extras
                     .where((item) => item.isAvailable)
                     .toList();
-                final categories = items.map((item) => item.category).toSet();
+                String normalizeCategory(String raw) {
+                  final c = raw.trim().toLowerCase();
+                  if (c == 'cold_drinks' || c == 'hot_drinks') return 'drinks';
+                  return c;
+                }
+
+                final categories = items
+                    .map((item) => normalizeCategory(item.category))
+                    .toSet();
                 final visibleItems = selectedCategory == 'all'
                     ? items
                     : items
-                          .where((item) => item.category == selectedCategory)
+                          .where(
+                            (item) =>
+                                normalizeCategory(item.category) ==
+                                selectedCategory,
+                          )
                           .toList();
                 final count = items.fold<int>(
                   0,
@@ -69,6 +88,7 @@ class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
                   count: count,
                   total: total,
                   onClose: widget.onClose,
+                  onContinue: widget.onContinue,
                 );
                 final scrollFooter =
                     MediaQuery.textScalerOf(
@@ -416,15 +436,37 @@ class _OfferFooter extends StatelessWidget {
     required this.count,
     required this.total,
     required this.onClose,
+    this.onContinue,
   });
-  final ValueChanged<bool> onClose;
 
+  final ValueChanged<bool> onClose;
+  final VoidCallback? onContinue;
   final int count;
   final double total;
+
+  String _formatAmount(double value) {
+    return value == value.roundToDouble()
+        ? value.toInt().toString()
+        : value.toStringAsFixed(2);
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
+    final continueAction = onContinue;
+    final isContinueMode = continueAction != null;
+    final primaryLabel = isContinueMode
+        ? (count > 0
+              ? AppStrings.continueWithExtrasAmount.tr(
+                  namedArgs: {
+                    'amount': _formatAmount(total),
+                    'currency': AppStrings.egpSymbol.tr(),
+                  },
+                )
+              : AppStrings.skipAndContinueBooking.tr())
+        : AppStrings.bookingCanteenOfferAdd.tr();
+    final primaryEnabled = isContinueMode || count > 0;
+
     return Container(
       width: double.infinity,
       padding: EdgeInsetsDirectional.fromSTEB(
@@ -479,42 +521,61 @@ class _OfferFooter extends StatelessWidget {
           const SizedBox(height: AppSpacingTokens.s8),
           AppButton(
             content: ButtonContent(
-              label: AppStrings.bookingCanteenOfferAdd.tr(),
+              label: primaryLabel,
+              trailingIcon: isContinueMode
+                  ? Icon(
+                      Icons.arrow_forward_rounded,
+                      size: 16,
+                      color: colors.onAccent,
+                    )
+                  : null,
             ),
             behavior: ButtonBehavior.tap(
-              isEnabled: count > 0,
-              onTap: count > 0 ? () => onClose(true) : null,
+              isEnabled: primaryEnabled,
+              onTap: isContinueMode
+                  ? continueAction
+                  : (count > 0 ? () => onClose(true) : null),
             ),
             buttonConfig: ButtonConfig(
               width: double.infinity,
               height: AppComponentTokens.buttonHeight,
-              gradient: count > 0 ? colors.primaryGradient : null,
+              gradient: primaryEnabled ? colors.primaryGradient : null,
               backgroundColor: colors.surfaceSubtle,
               borderRadius: AppRadiusTokens.pill,
               textStyle: AppTypographyTokens.body(
-                color: count > 0 ? colors.onAccent : colors.inkMuted,
+                color: primaryEnabled ? colors.onAccent : colors.inkMuted,
                 isArabic: context.locale.languageCode == 'ar',
               ).copyWith(fontWeight: FontWeight.w700),
             ),
           ),
-          const SizedBox(height: AppSpacingTokens.s8),
-          AppButton(
-            content: ButtonContent(
-              label: AppStrings.bookingCanteenOfferNoThanks.tr(),
+          if (!isContinueMode || count > 0) ...[
+            const SizedBox(height: AppSpacingTokens.s8),
+            AppButton(
+              content: ButtonContent(
+                label: AppStrings.bookingCanteenOfferNoThanks.tr(),
+              ),
+              behavior: ButtonBehavior.tap(
+                onTap: () {
+                  if (isContinueMode) {
+                    context.read<LoungeDetailsCubit>().clearSelectedExtras();
+                  } else {
+                    onClose(false);
+                  }
+                },
+              ),
+              buttonConfig: ButtonConfig(
+                width: double.infinity,
+                height: AppComponentTokens.buttonHeight,
+                backgroundColor: colors.surfaceSubtle,
+                borderColor: colors.border,
+                borderRadius: AppRadiusTokens.pill,
+                textStyle: AppTypographyTokens.label(
+                  color: colors.inkSecondary,
+                  isArabic: context.locale.languageCode == 'ar',
+                ).copyWith(fontWeight: FontWeight.w700),
+              ),
             ),
-            behavior: ButtonBehavior.tap(onTap: () => onClose(false)),
-            buttonConfig: ButtonConfig(
-              width: double.infinity,
-              height: AppComponentTokens.buttonHeight,
-              backgroundColor: colors.surfaceSubtle,
-              borderColor: colors.border,
-              borderRadius: AppRadiusTokens.pill,
-              textStyle: AppTypographyTokens.label(
-                color: colors.inkSecondary,
-                isArabic: context.locale.languageCode == 'ar',
-              ).copyWith(fontWeight: FontWeight.w700),
-            ),
-          ),
+          ],
         ],
       ),
     );

@@ -8,12 +8,13 @@ import 'package:go_router/go_router.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
-import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:kazmo/art_core/widgets/otp/app_otp_field.dart';
@@ -136,14 +137,8 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                   length: 6,
                   onCompleted: cubit.verifySignupOTP,
                 ),
-                const SizedBox(height: AppSpacingTokens.s16),
-                AppText(
-                  text: _cooldownSeconds > 0
-                      ? '${AppStrings.resendOTP.tr()} (${_cooldownSeconds}s)'
-                      : AppStrings.resendOTP.tr(),
-                  variant: AppTextVariant.label,
-                  fontWeight: FontWeight.w600,
-                  color: _cooldownSeconds > 0 ? tokens.ink2 : tokens.accent,
+                const SizedBox(height: AppSpacingTokens.s12),
+                InkWell(
                   onTap: _cooldownSeconds > 0
                       ? null
                       : () async {
@@ -158,6 +153,30 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                             );
                           }
                         },
+                  borderRadius: AppRadiusTokens.pillBorderRadius,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: AppComponentTokens.minHitTarget,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.symmetric(
+                        horizontal: AppSpacingTokens.s16,
+                      ),
+                      child: Center(
+                        widthFactor: 1,
+                        child: AppText(
+                          text: _cooldownSeconds > 0
+                              ? '${AppStrings.resendOTP.tr()} (${_cooldownSeconds}s)'
+                              : AppStrings.resendOTP.tr(),
+                          variant: AppTextVariant.label,
+                          fontWeight: FontWeight.w600,
+                          color: _cooldownSeconds > 0
+                              ? tokens.ink2
+                              : tokens.accent,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: AppSpacingTokens.s24),
                 BlocSelector<SignupCubit, SignupState, bool>(
@@ -180,35 +199,29 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                     );
                   },
                 ),
-                const SizedBox(height: AppSpacingTokens.s16),
-                AppText(
-                  text: AppStrings.backButtonLabel.tr(),
-                  variant: AppTextVariant.label,
-                  color: tokens.accentText,
+                const SizedBox(height: AppSpacingTokens.s12),
+                InkWell(
                   onTap: () => context.canPop()
                       ? context.pop()
                       : context.goNamed(RouterKeys.signUp),
-                ),
-                const SizedBox(height: AppSpacingTokens.s24),
-                PlaySpotSurfaceCard(
-                  tone: PlaySpotCardTone.subtle,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.info_outline_rounded,
-                        size: 18,
-                        color: tokens.ink2,
+                  borderRadius: AppRadiusTokens.pillBorderRadius,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: AppComponentTokens.minHitTarget,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.symmetric(
+                        horizontal: AppSpacingTokens.s16,
                       ),
-                      const SizedBox(width: AppSpacingTokens.s12),
-                      Expanded(
+                      child: Center(
+                        widthFactor: 1,
                         child: AppText(
-                          text: AppStrings.otpVerificationSubtitle.tr(),
-                          variant: AppTextVariant.caption,
-                          color: tokens.ink2,
+                          text: AppStrings.backButtonLabel.tr(),
+                          variant: AppTextVariant.label,
+                          color: tokens.accentText,
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacingTokens.s24),

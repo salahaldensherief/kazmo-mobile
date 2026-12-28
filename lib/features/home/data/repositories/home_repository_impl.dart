@@ -47,9 +47,7 @@ class HomeRepositoryImpl with RepositoryHelper implements HomeRepository {
           _remoteDataSource
               .getPromotions(loungeId: loungeId)
               .then((promos) {
-                if (promos.isNotEmpty) {
-                  _cacheLocalDataSource.cachePromotions(promos);
-                }
+                return _cacheLocalDataSource.cachePromotions(promos);
               })
               .catchError((_) {}),
         );
@@ -72,7 +70,7 @@ class HomeRepositoryImpl with RepositoryHelper implements HomeRepository {
         return Left(failure);
       },
       (promos) {
-        if (loungeId == null && promos.isNotEmpty) {
+        if (loungeId == null) {
           _cacheLocalDataSource.cachePromotions(promos);
         }
         return Right(promos);

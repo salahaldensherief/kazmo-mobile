@@ -136,6 +136,8 @@ class KazmoSheet extends StatelessWidget {
                           variant: AppTextVariant.overline,
                           color: colors.ink2,
                         ),
+                      if (eyebrow != null)
+                        const SizedBox(height: AppSpacingTokens.s4),
                       AppText(
                         text: title ?? '',
                         variant: AppTextVariant.heading,
@@ -155,10 +157,13 @@ class KazmoSheet extends StatelessWidget {
                   ),
               ],
             ),
+          if (title != null) const SizedBox(height: AppSpacingTokens.s12),
           Flexible(child: child),
           if (actions != null)
             Padding(
-              padding: const EdgeInsets.only(top: AppSpacingTokens.s12),
+              padding: const EdgeInsetsDirectional.only(
+                top: AppSpacingTokens.s16,
+              ),
               child: actions ?? const SizedBox.shrink(),
             ),
         ],

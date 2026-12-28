@@ -12,13 +12,46 @@ import 'package:kazmo/art_core/widgets/lists/kazmo_list_row.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 
 class ProfileMenuSection extends StatelessWidget {
-  const ProfileMenuSection({super.key});
+  const ProfileMenuSection({super.key, this.level, this.referral});
+  final Widget? level;
+  final Widget? referral;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (level case final card?) ...[
+          card,
+          const SizedBox(height: AppSpacingTokens.s24),
+        ],
+        _MenuGroup(
+          title: AppStrings.profileRewardsSection.tr(),
+          children: [
+            KazmoListRow(
+              icon: TablerIcons.ticket,
+              tone: KazmoListRowTone.accent,
+              label: AppStrings.myRewards.tr(),
+              subtitle: AppStrings.profileMenuVouchersSubtitle.tr(),
+              onTap: () => context.pushNamed(RouterKeys.myVouchers),
+            ),
+            KazmoListRow(
+              icon: TablerIcons.stars,
+              tone: KazmoListRowTone.warning,
+              label: AppStrings.redeemPoints.tr(),
+              onTap: () => context.pushNamed(RouterKeys.redeemPoints),
+            ),
+            KazmoListRow(
+              icon: TablerIcons.clock,
+              tone: KazmoListRowTone.success,
+              label: AppStrings.pointsHistory.tr(),
+              subtitle: AppStrings.profileMenuPointsHistorySubtitle.tr(),
+              isLast: true,
+              onTap: () => context.pushNamed(RouterKeys.pointsHistory),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacingTokens.s24),
         _MenuGroup(
           title: AppStrings.profileActivitySection.tr(),
           children: [
@@ -45,34 +78,11 @@ class ProfileMenuSection extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: AppSpacingTokens.s16),
-        _MenuGroup(
-          title: AppStrings.profileRewardsSection.tr(),
-          children: [
-            KazmoListRow(
-              icon: TablerIcons.stars,
-              tone: KazmoListRowTone.warning,
-              label: AppStrings.redeemPoints.tr(),
-              onTap: () => context.pushNamed(RouterKeys.redeemPoints),
-            ),
-            KazmoListRow(
-              icon: TablerIcons.clock,
-              tone: KazmoListRowTone.success,
-              label: AppStrings.pointsHistory.tr(),
-              subtitle: AppStrings.profileMenuPointsHistorySubtitle.tr(),
-              onTap: () => context.pushNamed(RouterKeys.pointsHistory),
-            ),
-            KazmoListRow(
-              icon: TablerIcons.ticket,
-              tone: KazmoListRowTone.accent,
-              label: AppStrings.myRewards.tr(),
-              subtitle: AppStrings.profileMenuVouchersSubtitle.tr(),
-              isLast: true,
-              onTap: () => context.pushNamed(RouterKeys.myVouchers),
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacingTokens.s16),
+        if (referral case final card?) ...[
+          const SizedBox(height: AppSpacingTokens.s12),
+          card,
+        ],
+        const SizedBox(height: AppSpacingTokens.s24),
         _MenuGroup(
           title: AppStrings.profileSupportSection.tr(),
           children: [
@@ -128,7 +138,9 @@ class _MenuGroup extends StatelessWidget {
           ),
         ),
         PlaySpotSurfaceCard(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacingTokens.s16),
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: AppSpacingTokens.s16,
+          ),
           child: Column(children: children),
         ),
       ],

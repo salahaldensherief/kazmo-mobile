@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
+import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
@@ -47,8 +50,16 @@ enum _TimePeriod {
 class TimeSlotGrid extends StatefulWidget {
   final LoungeModel lounge;
   final DateTime? nowInstant;
+  final bool focusSelection;
+  final bool multiRoom;
 
-  const TimeSlotGrid({super.key, required this.lounge, this.nowInstant});
+  const TimeSlotGrid({
+    super.key,
+    required this.lounge,
+    this.nowInstant,
+    this.focusSelection = false,
+    this.multiRoom = false,
+  });
 
   @override
   State<TimeSlotGrid> createState() => _TimeSlotGridState();
@@ -58,6 +69,7 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
   _TimePeriod _period = _TimePeriod.all;
   final Set<String> _waitlistedSlotKeys = {};
   bool _waitlistBusy = false;
+  bool _expanded = false;
 
   String _slotKey(DateTime date, TimeOfDay slot) =>
       '${date.year}-${date.month}-${date.day}_${slot.hour}:${slot.minute}';
@@ -78,6 +90,8 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
           previous.selectedDate != current.selectedDate,
       builder: (context, state) {
         if (state.status == BookingStatus.loading &&
+            state.startTime == null &&
+            state.slotPrices.isEmpty &&
             state.bookedTimeSlots.isEmpty) {
           return const Padding(
             padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s12),
@@ -118,7 +132,9 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
               const SizedBox(height: AppSpacingTokens.s8),
               KazmoEmptyState(
                 title: AppStrings.bookingNoSlotsTitle,
-                subtitle: AppStrings.bookingNoSlotsBody,
+                subtitle: widget.multiRoom
+                    ? AppStrings.commonEmpty
+                    : AppStrings.bookingNoSlotsBody,
                 icon: Icons.event_busy_rounded,
                 actionLabel: bookedSlots.isEmpty
                     ? null
@@ -140,13 +156,34 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
         final activePeriod = periods.contains(_period)
             ? _period
             : _TimePeriod.all;
-        final visibleSlots = _visibleSlots(slots, activePeriod);
         final startTime = state.startTime;
+        final selectedIndex =
+            widget.focusSelection &&
+                startTime != null &&
+                bookableSlots.contains(startTime) &&
+                !BookingSlotAvailability.isBooked(state, startTime)
+            ? slots.indexOf(startTime)
+            : -1;
+        const nearbyCount = 6;
+        final canFocus = selectedIndex >= 0 && slots.length > nearbyCount;
+        final focused = canFocus && !_expanded;
+        final first = focused
+            ? (selectedIndex - 2).clamp(0, slots.length - nearbyCount)
+            : 0;
+        final visibleSlots = focused
+            ? slots.sublist(first, first + nearbyCount)
+            : _visibleSlots(slots, activePeriod);
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _SectionHeader(availableCount: availableCount),
+            if (focused && startTime != null)
+              _SelectedSlotCaption(
+                label:
+                    '${AppStrings.slotSelected.tr()} · ${BookingDateTimeFormat.timeOfDay(context, startTime)}',
+              )
+            else
+              _SectionHeader(availableCount: availableCount),
             if (hasLeadTimeBlockedSlots) ...[
               const SizedBox(height: AppSpacingTokens.s8),
               KazmoAlert(
@@ -156,11 +193,12 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
               ),
             ],
             const SizedBox(height: AppSpacingTokens.s8),
-            _PeriodFilters(
-              periods: periods,
-              selected: activePeriod,
-              onSelected: (period) => setState(() => _period = period),
-            ),
+            if (!focused)
+              _PeriodFilters(
+                periods: periods,
+                selected: activePeriod,
+                onSelected: (period) => setState(() => _period = period),
+              ),
             const SizedBox(height: AppSpacingTokens.s8),
             GridView.builder(
               shrinkWrap: true,
@@ -222,12 +260,46 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
                       _requestWaitlist(context, slot);
                     } else {
                       context.read<BookingCubit>().selectStartTime(slot);
+                      if (widget.focusSelection &&
+                          mounted &&
+                          context.read<BookingCubit>().state.startTime ==
+                              slot) {
+                        setState(() {
+                          _expanded = false;
+                          _period = _TimePeriod.all;
+                        });
+                      }
                     }
                   },
                 );
               },
             ),
-            if (startTime != null) ...[
+            if (canFocus) ...[
+              const SizedBox(height: AppSpacingTokens.s8),
+              AppButton(
+                variant: AppButtonVariant.secondary,
+                block: true,
+                content: ButtonContent(
+                  label:
+                      (focused
+                              ? AppStrings.bookingAllTimes
+                              : AppStrings.bookingNearTime)
+                          .tr(),
+                  icon: Icon(
+                    focused
+                        ? Icons.expand_more_rounded
+                        : Icons.expand_less_rounded,
+                  ),
+                ),
+                behavior: ButtonBehavior.tap(
+                  onTap: () => setState(() {
+                    _expanded = focused;
+                    _period = _TimePeriod.all;
+                  }),
+                ),
+              ),
+            ],
+            if (!focused && startTime != null) ...[
               const SizedBox(height: AppSpacingTokens.s8),
               _SelectedSlotCaption(
                 label:
@@ -414,8 +486,6 @@ class _SelectedSlotCaption extends StatelessWidget {
             text: label,
             variant: AppTextVariant.caption,
             color: tokens.ink2,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],

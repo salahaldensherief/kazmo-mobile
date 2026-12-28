@@ -165,7 +165,11 @@ class KazmoLoungeCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            _TitleRatingRow(name: name, rating: rating),
+                            _TitleRatingRow(
+                              name: name,
+                              rating: rating,
+                              compact: compact,
+                            ),
                             const SizedBox(height: AppSpacingTokens.s8),
                             _LocationDistanceRow(
                               location: location,
@@ -408,8 +412,13 @@ class _TicketStatusTag extends StatelessWidget {
 class _TitleRatingRow extends StatelessWidget {
   final String name;
   final double rating;
+  final bool compact;
 
-  const _TitleRatingRow({required this.name, required this.rating});
+  const _TitleRatingRow({
+    required this.name,
+    required this.rating,
+    this.compact = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -420,7 +429,9 @@ class _TitleRatingRow extends StatelessWidget {
         Expanded(
           child: AppText(
             text: name,
-            variant: AppTextVariant.subheading,
+            variant: compact
+                ? AppTextVariant.bodyStrong
+                : AppTextVariant.subheading,
             fontWeight: FontWeight.w700,
             color: tokens.ink,
             maxLines: 1,

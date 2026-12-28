@@ -36,7 +36,10 @@ class KazmoAlert extends StatelessWidget {
     };
 
     return Container(
-      padding: const EdgeInsets.all(AppSpacingTokens.s12),
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s16,
+        vertical: AppSpacingTokens.s12,
+      ),
       decoration: BoxDecoration(
         color: soft,
         borderRadius: AppRadiusTokens.controlBorderRadius,
@@ -46,7 +49,7 @@ class KazmoAlert extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Icon(icon, color: strong, size: 18),
-          const SizedBox(width: AppSpacingTokens.s8),
+          const SizedBox(width: AppSpacingTokens.s12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +61,7 @@ class KazmoAlert extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     color: strong,
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacingTokens.s8),
                 ],
                 AppText(
                   text: body,

@@ -18,7 +18,7 @@ import '../active_session_state.dart';
 import 'extension_bottom_sheet.dart';
 import 'menu_bottom_sheet.dart';
 
-/// `Extend time` action plus the two `Call staff` / `Order extras` tiles.
+/// `Extend time` action plus the two `Order extras` / `Call staff` tiles.
 class SessionActions extends StatelessWidget {
   const SessionActions({super.key});
 
@@ -57,7 +57,7 @@ class SessionActions extends StatelessWidget {
                   onTap: () => _openExtensionSheet(context),
                 ),
               ),
-              const SizedBox(height: AppSpacingTokens.s8),
+              const SizedBox(height: AppSpacingTokens.s12),
             ],
             LayoutBuilder(
               builder: (context, constraints) {
@@ -87,9 +87,9 @@ class SessionActions extends StatelessWidget {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      staff,
-                      const SizedBox(height: AppSpacingTokens.s8),
                       extras,
+                      const SizedBox(height: AppSpacingTokens.s12),
+                      staff,
                     ],
                   );
                 }
@@ -97,9 +97,9 @@ class SessionActions extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Expanded(child: staff),
-                      const SizedBox(width: AppSpacingTokens.s12),
                       Expanded(child: extras),
+                      const SizedBox(width: AppSpacingTokens.s12),
+                      Expanded(child: staff),
                     ],
                   ),
                 );
@@ -202,7 +202,7 @@ class _SessionActionTile extends StatelessWidget {
                   variant: AppTextVariant.bodyStrong,
                   color: tokens.ink,
                 ),
-                const SizedBox(height: AppSpacingTokens.s4),
+                const SizedBox(height: AppSpacingTokens.s8),
                 AppText(
                   text: caption,
                   variant: AppTextVariant.caption,

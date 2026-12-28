@@ -17,7 +17,7 @@ class KazmoHomeLoungeGrid extends StatelessWidget {
     return SliverPadding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacingTokens.s16,
-        AppSpacingTokens.s12,
+        0,
         AppSpacingTokens.s16,
         0,
       ),

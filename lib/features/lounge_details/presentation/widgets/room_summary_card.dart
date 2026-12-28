@@ -11,6 +11,8 @@ import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 
+import 'room_type_label.dart';
+
 /// Room identity card matching `screens-3x/room-details`:
 /// overline + title on start, accent hourly price on end, neutral pills,
 /// divider, and borderless 2x2 icon+label/value spec tiles.
@@ -34,9 +36,9 @@ class RoomSummaryCard extends StatelessWidget {
     final activities = room.activityNames
         .where((name) => name.trim().isNotEmpty)
         .toList(growable: false);
-    final roomType = (room.spaceTypeName ?? room.spaceType ?? '').trim();
+    final roomType = roomTypeLabel(room);
     final overline = [
-      if (roomType.isNotEmpty) roomType.toUpperCase(),
+      if (roomType.isNotEmpty) roomType,
       if (activities.isNotEmpty) activities.first.toUpperCase(),
     ].join(' · ');
     final screenSize = room.screenSize.trim();
@@ -148,7 +150,9 @@ class RoomSummaryCard extends StatelessWidget {
                 child: _SpecTile(
                   icon: Icons.sports_esports_outlined,
                   label: AppStrings.controllers.tr(),
-                  value: '${room.controllersCount}',
+                  value: room.controllersCount > 0
+                      ? '${room.controllersCount}'
+                      : '—',
                 ),
               ),
             ],

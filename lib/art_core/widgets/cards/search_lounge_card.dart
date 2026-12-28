@@ -92,7 +92,7 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                     ],
                   ),
                   if (meta.isNotEmpty) ...[
-                    const SizedBox(height: AppSpacingTokens.s4),
+                    const SizedBox(height: AppSpacingTokens.s8),
                     Row(
                       children: [
                         if (rating > 0) ...[
@@ -101,7 +101,7 @@ class KazmoSearchLoungeCard extends StatelessWidget {
                             size: 12,
                             color: tokens.warning,
                           ),
-                          const SizedBox(width: 4),
+                          const SizedBox(width: AppSpacingTokens.s4),
                         ],
                         Expanded(
                           child: AppText(

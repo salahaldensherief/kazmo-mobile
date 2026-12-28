@@ -33,6 +33,12 @@ class BookingActivitySelection extends StatelessWidget {
     final roomsWithActivities = rooms
         .where((room) => room.activityOptions.isNotEmpty)
         .toList(growable: false);
+    final roomsWithPlayMode = rooms
+        .where((room) => room.hasDistinctPlayModeRates)
+        .toList(growable: false);
+    if (roomsWithActivities.isEmpty && roomsWithPlayMode.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
     return BlocBuilder<BookingCubit, BookingState>(
       buildWhen: (previous, current) =>
@@ -66,13 +72,16 @@ class BookingActivitySelection extends StatelessWidget {
                   variant: AppTextVariant.caption,
                   color: tokens.ink2,
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: AppSpacingTokens.s8),
-                  child: Divider(height: 1),
-                ),
+                if (roomsWithPlayMode.isNotEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: AppSpacingTokens.s8,
+                    ),
+                    child: Divider(height: 1),
+                  ),
               ],
-              for (final room in rooms) ...[
-                if (rooms.length > 1)
+              for (final room in roomsWithPlayMode) ...[
+                if (roomsWithPlayMode.length > 1)
                   AppText(
                     text: room.getDisplayTitle(isArabic),
                     variant: AppTextVariant.caption,
@@ -81,7 +90,7 @@ class BookingActivitySelection extends StatelessWidget {
                   playMode: rooms.length == 1
                       ? state.playMode
                       : state.modeFor(room.id),
-                  interactive: room.hasDistinctPlayModeRates,
+                  interactive: true,
                   enabled: state.status != BookingStatus.loading,
                   onChanged: (mode) {
                     final cubit = context.read<BookingCubit>();

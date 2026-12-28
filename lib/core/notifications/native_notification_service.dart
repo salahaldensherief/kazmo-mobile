@@ -8,7 +8,7 @@ class NativeNotificationService {
       NativeNotificationService._();
 
   static const MethodChannel _channel = MethodChannel(
-    'com.playspot.app/native_notification',
+    'com.kazmo.app/native_notification',
   );
 
   Future<void> showCustomNotification({

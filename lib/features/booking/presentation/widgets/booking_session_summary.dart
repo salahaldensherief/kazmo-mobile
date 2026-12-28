@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/widgets/text/price_widget.dart';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -30,6 +31,7 @@ class BookingSessionSummary extends StatelessWidget {
     return BlocBuilder<BookingCubit, BookingState>(
       buildWhen: (previous, current) =>
           previous.roomActivityIds != current.roomActivityIds ||
+          previous.priceQuote != current.priceQuote ||
           previous.startTime != current.startTime ||
           previous.durationMinutes != current.durationMinutes ||
           previous.playMode != current.playMode ||
@@ -37,13 +39,24 @@ class BookingSessionSummary extends StatelessWidget {
           previous.extraControllersCount != current.extraControllersCount,
       builder: (context, state) {
         final startTime = state.startTime;
+        final breakdown =
+            params.rooms.length > 1 && state.roomActivityIds.isEmpty
+            ? (state.getCalculatedSubtotals(params, isArabic)['roomsBreakdown']
+                      as List)
+                  .whereType<Map<String, dynamic>>()
+            : const <Map<String, dynamic>>[];
         final duration = state.getFormattedDuration(isArabic);
         String modeLabel(PlayMode value) => value == PlayMode.single
             ? AppStrings.singlePlay.tr()
             : AppStrings.multiPlay.tr();
-        final mode = params.rooms.length == 1
+        final roomsWithPlayMode = params.rooms
+            .where((room) => room.hasDistinctPlayModeRates)
+            .toList(growable: false);
+        final mode = roomsWithPlayMode.isEmpty
+            ? ''
+            : roomsWithPlayMode.length == 1 && params.rooms.length == 1
             ? modeLabel(state.playMode)
-            : params.rooms
+            : roomsWithPlayMode
                   .map(
                     (room) =>
                         '${room.getDisplayTitle(isArabic)} · ${modeLabel(state.modeFor(room.id))}',
@@ -53,33 +66,66 @@ class BookingSessionSummary extends StatelessWidget {
             ? AppStrings.bookingExtraControllersCount.tr(
                 args: [state.extraControllersCount.toString()],
               )
-            : AppStrings.bookingNoExtraControllers.tr();
+            : '';
+        final extrasCount = params.extras.fold<int>(
+          0,
+          (sum, item) => sum + ((item['quantity'] as num?)?.toInt() ?? 1),
+        );
+        final extrasTotal = params.extras.fold<double>(
+          0,
+          (sum, item) =>
+              sum +
+              ((item['price'] as num?)?.toDouble() ?? 0) *
+                  ((item['quantity'] as num?)?.toInt() ?? 1),
+        );
+        final formattedExtrasTotal = extrasTotal == extrasTotal.roundToDouble()
+            ? extrasTotal.toInt().toString()
+            : extrasTotal.toStringAsFixed(2);
+        final extrasSummary = extrasCount > 0 && extrasTotal > 0
+            ? AppStrings.inlineExtrasFooterSummary.tr(
+                namedArgs: {
+                  'amount': formattedExtrasTotal,
+                  'currency': AppStrings.egpSymbol.tr(),
+                  'count': '$extrasCount',
+                },
+              )
+            : '';
+        final detailParts = <String>[
+          if (mode.isNotEmpty && breakdown.isEmpty) mode,
+          if (controllers.isNotEmpty) controllers,
+          if (extrasSummary.isNotEmpty) extrasSummary,
+        ];
 
         return PlaySpotSurfaceCard(
           tone: PlaySpotCardTone.subtle,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: AppText(
-                      text: AppStrings.sessionSummary.tr(),
-                      variant: AppTextVariant.caption,
-                      color: tokens.ink2,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+              for (final item in breakdown)
+                Row(
+                  children: [
+                    Expanded(
+                      child: AppText(
+                        text: [
+                          item['roomName'],
+                          modeLabel(
+                            item['playMode'] == 'multi'
+                                ? PlayMode.multi
+                                : PlayMode.single,
+                          ),
+                        ].join(' · '),
+                        variant: AppTextVariant.caption,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: AppSpacingTokens.s8),
-                  AppText(
-                    text: AppStrings.bookingEditable.tr(),
-                    variant: AppTextVariant.caption,
-                    fontWeight: FontWeight.w600,
-                    color: tokens.accentText,
-                    maxLines: 1,
-                  ),
-                ],
+                    PriceWidget(
+                      price: (item['discountedSubtotal'] as num).toDouble(),
+                    ),
+                  ],
+                ),
+              AppText(
+                text: AppStrings.sessionSummary.tr(),
+                variant: AppTextVariant.caption,
+                color: tokens.ink2,
               ),
               const SizedBox(height: AppSpacingTokens.s8),
               Row(
@@ -89,8 +135,6 @@ class BookingSessionSummary extends StatelessWidget {
                       text: '$roomName · $duration',
                       variant: AppTextVariant.bodyStrong,
                       color: tokens.ink,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                   if (startTime != null) ...[
@@ -104,14 +148,16 @@ class BookingSessionSummary extends StatelessWidget {
                   ],
                 ],
               ),
-              const SizedBox(height: AppSpacingTokens.s4),
-              AppText(
-                text: startTime == null
-                    ? AppStrings.chooseSlotHint.tr()
-                    : '$mode · $controllers',
-                variant: AppTextVariant.caption,
-                color: tokens.ink2,
-              ),
+              if (startTime == null || detailParts.isNotEmpty) ...[
+                const SizedBox(height: AppSpacingTokens.s4),
+                AppText(
+                  text: startTime == null
+                      ? AppStrings.chooseSlotHint.tr()
+                      : detailParts.join(' · '),
+                  variant: AppTextVariant.caption,
+                  color: tokens.ink2,
+                ),
+              ],
             ],
           ),
         );

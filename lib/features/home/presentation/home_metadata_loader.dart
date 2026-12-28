@@ -5,7 +5,6 @@ import 'package:kazmo/core/cache/preference_manager.dart';
 import '../domain/repositories/home_repository.dart';
 import '../data/models/lounge_model.dart';
 import '../data/models/category_model.dart';
-import '../data/models/promo_model.dart';
 import 'home_state.dart';
 
 class HomeMetadataLoader {
@@ -130,15 +129,12 @@ class HomeMetadataLoader {
   }
 
   Future<void> loadPromotions() async {
-    final res = await repository.getPromotions(loungeId: null);
+    final res = await repository.getPromotions(
+      loungeId: null,
+      forceRefresh: true,
+    );
     res.fold((_) => update(state.copyWith(isPromosLoading: false)), (promos) {
       update(state.copyWith(promotions: promos, isPromosLoading: false));
-      if (promos.isNotEmpty) {
-        pref.saveValue(
-          CachingKey.promotionsCache,
-          jsonEncode(promos.map((e) => e.toJson()).toList()),
-        );
-      }
     });
   }
 
@@ -149,19 +145,11 @@ class HomeMetadataLoader {
   }
 
   void loadCached() {
-    final cachedPromos = pref.getValue(CachingKey.promotionsCache);
     final cachedCats = pref.getValue(CachingKey.categoriesCache);
     final cachedLounges = pref.getValue(CachingKey.cachedLounges);
 
-    if (cachedPromos.isNotEmpty ||
-        cachedCats.isNotEmpty ||
-        cachedLounges.isNotEmpty) {
+    if (cachedCats.isNotEmpty || cachedLounges.isNotEmpty) {
       try {
-        final List<PromoModel> promos = cachedPromos.isNotEmpty
-            ? (jsonDecode(cachedPromos) as List)
-                  .map((e) => PromoModel.fromJson(e))
-                  .toList()
-            : <PromoModel>[];
         final List<CategoryModel> cats = cachedCats.isNotEmpty
             ? (jsonDecode(cachedCats) as List)
                   .map((e) => CategoryModel.fromJson(e))
@@ -175,7 +163,6 @@ class HomeMetadataLoader {
 
         update(
           state.copyWith(
-            promotions: promos,
             categories: cats,
             nearestLounges: lounges,
             topRatedLounges: List<LoungeModel>.from(lounges)

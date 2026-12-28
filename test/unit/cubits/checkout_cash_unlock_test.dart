@@ -252,4 +252,92 @@ void main() {
       );
     },
   );
+
+  test(
+    'trust-first cash policy maps multi-room, active limit, no-show rehab, and warning states from server quote',
+    () async {
+      // 1. Trust-first default: clean player with 0 completed bookings gets cash enabled
+      stubQuote({
+        'final_total': 100.0,
+        'allow_cash_payment': true,
+        'require_prepaid_first_time': false,
+        'completed_bookings_at_lounge': 0,
+        'cash_unlock_threshold': 3,
+        'remaining_bookings_for_cash': 0,
+        'cash_available': true,
+        'cash_trust_status': 'trusted',
+        'no_show_strikes_count': 0,
+        'no_show_grace_minutes': 15,
+      });
+      await cubit.initCheckout(buildParams(loungeId: 'lounge-trust'));
+      expect(cubit.state.isCashEnabled, isTrue);
+
+      // 2. Strike 1 warning: cash stays enabled and quote carries warned status
+      stubQuote({
+        'final_total': 100.0,
+        'allow_cash_payment': true,
+        'require_prepaid_first_time': false,
+        'completed_bookings_at_lounge': 0,
+        'cash_unlock_threshold': 3,
+        'remaining_bookings_for_cash': 0,
+        'cash_available': true,
+        'cash_trust_status': 'warned',
+        'no_show_strikes_count': 1,
+        'no_show_grace_minutes': 15,
+      });
+      await cubit.initCheckout(buildParams(loungeId: 'lounge-warned'));
+      expect(cubit.state.isCashEnabled, isTrue);
+      expect(cubit.state.serverQuote?['cash_trust_status'], 'warned');
+
+      // 3. Multi-room cash blocked
+      stubQuote({
+        'final_total': 200.0,
+        'allow_cash_payment': true,
+        'require_prepaid_first_time': false,
+        'completed_bookings_at_lounge': 0,
+        'cash_unlock_threshold': 3,
+        'remaining_bookings_for_cash': 0,
+        'cash_available': false,
+        'cash_block_reason': 'CASH_MULTI_ROOM_REQUIRES_DEPOSIT',
+        'cash_trust_status': 'trusted',
+      });
+      await cubit.initCheckout(buildParams(loungeId: 'lounge-multi'));
+      expect(cubit.state.isCashEnabled, isFalse);
+      expect(cubit.state.cashDisabledReason, 'cashMultiDeposit');
+
+      // 4. Active cash booking cap reached
+      stubQuote({
+        'final_total': 100.0,
+        'allow_cash_payment': true,
+        'require_prepaid_first_time': false,
+        'completed_bookings_at_lounge': 0,
+        'cash_unlock_threshold': 3,
+        'remaining_bookings_for_cash': 0,
+        'cash_available': false,
+        'cash_block_reason': 'CASH_ACTIVE_BOOKING_LIMIT_REACHED',
+        'cash_trust_status': 'trusted',
+      });
+      await cubit.initCheckout(buildParams(loungeId: 'lounge-cap'));
+      expect(cubit.state.isCashEnabled, isFalse);
+      expect(cubit.state.cashDisabledReason, 'cashActiveLimit');
+
+      // 5. Strike 2+ deposit required with 2 rehab bookings remaining
+      stubQuote({
+        'final_total': 100.0,
+        'allow_cash_payment': true,
+        'require_prepaid_first_time': false,
+        'completed_bookings_at_lounge': 0,
+        'cash_unlock_threshold': 3,
+        'remaining_bookings_for_cash': 2,
+        'cash_available': false,
+        'cash_block_reason': 'NO_SHOW_DEPOSIT_REQUIRED',
+        'cash_trust_status': 'deposit_required',
+        'no_show_strikes_count': 2,
+      });
+      await cubit.initCheckout(buildParams(loungeId: 'lounge-rehab'));
+      expect(cubit.state.isCashEnabled, isFalse);
+      expect(cubit.state.cashDisabledReason, 'cashRehab');
+      expect(cubit.state.remainingBookingsForCash, 2);
+    },
+  );
 }

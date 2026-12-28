@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../theme/app_artwork_palette.dart';
@@ -48,45 +49,54 @@ class KazmoAvatar extends StatelessWidget {
         : size >= 36
         ? 13.0
         : 12.0;
-    final initialsWidget = Center(
-      child: AppText(
-        text: initials,
-        maxLines: 1,
-        overflow: TextOverflow.clip,
-        fontFamily: AppTypographyTokens.uiFontFamily,
-        fontSize: fontSize,
-        fontWeight: FontWeight.w700,
-        color: foreground,
+    final fallbackBox = DecoratedBox(
+      decoration: BoxDecoration(
+        color: background,
+        gradient: tone == KazmoAvatarTone.purple
+            ? const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: AppArtworkPalette.avatarGradient,
+              )
+            : null,
+      ),
+      child: Center(
+        child: AppText(
+          text: initials,
+          maxLines: 1,
+          overflow: TextOverflow.clip,
+          fontFamily: AppTypographyTokens.uiFontFamily,
+          fontSize: fontSize,
+          fontWeight: FontWeight.w700,
+          color: foreground,
+        ),
       ),
     );
-    final url = imageUrl;
-    final ImageProvider? photo =
-        imageProvider ?? (url == null ? null : NetworkImage(url));
+
+    final trimmedUrl = imageUrl?.trim();
+    final provider = imageProvider;
+    final Widget content;
+    if (provider != null) {
+      content = Image(
+        image: provider,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => fallbackBox,
+      );
+    } else if (trimmedUrl != null && trimmedUrl.isNotEmpty) {
+      content = CachedNetworkImage(
+        imageUrl: trimmedUrl,
+        fit: BoxFit.cover,
+        memCacheWidth: (size * 3).round().clamp(96, 512),
+        fadeInDuration: const Duration(milliseconds: 120),
+        placeholder: (context, url) => fallbackBox,
+        errorWidget: (context, url, error) => fallbackBox,
+      );
+    } else {
+      content = fallbackBox;
+    }
 
     final avatar = ClipOval(
-      child: SizedBox(
-        width: size,
-        height: size,
-        child: tone == KazmoAvatarTone.photo && photo != null
-            ? Image(
-                image: photo,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => initialsWidget,
-              )
-            : DecoratedBox(
-                decoration: BoxDecoration(
-                  color: background,
-                  gradient: tone == KazmoAvatarTone.purple
-                      ? const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: AppArtworkPalette.avatarGradient,
-                        )
-                      : null,
-                ),
-                child: initialsWidget,
-              ),
-      ),
+      child: SizedBox(width: size, height: size, child: content),
     );
 
     final resolvedBadge = badge;

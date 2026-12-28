@@ -14,7 +14,7 @@ import '../../domain/entities/active_session.dart';
 import '../active_session_cubit.dart';
 import '../active_session_state.dart';
 import 'billing_breakdown.dart';
-import 'lounge_review_bottom_sheet.dart';
+import 'show_session_review.dart';
 import 'session_actions.dart';
 import 'session_station_card.dart';
 import 'session_summary_card.dart';
@@ -23,26 +23,11 @@ import 'upsell_suggestion_banner.dart';
 
 /// State composer for `active-session` (`loading`, `error`, `empty`, loaded).
 class ActiveSessionBody extends StatelessWidget {
-  const ActiveSessionBody({super.key});
-
-  void _showReviewBottomSheet(BuildContext context, ActiveSession session) {
-    final cubit = context.read<ActiveSessionCubit>();
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      enableDrag: false,
-      isDismissible: false,
-      builder: (context) => LoungeReviewBottomSheet(
-        loungeName: session.loungeName,
-        onSubmit: (rating, comment) => cubit.submitReview(
-          rating: rating,
-          comment: comment,
-          reviewSession: session,
-        ),
-      ),
-    );
-  }
+  const ActiveSessionBody({super.key, this.bookingId});
+  final String? bookingId;
+  Future<void> _refresh(BuildContext context) => context
+      .read<ActiveSessionCubit>()
+      .loadActiveSession(bookingId: bookingId, force: true);
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +36,8 @@ class ActiveSessionBody extends StatelessWidget {
           previous.status != current.status ||
           previous.session != current.session ||
           previous.completedSession != current.completedSession ||
-          previous.errorMessage != current.errorMessage,
+          (current.status == ActiveSessionStatus.error &&
+              previous.errorMessage != current.errorMessage),
       builder: (context, state) {
         if (state.status == ActiveSessionStatus.loading ||
             state.status == ActiveSessionStatus.initial) {
@@ -62,8 +48,7 @@ class ActiveSessionBody extends StatelessWidget {
           return KazmoErrorState(
             title: AppStrings.activeSessionErrorTitle,
             subtitle: state.errorMessage ?? AppStrings.activeSessionErrorBody,
-            onRetry: () =>
-                context.read<ActiveSessionCubit>().loadActiveSession(),
+            onRetry: () => _refresh(context),
           );
         }
 
@@ -71,15 +56,14 @@ class ActiveSessionBody extends StatelessWidget {
         if (state.status == ActiveSessionStatus.empty && completed != null) {
           return SessionSummaryCard(
             session: completed,
-            onRateExperience: () => _showReviewBottomSheet(context, completed),
+            onRateExperience: () => showSessionReview(context, completed),
           );
         }
 
         final session = state.session;
         if (state.status == ActiveSessionStatus.empty || session == null) {
           return AppRefreshIndicator(
-            onRefresh: () =>
-                context.read<ActiveSessionCubit>().loadActiveSession(),
+            onRefresh: () => _refresh(context),
             child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               child: ConstrainedBox(
@@ -97,8 +81,7 @@ class ActiveSessionBody extends StatelessWidget {
         }
 
         return AppRefreshIndicator(
-          onRefresh: () =>
-              context.read<ActiveSessionCubit>().loadActiveSession(),
+          onRefresh: () => _refresh(context),
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsetsDirectional.fromSTEB(
@@ -111,17 +94,17 @@ class ActiveSessionBody extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SessionTimerSection(),
-                const SizedBox(height: AppSpacingTokens.s16),
+                const SizedBox(height: AppSpacingTokens.s12),
+                SessionStationCard(session: session),
+                const SizedBox(height: AppSpacingTokens.s24),
                 if (session.isExtensionPending) ...[
                   _PendingExtensionAlert(session: session),
                   const SizedBox(height: AppSpacingTokens.s12),
                 ],
-                SessionStationCard(session: session),
-                const SizedBox(height: AppSpacingTokens.s12),
                 const SessionActions(),
-                const SizedBox(height: AppSpacingTokens.s12),
-                const UpsellSuggestionBanner(),
+                const SizedBox(height: AppSpacingTokens.s24),
                 BillingBreakdownWidget(session: session),
+                const UpsellSuggestionBanner(),
               ],
             ),
           ),

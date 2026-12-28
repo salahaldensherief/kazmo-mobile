@@ -6,6 +6,7 @@ import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/layout/app_state_view.dart';
+import 'package:kazmo/art_core/widgets/navigation/booking_flow_stepper.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/features/booking/data/models/booking_params.dart';
 
@@ -37,15 +38,10 @@ class CheckoutBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<CheckoutCubit, CheckoutState>(
-      buildWhen: (previous, current) =>
-          previous.status != current.status ||
-          previous.serverQuote != current.serverQuote ||
-          previous.holdToken != current.holdToken ||
-          previous.isHoldExpired != current.isHoldExpired ||
-          previous.createdBookingId != current.createdBookingId,
-      builder: (context, state) {
-        switch (_phase(state)) {
+    return BlocSelector<CheckoutCubit, CheckoutState, _CheckoutPhase>(
+      selector: _phase,
+      builder: (context, phase) {
+        switch (phase) {
           case _CheckoutPhase.loading:
             return const SingleChildScrollView(child: CheckoutSkeleton());
           case _CheckoutPhase.quoteError:
@@ -68,22 +64,21 @@ class CheckoutBody extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        const BookingFlowStepper(currentStep: 3),
+                        const SizedBox(height: AppSpacingTokens.s16),
                         const CheckoutRealtimeBanner(),
                         const CheckoutCountdownTimerWidget(),
-                        const SizedBox(height: AppSpacingTokens.s12),
                         CheckoutSummaryCard(params: params),
                         const SizedBox(height: AppSpacingTokens.s12),
+                        CheckoutLateArrivalBanner(lounge: params.lounge),
+                        const SizedBox(height: AppSpacingTokens.s24),
                         CheckoutVoucherSection(
                           voucherController: voucherController,
                         ),
-                        const SizedBox(height: AppSpacingTokens.s16),
+                        const SizedBox(height: AppSpacingTokens.s24),
                         const _PaymentMethodHeader(),
                         const SizedBox(height: AppSpacingTokens.s8),
                         CheckoutPaymentMethodsSection(lounge: params.lounge),
-                        const SizedBox(height: AppSpacingTokens.s12),
-                        CheckoutLateArrivalBanner(lounge: params.lounge),
-                        const SizedBox(height: AppSpacingTokens.s16),
-                        const _EncryptionCaption(),
                       ],
                     ),
                   ),
@@ -118,51 +113,10 @@ class _PaymentMethodHeader extends StatelessWidget {
   const _PaymentMethodHeader();
 
   @override
-  Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    return Row(
-      children: [
-        Expanded(
-          child: AppText(
-            text: AppStrings.paymentMethod.tr(),
-            variant: AppTextVariant.subheading,
-            fontWeight: FontWeight.w700,
-            color: tokens.ink,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        const SizedBox(width: AppSpacingTokens.s8),
-        AppText(
-          text: AppStrings.checkoutEncrypted.tr(),
-          variant: AppTextVariant.caption,
-          color: tokens.ink2,
-        ),
-      ],
-    );
-  }
-}
-
-class _EncryptionCaption extends StatelessWidget {
-  const _EncryptionCaption();
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(Icons.lock_outline_rounded, size: 13, color: tokens.inkMuted),
-        const SizedBox(width: AppSpacingTokens.s8),
-        Flexible(
-          child: AppText(
-            text: AppStrings.checkoutEncryptionCaption.tr(),
-            variant: AppTextVariant.caption,
-            color: tokens.ink2,
-            textAlign: TextAlign.center,
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => AppText(
+    text: AppStrings.paymentMethod.tr(),
+    variant: AppTextVariant.subheading,
+    fontWeight: FontWeight.w700,
+    color: AppColorTokens.of(context).ink,
+  );
 }

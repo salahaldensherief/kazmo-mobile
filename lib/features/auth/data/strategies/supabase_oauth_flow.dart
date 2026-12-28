@@ -15,7 +15,7 @@ import '../models/user_model.dart';
 /// cancellations / timeouts to distinct typed exceptions, and runs profile
 /// initialization outside any OAuth fallback.
 class SupabaseOAuthFlow {
-  static const String callbackUrl = 'com.playspot.client://login-callback';
+  static const String callbackUrl = 'com.kazmo.app://login-callback';
   static const Duration defaultTimeout = Duration(seconds: 30);
 
   const SupabaseOAuthFlow();
@@ -74,7 +74,7 @@ class SupabaseOAuthFlow {
     Uri uri, {
     required String providerLabel,
   }) {
-    if (uri.scheme != 'com.playspot.client' || uri.host != 'login-callback') {
+    if (uri.scheme != 'com.kazmo.app' || uri.host != 'login-callback') {
       return null;
     }
     final params = <String, String>{...uri.queryParameters};

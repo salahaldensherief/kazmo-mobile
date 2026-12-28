@@ -8,16 +8,30 @@ import 'package:kazmo/features/booking/data/models/booking_params.dart';
 abstract final class CheckoutLabels {
   static String roomLine(CheckoutParams params, bool isArabic) {
     if (params.rooms.length > 1) {
-      final names = params.rooms
-          .map((room) => room.getName(isArabic))
-          .join(', ');
-      return '${AppStrings.bookRoomsCount.tr(args: ['${params.rooms.length}'])}: '
-          '$names';
+      return params.rooms
+          .map((room) {
+            final mode = params.roomsBreakdown
+                .where((r) => r['roomId'] == room.id)
+                .firstOrNull?['playMode'];
+            final name = room.getDisplayTitle(isArabic);
+            if (!room.hasDistinctPlayModeRates || mode == null) return name;
+            return [
+              name,
+              (mode == 'multi' ? AppStrings.multiPlay : AppStrings.singlePlay)
+                  .tr(),
+            ].join(' · ');
+          })
+          .join('\n');
     }
-    return '${params.room.spaceTypeLabel(isArabic)} \u00b7 '
-        '${params.room.getName(isArabic)} \u00b7 '
-        '${params.room.controllersCount} ${AppStrings.controllers.tr()} \u00b7 '
-        '${params.room.screenSize} ${AppStrings.screen.tr()}';
+    final room = params.room;
+    final screen = room.screenSize.trim();
+    return [
+      room.getName(isArabic),
+      if (room.controllersCount > 0)
+        '${room.controllersCount} ${AppStrings.controllers.tr()}',
+      if (screen.isNotEmpty && num.tryParse(screen) != 0)
+        '$screen ${AppStrings.screen.tr()}',
+    ].join(' · ');
   }
 
   static String durationLabel(CheckoutParams params) {

@@ -5,6 +5,8 @@ import 'app_radius_tokens.dart';
 /// Shared primitives carry a single canonical value. Split mobile/dashboard
 /// dimensions are named explicitly per platform without silent normalization.
 abstract final class AppComponentTokens {
+  static const double favoriteCardHeight = 256;
+  static const double compactFavoriteCardHeight = 246;
   // Match the visible K in the 288dp Android 12 and 256pt iOS launch assets.
   static const double splashMarkStart = 120;
   static const double splashMarkCompactStart = 256 * 5 / 12;
@@ -33,6 +35,10 @@ abstract final class AppComponentTokens {
   static const double bracketConnectorWidth = 22;
   static const double bracketColumnWidth = 196;
   static const double liveClockRingSize = 220;
+  static const double inlineExtrasCarouselHeight = 88;
+  static const double inlineExtrasCardWidth = 256;
+  static const double inlineExtrasImageHeight = 56;
+  static const double stepperBadgeSize = 22;
 
   // Shared primitives.
   static const double buttonHeight = 48.0;

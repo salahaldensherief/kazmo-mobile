@@ -31,7 +31,7 @@ class KazmoStatTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(
         vertical: AppSpacingTokens.s12,
-        horizontal: AppSpacingTokens.s8,
+        horizontal: AppSpacingTokens.s12,
       ),
       decoration: BoxDecoration(
         color: dark ? Colors.white.withValues(alpha: 0.08) : tokens.surface,
@@ -50,7 +50,7 @@ class KazmoStatTile extends StatelessWidget {
             color: valueColor,
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: AppSpacingTokens.s4),
+          const SizedBox(height: AppSpacingTokens.s8),
           AppText(
             text: label,
             variant: AppTextVariant.overline,

@@ -205,6 +205,33 @@ void main() {
     verifyNever(() => cubit.getLoungeDetails(lounge.id));
   });
 
+  testWidgets(
+    'covered lounge defers and coalesces resume until the user returns',
+    (tester) async {
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await mount(tester, 360, 'en', 1);
+      final nav = Navigator.of(
+        tester.element(find.byType(LoungeDetailsContent)),
+      );
+      unawaited(
+        nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold())),
+      );
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 2; i++) {
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.pump();
+      }
+      verifyNever(() => cubit.getLoungeDetails(lounge.id));
+      nav.pop();
+      await tester.pumpAndSettle();
+      verify(() => cubit.getLoungeDetails(lounge.id)).called(1);
+    },
+  );
+
   Future<void> screenshot(WidgetTester tester, String name) async {
     final directory = Platform.environment['PLAYSPOT_SCREENSHOT_DIR'];
     if (directory == null) return;
@@ -232,6 +259,8 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           await mount(tester, width, locale, scale);
           expectClean(tester);
+          expect(find.text('50"'), findsOneWidget);
+          expect(find.text(AppStrings.roomHourlyPrice.tr()), findsWidgets);
           expect(
             Directionality.of(
               tester.element(find.byType(LoungeDetailsContent)),

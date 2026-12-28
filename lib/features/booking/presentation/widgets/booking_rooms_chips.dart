@@ -1,3 +1,5 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../booking_cubit.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -13,6 +15,19 @@ class BookingRoomsChips extends StatelessWidget {
 
   const BookingRoomsChips({super.key, required this.rooms});
 
+  void _edit(BuildContext context, String? removeId) {
+    final state = context.read<BookingCubit>().state;
+    Navigator.of(context).pop((
+      removeId: removeId,
+      modes: <String, String>{
+        for (final room in rooms)
+          room.id: rooms.length == 1
+              ? state.playMode.name
+              : state.modeFor(room.id).name,
+      },
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     if (rooms.isEmpty) return const SizedBox.shrink();
@@ -27,14 +42,19 @@ class BookingRoomsChips extends StatelessWidget {
             PlaySpotFilterPill(
               label: rooms[index].getDisplayTitle(isArabic),
               selected: true,
-              icon: Icons.meeting_room_outlined,
+              icon: rooms.length > 1
+                  ? Icons.close
+                  : Icons.meeting_room_outlined,
+              onTap: rooms.length > 1
+                  ? () => _edit(context, rooms[index].id)
+                  : null,
             ),
           ],
           const SizedBox(width: AppSpacingTokens.s8),
           PlaySpotFilterPill(
             label: AppStrings.bookingAddRoom.tr(),
             icon: Icons.add_rounded,
-            onTap: () => Navigator.of(context).maybePop(),
+            onTap: () => _edit(context, null),
           ),
         ],
       ),

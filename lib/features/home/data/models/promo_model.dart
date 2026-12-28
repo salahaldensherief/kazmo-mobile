@@ -53,8 +53,7 @@ class PromoModel extends Equatable {
   String getTitle(bool isArabic) => isArabic ? titleAr : titleEn;
   String getTag(bool isArabic) => isArabic ? tagAr : tagEn;
 
-  bool get isExpired =>
-      expiresAt != null && expiresAt!.isBefore(DateTime.now());
+  bool get isExpired => expiresAt?.isAfter(DateTime.now()) == false;
 
   List<Color> get colors {
     // ... existing colors getter logic ...
@@ -68,7 +67,10 @@ class PromoModel extends Equatable {
       final buffer = StringBuffer();
       if (hex.length == 6 || hex.length == 7) buffer.write('ff');
       buffer.write(hex.replaceFirst('#', ''));
-      return Color(int.parse(buffer.toString(), radix: 16));
+      final value = int.tryParse(buffer.toString(), radix: 16);
+      return value == null || buffer.length != 8
+          ? AppArtworkPalette.promoDefaultGradient.first
+          : Color(value);
     }).toList();
 
     if (mappedColors.length == 1) {

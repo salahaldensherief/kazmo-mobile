@@ -3,36 +3,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:kazmo/art_core/app_strings.dart';
-import 'package:kazmo/art_core/widgets/feedback/kazmo_countdown_banner.dart';
+import 'package:kazmo/art_core/widgets/feedback/kazmo_alert.dart';
+import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 
 import '../checkout_cubit.dart';
 import '../checkout_state.dart';
 
-/// Hold countdown for the checkout screen. It reads the timer that the hold
-/// cubit owns and never starts or extends a hold itself.
+/// The sticky footer owns the only live countdown.
 class CheckoutCountdownTimerWidget extends StatelessWidget {
   const CheckoutCountdownTimerWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<CheckoutCubit, CheckoutState>(
-      buildWhen: (previous, current) =>
-          previous.remainingSeconds != current.remainingSeconds ||
-          previous.isHoldExpired != current.isHoldExpired ||
-          previous.selectedMethod != current.selectedMethod,
-      builder: (context, state) {
-        final expired = state.isHoldExpired;
-        return KazmoCountdownBanner(
-          label: expired
-              ? AppStrings.checkoutHoldExpiredLabel.tr()
-              : AppStrings.checkoutHoldExpiresIn.tr(),
-          timerText: expired ? '00:00' : state.formattedRemainingTime,
-          note: expired
-              ? AppStrings.checkoutHoldExpiredNote.tr()
-              : AppStrings.checkoutHoldTransferNote.tr(),
-          expired: expired,
-        );
-      },
+    return BlocSelector<CheckoutCubit, CheckoutState, bool>(
+      selector: (state) => state.isHoldExpired,
+      builder: (context, expired) => expired
+          ? Padding(
+              padding: const EdgeInsetsDirectional.only(
+                bottom: AppSpacingTokens.s12,
+              ),
+              child: KazmoAlert(
+                tone: KazmoAlertTone.warning,
+                icon: Icons.timer_off_outlined,
+                title: AppStrings.checkoutHoldExpiredLabel.tr(),
+                body: AppStrings.checkoutHoldExpiredNote.tr(),
+              ),
+            )
+          : const SizedBox.shrink(),
     );
   }
 }

@@ -70,7 +70,7 @@ class BookingConfirmedDialog extends StatelessWidget {
         description: AppStrings.bookingConfirmedQrDesc.tr(),
         bookingCode: booking.id,
         slotLabel: slotLabel,
-        qrData: 'playspot://booking/${booking.id}',
+        qrData: 'kazmo://booking/${booking.id}',
         onViewBookings:
             onViewBookings ??
             () {

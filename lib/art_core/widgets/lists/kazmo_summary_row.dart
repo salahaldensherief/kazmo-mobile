@@ -36,9 +36,9 @@ class KazmoSummaryRow extends StatelessWidget {
 
     return Container(
       constraints: const BoxConstraints(minHeight: 36),
-      padding: EdgeInsets.only(
+      padding: EdgeInsetsDirectional.only(
         top: isTotal ? AppSpacingTokens.s12 : AppSpacingTokens.s8,
-        bottom: AppSpacingTokens.s8,
+        bottom: isTotal ? AppSpacingTokens.s12 : AppSpacingTokens.s8,
       ),
       decoration: isTotal
           ? BoxDecoration(
@@ -57,7 +57,7 @@ class KazmoSummaryRow extends StatelessWidget {
               fontWeight: isTotal ? FontWeight.w700 : FontWeight.w400,
             ),
           ),
-          const SizedBox(width: AppSpacingTokens.s12),
+          const SizedBox(width: AppSpacingTokens.s16),
           if (valueWidget case final supplied?)
             supplied
           else if (isTotal)

@@ -46,7 +46,7 @@ class SoftUpdateDialog extends StatelessWidget {
     if (!kIsWeb && Platform.isAndroid) {
       url =
           statusEntity?.storeUrlAndroid ??
-          'https://play.google.com/store/apps/details?id=com.playspot.app';
+          'https://play.google.com/store/apps/details?id=com.kazmo.app';
     } else if (!kIsWeb && Platform.isIOS) {
       url =
           statusEntity?.storeUrlIos ??

@@ -1,4 +1,21 @@
 class AppStrings {
+  static const String cashMultiDeposit = 'cashMultiDeposit';
+  static const String cashActiveLimit = 'cashActiveLimit';
+  static const String cashRehab = 'cashRehab';
+  static const String cashStrikeWarning = 'cashStrikeWarning';
+  static const String cashGraceNotice = 'cashGraceNotice';
+  static const String commonTimes = 'commonTimes';
+  static const String commonEmpty = 'commonEmpty';
+  static const String roomHint = 'roomHint';
+  static const String removeSelectedRoom = 'removeSelectedRoom';
+  static const signupContactGroup = 'signupContactGroup';
+  static const signupAccessGroup = 'signupAccessGroup';
+  static const currentTournaments = 'currentTournaments';
+  static const notificationYesterday = 'notificationYesterday';
+  static const notificationNow = 'notificationNow';
+  static const notificationMinutesAgo = 'notificationMinutesAgo';
+  static const notificationHoursAgo = 'notificationHoursAgo';
+  static const notificationDaysAgo = 'notificationDaysAgo';
   static const appearance = 'appearance';
   static const themeSystem = 'theme_system';
   static const themeLight = 'theme_light';
@@ -278,6 +295,17 @@ class AppStrings {
   static const String sendBookingRequest = 'sendBookingRequest';
   static const String sendBookingRequestWithPrice =
       "sendBookingRequestWithPrice";
+  static const String roomHourlyFrom = "roomHourlyFrom";
+  static const String roomHourlyPrice = "roomHourlyPrice";
+  static const String bookingAllTimes = "bookingAllTimes";
+  static const String bookingNearTime = "bookingNearTime";
+  static const String bookingSchedule = "bookingSchedule";
+  static const String checkoutDueToday = "checkoutDueToday";
+  static const String checkoutSplitNote = "checkoutSplitNote";
+  static const String checkoutDepositAction = "checkoutDepositAction";
+  static const String checkoutBalanceAtVenue = "checkoutBalanceAtVenue";
+  static const String checkoutCashProgress = "checkoutCashProgress";
+  static const String checkoutProofReview = "checkoutProofReview";
   static const String cashDisabledFirstTime = "cashDisabledFirstTime";
   static const String cashDisabledRemainingOne = "cashDisabledRemainingOne";
   static const String cashDisabledRemainingTwo = "cashDisabledRemainingTwo";
@@ -1218,4 +1246,23 @@ class AppStrings {
   static const String tournamentConfirmedNotice = "tournamentConfirmedNotice";
   static const String tournamentPendingPaymentNotice =
       "tournamentPendingPaymentNotice";
+  static const String bookingStepRoom = "bookingStepRoom";
+  static const String bookingStepTime = "bookingStepTime";
+  static const String bookingStepPayment = "bookingStepPayment";
+  static const String inlineExtrasTitle = "inlineExtrasTitle";
+  static const String inlineExtrasSubtitle = "inlineExtrasSubtitle";
+  static const String inlineExtrasViewAll = "inlineExtrasViewAll";
+  static const String inlineExtrasAddedCount = "inlineExtrasAddedCount";
+  static const String inlineExtrasFooterSummary = "inlineExtrasFooterSummary";
+  static const String skipAndContinueBooking = "skipAndContinueBooking";
+  static const String continueWithExtrasAmount = "continueWithExtrasAmount";
+  static const String selectedRoomsSummary = "selectedRoomsSummary";
+  static const String selectedRoomHourlySummary = "selectedRoomHourlySummary";
+  static const String bookingStepThreeOfThree = "bookingStepThreeOfThree";
+  static const String loungePhoneUnavailableWhatsApp =
+      "loungePhoneUnavailableWhatsApp";
+  static const String transferWhatsAppGreeting = "transferWhatsAppGreeting";
+  static const String transferWhatsAppSenderLine = "transferWhatsAppSenderLine";
+  static const String transferWhatsAppReferenceLine =
+      "transferWhatsAppReferenceLine";
 }

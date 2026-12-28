@@ -26,20 +26,23 @@ class LoyaltyLevelCard extends StatelessWidget {
         final status = state.loyaltyStatus;
         final points = state.pointsBalance;
         final currentLevel = status?.currentLevel ?? 'Bronze';
-        final nextPoints = status?.nextLevelPoints ?? 100;
+        final rawNextPoints = status?.nextLevelPoints ?? 100;
         final multiplier = status?.multiplier ?? 1.0;
-        final progressRatio =
-            status?.progressRatio ??
-            (nextPoints > 0 ? (points / nextPoints).clamp(0.0, 1.0) : 1.0);
         final remaining =
             status?.pointsRemaining ??
-            (nextPoints > points ? (nextPoints - points) : 0);
+            (rawNextPoints > points ? (rawNextPoints - points) : 0);
+        final targetPoints = rawNextPoints > points
+            ? rawNextPoints
+            : (remaining > 0 ? points + remaining : points);
+        final progressRatio = targetPoints > 0
+            ? (points / targetPoints).clamp(0.0, 1.0)
+            : 1.0;
         final formattedPoints = NumberFormat.decimalPattern(
           'en',
         ).format(points);
         final formattedNext = NumberFormat.decimalPattern(
           'en',
-        ).format(nextPoints);
+        ).format(targetPoints);
         final formattedRemaining = NumberFormat.decimalPattern(
           'en',
         ).format(remaining);

@@ -73,8 +73,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           backgroundColor: tokens.canvas,
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacingTokens.s20,
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: AppSpacingTokens.s16,
                 vertical: AppSpacingTokens.s16,
               ),
               child: Form(
@@ -148,13 +148,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           ),
                         ],
                       ),
-                    ),
-                    const SizedBox(height: AppSpacingTokens.s16),
-                    AppText(
-                      text: AppStrings.completeProfileSubtitle.tr(),
-                      variant: AppTextVariant.caption,
-                      color: tokens.inkMuted,
-                      textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: AppSpacingTokens.s24),
                   ],

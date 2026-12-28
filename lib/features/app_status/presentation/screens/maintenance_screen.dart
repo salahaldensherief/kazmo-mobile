@@ -60,122 +60,137 @@ class MaintenanceScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: tokens.canvas,
         body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacingTokens.s24),
-            child: Column(
-              children: [
-                const Spacer(),
-                const LogoWidget(size: KazmoLogoSize.large),
-                const SizedBox(height: AppSpacingTokens.s32),
-                Container(
-                  width: 120,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: tokens.accentSoft,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: tokens.accent),
+          child: CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.all(
+                    AppSpacingTokens.s24,
                   ),
-                  child: Center(
-                    child: Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: tokens.accent, width: 2.5),
-                      ),
-                      child: Icon(
-                        Icons.settings_rounded,
-                        color: tokens.accent,
-                        size: 34,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacingTokens.s24),
-                AppText(
-                  text: title,
-                  variant: AppTextVariant.heading,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.ink,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: AppSpacingTokens.s8),
-                AppText(
-                  text: message,
-                  variant: AppTextVariant.body,
-                  color: tokens.ink2,
-                  textAlign: TextAlign.center,
-                ),
-                if (expectedTime != null) ...[
-                  const SizedBox(height: AppSpacingTokens.s24),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 310),
-                    child: PlaySpotSurfaceCard(
-                      tone: PlaySpotCardTone.subtle,
-                      child: Column(
-                        children: [
-                          PlaySpotStatusPill(
-                            label: AppStrings.maintenanceModeTitle.tr(),
-                            tone: PlaySpotStatusTone.warning,
-                          ),
-                          const SizedBox(height: AppSpacingTokens.s8),
-                          AppText(
-                            text: AppStrings.expectedReturnTime.tr(
-                              args: [
-                                DateFormat(
-                                  'yyyy-MM-dd hh:mm a',
-                                  context.locale.languageCode,
-                                ).format(expectedTime.toLocal()),
-                              ],
+                  child: Column(
+                    children: [
+                      const Spacer(),
+                      const LogoWidget(size: KazmoLogoSize.large),
+                      const SizedBox(height: AppSpacingTokens.s32),
+                      Container(
+                        width: 120,
+                        height: 120,
+                        decoration: BoxDecoration(
+                          color: tokens.accentSoft,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: tokens.accent),
+                        ),
+                        child: Center(
+                          child: Container(
+                            width: 72,
+                            height: 72,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: tokens.accent,
+                                width: 2.5,
+                              ),
                             ),
-                            variant: AppTextVariant.caption,
-                            color: tokens.ink2,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-                const Spacer(),
-                Builder(
-                  builder: (context) {
-                    final hasSupport = (entity?.contactSupportNumber ?? '')
-                        .trim()
-                        .isNotEmpty;
-                    return Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AppButton(
-                          variant: AppButtonVariant.primary,
-                          block: true,
-                          content: ButtonContent(
-                            label: AppStrings.contactSupport.tr(),
-                            icon: const Icon(Icons.support_agent_rounded),
-                          ),
-                          behavior: ButtonBehavior.tap(
-                            isEnabled: hasSupport,
-                            onTap: hasSupport
-                                ? () => _contactSupport(context)
-                                : null,
+                            child: Icon(
+                              Icons.settings_rounded,
+                              color: tokens.accent,
+                              size: 34,
+                            ),
                           ),
                         ),
-                        if (!hasSupport) ...[
-                          const SizedBox(height: AppSpacingTokens.s8),
-                          AppText(
-                            text: AppStrings.supportContactUnavailable.tr(),
-                            variant: AppTextVariant.caption,
-                            color: tokens.ink2,
-                            textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s24),
+                      AppText(
+                        text: title,
+                        variant: AppTextVariant.heading,
+                        fontWeight: FontWeight.w700,
+                        color: tokens.ink,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s8),
+                      AppText(
+                        text: message,
+                        variant: AppTextVariant.body,
+                        color: tokens.ink2,
+                        textAlign: TextAlign.center,
+                      ),
+                      if (expectedTime != null) ...[
+                        const SizedBox(height: AppSpacingTokens.s24),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 310),
+                          child: PlaySpotSurfaceCard(
+                            tone: PlaySpotCardTone.subtle,
+                            child: Column(
+                              children: [
+                                PlaySpotStatusPill(
+                                  label: AppStrings.maintenanceModeTitle.tr(),
+                                  tone: PlaySpotStatusTone.warning,
+                                ),
+                                const SizedBox(height: AppSpacingTokens.s8),
+                                AppText(
+                                  text: AppStrings.expectedReturnTime.tr(
+                                    args: [
+                                      DateFormat(
+                                        'yyyy-MM-dd hh:mm a',
+                                        context.locale.languageCode,
+                                      ).format(expectedTime.toLocal()),
+                                    ],
+                                  ),
+                                  variant: AppTextVariant.caption,
+                                  color: tokens.ink2,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
                           ),
-                        ],
+                        ),
                       ],
-                    );
-                  },
+                      const Spacer(),
+                      const SizedBox(height: AppSpacingTokens.s24),
+                      Builder(
+                        builder: (context) {
+                          final hasSupport =
+                              (entity?.contactSupportNumber ?? '')
+                                  .trim()
+                                  .isNotEmpty;
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              AppButton(
+                                variant: AppButtonVariant.primary,
+                                block: true,
+                                content: ButtonContent(
+                                  label: AppStrings.contactSupport.tr(),
+                                  icon: const Icon(Icons.support_agent_rounded),
+                                ),
+                                behavior: ButtonBehavior.tap(
+                                  isEnabled: hasSupport,
+                                  onTap: hasSupport
+                                      ? () => _contactSupport(context)
+                                      : null,
+                                ),
+                              ),
+                              if (!hasSupport) ...[
+                                const SizedBox(height: AppSpacingTokens.s8),
+                                AppText(
+                                  text: AppStrings.supportContactUnavailable
+                                      .tr(),
+                                  variant: AppTextVariant.caption,
+                                  color: tokens.ink2,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s16),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: AppSpacingTokens.s16),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

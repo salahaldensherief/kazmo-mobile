@@ -31,6 +31,9 @@ class DurationSelector extends StatelessWidget {
           previous.durationMinutes != current.durationMinutes ||
           previous.isOpenTime != current.isOpenTime ||
           previous.playMode != current.playMode ||
+          previous.roomActivityIds != current.roomActivityIds ||
+          previous.roomPlayModes != current.roomPlayModes ||
+          previous.slotPrices != current.slotPrices ||
           previous.startTime != current.startTime ||
           previous.bookedTimeSlots != current.bookedTimeSlots ||
           previous.selectedDate != current.selectedDate,
@@ -47,27 +50,27 @@ class DurationSelector extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: AppText(
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppSpacingTokens.s8,
+                  runSpacing: AppSpacingTokens.s4,
+                  children: [
+                    AppText(
                       text: AppStrings.duration.tr(),
                       variant: AppTextVariant.bodyStrong,
                       fontWeight: FontWeight.w700,
                       color: tokens.ink,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                     ),
-                  ),
-                  const SizedBox(width: AppSpacingTokens.s8),
-                  AppText(
-                    text: AppStrings.bookingMinimumHour.tr(),
-                    variant: AppTextVariant.caption,
-                    color: tokens.ink2,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+                    AppText(
+                      text: AppStrings.bookingMinimumHour.tr(),
+                      variant: AppTextVariant.caption,
+                      color: tokens.ink2,
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: AppSpacingTokens.s8),
               Wrap(

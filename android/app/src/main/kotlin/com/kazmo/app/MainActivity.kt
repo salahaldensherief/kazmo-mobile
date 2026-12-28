@@ -1,4 +1,4 @@
-package com.playspot.app
+package com.kazmo.app
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -13,7 +13,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
-    private val CHANNEL = "com.playspot.app/native_notification"
+    private val CHANNEL = "com.kazmo.app/native_notification"
     private val NOTIFICATION_ID = 9999
     private val CHANNEL_ID = "high_importance_channel"
 

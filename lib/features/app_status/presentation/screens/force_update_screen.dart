@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
@@ -30,7 +31,7 @@ class ForceUpdateScreen extends StatelessWidget {
     if (!kIsWeb && Platform.isAndroid) {
       url =
           statusEntity?.storeUrlAndroid ??
-          'https://play.google.com/store/apps/details?id=com.playspot.app';
+          'https://play.google.com/store/apps/details?id=com.kazmo.app';
     } else if (!kIsWeb && Platform.isIOS) {
       url =
           statusEntity?.storeUrlIos ??
@@ -66,94 +67,116 @@ class ForceUpdateScreen extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacingTokens.s24),
             child: Column(
               children: [
-                const Spacer(),
-                const LogoWidget(size: KazmoLogoSize.large),
-                const SizedBox(height: AppSpacingTokens.s24),
-                Container(
-                  width: 84,
-                  height: 84,
-                  decoration: BoxDecoration(
-                    color: tokens.accentSoft,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: tokens.accent, width: 2),
-                  ),
-                  child: Icon(
-                    Icons.system_update_rounded,
-                    color: tokens.accent,
-                    size: 38,
-                  ),
-                ),
-                const SizedBox(height: AppSpacingTokens.s16),
-                AppText(
-                  text: AppStrings.updateRequiredTitle.tr(),
-                  variant: AppTextVariant.heading,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.ink,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: AppSpacingTokens.s8),
-                AppText(
-                  text: message,
-                  variant: AppTextVariant.body,
-                  color: tokens.ink2,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: AppSpacingTokens.s16),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 300),
-                  child: PlaySpotSurfaceCard(
+                Expanded(
+                  child: SingleChildScrollView(
                     child: Column(
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            AppText(
-                              text: 'v$currentVersion',
-                              variant: AppTextVariant.caption,
-                              color: tokens.inkMuted,
-                              style: const TextStyle(
-                                decoration: TextDecoration.lineThrough,
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacingTokens.s12),
-                            Icon(
-                              Icons.arrow_forward_rounded,
-                              color: tokens.accent,
-                              size: 18,
-                            ),
-                            const SizedBox(width: AppSpacingTokens.s12),
-                            AppText(
-                              text: 'v$minVersion+',
-                              variant: AppTextVariant.label,
-                              fontWeight: FontWeight.w700,
-                              color: tokens.accentText,
-                            ),
-                          ],
+                        const LogoWidget(size: KazmoLogoSize.large),
+                        const SizedBox(height: AppSpacingTokens.s24),
+                        Container(
+                          width: 84,
+                          height: 84,
+                          decoration: BoxDecoration(
+                            color: tokens.accentSoft,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: tokens.accent, width: 2),
+                          ),
+                          child: Icon(
+                            Icons.system_update_rounded,
+                            color: tokens.accent,
+                            size: 38,
+                          ),
                         ),
-                        const SizedBox(height: AppSpacingTokens.s12),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.check_circle_outline_rounded,
-                              color: tokens.success,
-                              size: 16,
+                        const SizedBox(height: AppSpacingTokens.s16),
+                        AppText(
+                          text: AppStrings.updateRequiredTitle.tr(),
+                          variant: AppTextVariant.heading,
+                          fontWeight: FontWeight.w700,
+                          color: tokens.ink,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s8),
+                        AppText(
+                          text: message,
+                          variant: AppTextVariant.body,
+                          color: tokens.ink2,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s24),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 300),
+                          child: PlaySpotSurfaceCard(
+                            child: Column(
+                              children: [
+                                Directionality(
+                                  textDirection: ui.TextDirection.ltr,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      AppText(
+                                        text: 'v$currentVersion',
+                                        variant: AppTextVariant.caption,
+                                        color: tokens.inkMuted,
+                                        style: const TextStyle(
+                                          decoration:
+                                              TextDecoration.lineThrough,
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        width: AppSpacingTokens.s12,
+                                      ),
+                                      Icon(
+                                        Icons.arrow_forward_rounded,
+                                        color: tokens.accent,
+                                        size: 18,
+                                      ),
+                                      const SizedBox(
+                                        width: AppSpacingTokens.s12,
+                                      ),
+                                      AppText(
+                                        text: 'v$minVersion+',
+                                        variant: AppTextVariant.label,
+                                        fontWeight: FontWeight.w700,
+                                        color: tokens.accentText,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                if (localizedMessage != null &&
+                                    localizedMessage.isNotEmpty) ...[
+                                  const SizedBox(height: AppSpacingTokens.s12),
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.check_circle_outline_rounded,
+                                        color: tokens.success,
+                                        size: 16,
+                                      ),
+                                      const SizedBox(
+                                        width: AppSpacingTokens.s8,
+                                      ),
+                                      Expanded(
+                                        child: AppText(
+                                          text: AppStrings.updateRequiredDesc
+                                              .tr(),
+                                          variant: AppTextVariant.caption,
+                                          color: tokens.ink2,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ],
                             ),
-                            const SizedBox(width: AppSpacingTokens.s8),
-                            Expanded(
-                              child: AppText(
-                                text: AppStrings.updateRequiredDesc.tr(),
-                                variant: AppTextVariant.caption,
-                                color: tokens.ink2,
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
                       ],
                     ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(height: AppSpacingTokens.s24),
                 AppButton(
                   variant: AppButtonVariant.primary,
                   block: true,

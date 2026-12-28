@@ -1,3 +1,12 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:kazmo/art_core/router/router_keys.dart';
+import 'package:kazmo/features/active_session/domain/entities/active_session.dart';
+import 'package:kazmo/features/active_session/presentation/active_session_cubit.dart';
+import 'package:kazmo/features/active_session/presentation/active_session_state.dart';
+import 'package:kazmo/features/active_session/presentation/widgets/show_session_review.dart';
+import '../support/mock_visual_session_cubit.dart';
 import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -71,6 +80,94 @@ void main() {
     await tester.ensureVisible(find.byType(AppButton));
     await tester.tap(find.byType(AppButton));
     await tester.pump();
+  }
+
+  for (final lang in ['ar', 'en']) {
+    testWidgets(
+      'completed session review returns to bookings only after confirmation $lang',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 800);
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final cubit = MockVisualSessionCubit();
+        final session = ActiveSession(
+          bookingId: 'ended',
+          loungeId: 'l',
+          loungeName: 'KAZMO',
+          roomName: 'VIP',
+          deviceName: 'PS5',
+          startTime: DateTime(2026, 1, 1, 10),
+          endTime: DateTime(2026, 1, 1, 11),
+          basePrice: 100,
+          status: 'completed',
+        );
+        final result = Completer<Either<Failure, void>>();
+        when(() => cubit.isClosed).thenReturn(false);
+        when(() => cubit.state).thenReturn(
+          const ActiveSessionState(status: ActiveSessionStatus.empty),
+        );
+        when(
+          () => cubit.submitReview(
+            rating: 5,
+            comment: null,
+            reviewSession: session,
+          ),
+        ).thenAnswer((_) => result.future);
+        final router = GoRouter(
+          initialLocation: RouterKeys.activeSession,
+          routes: [
+            GoRoute(
+              path: RouterKeys.activeSession,
+              name: RouterKeys.activeSession,
+              builder: (context, _) => Scaffold(
+                body: Center(
+                  child: TextButton(
+                    onPressed: () => showSessionReview(context, session),
+                    child: const Text('Rate'),
+                  ),
+                ),
+              ),
+            ),
+            GoRoute(
+              path: RouterKeys.home,
+              name: RouterKeys.home,
+              builder: (_, state) => Scaffold(body: Text('tab-${state.extra}')),
+            ),
+          ],
+        );
+        addTearDown(router.dispose);
+        await tester.pumpWidget(
+          EasyLocalization(
+            supportedLocales: const [Locale('en'), Locale('ar')],
+            startLocale: Locale(lang),
+            saveLocale: false,
+            path: 'assets/lang',
+            assetLoader: const LocalTranslationsLoader(),
+            child: Builder(
+              builder: (context) => BlocProvider<ActiveSessionCubit>.value(
+                value: cubit,
+                child: MaterialApp.router(
+                  routerConfig: router,
+                  locale: context.locale,
+                  supportedLocales: context.supportedLocales,
+                  localizationsDelegates: context.localizationDelegates,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Rate'));
+        await tester.pumpAndSettle();
+        await tapSubmit(tester);
+        expect(find.byType(LoungeReviewBottomSheet), findsOneWidget);
+        result.complete(const Right(null));
+        await tester.pumpAndSettle();
+        expect(find.text('tab-1'), findsOneWidget);
+      },
+    );
   }
 
   testWidgets('pending stays open, blocks duplicate taps and back/dismiss', (

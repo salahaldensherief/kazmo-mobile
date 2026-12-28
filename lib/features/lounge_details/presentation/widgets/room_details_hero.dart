@@ -15,9 +15,9 @@ import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_share.dart';
 
-/// 210 px room photo hero with the back, share and favourite actions plus the
-/// photo-count and availability pills.
-class RoomDetailsHero extends StatelessWidget {
+/// 210 px swipeable room photo hero with back, share and favourite actions plus
+/// live photo-count and availability pills.
+class RoomDetailsHero extends StatefulWidget {
   static const double height = 210;
 
   final LoungeModel lounge;
@@ -26,22 +26,54 @@ class RoomDetailsHero extends StatelessWidget {
   const RoomDetailsHero({super.key, required this.lounge, required this.room});
 
   @override
+  State<RoomDetailsHero> createState() => _RoomDetailsHeroState();
+}
+
+class _RoomDetailsHeroState extends State<RoomDetailsHero> {
+  final PageController _pageController = PageController();
+  int _currentIndex = 0;
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final images = room.images.isNotEmpty ? room.images : lounge.galleryImages;
+    final images = widget.room.images.isNotEmpty
+        ? widget.room.images
+        : widget.lounge.galleryImages;
     final photoCount = images.length;
+    final safeIndex = photoCount == 0
+        ? 0
+        : _currentIndex.clamp(0, photoCount - 1);
     final topInset = MediaQuery.paddingOf(context).top;
 
     return SizedBox(
-      height: height + topInset,
+      height: RoomDetailsHero.height + topInset,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          _RoomPhoto(
-            imageUrl: photoCount == 0 ? null : images.first,
-            tokens: tokens,
-          ),
-          const _HeroScrim(),
+          if (photoCount <= 1)
+            _RoomPhoto(
+              imageUrl: photoCount == 0 ? null : images.first,
+              tokens: tokens,
+            )
+          else
+            PageView.builder(
+              controller: _pageController,
+              itemCount: photoCount,
+              onPageChanged: (index) {
+                if (_currentIndex != index) {
+                  setState(() => _currentIndex = index);
+                }
+              },
+              itemBuilder: (context, index) =>
+                  _RoomPhoto(imageUrl: images[index], tokens: tokens),
+            ),
+          const IgnorePointer(child: _HeroScrim()),
           PositionedDirectional(
             top: topInset + AppSpacingTokens.s12,
             start: AppSpacingTokens.s12,
@@ -59,10 +91,10 @@ class RoomDetailsHero extends StatelessWidget {
                 KazmoHeroOverlayButton(
                   icon: Icons.share_outlined,
                   semanticLabel: AppStrings.shareLink.tr(),
-                  onTap: () => unawaited(shareLounge(lounge)),
+                  onTap: () => unawaited(shareLounge(widget.lounge)),
                 ),
                 const SizedBox(width: AppSpacingTokens.s8),
-                _RoomFavoriteButton(loungeId: lounge.id),
+                _RoomFavoriteButton(loungeId: widget.lounge.id),
               ],
             ),
           ),
@@ -74,21 +106,22 @@ class RoomDetailsHero extends StatelessWidget {
               children: [
                 if (photoCount > 0)
                   PlaySpotStatusPill(
-                    label: '1 / $photoCount ${AppStrings.roomPhotos.tr()}',
+                    label:
+                        '${safeIndex + 1} / $photoCount ${AppStrings.roomPhotos.tr()}',
                     tone: PlaySpotStatusTone.darkSoft,
                     icon: Icons.photo_library_outlined,
                   ),
                 const Spacer(),
                 PlaySpotStatusPill(
                   label:
-                      (room.isEnabledForBooking
+                      (widget.room.isEnabledForBooking
                               ? AppStrings.roomAvailable
                               : AppStrings.roomBusy)
                           .tr(),
-                  tone: room.isEnabledForBooking
+                  tone: widget.room.isEnabledForBooking
                       ? PlaySpotStatusTone.success
                       : PlaySpotStatusTone.darkSoft,
-                  icon: room.isEnabledForBooking
+                  icon: widget.room.isEnabledForBooking
                       ? Icons.check_rounded
                       : Icons.schedule_rounded,
                 ),

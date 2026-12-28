@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_artwork_palette.dart';
 import '../../theme/app_color_tokens.dart';
+import '../../theme/app_component_tokens.dart';
 import '../../theme/app_radius_tokens.dart';
 import '../../theme/app_spacing_tokens.dart';
 import '../feedback/kazmo_progress_bar.dart';
@@ -112,59 +113,74 @@ class KazmoTierCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    _Pill(
-                      text: tier,
-                      icon: Icons.workspace_premium_rounded,
-                      iconColor: tierAccent ?? Colors.white,
-                      color: tierAccent != null
-                          ? tierAccent.withValues(alpha: 0.20)
-                          : Colors.white.withValues(alpha: 0.13),
-                      borderColor: tierAccent != null
-                          ? tierAccent.withValues(alpha: 0.48)
-                          : Colors.white.withValues(alpha: 0.15),
-                    ),
-                    const SizedBox(width: AppSpacingTokens.s8),
-                    _Pill(
-                      text: multiplier,
-                      color: Colors.white.withValues(alpha: 0.13),
-                    ),
-                    const Spacer(),
-                    if (isFull && onRedeem != null)
-                      Semantics(
-                        button: true,
-                        label: redeemLabel,
-                        child: InkWell(
-                          onTap: onRedeem,
-                          borderRadius: AppRadiusTokens.pillBorderRadius,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              minWidth: 48,
-                              minHeight: 36,
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (redeemLabel != null) ...[
-                                  AppText(
-                                    text: redeemLabel ?? '',
-                                    variant: AppTextVariant.caption,
-                                    color: Colors.white.withValues(alpha: 0.65),
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: AppSpacingTokens.s8,
+                    runSpacing: AppSpacingTokens.s4,
+                    children: [
+                      Wrap(
+                        spacing: AppSpacingTokens.s8,
+                        runSpacing: AppSpacingTokens.s4,
+                        children: [
+                          _Pill(
+                            text: tier,
+                            icon: Icons.workspace_premium_rounded,
+                            iconColor: tierAccent ?? Colors.white,
+                            color: tierAccent != null
+                                ? tierAccent.withValues(alpha: 0.20)
+                                : Colors.white.withValues(alpha: 0.13),
+                            borderColor: tierAccent != null
+                                ? tierAccent.withValues(alpha: 0.48)
+                                : Colors.white.withValues(alpha: 0.15),
+                          ),
+                          _Pill(
+                            text: multiplier,
+                            color: Colors.white.withValues(alpha: 0.13),
+                          ),
+                        ],
+                      ),
+                      if (isFull && onRedeem != null)
+                        Semantics(
+                          button: true,
+                          label: redeemLabel,
+                          child: InkWell(
+                            onTap: onRedeem,
+                            borderRadius: AppRadiusTokens.pillBorderRadius,
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                minWidth: AppComponentTokens.minHitTarget,
+                                minHeight: AppComponentTokens.minHitTarget,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (redeemLabel != null) ...[
+                                    Flexible(
+                                      child: AppText(
+                                        text: redeemLabel ?? '',
+                                        variant: AppTextVariant.caption,
+                                        color: Colors.white.withValues(
+                                          alpha: 0.65,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: AppSpacingTokens.s4),
+                                  ],
+                                  Icon(
+                                    Icons.chevron_right_rounded,
+                                    color: Colors.white.withValues(alpha: 0.7),
+                                    size: 16,
                                   ),
-                                  const SizedBox(width: AppSpacingTokens.s4),
                                 ],
-                                Icon(
-                                  Icons.chevron_right_rounded,
-                                  color: Colors.white.withValues(alpha: 0.7),
-                                  size: 16,
-                                ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: AppSpacingTokens.s12),
                 Row(

@@ -9,14 +9,14 @@ import 'package:kazmo/art_core/widgets/layout/app_state_view.dart';
 import 'package:kazmo/art_core/widgets/navigation/kazmo_app_bar.dart';
 import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
 
+import 'widgets/loyalty_level_card.dart';
+import 'widgets/referral_card.dart';
 import 'profile_cubit.dart';
 import 'profile_state.dart';
 import 'widgets/logout_button.dart';
-import 'widgets/loyalty_level_card.dart';
 import 'widgets/profile_header.dart';
 import 'widgets/profile_logout_listener.dart';
 import 'widgets/profile_menu_section.dart';
-import 'widgets/referral_card.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -62,24 +62,23 @@ class ProfileScreen extends StatelessWidget {
                 );
               }
 
-              return SingleChildScrollView(
+              return const SingleChildScrollView(
                 padding: EdgeInsetsDirectional.fromSTEB(
                   AppSpacingTokens.s16,
                   AppSpacingTokens.s16,
                   AppSpacingTokens.s16,
-                  AppSpacingTokens.s16,
+                  AppSpacingTokens.s32,
                 ),
-                child: const Column(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     ProfileHeader(),
-                    SizedBox(height: AppSpacingTokens.s16),
-                    LoyaltyLevelCard(),
-                    SizedBox(height: AppSpacingTokens.s16),
-                    ReferralCard(),
-                    SizedBox(height: AppSpacingTokens.s20),
-                    ProfileMenuSection(),
-                    SizedBox(height: AppSpacingTokens.s20),
+                    SizedBox(height: AppSpacingTokens.s24),
+                    ProfileMenuSection(
+                      level: LoyaltyLevelCard(),
+                      referral: ReferralCard(),
+                    ),
+                    SizedBox(height: AppSpacingTokens.s24),
                     LogoutButton(),
                   ],
                 ),

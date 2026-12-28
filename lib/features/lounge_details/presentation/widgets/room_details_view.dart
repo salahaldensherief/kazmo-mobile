@@ -22,8 +22,6 @@ import 'package:kazmo/features/lounge_details/presentation/widgets/room_summary_
 /// Room details page composition: hero, identity card, play mode, players and
 /// the sticky room-selection footer.
 class RoomDetailsView extends StatelessWidget {
-  static const double bottomClearance = 108;
-
   final LoungeModel lounge;
   final RoomModel room;
   final VoidCallback onSelectRoom;
@@ -60,9 +58,7 @@ class RoomDetailsView extends StatelessWidget {
         final nextSlot = booked && slots != null && slots.isNotEmpty
             ? DateFormat('HH:mm', 'en').format(slots.first.start)
             : null;
-        final showPlayMode =
-            room.supportsPlayModePricing ||
-            room.hourlyRateMulti != room.hourlyRateSingle;
+        final showPlayMode = room.hasDistinctPlayModeRates;
 
         final sections = <Widget>[
           RoomSummaryCard(
@@ -115,41 +111,44 @@ class RoomDetailsView extends StatelessWidget {
           ),
         ];
 
-        return Stack(
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: RoomDetailsHero(lounge: lounge, room: room),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    AppSpacingTokens.s16,
-                    AppSpacingTokens.s16,
-                    AppSpacingTokens.s16,
-                    0,
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: RoomDetailsHero(lounge: lounge, room: room),
                   ),
-                  sliver: SliverToBoxAdapter(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (
-                          var index = 0;
-                          index < sections.length;
-                          index++
-                        ) ...[
-                          if (index > 0)
-                            const SizedBox(height: AppSpacingTokens.s16),
-                          sections[index],
+                  SliverPadding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      AppSpacingTokens.s16,
+                      AppSpacingTokens.s16,
+                      AppSpacingTokens.s16,
+                      0,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (
+                            var index = 0;
+                            index < sections.length;
+                            index++
+                          ) ...[
+                            if (index > 0)
+                              const SizedBox(height: AppSpacingTokens.s16),
+                            sections[index],
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
-                ),
-                const SliverToBoxAdapter(
-                  child: SizedBox(height: bottomClearance),
-                ),
-              ],
+                  const SliverToBoxAdapter(
+                    child: SizedBox(height: AppSpacingTokens.s24),
+                  ),
+                ],
+              ),
             ),
             RoomDetailsFooterBar(
               price: rate.effective,

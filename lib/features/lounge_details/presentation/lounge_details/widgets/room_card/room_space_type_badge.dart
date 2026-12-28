@@ -1,7 +1,7 @@
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_type_label.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/play_spot_icons.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/widgets/svg_icon/play_spot_svg_icon.dart';
@@ -36,26 +36,20 @@ class RoomSpaceTypeBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
-    final label = switch (room.spaceTypeName) {
-      'private' => AppStrings.roomPrivate.tr(),
-      'open_area' => AppStrings.openArea.tr(),
-      'vip_room' => AppStrings.vipRoom.tr(),
-      'standard_room' => AppStrings.standardRoom.tr(),
-      _ => room.spaceType?.trim() ?? '',
-    };
+    final label = roomTypeLabel(room);
     if (label.isEmpty) return const SizedBox.shrink();
     final isNeutral =
         room.archetype == RoomArchetype.standard ||
         room.archetype == RoomArchetype.pc;
     return Container(
-      margin: EdgeInsets.symmetric(vertical: AppSpacingTokens.s4),
+      margin: EdgeInsetsDirectional.symmetric(vertical: AppSpacingTokens.s4),
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: AppSpacingTokens.s8,
         vertical: AppSpacingTokens.s4,
       ),
       decoration: BoxDecoration(
         color: isNeutral ? colors.surfaceSunken : room.archetypeSoftBg(colors),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: AppRadiusTokens.pillBorderRadius,
         border: Border.all(
           color: isNeutral ? colors.border : themeColor.withValues(alpha: 0.25),
         ),

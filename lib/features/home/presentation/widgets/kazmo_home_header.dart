@@ -20,6 +20,7 @@ class KazmoHomeHeader extends StatelessWidget {
   final VoidCallback? onLocationTap;
   final int pointsBalance;
   final String initials;
+  final String? avatarUrl;
   final VoidCallback? onProfileTap;
 
   const KazmoHomeHeader({
@@ -30,6 +31,7 @@ class KazmoHomeHeader extends StatelessWidget {
     this.onLocationTap,
     required this.pointsBalance,
     required this.initials,
+    this.avatarUrl,
     this.onProfileTap,
   });
 
@@ -83,6 +85,7 @@ class KazmoHomeHeader extends StatelessWidget {
                     size: AppComponentTokens.mobileAvatarSm,
                     tone: KazmoAvatarTone.purple,
                     initials: initials,
+                    imageUrl: avatarUrl,
                   ),
                 ),
               ),

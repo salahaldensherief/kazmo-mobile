@@ -15,6 +15,7 @@ abstract final class AppMotionTokens {
   static const Duration fast = Duration(milliseconds: 100);
 
   /// Standard UI state transition (150 ms).
+  static const Duration promoInterval = Duration(seconds: 6);
   static const Duration standard = Duration(milliseconds: 150);
 
   /// Emphasized UI transition at the 200 ms ceiling.

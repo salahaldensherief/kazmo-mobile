@@ -85,7 +85,7 @@ void main() {
     ).thenAnswer((_) async => const Right([]));
     when(() => repo.getCategories()).thenAnswer((_) async => const Right([]));
     when(
-      () => repo.getPromotions(loungeId: null),
+      () => repo.getPromotions(loungeId: null, forceRefresh: true),
     ).thenAnswer((_) async => const Right([]));
     when(
       () => tournaments.getHomeTournament(),

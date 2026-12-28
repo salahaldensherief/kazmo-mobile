@@ -1,3 +1,4 @@
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_type_label.dart';
 import 'room_visual.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -157,12 +158,7 @@ class _RoomEntry extends StatelessWidget {
     final nextSlot = booked && slots != null && slots.isNotEmpty
         ? DateFormat('h:mm a', isArabic ? 'ar' : 'en').format(slots.first.start)
         : null;
-    final roomType = switch (room.spaceTypeName) {
-      'vip_room' => AppStrings.vipRoom.tr(),
-      'open_area' => AppStrings.openArea.tr(),
-      'standard_room' => AppStrings.standardRoom.tr(),
-      _ => room.spaceType?.trim() ?? '',
-    };
+    final roomType = roomTypeLabel(room);
     final capacityCount =
         room.minCapacity > 0 && room.minCapacity < room.capacity
         ? '${room.minCapacity}–${room.capacity}'
@@ -181,7 +177,9 @@ class _RoomEntry extends StatelessWidget {
           !name.toLowerCase().contains(equipment.toLowerCase()) &&
           !name.toLowerCase().contains(visual.name.toLowerCase()))
         equipment,
-      if (roomType.isNotEmpty) roomType,
+      if (roomType.isNotEmpty &&
+          !name.toLowerCase().contains(roomType.toLowerCase()))
+        roomType,
       if (room.capacity > 0) capacityText,
     ].join(' · ');
     final description = room.getDescription(isArabic);
@@ -195,7 +193,8 @@ class _RoomEntry extends StatelessWidget {
               ? '${AppStrings.openTimeDuration.tr()} · ${openTimeRate.toStringAsFixed(2)} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}'
               : AppStrings.openTimeDuration.tr())
         : null;
-    final showPlayMode = room.hasDistinctPlayModeRates;
+    final showPlayMode =
+        room.hasDistinctPlayModeRates && presentation.isSelected;
 
     return KazmoRoomCard(
       key: ValueKey(room.id),
@@ -213,6 +212,9 @@ class _RoomEntry extends StatelessWidget {
           : null,
       imageUrl: room.images.isEmpty ? null : room.images.first,
       price: rate.effective,
+      isStartingPrice: rate.isStartingPrice,
+      screenSize: room.screenSize.trim(),
+      controllers: room.controllersCount,
       originalPrice: rate.hasOffer ? rate.original : null,
       statusLabel: presentation.availabilityKey.tr(),
       nextSlotLabel: nextSlot,

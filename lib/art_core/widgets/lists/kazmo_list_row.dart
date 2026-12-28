@@ -42,7 +42,11 @@ class KazmoListRow extends StatelessWidget {
     final trailingWidget = trailing;
     final content = Container(
       constraints: const BoxConstraints(minHeight: 56),
-      padding: const EdgeInsets.symmetric(vertical: AppSpacingTokens.s12),
+      padding: EdgeInsetsDirectional.symmetric(
+        vertical: subtitle == null
+            ? AppSpacingTokens.s12
+            : AppSpacingTokens.s16,
+      ),
       decoration: isLast
           ? null
           : BoxDecoration(
@@ -84,7 +88,7 @@ class KazmoListRow extends StatelessWidget {
             ),
           ),
           if (trailingWidget != null) ...[
-            const SizedBox(width: AppSpacingTokens.s8),
+            const SizedBox(width: AppSpacingTokens.s12),
             trailingWidget,
           ],
           if (chevron && onTap != null) ...[

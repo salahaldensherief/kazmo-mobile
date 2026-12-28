@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,6 +33,7 @@ class BookingBottomBar extends StatefulWidget {
 
 class _BookingBottomBarState extends State<BookingBottomBar> {
   bool _isVerifying = false;
+  bool _checkoutOpen = false;
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +87,7 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: AppSpacingTokens.s4),
+            const SizedBox(height: AppSpacingTokens.s8),
             if (isOpenTime)
               AppText(
                 text: AppStrings.openTimeNoUpfrontTotal.tr(),
@@ -152,6 +151,7 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
         final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
 
         return StickyBottomBar(
+          overlay: false,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -182,7 +182,7 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
                   );
                 },
               ),
-              const SizedBox(height: AppSpacingTokens.s8),
+              const SizedBox(height: AppSpacingTokens.s12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -210,11 +210,19 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
   }
 
   Future<void> _startOpenTime(BuildContext context) async {
+    if (_isVerifying ||
+        _checkoutOpen ||
+        ModalRoute.of(context)?.isCurrent == false) {
+      return;
+    }
     setState(() => _isVerifying = true);
     final cubit = context.read<BookingCubit>();
-    final bookingId = await cubit.startOpenTimeBooking();
-    if (!mounted) return;
-    setState(() => _isVerifying = false);
+    final String? bookingId;
+    try {
+      bookingId = await cubit.startOpenTimeBooking();
+    } finally {
+      if (mounted) setState(() => _isVerifying = false);
+    }
     if (bookingId == null || bookingId.isEmpty || !context.mounted) return;
     context.goNamed(RouterKeys.activeSession, extra: bookingId);
   }
@@ -226,11 +234,19 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
     double totalPrice,
     double originalTotalPrice,
   ) async {
+    if (_isVerifying ||
+        _checkoutOpen ||
+        ModalRoute.of(context)?.isCurrent == false) {
+      return;
+    }
     setState(() => _isVerifying = true);
     final cubit = context.read<BookingCubit>();
-    final isAvailable = await cubit.verifyAvailabilityBeforeProceed();
-    if (!mounted) return;
-    setState(() => _isVerifying = false);
+    final bool isAvailable;
+    try {
+      isAvailable = await cubit.verifyAvailabilityBeforeProceed();
+    } finally {
+      if (mounted) setState(() => _isVerifying = false);
+    }
     if (!isAvailable || !mounted) return;
 
     final currentState = cubit.state;
@@ -281,7 +297,12 @@ class _BookingBottomBarState extends State<BookingBottomBar> {
       resolvedStartAt: heldStartAt,
     );
 
-    if (!context.mounted) return;
-    unawaited(context.pushNamed(RouterKeys.checkout, extra: checkoutParams));
+    if (!context.mounted || ModalRoute.of(context)?.isCurrent == false) return;
+    _checkoutOpen = true;
+    try {
+      await context.pushNamed(RouterKeys.checkout, extra: checkoutParams);
+    } finally {
+      _checkoutOpen = false;
+    }
   }
 }

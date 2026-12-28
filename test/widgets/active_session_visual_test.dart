@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/widgets/layout/app_refresh_indicator.dart';
 import 'dart:io';
 import 'dart:convert';
 import 'dart:ui' as ui;
@@ -103,7 +104,7 @@ void main() {
                   body: SizedBox(
                     child: BlocProvider<ActiveSessionCubit>.value(
                       value: cubit,
-                      child: const ActiveSessionBody(),
+                      child: const ActiveSessionBody(bookingId: 'visual'),
                     ),
                   ),
                 ),
@@ -136,7 +137,23 @@ void main() {
     });
   }
 
-  for (final width in [360.0, 600.0, 768.0, 1024.0, 1440.0]) {
+  testWidgets('refresh keeps the booking that opened the session', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    when(
+      () => cubit.loadActiveSession(bookingId: 'visual', force: true),
+    ).thenAnswer((_) async {});
+    await mount(tester, 390, 'ar', 1);
+    await tester
+        .widget<AppRefreshIndicator>(find.byType(AppRefreshIndicator))
+        .onRefresh();
+    verify(
+      () => cubit.loadActiveSession(bookingId: 'visual', force: true),
+    ).called(1);
+  });
+  for (final width in [320.0, 360.0, 600.0, 768.0, 1024.0, 1440.0]) {
     for (final locale in ['ar', 'en']) {
       for (final scale in [1.0, 1.6]) {
         testWidgets('mobile $width $locale text=$scale', (tester) async {

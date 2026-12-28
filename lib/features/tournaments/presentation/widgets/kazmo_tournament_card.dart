@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -103,11 +104,15 @@ class KazmoTournamentCard extends StatelessWidget {
                   if (photoUrl != null && photoUrl.trim().isNotEmpty)
                     Positioned.fill(
                       child: Opacity(
-                        opacity: 0.28,
-                        child: Image.network(
-                          photoUrl,
+                        opacity: 0.45,
+                        child: CachedNetworkImage(
+                          imageUrl: photoUrl.trim(),
                           fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
+                          memCacheWidth: 960,
+                          fadeInDuration: const Duration(milliseconds: 120),
+                          placeholder: (context, url) =>
+                              const SizedBox.shrink(),
+                          errorWidget: (context, url, error) =>
                               const SizedBox.shrink(),
                         ),
                       ),
@@ -119,8 +124,8 @@ class KazmoTournamentCard extends StatelessWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            Colors.black.withValues(alpha: 0.35),
-                            Colors.black.withValues(alpha: 0.65),
+                            Colors.black.withValues(alpha: 0.32),
+                            Colors.black.withValues(alpha: 0.72),
                           ],
                         ),
                       ),
@@ -213,26 +218,31 @@ class KazmoTournamentCard extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: AppSpacingTokens.s16),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            AppText(
-                              text:
-                                  '${AppStrings.tournamentSlotsPrefix.tr()} ${tournament.registeredParticipantsCount} / $bracketSize',
-                              variant: AppTextVariant.caption,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                              style: const TextStyle(
-                                fontFeatures: [FontFeature.tabularFigures()],
+                        SizedBox(
+                          width: double.infinity,
+                          child: Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            spacing: AppSpacingTokens.s12,
+                            runSpacing: AppSpacingTokens.s8,
+                            children: [
+                              AppText(
+                                text:
+                                    '${AppStrings.tournamentSlotsPrefix.tr()} ${tournament.registeredParticipantsCount} / $bracketSize',
+                                variant: AppTextVariant.caption,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                                style: const TextStyle(
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
                               ),
-                            ),
-                            AppText(
-                              text:
-                                  '$spotsLeft ${AppStrings.remainingSeats.tr()}',
-                              variant: AppTextVariant.caption,
-                              color: Colors.white.withValues(alpha: 0.72),
-                            ),
-                          ],
+                              AppText(
+                                text:
+                                    '$spotsLeft ${AppStrings.remainingSeats.tr()}',
+                                variant: AppTextVariant.caption,
+                                color: Colors.white.withValues(alpha: 0.72),
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(height: AppSpacingTokens.s8),
                         KazmoProgressBar(value: progress, onDarkSurface: true),

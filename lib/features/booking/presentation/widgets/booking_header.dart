@@ -9,7 +9,7 @@ import 'package:kazmo/art_core/widgets/text/app_text.dart';
 
 import 'booking_date_time_format.dart';
 
-/// Step overline, page heading and the localized selected-date pill.
+/// Schedule heading and the localized selected-date pill.
 class BookingHeader extends StatelessWidget {
   final DateTime selectedDate;
 
@@ -18,23 +18,11 @@ class BookingHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final heading = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AppText(
-          text: AppStrings.bookingStepOneOfTwo.tr(),
-          variant: AppTextVariant.overline,
-          fontWeight: FontWeight.w700,
-          color: tokens.ink2,
-        ),
-        const SizedBox(height: AppSpacingTokens.s4),
-        AppText(
-          text: AppStrings.bookingPickDurationTitle.tr(),
-          variant: AppTextVariant.heading,
-          fontWeight: FontWeight.w700,
-          color: tokens.ink,
-        ),
-      ],
+    final heading = AppText(
+      text: AppStrings.bookingSchedule.tr(),
+      variant: AppTextVariant.heading,
+      fontWeight: FontWeight.w700,
+      color: tokens.ink,
     );
     final datePill = PlaySpotStatusPill(
       label: BookingDateTimeFormat.dayMonth(context, selectedDate),

@@ -544,21 +544,29 @@ class CheckoutCubit extends Cubit<CheckoutState> {
         final completedAtLounge =
             (quote['completed_bookings_at_lounge'] as num?)?.toInt() ?? 0;
         final remainingForCash =
-            (quote['remaining_bookings_for_cash'] as num?)?.toInt() ??
-            (threshold - completedAtLounge).clamp(0, threshold);
+            (quote['remaining_bookings_for_cash'] as num?)?.toInt() ?? 0;
         final serverCashAvailable = quote['cash_available'] == true;
         final requirePrepaid = quote['require_prepaid_first_time'] == true;
         final cashEnabled =
             allowCash && serverCashAvailable && !requiresTransfer;
-        final cashDisabledReason = requiresTransfer
-            ? AppStrings.activityDepositTransferReason
-            : !allowCash
-            ? AppStrings.cashDisabledByLounge
-            : requirePrepaid
-            ? AppStrings.loungeRequiresPrepayment
-            : !cashEnabled
-            ? formatCashRemainingBookingsMessage(remainingForCash)
-            : '';
+        final cashDisabledReason = switch (quote['cash_block_reason']) {
+          'CASH_MULTI_ROOM_REQUIRES_DEPOSIT' => AppStrings.cashMultiDeposit,
+          'CASH_ACTIVE_BOOKING_LIMIT_REACHED' => AppStrings.cashActiveLimit,
+          'NO_SHOW_DEPOSIT_REQUIRED' => AppStrings.cashRehab,
+          'CASH_PAYMENT_DISABLED' => AppStrings.cashDisabledByLounge,
+          'CASH_REQUIRES_COMPLETED_BOOKINGS' =>
+            AppStrings.cashDisabledRemainingMany,
+          _ =>
+            requiresTransfer
+                ? AppStrings.activityDepositTransferReason
+                : !allowCash
+                ? AppStrings.cashDisabledByLounge
+                : requirePrepaid
+                ? AppStrings.loungeRequiresPrepayment
+                : !cashEnabled
+                ? formatCashRemainingBookingsMessage(remainingForCash)
+                : '',
+        };
         final voucherDiscount =
             (quote['voucher_discount'] as num?)?.toDouble() ?? 0.0;
         final quotedVoucherCode = quote['voucher_code']?.toString();

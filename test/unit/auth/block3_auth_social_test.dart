@@ -63,7 +63,7 @@ void main() {
             scheduleMicrotask(() {
               uriStream.add(
                 Uri.parse(
-                  'com.playspot.client://login-callback?error=server_error&error_description=App+Not+Setup+In+Live+Mode',
+                  'com.kazmo.app://login-callback?error=server_error&error_description=App+Not+Setup+In+Live+Mode',
                 ),
               );
             });
@@ -148,7 +148,7 @@ void main() {
         );
         final cancelFuture = cancelStrategy.authenticate(const {});
         uriStream.add(
-          Uri.parse('com.playspot.client://login-callback?error=access_denied'),
+          Uri.parse('com.kazmo.app://login-callback?error=access_denied'),
         );
         await expectLater(
           cancelFuture,
@@ -339,55 +339,58 @@ void main() {
     },
   );
 
-  group('A-09: DeepLinkService referral shape and SecureAuthValueStore recovery', () {
-    test(
-      'DeepLinkService rejects UUID OAuth code and accepts valid referral shape',
-      () {
-        final prefs = _MockPreferenceManager();
-        when(
-          () => prefs.savePendingReferralCode(any()),
-        ).thenAnswer((_) async {});
-        final service = DeepLinkService(prefs);
+  group(
+    'A-09: DeepLinkService referral shape and SecureAuthValueStore recovery',
+    () {
+      test(
+        'DeepLinkService rejects UUID OAuth code and accepts valid referral shape',
+        () {
+          final prefs = _MockPreferenceManager();
+          when(
+            () => prefs.savePendingReferralCode(any()),
+          ).thenAnswer((_) async {});
+          final service = DeepLinkService(prefs);
 
-        service.handleIncomingUri(
-          Uri.parse(
-            'https://kazmo.app/open?code=550e8400-e29b-41d4-a716-446655440000',
-          ),
-        );
-        verifyNever(() => prefs.savePendingReferralCode(any()));
+          service.handleIncomingUri(
+            Uri.parse(
+              'https://kazmo.app/open?code=550e8400-e29b-41d4-a716-446655440000',
+            ),
+          );
+          verifyNever(() => prefs.savePendingReferralCode(any()));
 
-        service.handleIncomingUri(
-          Uri.parse('https://kazmo.app/open?ref=PLAY2026'),
-        );
-        verify(() => prefs.savePendingReferralCode('PLAY2026')).called(1);
-      },
-    );
+          service.handleIncomingUri(
+            Uri.parse('https://kazmo.app/open?ref=PLAY2026'),
+          );
+          verify(() => prefs.savePendingReferralCode('PLAY2026')).called(1);
+        },
+      );
 
-    test(
-      'SecureAuthValueStore.read propagates keystore failure without falling back to plaintext',
-      () async {
-        final storage = _MockSecureStorage();
-        when(
-          () => storage.read(key: 'ns:session'),
-        ).thenThrow(PlatformException(code: 'BadPaddingException'));
+      test(
+        'SecureAuthValueStore.read propagates keystore failure without falling back to plaintext',
+        () async {
+          final storage = _MockSecureStorage();
+          when(
+            () => storage.read(key: 'ns:session'),
+          ).thenThrow(PlatformException(code: 'BadPaddingException'));
 
-        final store = SecureAuthValueStore(storage: storage, namespace: 'ns');
-        var legacyReadCalled = false;
+          final store = SecureAuthValueStore(storage: storage, namespace: 'ns');
+          var legacyReadCalled = false;
 
-        await expectLater(
-          store.read(
-            'session',
-            legacyRead: () async {
-              legacyReadCalled = true;
-              return 'stale';
-            },
-            legacyRemove: () async {},
-          ),
-          throwsA(isA<PlatformException>()),
-        );
+          await expectLater(
+            store.read(
+              'session',
+              legacyRead: () async {
+                legacyReadCalled = true;
+                return 'stale';
+              },
+              legacyRemove: () async {},
+            ),
+            throwsA(isA<PlatformException>()),
+          );
 
-        expect(legacyReadCalled, isFalse);
-      },
-    );
-  });
+          expect(legacyReadCalled, isFalse);
+        },
+      );
+    },
+  );
 }

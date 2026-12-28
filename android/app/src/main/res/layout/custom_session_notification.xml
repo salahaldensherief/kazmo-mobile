@@ -50,7 +50,7 @@
             android:id="@+id/notification_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="PlaySpot Lounge - PS5 Room 1"
+            android:text="KAZMO Lounge - PS5 Room 1"
             android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold"

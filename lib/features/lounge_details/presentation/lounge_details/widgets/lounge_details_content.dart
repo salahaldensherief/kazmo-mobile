@@ -14,16 +14,16 @@ import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_detail
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_details_hero.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_details_skeleton.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_facts_card.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_inline_extras_carousel.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_notice_banners.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_reviews_preview.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_rooms_section.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_section_heading.dart';
 
-/// Lounge details body: hero, notices, facts, amenities, dates, rooms and the
-/// reviews preview, with the sticky booking action on top.
-class LoungeDetailsContent extends StatelessWidget {
-  static const double bottomClearance = 108;
-
+/// Lounge details body: hero, notices, facts, amenities, dates, rooms,
+/// inline extras carousel and the reviews preview, with the sticky booking
+/// action on top.
+class LoungeDetailsContent extends StatefulWidget {
   final LoungeModel? initialLounge;
   final String? loungeId;
   final String? heroTag;
@@ -38,18 +38,34 @@ class LoungeDetailsContent extends StatelessWidget {
   });
 
   @override
+  State<LoungeDetailsContent> createState() => _LoungeDetailsContentState();
+}
+
+class _LoungeDetailsContentState extends State<LoungeDetailsContent> {
+  final ValueNotifier<int> _openCanteenSignal = ValueNotifier<int>(0);
+
+  @override
+  void dispose() {
+    _openCanteenSignal.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
       buildWhen: (previous, current) =>
           previous.status != current.status ||
           previous.lounge != current.lounge ||
           previous.operatingStatus != current.operatingStatus ||
-          previous.rooms != current.rooms,
+          previous.rooms != current.rooms ||
+          previous.reviews.isEmpty != current.reviews.isEmpty ||
+          previous.extras.any((item) => item.isAvailable) !=
+              current.extras.any((item) => item.isAvailable),
       builder: (context, state) {
-        final lounge = state.lounge ?? initialLounge;
+        final lounge = state.lounge ?? widget.initialLounge;
         if (lounge == null) {
           if (state.status == LoungeDetailsStatus.error) {
-            final id = loungeId;
+            final id = widget.loungeId;
             return LoungeDetailsErrorView(
               onRetry: id == null || id.isEmpty
                   ? null
@@ -77,61 +93,82 @@ class LoungeDetailsContent extends StatelessWidget {
                   .read<LoungeDetailsCubit>()
                   .getLoungeDetails(lounge.id),
             ),
-          LoungeFactsCard(lounge: lounge),
-          if (amenities.isNotEmpty) ...[
-            LoungeSectionHeading(title: AppStrings.loungeAmenities.tr()),
-            LoungeAmenities(amenities: amenities),
-          ],
           const LoungeDateSection(),
           const LoungeRoomsSection(),
-          const LoungeReviewsPreview(),
+          if (state.extras.any((item) => item.isAvailable))
+            LoungeInlineExtrasCarousel(
+              onViewAll: () => _openCanteenSignal.value++,
+            ),
+          LoungeFactsCard(lounge: lounge),
+          if (amenities.isNotEmpty)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                LoungeSectionHeading(title: AppStrings.loungeAmenities.tr()),
+                LoungeAmenities(amenities: amenities),
+              ],
+            ),
+          if (state.reviews.isNotEmpty) const LoungeReviewsPreview(),
         ];
 
-        return Stack(
-          children: [
-            AppRefreshIndicator(
-              onRefresh: () => context
-                  .read<LoungeDetailsCubit>()
-                  .getLoungeDetails(lounge.id),
-              child: CustomScrollView(
-                controller: controller,
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: LoungeDetailsHero(lounge: lounge, heroTag: heroTag),
-                  ),
-                  SliverPadding(
-                    padding: EdgeInsetsDirectional.fromSTEB(
-                      AppSpacingTokens.s16,
-                      hasOffer ? 0 : AppSpacingTokens.s16,
-                      AppSpacingTokens.s16,
-                      0,
-                    ),
-                    sliver: SliverToBoxAdapter(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (
-                            var index = 0;
-                            index < sections.length;
-                            index++
-                          ) ...[
-                            if (index > 0)
-                              const SizedBox(height: AppSpacingTokens.s16),
-                            sections[index],
-                          ],
-                        ],
+        return LayoutBuilder(
+          builder: (context, constraints) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: AppRefreshIndicator(
+                  onRefresh: () => context
+                      .read<LoungeDetailsCubit>()
+                      .getLoungeDetails(lounge.id),
+                  child: CustomScrollView(
+                    controller: widget.controller,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: LoungeDetailsHero(
+                          lounge: lounge,
+                          heroTag: widget.heroTag,
+                        ),
                       ),
-                    ),
+                      SliverPadding(
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                          AppSpacingTokens.s16,
+                          hasOffer ? 0 : AppSpacingTokens.s16,
+                          AppSpacingTokens.s16,
+                          0,
+                        ),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (
+                                var index = 0;
+                                index < sections.length;
+                                index++
+                              ) ...[
+                                if (index > 0)
+                                  const SizedBox(height: AppSpacingTokens.s24),
+                                sections[index],
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SliverToBoxAdapter(
+                        child: SizedBox(height: AppSpacingTokens.s24),
+                      ),
+                    ],
                   ),
-                  const SliverToBoxAdapter(
-                    child: SizedBox(height: bottomClearance),
-                  ),
-                ],
+                ),
               ),
-            ),
-            LoungeBookingAction(initialLounge: initialLounge),
-          ],
+              LoungeBookingAction(
+                panelHeight: constraints.maxHeight,
+                initialLounge: widget.initialLounge,
+                openMenuSignal: _openCanteenSignal,
+                showSecondaryExtrasButton: false,
+              ),
+            ],
+          ),
         );
       },
     );

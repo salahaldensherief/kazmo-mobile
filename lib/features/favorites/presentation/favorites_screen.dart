@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -117,35 +118,72 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       );
                     }
 
-                    final textScale = MediaQuery.textScalerOf(context).scale(1);
-                    final columns = DeviceTypeHelper.gridColumnCount(
-                      context,
-                      textScale: textScale,
-                    );
-
-                    return GridView.builder(
+                    final grid = _favoritesGrid(context);
+                    final open = state.favoriteLounges
+                        .where((lounge) => lounge.isOpen)
+                        .toList();
+                    final closed = state.favoriteLounges
+                        .where((lounge) => !lounge.isOpen)
+                        .toList();
+                    return CustomScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.all(AppSpacingTokens.s16),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: columns,
-                        crossAxisSpacing: AppSpacingTokens.s12,
-                        mainAxisSpacing: AppSpacingTokens.s12,
-                        mainAxisExtent: columns == 1 ? 256 : 246,
-                      ),
-                      itemCount: state.favoriteLounges.length,
-                      itemBuilder: (context, index) {
-                        final lounge = state.favoriteLounges[index];
-                        final heroTag = 'lounge_${lounge.id}_fav';
-                        return LoungeCard(
-                          lounge: lounge,
-                          heroTag: heroTag,
-                          compact: columns > 1,
-                          onTap: () => context.pushNamed(
-                            RouterKeys.loungeDetails,
-                            extra: {'lounge': lounge, 'heroTag': heroTag},
-                          ),
-                        );
-                      },
+                      slivers: [
+                        for (final (title, lounges) in [
+                          (AppStrings.openNow.tr(), open),
+                          (AppStrings.closed.tr(), closed),
+                        ])
+                          if (lounges.isNotEmpty) ...[
+                            if (open.isNotEmpty && closed.isNotEmpty)
+                              SliverToBoxAdapter(
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
+                                    AppSpacingTokens.s16,
+                                    AppSpacingTokens.s16,
+                                    AppSpacingTokens.s16,
+                                    AppSpacingTokens.s8,
+                                  ),
+                                  child: AppText(
+                                    text: title,
+                                    variant: AppTextVariant.subheading,
+                                    color: tokens.ink,
+                                  ),
+                                ),
+                              ),
+                            SliverPadding(
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                AppSpacingTokens.s16,
+                                open.isEmpty || closed.isEmpty
+                                    ? AppSpacingTokens.s16
+                                    : 0,
+                                AppSpacingTokens.s16,
+                                AppSpacingTokens.s8,
+                              ),
+                              sliver: SliverGrid.builder(
+                                gridDelegate: grid,
+                                itemCount: lounges.length,
+                                itemBuilder: (context, index) {
+                                  final lounge = lounges[index];
+                                  final heroTag = 'lounge_${lounge.id}_fav';
+                                  return LoungeCard(
+                                    lounge: lounge,
+                                    heroTag: heroTag,
+                                    compact: grid.crossAxisCount > 1,
+                                    onTap: () => context.pushNamed(
+                                      RouterKeys.loungeDetails,
+                                      extra: {
+                                        'lounge': lounge,
+                                        'heroTag': heroTag,
+                                      },
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        const SliverToBoxAdapter(
+                          child: SizedBox(height: AppSpacingTokens.s16),
+                        ),
+                      ],
                     );
                   },
                 ),
@@ -158,24 +196,35 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   }
 }
 
+SliverGridDelegateWithFixedCrossAxisCount _favoritesGrid(BuildContext context) {
+  final columns = DeviceTypeHelper.gridColumnCount(
+    context,
+    textScale: MediaQuery.textScalerOf(context).scale(1),
+  );
+  return SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: columns,
+    crossAxisSpacing: AppSpacingTokens.s12,
+    mainAxisSpacing: AppSpacingTokens.s12,
+    mainAxisExtent: columns == 1
+        ? AppComponentTokens.favoriteCardHeight
+        : AppComponentTokens.compactFavoriteCardHeight,
+  );
+}
+
 class _FavoritesLoadingGrid extends StatelessWidget {
   const _FavoritesLoadingGrid();
 
   @override
   Widget build(BuildContext context) {
+    final grid = _favoritesGrid(context);
     return GridView.builder(
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.all(AppSpacingTokens.s16),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: AppSpacingTokens.s12,
-        mainAxisSpacing: AppSpacingTokens.s12,
-        mainAxisExtent: 246,
-      ),
+      gridDelegate: grid,
       itemCount: 4,
       itemBuilder: (_, _) => const BaseShimmer(
         width: double.infinity,
-        height: 232,
+        height: double.infinity,
         borderRadius: AppRadiusTokens.card,
       ),
     );

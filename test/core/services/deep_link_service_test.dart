@@ -20,7 +20,7 @@ void main() {
   test('OAuth login callback code is never stored as a referral', () {
     service.handleIncomingUri(
       Uri.parse(
-        'com.playspot.client://login-callback?code=private-pkce-code'
+        'com.kazmo.app://login-callback?code=private-pkce-code'
         '&state=private-state',
       ),
     );

@@ -104,12 +104,8 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
     return PopScope(
       canPop: !_submitting,
       child: Container(
-        padding: EdgeInsetsDirectional.only(
-          start: AppSpacingTokens.s16,
-          end: AppSpacingTokens.s16,
-          top: AppSpacingTokens.s8,
-          bottom:
-              AppSpacingTokens.s24 + MediaQuery.viewInsetsOf(context).bottom,
+        padding: const EdgeInsetsDirectional.symmetric(
+          horizontal: AppSpacingTokens.s16,
         ),
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
@@ -117,35 +113,31 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Center(
-                child: Container(
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: tokens.borderStrong,
-                    borderRadius: AppRadiusTokens.pillBorderRadius,
+              Row(
+                children: [
+                  Expanded(
+                    child: AppText(
+                      text: AppStrings.rateExperience.tr(),
+                      variant: AppTextVariant.heading,
+                      fontWeight: FontWeight.w700,
+                      color: tokens.ink,
+                    ),
                   ),
-                ),
-              ),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: IconButton(
-                  key: const ValueKey('review-close'),
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: _submitting ? null : () => Navigator.pop(context),
-                  constraints: const BoxConstraints(
-                    minWidth: 48,
-                    minHeight: 48,
+                  IconButton(
+                    key: const ValueKey('review-close'),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
+                    onPressed: _submitting
+                        ? null
+                        : () => Navigator.pop(context),
+                    constraints: const BoxConstraints(
+                      minWidth: 48,
+                      minHeight: 48,
+                    ),
+                    icon: Icon(Icons.close_rounded, color: tokens.ink2),
                   ),
-                  icon: Icon(Icons.close_rounded, color: tokens.ink2),
-                ),
-              ),
-              AppText(
-                text: AppStrings.rateExperience.tr(),
-                variant: AppTextVariant.heading,
-                fontWeight: FontWeight.w700,
-                color: tokens.ink,
-                textAlign: TextAlign.center,
+                ],
               ),
               const SizedBox(height: AppSpacingTokens.s8),
               AppText(
@@ -159,8 +151,11 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
               const SizedBox(height: AppSpacingTokens.s24),
               _buildRatingBar(),
               const SizedBox(height: AppSpacingTokens.s12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: AppSpacingTokens.s8,
+                runSpacing: AppSpacingTokens.s8,
                 children: [
                   AppText(
                     text: _rating.toStringAsFixed(1),
@@ -168,7 +163,6 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
                     fontWeight: FontWeight.w700,
                     color: ratingColor,
                   ),
-                  const SizedBox(width: AppSpacingTokens.s8),
                   Container(
                     padding: const EdgeInsetsDirectional.symmetric(
                       horizontal: AppSpacingTokens.s12,
@@ -185,8 +179,7 @@ class _LoungeReviewBottomSheetState extends State<LoungeReviewBottomSheet> {
                       text: _ratingLabel(_rating),
                       variant: AppTextVariant.label,
                       color: ratingColor,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
                     ),
                   ),
                 ],

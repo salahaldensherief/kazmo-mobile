@@ -1,9 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
+import '../../../../art_core/theme/app_radius_tokens.dart';
 import '../../../../art_core/theme/app_spacing_tokens.dart';
 import '../../../../art_core/widgets/buttons/app_button.dart';
 import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
@@ -275,14 +277,17 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
 
         final categories = <String>{};
         for (final extra in extras) {
-          final category = extra.category.trim();
+          final category = _normalizeCategory(extra.category);
           if (category.isNotEmpty) categories.add(category);
         }
         final filteredExtras =
             _selectedCategory == 'all' || _selectedCategory == 'combos'
             ? extras
             : extras
-                  .where((extra) => extra.category.trim() == _selectedCategory)
+                  .where(
+                    (extra) =>
+                        _normalizeCategory(extra.category) == _selectedCategory,
+                  )
                   .toList();
         final showCombos =
             (_selectedCategory == 'all' || _selectedCategory == 'combos') &&
@@ -339,6 +344,8 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
                             stepperKey: ValueKey('canteen-combo-${combo.id}'),
                             title: combo.getName(isArabic),
                             subtitle: _comboSubtitle(combo, isArabic),
+                            imageUrl: combo.imageUrl,
+                            category: 'combos',
                             price: combo.price,
                             originalAmount:
                                 combo.separateItemsPrice > combo.price
@@ -369,6 +376,8 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
                             subtitle: item.category.trim().isEmpty
                                 ? null
                                 : _categoryLabel(item.category),
+                            imageUrl: item.imageUrl,
+                            category: _normalizeCategory(item.category),
                             price: item.price,
                             quantity: cart.extras[item.id] ?? 0,
                             enabled: item.isAvailable,
@@ -444,8 +453,16 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
         .join(' \u00b7 ');
   }
 
+  String _normalizeCategory(String raw) {
+    final normalized = raw.trim().toLowerCase();
+    return switch (normalized) {
+      'cold_drinks' || 'hot_drinks' => 'drinks',
+      _ => normalized,
+    };
+  }
+
   String _categoryLabel(String category) {
-    return switch (category.toLowerCase()) {
+    return switch (_normalizeCategory(category)) {
       'all' => AppStrings.all.tr(),
       'combos' => AppStrings.combos.tr(),
       'drinks' => AppStrings.drinks.tr(),
@@ -579,6 +596,8 @@ class _MenuRow extends StatelessWidget {
   final Key? stepperKey;
   final String title;
   final String? subtitle;
+  final String? imageUrl;
+  final String category;
   final double price;
   final double? originalAmount;
   final int quantity;
@@ -596,15 +615,34 @@ class _MenuRow extends StatelessWidget {
     required this.max,
     required this.onChanged,
     this.subtitle,
+    this.imageUrl,
+    this.category = '',
     this.originalAmount,
     this.unavailableLabel,
   });
+
+  IconData _fallbackIcon() {
+    return switch (category) {
+      'drinks' => Icons.local_drink_rounded,
+      'food' => Icons.lunch_dining_rounded,
+      'combos' => Icons.fastfood_rounded,
+      _ => Icons.cookie_outlined,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final canChange = enabled && max > 0;
     final subtitleText = subtitle;
+    final url = imageUrl?.trim();
+    final fallbackThumb = ColoredBox(
+      color: tokens.surfaceSubtle,
+      child: Center(
+        child: Icon(_fallbackIcon(), size: 20, color: tokens.inkMuted),
+      ),
+    );
+
     return Padding(
       padding: const EdgeInsetsDirectional.only(bottom: AppSpacingTokens.s8),
       child: PlaySpotSurfaceCard(
@@ -617,45 +655,69 @@ class _MenuRow extends StatelessWidget {
           onChanged: canChange ? onChanged : null,
           incrementLabel: AppStrings.canteenAddItem.tr(),
           decrementLabel: AppStrings.canteenRemoveItem.tr(),
-          details: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
+          details: Row(
             children: [
-              AppText(
-                text: title,
-                variant: AppTextVariant.bodyStrong,
-                color: canChange ? tokens.ink : tokens.inkMuted,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              if (subtitleText != null && subtitleText.isNotEmpty)
-                AppText(
-                  text: subtitleText,
-                  variant: AppTextVariant.caption,
-                  color: tokens.ink2,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+              ClipRRect(
+                borderRadius: AppRadiusTokens.controlBorderRadius,
+                child: SizedBox(
+                  width: AppSpacingTokens.s48,
+                  height: AppSpacingTokens.s48,
+                  child: url == null || url.isEmpty
+                      ? fallbackThumb
+                      : CachedNetworkImage(
+                          imageUrl: url,
+                          fit: BoxFit.cover,
+                          memCacheWidth: 160,
+                          fadeInDuration: const Duration(milliseconds: 120),
+                          placeholder: (context, value) => fallbackThumb,
+                          errorWidget: (context, value, error) => fallbackThumb,
+                        ),
                 ),
-              const SizedBox(height: AppSpacingTokens.s4),
-              PriceWidget(
-                price: price,
-                originalAmount: originalAmount,
-                variant: originalAmount == null
-                    ? KazmoMoneyVariant.amount
-                    : KazmoMoneyVariant.discountPair,
-                size: KazmoMoneySize.compact,
-                color: canChange ? tokens.accentText : tokens.inkMuted,
               ),
-              if (unavailableLabel != null) ...[
-                const SizedBox(height: AppSpacingTokens.s4),
-                AppText(
-                  text: unavailableLabel ?? '',
-                  variant: AppTextVariant.caption,
-                  color: tokens.danger,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+              const SizedBox(width: AppSpacingTokens.s12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AppText(
+                      text: title,
+                      variant: AppTextVariant.bodyStrong,
+                      color: canChange ? tokens.ink : tokens.inkMuted,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (subtitleText != null && subtitleText.isNotEmpty)
+                      AppText(
+                        text: subtitleText,
+                        variant: AppTextVariant.caption,
+                        color: tokens.ink2,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    PriceWidget(
+                      price: price,
+                      originalAmount: originalAmount,
+                      variant: originalAmount == null
+                          ? KazmoMoneyVariant.amount
+                          : KazmoMoneyVariant.discountPair,
+                      size: KazmoMoneySize.compact,
+                      color: canChange ? tokens.accentText : tokens.inkMuted,
+                    ),
+                    if (unavailableLabel != null) ...[
+                      const SizedBox(height: AppSpacingTokens.s4),
+                      AppText(
+                        text: unavailableLabel ?? '',
+                        variant: AppTextVariant.caption,
+                        color: tokens.danger,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ],
                 ),
-              ],
+              ),
             ],
           ),
         ),

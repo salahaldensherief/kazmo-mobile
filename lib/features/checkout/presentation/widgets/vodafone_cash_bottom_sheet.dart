@@ -227,7 +227,6 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
   }
 
   Future<void> _launchWhatsApp() async {
-    final isArabic = Localizations.maybeLocaleOf(context)?.languageCode == 'ar';
     final targetPhone = _vodafoneCashNumber.isNotEmpty
         ? _vodafoneCashNumber
         : widget.walletNumber.trim();
@@ -235,9 +234,7 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
     if (targetPhone.isEmpty) {
       GameHudToast.show(
         context,
-        isArabic
-            ? 'رقم هاتف الصالة غير متوفر حالياً لتأكيد الواتساب'
-            : 'Lounge phone number is currently unavailable',
+        AppStrings.loungePhoneUnavailableWhatsApp.tr(),
         type: ToastType.error,
       );
       return;
@@ -246,16 +243,28 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
     final senderAccount = _senderAccountController.text.trim();
     final transRef = _transactionRefController.text.trim();
     final formattedAmount = widget.amount.toStringAsFixed(2);
-    final message =
-        "أهلاً PlaySpot 👋\n"
-        "أود تأكيد تحويل $_selectedMethod بقيمة $formattedAmount ${AppStrings.egp.tr()} "
-        "لصالة ${widget.loungeName}.\n"
-        "${senderAccount.isNotEmpty ? 'حساب / رقم التحويل: $senderAccount\n' : ''}"
-        "${transRef.isNotEmpty ? 'الرقم المرجعي: $transRef' : ''}";
+    final lines = <String>[
+      AppStrings.transferWhatsAppGreeting.tr(
+        namedArgs: {
+          'method': _selectedMethod,
+          'amount': formattedAmount,
+          'currency': AppStrings.egp.tr(),
+          'lounge': widget.loungeName,
+        },
+      ),
+      if (senderAccount.isNotEmpty)
+        AppStrings.transferWhatsAppSenderLine.tr(
+          namedArgs: {'account': senderAccount},
+        ),
+      if (transRef.isNotEmpty)
+        AppStrings.transferWhatsAppReferenceLine.tr(
+          namedArgs: {'ref': transRef},
+        ),
+    ];
 
     await ContactLauncherService.launchWhatsApp(
       phone: targetPhone,
-      message: message,
+      message: lines.join('\n'),
     );
   }
 
@@ -324,7 +333,7 @@ class _VodafoneCashBottomSheetState extends State<VodafoneCashBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return KazmoSheet(
-      eyebrow: AppStrings.bookingStepTwoOfTwo.tr(),
+      eyebrow: AppStrings.bookingStepThreeOfThree.tr(),
       title: AppStrings.paymentInstructions.tr(),
       onClose: () => Navigator.of(context).maybePop(),
       child: KazmoTransferSheetBody(

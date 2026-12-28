@@ -47,6 +47,22 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
   }
 
   @override
+  void didUpdateWidget(covariant ActiveSessionScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.bookingId != oldWidget.bookingId ||
+        widget.extensionMinutes != oldWidget.extensionMinutes) {
+      _showExtensionPrompt = widget.extensionMinutes != null;
+      _promptMinutes = widget.extensionMinutes ?? 30;
+    }
+    if (widget.bookingId != oldWidget.bookingId) {
+      context.read<ActiveSessionCubit>().loadActiveSession(
+        bookingId: widget.bookingId,
+        force: true,
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final router = GoRouter.maybeOf(context);
@@ -89,7 +105,7 @@ class _ActiveSessionScreenState extends State<ActiveSessionScreen> {
                         : null,
                   ),
                 ),
-                const Expanded(child: ActiveSessionBody()),
+                Expanded(child: ActiveSessionBody(bookingId: widget.bookingId)),
               ],
             ),
           ),

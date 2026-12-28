@@ -10,6 +10,7 @@ import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:kazmo/art_core/widgets/feedback/kazmo_alert.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/art_core/widgets/text/price_widget.dart';
 import 'package:kazmo/core/constants/booking_status.dart';
 
 import '../../data/models/booking_model.dart';
@@ -145,8 +146,6 @@ class _BookingCardState extends State<BookingCard> {
             ],
           ),
           const SizedBox(height: AppSpacingTokens.s12),
-          _PaymentStatusRow(booking: booking),
-          const SizedBox(height: AppSpacingTokens.s12),
           BookingCardScheduleStrip(booking: booking, isUpcoming: isUpcoming),
           BookingActivitySummary(booking: booking),
           if (roomSpecsText.isNotEmpty) ...[
@@ -171,6 +170,8 @@ class _BookingCardState extends State<BookingCard> {
               ],
             ),
           ],
+          const SizedBox(height: AppSpacingTokens.s12),
+          _PaymentStatusRow(booking: booking),
           _CancellationReasonAlert(booking: booking),
           if (isUpcoming) ...[
             const SizedBox(height: AppSpacingTokens.s12),
@@ -275,22 +276,39 @@ class _PaymentStatusRow extends StatelessWidget {
         ? PlaySpotStatusTone.success
         : PlaySpotStatusTone.neutral;
 
-    return Wrap(
-      spacing: AppSpacingTokens.s8,
-      runSpacing: AppSpacingTokens.s4,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    final tokens = AppColorTokens.of(context);
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        PlaySpotStatusPill(
-          label: payLabel,
-          tone: payTone,
-          showDot: paymentStatus == 'paid' || paymentStatus == 'pending',
-        ),
-        PlaySpotStatusPill(label: methodLabel, tone: methodTone),
-        if (booking.isFirstBooking == true)
-          PlaySpotStatusPill(
-            label: AppStrings.firstBooking.tr(),
-            tone: PlaySpotStatusTone.accent,
+        Expanded(
+          child: Wrap(
+            spacing: AppSpacingTokens.s8,
+            runSpacing: AppSpacingTokens.s4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              PlaySpotStatusPill(
+                label: payLabel,
+                tone: payTone,
+                showDot: paymentStatus == 'paid' || paymentStatus == 'pending',
+              ),
+              PlaySpotStatusPill(label: methodLabel, tone: methodTone),
+              if (booking.isFirstBooking == true)
+                PlaySpotStatusPill(
+                  label: AppStrings.firstBooking.tr(),
+                  tone: PlaySpotStatusTone.accent,
+                ),
+            ],
           ),
+        ),
+        if (booking.totalPrice > 0) ...[
+          const SizedBox(width: AppSpacingTokens.s8),
+          PriceWidget(
+            price: booking.totalPrice,
+            size: KazmoMoneySize.price,
+            color: tokens.accentText,
+          ),
+        ],
       ],
     );
   }

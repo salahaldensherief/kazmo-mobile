@@ -20,12 +20,11 @@ import 'package:kazmo/features/my_bookings/presentation/my_bookings_screen.dart'
 
 import '../../../art_core/presentation/locale_cubit.dart';
 import '../../../art_core/router/router_keys.dart';
-import '../../../art_core/widgets/layout/app_bottom_sheet.dart';
 import '../../../core/notifications/notification_router.dart';
 import '../../../core/notifications/push_notification_service.dart';
 import '../../active_session/presentation/active_session_cubit.dart';
 import '../../active_session/presentation/active_session_state.dart';
-import '../../active_session/presentation/widgets/lounge_review_bottom_sheet.dart';
+import '../../active_session/presentation/widgets/show_session_review.dart';
 import '../../notifications/presentation/notifications_cubit.dart';
 import '../../notifications/presentation/notifications_state.dart';
 import '../../my_bookings/presentation/my_bookings_cubit.dart';
@@ -254,20 +253,9 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
             final session = state.pendingReviewSession;
             if (session == null) return;
             final cubit = context.read<ActiveSessionCubit>();
-            AppBottomSheet.show(
-              context: context,
-              enableDrag: false,
-              isDismissible: false,
-              child: LoungeReviewBottomSheet(
-                loungeName: session.loungeName.isNotEmpty
-                    ? session.loungeName
-                    : session.roomName,
-                onSubmit: (rating, comment) => cubit.submitReview(
-                  rating: rating,
-                  comment: comment,
-                  reviewSession: session,
-                ),
-              ),
+            showSessionReview(
+              context,
+              session,
             ).whenComplete(() => cubit.releaseReviewPrompt(session.bookingId));
           },
         ),

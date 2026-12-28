@@ -22,7 +22,10 @@ class CanteenCategoryBar extends StatelessWidget {
   IconData _getCategoryIcon(String cat) {
     switch (cat.toLowerCase()) {
       case 'drinks':
+      case 'cold_drinks':
         return Icons.local_drink_rounded;
+      case 'hot_drinks':
+        return Icons.local_cafe_rounded;
       case 'food':
         return Icons.fastfood_rounded;
       case 'snacks':
@@ -37,6 +40,8 @@ class CanteenCategoryBar extends StatelessWidget {
   String _getTranslatedCategory(String cat) {
     switch (cat.toLowerCase()) {
       case 'drinks':
+      case 'cold_drinks':
+      case 'hot_drinks':
         return AppStrings.drinks.tr();
       case 'food':
         return AppStrings.food.tr();

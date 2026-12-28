@@ -70,7 +70,7 @@ class AllReviewsScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacingTokens.s16,
-        0,
+        AppSpacingTokens.s12,
         AppSpacingTokens.s16,
         AppSpacingTokens.s24,
       ),

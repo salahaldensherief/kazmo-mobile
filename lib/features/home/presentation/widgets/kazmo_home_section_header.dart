@@ -43,7 +43,7 @@ class KazmoHomeSectionHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpacingTokens.s16,
-        AppSpacingTokens.s16,
+        AppSpacingTokens.s24,
         AppSpacingTokens.s16,
         AppSpacingTokens.s12,
       ),

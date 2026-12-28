@@ -178,6 +178,10 @@ class _TournamentsFeedScreenState extends State<TournamentsFeedScreen> {
                   }
 
                   if (state.tournaments.isEmpty) {
+                    final hasFilters =
+                        state.selectedGame != null ||
+                        state.selectedStatus != null ||
+                        state.searchQuery.isNotEmpty;
                     return LayoutBuilder(
                       builder: (context, constraints) => AppRefreshIndicator(
                         onRefresh: () => context
@@ -188,9 +192,22 @@ class _TournamentsFeedScreenState extends State<TournamentsFeedScreen> {
                           children: [
                             SizedBox(
                               height: constraints.maxHeight,
-                              child: const KazmoEmptyState(
+                              child: KazmoEmptyState(
                                 title: AppStrings.noTournamentsFound,
+                                subtitle: AppStrings.tournamentsAndEventsDesc
+                                    .tr(),
                                 icon: TablerIcons.trophy_off,
+                                actionLabel: hasFilters
+                                    ? AppStrings.clearTournamentFilters.tr()
+                                    : null,
+                                onAction: hasFilters
+                                    ? () {
+                                        _searchController.clear();
+                                        context
+                                            .read<TournamentsFeedCubit>()
+                                            .clearFilters();
+                                      }
+                                    : null,
                               ),
                             ),
                           ],
@@ -333,12 +350,39 @@ class _TournamentsFeedList extends StatelessWidget {
           AppSpacingTokens.s24,
         ),
         children: [
-          for (final tournament in active) ...[
-            KazmoTournamentCard(
-              tournament: tournament,
-              onTap: () => onOpenDetails(tournament),
+          if (active.isNotEmpty) ...[
+            AppText(
+              text: AppStrings.currentTournaments.tr(),
+              variant: AppTextVariant.subheading,
+              fontWeight: FontWeight.w700,
+              color: tokens.ink,
             ),
             const SizedBox(height: AppSpacingTokens.s12),
+            for (final tournament in active) ...[
+              KazmoTournamentCard(
+                tournament: tournament,
+                onTap: () => onOpenDetails(tournament),
+              ),
+              const SizedBox(height: AppSpacingTokens.s12),
+            ],
+          ],
+          if (past.isNotEmpty) ...[
+            if (active.isNotEmpty) const SizedBox(height: AppSpacingTokens.s24),
+            AppText(
+              text: AppStrings.past.tr(),
+              variant: AppTextVariant.subheading,
+              fontWeight: FontWeight.w700,
+              color: tokens.ink,
+            ),
+            const SizedBox(height: AppSpacingTokens.s12),
+            for (final tournament in past) ...[
+              KazmoTournamentCard(
+                tournament: tournament,
+                isPast: true,
+                onTap: () => onOpenDetails(tournament),
+              ),
+              const SizedBox(height: AppSpacingTokens.s12),
+            ],
           ],
           PlaySpotSurfaceCard(
             tone: PlaySpotCardTone.subtle,
@@ -357,24 +401,6 @@ class _TournamentsFeedList extends StatelessWidget {
               ],
             ),
           ),
-          if (past.isNotEmpty) ...[
-            const SizedBox(height: AppSpacingTokens.s20),
-            AppText(
-              text: AppStrings.past.tr(),
-              variant: AppTextVariant.subheading,
-              fontWeight: FontWeight.w700,
-              color: tokens.ink,
-            ),
-            const SizedBox(height: AppSpacingTokens.s12),
-            for (final tournament in past) ...[
-              KazmoTournamentCard(
-                tournament: tournament,
-                isPast: true,
-                onTap: () => onOpenDetails(tournament),
-              ),
-              const SizedBox(height: AppSpacingTokens.s12),
-            ],
-          ],
         ],
       ),
     );

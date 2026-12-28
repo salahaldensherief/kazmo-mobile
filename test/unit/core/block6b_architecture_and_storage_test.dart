@@ -194,7 +194,7 @@ void main() {
 
         // OAuth PKCE callback must never overwrite referral code
         final oauthUri = Uri.parse(
-          'com.playspot.client://login-callback?code=AUTH1234',
+          'com.kazmo.app://login-callback?code=AUTH1234',
         );
         expect(service.handleIncomingUri(oauthUri), isFalse);
         expect(prefs.getPendingReferralCode(), 'PLAY2026');

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:kazmo/art_core/widgets/lists/kazmo_summary_row.dart';
@@ -16,6 +17,7 @@ import 'package:kazmo/features/booking/presentation/widgets/booking_date_time_fo
 import '../checkout_cubit.dart';
 import '../checkout_state.dart';
 import 'checkout_labels.dart';
+import 'checkout_value_pair.dart';
 import 'checkout_price_breakdown.dart';
 
 /// Checkout summary: lounge/room identity, four neutral fact pills and the
@@ -159,24 +161,9 @@ class CheckoutSummaryCard extends StatelessWidget {
                           ),
                         ),
                     ],
-                    if (breakdown.depositDueNow != null) ...[
-                      KazmoSummaryRow(
-                        label: AppStrings.checkoutDepositDueLabel.tr(),
-                        valueWidget: PriceWidget(
-                          price: breakdown.depositDueNow ?? 0,
-                          size: KazmoMoneySize.compact,
-                          color: tokens.warning,
-                        ),
-                      ),
-                      KazmoSummaryRow(
-                        label: AppStrings.checkoutRemainingAtLoungeLabel.tr(),
-                        valueWidget: PriceWidget(
-                          price: state.remainingAfterDeposit ?? 0,
-                          size: KazmoMoneySize.compact,
-                          color: tokens.ink,
-                        ),
-                      ),
-                    ],
+                    if (breakdown.depositDueNow case final due? when due > 0)
+                      if (state.remainingAfterDeposit case final balance?)
+                        _DepositSplit(due: due, balance: balance),
                   ],
                 ),
               ),
@@ -210,37 +197,33 @@ class _SummaryHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: params.lounge.name,
-                  variant: AppTextVariant.bodyStrong,
-                  color: tokens.ink,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: AppSpacingTokens.s4),
-                AppText(
-                  text: CheckoutLabels.roomLine(params, isArabic),
-                  variant: AppTextVariant.caption,
-                  color: tokens.ink2,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacingTokens.s8),
-            PlaySpotStatusPill(
-              label: AppStrings.checkoutAwaitingConfirmation.tr(),
-              tone: PlaySpotStatusTone.warning,
-            ),
-          ],
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacingTokens.s12,
+            runSpacing: AppSpacingTokens.s8,
+            children: [
+              AppText(
+                text: params.lounge.name,
+                variant: AppTextVariant.bodyStrong,
+                color: tokens.ink,
+              ),
+              PlaySpotStatusPill(
+                label: AppStrings.checkoutAwaitingConfirmation.tr(),
+                tone: PlaySpotStatusTone.warning,
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: AppSpacingTokens.s8),
+        AppText(
+          text: CheckoutLabels.roomLine(params, isArabic),
+          variant: AppTextVariant.caption,
+          color: tokens.ink2,
+        ),
+        const SizedBox(height: AppSpacingTokens.s12),
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: AppSpacingTokens.s8,
@@ -251,6 +234,53 @@ class _SummaryHeader extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+class _DepositSplit extends StatelessWidget {
+  const _DepositSplit({required this.due, required this.balance});
+  final double due;
+  final double balance;
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColorTokens.of(context);
+    return Container(
+      margin: const EdgeInsetsDirectional.only(top: AppSpacingTokens.s12),
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: AppSpacingTokens.s8,
+        vertical: AppSpacingTokens.s16,
+      ),
+      decoration: BoxDecoration(
+        color: colors.accentSoft,
+        borderRadius: AppRadiusTokens.controlBorderRadius,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          CheckoutValuePair(
+            firstLabel: AppStrings.checkoutDueToday.tr(),
+            firstValue: PriceWidget(
+              price: due,
+              size: KazmoMoneySize.price,
+              color: colors.accentText,
+            ),
+            secondLabel: AppStrings.checkoutBalanceAtVenue.tr(),
+            secondValue: PriceWidget(
+              price: balance,
+              size: KazmoMoneySize.price,
+              color: colors.ink,
+            ),
+          ),
+          const SizedBox(height: AppSpacingTokens.s12),
+          AppText(
+            text: AppStrings.checkoutSplitNote.tr(),
+            variant: AppTextVariant.caption,
+            color: colors.ink2,
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
     );
   }
 }

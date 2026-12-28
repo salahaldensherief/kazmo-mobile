@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -75,113 +76,147 @@ class TournamentDetailsHero extends StatelessWidget {
       );
     }
 
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: tokens.live,
-        borderRadius: const BorderRadius.vertical(
-          bottom: Radius.circular(AppRadiusTokens.heroBottom),
-        ),
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacingTokens.s16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  KazmoHeroOverlayButton(
-                    icon: Icons.arrow_back_rounded,
-                    semanticLabel: MaterialLocalizations.of(
-                      context,
-                    ).backButtonTooltip,
-                    onTap: onBack,
-                  ),
-                  const Spacer(),
-                  Flexible(
-                    child: PlaySpotStatusPill(
-                      label: _statusLabel(),
-                      tone: PlaySpotStatusTone.darkSoft,
-                      showDot: true,
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacingTokens.s8),
-                  KazmoHeroOverlayButton(
-                    icon: Icons.share_rounded,
-                    semanticLabel: AppStrings.shareLink.tr(),
-                    onTap: onShare,
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacingTokens.s12),
-              AppText(
-                text:
-                    '${tournament.game} · ${AppStrings.singleElimination.tr()}',
-                variant: AppTextVariant.overline,
-                color: Colors.white.withValues(alpha: 0.7),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: AppSpacingTokens.s4),
-              AppText(
-                text: tournament.title,
-                variant: AppTextVariant.heading,
-                color: Colors.white,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              if (metaParts.isNotEmpty) ...[
-                const SizedBox(height: AppSpacingTokens.s4),
-                AppText(
-                  text: metaParts.join(' · '),
-                  variant: AppTextVariant.caption,
-                  color: Colors.white.withValues(alpha: 0.75),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+    final photoUrl =
+        (tournament.bannerUrl ?? tournament.imageUrl ?? tournament.thumbnailUrl)
+            ?.trim();
+    const bottomRadius = BorderRadius.vertical(
+      bottom: Radius.circular(AppRadiusTokens.heroBottom),
+    );
+
+    return ClipRRect(
+      borderRadius: bottomRadius,
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: tokens.live),
+        child: Stack(
+          children: [
+            if (photoUrl != null && photoUrl.isNotEmpty) ...[
+              Positioned.fill(
+                child: CachedNetworkImage(
+                  imageUrl: photoUrl,
+                  fit: BoxFit.cover,
+                  memCacheWidth: 1080,
+                  fadeInDuration: const Duration(milliseconds: 120),
+                  placeholder: (context, url) => const SizedBox.shrink(),
+                  errorWidget: (context, url, error) => const SizedBox.shrink(),
                 ),
-              ],
-              const SizedBox(height: AppSpacingTokens.s16),
-              Row(
-                children: [
-                  Expanded(
-                    child: Directionality(
-                      textDirection: ui.TextDirection.ltr,
-                      child: KazmoStatTile(
-                        value: prizeLabel,
-                        label: AppStrings.prize.tr(),
-                        tone: KazmoStatTileTone.darkTranslucent,
-                        accent: true,
-                      ),
+              ),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        tokens.live.withValues(alpha: 0.62),
+                        tokens.live.withValues(alpha: 0.92),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: AppSpacingTokens.s8),
-                  Expanded(
-                    child: Directionality(
-                      textDirection: ui.TextDirection.ltr,
-                      child: KazmoStatTile(
-                        value: feeLabel,
-                        label: AppStrings.entryFee.tr(),
-                        tone: KazmoStatTileTone.darkTranslucent,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacingTokens.s8),
-                  Expanded(
-                    child: Directionality(
-                      textDirection: ui.TextDirection.ltr,
-                      child: KazmoStatTile(
-                        value: slotsLabel,
-                        label: AppStrings.tournamentSlots.tr(),
-                        tone: KazmoStatTileTone.darkTranslucent,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ],
-          ),
+            SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.all(AppSpacingTokens.s16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        KazmoHeroOverlayButton(
+                          icon: Icons.arrow_back_rounded,
+                          semanticLabel: MaterialLocalizations.of(
+                            context,
+                          ).backButtonTooltip,
+                          onTap: onBack,
+                        ),
+                        const Spacer(),
+                        Flexible(
+                          child: PlaySpotStatusPill(
+                            label: _statusLabel(),
+                            tone: PlaySpotStatusTone.darkSoft,
+                            showDot: true,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacingTokens.s8),
+                        KazmoHeroOverlayButton(
+                          icon: Icons.share_rounded,
+                          semanticLabel: AppStrings.shareLink.tr(),
+                          onTap: onShare,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s12),
+                    AppText(
+                      text:
+                          '${tournament.game} · ${AppStrings.singleElimination.tr()}',
+                      variant: AppTextVariant.overline,
+                      color: Colors.white.withValues(alpha: 0.72),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s4),
+                    AppText(
+                      text: tournament.title,
+                      variant: AppTextVariant.heading,
+                      color: Colors.white,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (metaParts.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacingTokens.s4),
+                      AppText(
+                        text: metaParts.join(' · '),
+                        variant: AppTextVariant.caption,
+                        color: Colors.white.withValues(alpha: 0.78),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacingTokens.s16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Directionality(
+                            textDirection: ui.TextDirection.ltr,
+                            child: KazmoStatTile(
+                              value: prizeLabel,
+                              label: AppStrings.prize.tr(),
+                              tone: KazmoStatTileTone.darkTranslucent,
+                              accent: true,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacingTokens.s8),
+                        Expanded(
+                          child: Directionality(
+                            textDirection: ui.TextDirection.ltr,
+                            child: KazmoStatTile(
+                              value: feeLabel,
+                              label: AppStrings.entryFee.tr(),
+                              tone: KazmoStatTileTone.darkTranslucent,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacingTokens.s8),
+                        Expanded(
+                          child: Directionality(
+                            textDirection: ui.TextDirection.ltr,
+                            child: KazmoStatTile(
+                              value: slotsLabel,
+                              label: AppStrings.tournamentSlots.tr(),
+                              tone: KazmoStatTileTone.darkTranslucent,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
