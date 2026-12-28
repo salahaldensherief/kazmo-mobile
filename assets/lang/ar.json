@@ -1213,5 +1213,6 @@
     "loungePhoneUnavailableWhatsApp":  "رقم هاتف الصالة غير متوفر حالياً لتأكيد الواتساب",
     "transferWhatsAppGreeting":  "أهلاً كازمو، أود تأكيد تحويل {method} بقيمة {amount} {currency} لصالة {lounge}.",
     "transferWhatsAppSenderLine":  "حساب / رقم التحويل: {account}",
-    "transferWhatsAppReferenceLine":  "الرقم المرجعي: {ref}"
+    "transferWhatsAppReferenceLine":  "الرقم المرجعي: {ref}",
+    "maxRoomsLimitReached":  "يمكنك اختيار غرفتين كحد أقصى في نفس الحجز."
 }

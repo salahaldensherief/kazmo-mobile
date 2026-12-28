@@ -15,6 +15,7 @@ import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:kazmo/art_core/widgets/controls/kazmo_segmented_control.dart';
 import 'package:kazmo/art_core/widgets/layout/full_screen_gallery.dart';
 import 'package:kazmo/art_core/widgets/navigation/kazmo_hero_overlay_button.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/art_core/widgets/text/price_widget.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
@@ -238,9 +239,20 @@ class RoomDetailsDialog extends StatelessWidget {
                             isEnabled: !booked,
                             onTap: () {
                               if (!isSelected) {
-                                context
-                                    .read<LoungeDetailsCubit>()
-                                    .toggleRoomSelection(room.id);
+                                final cubit = context
+                                    .read<LoungeDetailsCubit>();
+                                if (LoungeDetailsCubit.wouldExceedRoomLimit(
+                                  cubit.state.selectedRoomIds,
+                                  room.id,
+                                )) {
+                                  GameHudToast.show(
+                                    context,
+                                    AppStrings.maxRoomsLimitReached.tr(),
+                                    type: ToastType.warning,
+                                  );
+                                  return;
+                                }
+                                cubit.toggleRoomSelection(room.id);
                               }
                               Navigator.of(context).pop();
                             },

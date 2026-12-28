@@ -51,6 +51,24 @@ String getBookingErrorMessage(Object error, bool isEnglish) {
     return 'هذه الصالة تتطلب الدفع المسبق دائماً، ولا يتاح الدفع نقداً فيها.';
   }
 
+  if (message.contains('cash_multi_room_requires_deposit')) {
+    return isEnglish
+        ? 'Booking multiple rooms together requires a deposit.'
+        : 'يتطلب حجز أكثر من غرفة معاً دفع عربون.';
+  }
+
+  if (message.contains('cash_active_booking_limit_reached')) {
+    return isEnglish
+        ? 'You already have an active cash booking. Another booking requires a deposit.'
+        : 'لديك حجز نقدي نشط بالفعل. يتطلب الحجز الآخر دفع عربون.';
+  }
+
+  if (message.contains('no_show_deposit_required')) {
+    return isEnglish
+        ? 'Due to prior no-shows, a deposit is required until you complete 2 prepaid bookings.'
+        : 'بسبب الغياب السابق، يتطلب الحجز دفع عربون حتى إتمام حجزين مدفوعين مسبقاً.';
+  }
+
   if (message.contains('cash_requires_completed_bookings')) {
     final match = RegExp(
       r'cash_requires_completed_bookings[:\s]+(\d+)',

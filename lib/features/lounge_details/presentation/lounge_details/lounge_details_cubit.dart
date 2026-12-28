@@ -377,14 +377,27 @@ class LoungeDetailsCubit extends Cubit<LoungeDetailsState> {
     );
   }
 
+  static const int maxSelectedRooms = 2;
+
+  static bool wouldExceedRoomLimit(Set<String> selectedRoomIds, String roomId) {
+    return !selectedRoomIds.contains(roomId) &&
+        selectedRoomIds.length >= maxSelectedRooms;
+  }
+
   void toggleRoomSelection(String roomId) {
-    unawaited(HapticFeedback.selectionClick());
     final updated = Set<String>.from(state.selectedRoomIds);
     if (updated.contains(roomId)) {
+      unawaited(HapticFeedback.selectionClick());
       updated.remove(roomId);
-    } else {
-      updated.add(roomId);
+      emit(state.copyWith(selectedRoomIds: updated));
+      return;
     }
+    if (updated.length >= maxSelectedRooms) {
+      unawaited(HapticFeedback.vibrate());
+      return;
+    }
+    unawaited(HapticFeedback.selectionClick());
+    updated.add(roomId);
     emit(state.copyWith(selectedRoomIds: updated));
   }
 

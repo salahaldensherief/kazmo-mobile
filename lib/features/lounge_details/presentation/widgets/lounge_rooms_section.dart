@@ -12,6 +12,7 @@ import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
 import 'package:kazmo/art_core/widgets/chips/play_spot_filter_pill.dart';
 import 'package:kazmo/art_core/widgets/feedback/kazmo_alert.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:kazmo/art_core/widgets/shimmer/base_shimmer.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
@@ -230,8 +231,21 @@ class _RoomEntry extends StatelessWidget {
               cubit: context.read<LoungeDetailsCubit>(),
             ),
       onSelect: selectable
-          ? () =>
-                context.read<LoungeDetailsCubit>().toggleRoomSelection(room.id)
+          ? () {
+              final cubit = context.read<LoungeDetailsCubit>();
+              if (LoungeDetailsCubit.wouldExceedRoomLimit(
+                cubit.state.selectedRoomIds,
+                room.id,
+              )) {
+                GameHudToast.show(
+                  context,
+                  AppStrings.maxRoomsLimitReached.tr(),
+                  type: ToastType.warning,
+                );
+                return;
+              }
+              cubit.toggleRoomSelection(room.id);
+            }
           : null,
     );
   }

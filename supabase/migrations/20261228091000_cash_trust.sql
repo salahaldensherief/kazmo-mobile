@@ -706,7 +706,8 @@ BEGIN
           'payment_status', b.payment_status,
           'out_payment_status', b.payment_status,
           'payment_method', b.payment_method,
-          'out_payment_method', b.payment_method,
+          'out_payment_method', b.payment_method
+        ) || jsonb_build_object(
           'total_price', b.total_price,
           'out_total_price', b.total_price,
           'addons_price', b.addons_price,

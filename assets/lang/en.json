@@ -1213,5 +1213,6 @@
     "loungePhoneUnavailableWhatsApp":  "Lounge phone number is currently unavailable",
     "transferWhatsAppGreeting":  "Hi KAZMO, I would like to confirm a {method} transfer of {amount} {currency} for {lounge}.",
     "transferWhatsAppSenderLine":  "Sender account: {account}",
-    "transferWhatsAppReferenceLine":  "Reference number: {ref}"
+    "transferWhatsAppReferenceLine":  "Reference number: {ref}",
+    "maxRoomsLimitReached":  "You can select up to 2 rooms per booking."
 }

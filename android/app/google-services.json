@@ -7,6 +7,58 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:1070210806389:android:daa3780e5ba37f47cb3e3c",
+        "android_client_info": {
+          "package_name": "com.kazmo.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1070210806389-f1dgup7s3rs8fgqkn02br4k43g98d53m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kazmo.app",
+            "certificate_hash": "c62ec7a2c1e1d6f5379f3a7551da266c94dac52a"
+          }
+        },
+        {
+          "client_id": "1070210806389-v3qhtr4ies3djva30u5c1vrt09hq1201.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kazmo.app",
+            "certificate_hash": "3ac5a7af4917da2f012d3c3792059a78534dfe5c"
+          }
+        },
+        {
+          "client_id": "1070210806389-2a4mcuu9f2hdrvj82oemg06ftd2fbacd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmM1rXwj252NZL-ff1lNz-PuvZu1h7MeM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1070210806389-2a4mcuu9f2hdrvj82oemg06ftd2fbacd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1070210806389-juipdsj2bbvqotrue4fc9nnqf36plhrt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.playspot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:1070210806389:android:6bfab75d31cb811dcb3e3c",
         "android_client_info": {
           "package_name": "com.playspot.client"

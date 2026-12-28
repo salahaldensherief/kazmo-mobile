@@ -1265,4 +1265,5 @@ class AppStrings {
   static const String transferWhatsAppSenderLine = "transferWhatsAppSenderLine";
   static const String transferWhatsAppReferenceLine =
       "transferWhatsAppReferenceLine";
+  static const String maxRoomsLimitReached = "maxRoomsLimitReached";
 }

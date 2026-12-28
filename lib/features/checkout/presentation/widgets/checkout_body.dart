@@ -8,6 +8,7 @@ import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/layout/app_state_view.dart';
 import 'package:kazmo/art_core/widgets/navigation/booking_flow_stepper.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
+import 'package:kazmo/core/utils/booking_error_formatter.dart';
 import 'package:kazmo/features/booking/data/models/booking_params.dart';
 
 import '../checkout_cubit.dart';
@@ -38,16 +39,33 @@ class CheckoutBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<CheckoutCubit, CheckoutState, _CheckoutPhase>(
-      selector: _phase,
-      builder: (context, phase) {
-        switch (phase) {
+    return BlocSelector<
+      CheckoutCubit,
+      CheckoutState,
+      ({_CheckoutPhase phase, String? errorMessage})
+    >(
+      selector: (state) =>
+          (phase: _phase(state), errorMessage: state.errorMessage),
+      builder: (context, view) {
+        switch (view.phase) {
           case _CheckoutPhase.loading:
             return const SingleChildScrollView(child: CheckoutSkeleton());
           case _CheckoutPhase.quoteError:
+            final isEnglish =
+                Localizations.maybeLocaleOf(context)?.languageCode == 'en';
+            final rawError = view.errorMessage;
+            final formatted = rawError != null && rawError.isNotEmpty
+                ? getBookingErrorMessage(rawError, isEnglish)
+                : null;
+            final genericFallback = isEnglish
+                ? 'Unable to complete the operation.'
+                : 'تعذر إتمام العملية.';
+            final subtitle = formatted != null && formatted != genericFallback
+                ? formatted
+                : AppStrings.checkoutErrorBody.tr();
             return AppStateView.error(
               title: AppStrings.checkoutErrorTitle.tr(),
-              subtitle: AppStrings.checkoutErrorBody.tr(),
+              subtitle: subtitle,
               onRetry: () => context.read<CheckoutCubit>().retryServerQuote(),
             );
           case _CheckoutPhase.ready:

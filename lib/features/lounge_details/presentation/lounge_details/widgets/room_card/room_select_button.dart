@@ -1,4 +1,6 @@
+import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,8 +27,21 @@ class RoomSelectButton extends StatelessWidget {
       selected: selected,
       label: (selected ? 'room_selected' : 'room_select').tr(),
       child: InkWell(
-        onTap: () =>
-            context.read<LoungeDetailsCubit>().toggleRoomSelection(roomId),
+        onTap: () {
+          final cubit = context.read<LoungeDetailsCubit>();
+          if (LoungeDetailsCubit.wouldExceedRoomLimit(
+            cubit.state.selectedRoomIds,
+            roomId,
+          )) {
+            GameHudToast.show(
+              context,
+              AppStrings.maxRoomsLimitReached.tr(),
+              type: ToastType.warning,
+            );
+            return;
+          }
+          cubit.toggleRoomSelection(roomId);
+        },
         borderRadius: BorderRadius.circular(999),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
