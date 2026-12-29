@@ -1,0 +1,4 @@
+.env.loadtest
+node_modules/
+results/
+.env.loadtest.*

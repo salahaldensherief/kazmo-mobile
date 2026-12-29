@@ -169,6 +169,16 @@ try {
     VALUES ('${rNear}', '${actFifa}', 175);
   `);
 
+  const snapshot = async () => (await db.query(`
+    SELECT public.discover_lounges(p_lat := 30.0444, p_lng := 31.2357) AS nearby,
+           public.discover_lounges(p_search_query := 'FIFA') AS filtered,
+           public.discover_lounges(p_limit := 2, p_offset := 1) AS page,
+           public.discover_lounges(p_search_query := 'missing-lounge') AS empty
+  `)).rows;
+  const previous = await snapshot();
+  await db.exec(await read('../migrations/20261229190000_reuse_lounge_discovery_context.sql'));
+  assert.deepEqual(await snapshot(), previous, 'Full discovery payload must remain identical');
+  console.log('PASS discovery context reuse preserves ranking, prices, activity IDs and page shape');
   // 1. Default 100 km radius + nearest ordering + active filter + L-11 no-price kept + null-coord fallback last
   const nearbyDefault = (
     await db.query(

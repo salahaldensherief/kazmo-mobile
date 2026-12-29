@@ -11,6 +11,13 @@ separate_demo_supabase_ref: tmqhncduzlavgqoyjcmn
 
 # PlaySpot permanent agent handover
 
+## KAZMO isolated capacity review · 30 December 2026
+
+- IMPLEMENTED on perf/loadtest-capacity from Mobile dev 33dabf3e. Mobile 76f7d459 reuses the paged discovery context and retries only a confirmed 55P03 hold writer rollback once. Harness and measurements 56d925c0 are in [the capacity report](../loadtest/REPORT.md). Dashboard dev 755614e2 → 59a74252 preserves the poll deadline during sustained invalidations.
+- TESTED locally. Two 17-minute runs and two stepped 25–1,000 runs, two socket-only probes, repeated synthetic seeds, one winner per checked race and zero overlapping capacity periods. Mobile 11 hold tests, discovery payload suite, full analysis, format and generated types passed. Dashboard 5 stream tests and touched-file checks passed. Strict repository-wide analysis returned 296 info diagnostics and the no-write format check flagged 159 unrelated files. [Dashboard draft #97](https://github.com/salahaldensherief/kazmo-dashboard/pull/97) checks passed.
+- RELEASE HOLD. Initial clean history failed at 20260331000004:196 with 42P01. Hosted catalog was read only under the owner's expanded authorization. Neither local copy is hosted-equivalent. The hosted activity helpers are absent. The local 200-socket ceiling persisted at 4,096 gateway worker connections. The original gateway config was restored. The two disposable stacks and relays were stopped with volumes retained. No other backend was load tested.
+- NOT INTEGRATED, NOT PRODUCTION DEPLOYED, NOT ACCEPTED. The authorized Dashboard branch triggered two Vercel previews (kazmo-dashboard and dr-sakr-portfolio), zero production targets. Check the second project link, reconcile the hosted schema and publication prerequisites in isolation, and repeat the full workload with independent actors and release-equivalent capacity before promotion. No merge, billing change, payment-policy change or hosted migration.
+
 ## KAZMO Blocks 1–4 independent review — 26 December 2026
 
 **RELEASE HOLD.** Mobile dev 7ce6c7a3b894960cf31064f65344373a4c18ae4c (#150 and #151) and Dashboard dev 16d66e33777a636dcf1db9454569a7169d1adc4a (#95). Changes below are local working-tree edits only. No commit, push, merge, hosted migration, deployment or authenticated UI acceptance. Earlier hosted prohibitions were superseded only for this owner's isolated retest. No continuing authorization.

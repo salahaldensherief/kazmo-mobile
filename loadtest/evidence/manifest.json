@@ -1,0 +1,62 @@
+[
+  {
+    "run": "before-default",
+    "startUtc": "2026-12-29T18:12:44.769Z",
+    "sha256": {
+      "start": "8916d961f801f7527fabee1def01c4f46244997c23912cbcd389dc5bf1c3b7d3",
+      "summary": "80a794b5068cb2cbf203e2b09b703421e5928a9d4a1b759d7b1a606e4133d4f4",
+      "requests.log": "ffc338a730922eed7b69325fa42af03ca844b74756abeb4370a9294c6c486e6f",
+      "rt.csv": "b50486d294f915087746601f1466d5d890b461142141d16461fb7766debde13c",
+      "db.csv": "b7a114d4b89b14a136c2d9820c9e2d1fab326acaf21433d20deb8ea34b99898e"
+    },
+    "network": [
+      "data_received..................: 297 MB 289 kB/s",
+      "data_sent......................: 63 MB  61 kB/s"
+    ]
+  },
+  {
+    "run": "before-stress",
+    "startUtc": "2026-12-29T18:29:52.049Z",
+    "sha256": {
+      "start": "4af497f022e67531b50f6601a775cfa1e6203e6c3c8bacad55bf5eefb385413c",
+      "summary": "3e2b035fd80086d6b9c0fe57c82bcca9618475aaa7fc77140f3ba9dd92db4dad",
+      "requests.log": "47cbf04d5d75071b3ca878a0332cca4c644a65e28672d531874e02d31bdf6296",
+      "rt.csv": "59dbeca03e910352281948f361da6f7b572374cb5e1f152380a2e7362f466dd7",
+      "db.csv": "33241122d934bfb4d6c85e4532f1387244a6e10bf99191389ec615ca84d501ca"
+    },
+    "network": [
+      "data_received..................: 34 MB  79 kB/s",
+      "data_sent......................: 83 MB  195 kB/s"
+    ]
+  },
+  {
+    "run": "after-default",
+    "startUtc": "2026-12-29T21:45:29.491Z",
+    "sha256": {
+      "start": "e80dcfce390f51684cf5ac540ef347a2070267492e07c32ef00d432d15ce09b0",
+      "summary": "fa6acf154a500436ef49ec7c9204f276f6d0194f5dfa90a3368f5deabc2a3957",
+      "requests.log": "341c072ae81107bc454f588cfa20e4e4ce3a66990882f02215bbac17249d05bd",
+      "rt.csv": "e134c4fe34944cb1435963071c0ef276798318438d6b22347ffd52ff7f0f3af0",
+      "db.csv": "f43dc5ad41a6942fffe74ed16c7738b72632e55679bdf4d2a07adaf7c88776bc"
+    },
+    "network": [
+      "data_received..................: 358 MB 348 kB/s",
+      "data_sent......................: 75 MB  73 kB/s"
+    ]
+  },
+  {
+    "run": "after-stress",
+    "startUtc": "2026-12-29T22:02:38.049Z",
+    "sha256": {
+      "start": "d27db27cc4eda7275aa2e9a78bf7c40d14aa66efc0099b5483072dde07bb4767",
+      "summary": "674dffa77a8bcd061006768346655525f003be1f7f0b1049770571c48006c2bf",
+      "requests.log": "ebd78300ec96850923d6fcb715f6deeef15935abd99786b5c7369115b4a2a45e",
+      "rt.csv": "efbbf1431f0a5a1c9c4b6d9cb0139b5bbc480005fc8e48b08b460d1f1fcb77f8",
+      "db.csv": "8daad9f2bcdd1f7de13fe75a85aaf439f9070dea72302b9c67b15c934b54d860"
+    },
+    "network": [
+      "data_received..................: 75 MB  176 kB/s",
+      "data_sent......................: 85 MB  200 kB/s"
+    ]
+  }
+]
