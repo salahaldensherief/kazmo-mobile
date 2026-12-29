@@ -1,4 +1,5 @@
 import 'dart:developer' as dev;
+import 'dart:math';
 import 'package:kazmo/core/utils/venue_time_converter.dart';
 import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -138,17 +139,34 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     required DateTime endTime,
     int holdMinutes = 10,
   }) async {
-    final response = await _client.rpc(
-      'acquire_booking_hold',
-      params: {
-        'p_room_ids': roomIds,
-        'p_start_at': VenueTimeConverter.toVenueWallClockIso(startTime),
-        'p_end_at': VenueTimeConverter.toVenueWallClockIso(endTime),
-        'p_hold_minutes': holdMinutes,
-      },
-    );
+    final params = {
+      'p_room_ids': List<String>.of(roomIds),
+      'p_start_at': VenueTimeConverter.toVenueWallClockIso(startTime),
+      'p_end_at': VenueTimeConverter.toVenueWallClockIso(endTime),
+      'p_hold_minutes': holdMinutes,
+    };
+    Future<Map<String, dynamic>> acquire() async {
+      final response = await _client.rpc(
+        'acquire_booking_hold',
+        params: params,
+      );
+      return Map<String, dynamic>.from(response as Map);
+    }
 
-    return Map<String, dynamic>.from(response as Map);
+    try {
+      return await acquire();
+    } on PostgrestException catch (error) {
+      // Only this explicit trigger rejection guarantees the hold rolled back.
+      // Never replay a timeout, an ambiguous response or checkout.
+      if (error.code != '55P03' ||
+          error.message != 'CASHIER_WRITER_BUSY_RETRY') {
+        rethrow;
+      }
+      await Future<void>.delayed(
+        Duration(milliseconds: 50 + Random().nextInt(101)),
+      );
+      return acquire();
+    }
   }
 
   @override
