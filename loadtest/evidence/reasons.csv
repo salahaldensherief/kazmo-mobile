@@ -1,0 +1,234 @@
+run,step,scenario,endpoint,reason,count
+before-default,150,S2,acquire_booking_hold,200:-:Slot is already booked,30
+before-default,150,S2,create_my_booking_checkout,400:1400:CASH_ACTIVE_BOOKING_LIMIT_REACHED,1547
+before-default,150,S2,acquire_booking_hold,500:1500:CASHIER_WRITER_BUSY_RETRY,18
+before-default,150,S2,create_my_booking_checkout,500:1500:BOOKING_HOLD_EXPIRED,80
+before-default,150,S2,quote_my_booking_checkout,500:1500:BOOKING_HOLD_EXPIRED,119
+before-default,150,S1,discover_lounges,0:1000:EOF,6
+before-default,150,S3,acquire_booking_hold,200:-:Slot is temporarily held by another customer,38
+before-default,150,S3,acquire_booking_hold,200:-:Slot is already booked,1
+before-default,150,S2,acquire_booking_hold,0:1000:EOF,1
+before-default,150,S4,get_active_session_details,0:1000:EOF,1
+before-stress,25,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,30
+before-stress,25,S2,acquire_booking_hold,200:-:Slot is already booked,6
+before-stress,25,S3,acquire_booking_hold,200:-:Slot is temporarily held by another customer,24
+before-stress,25,S3,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,1
+before-stress,25,S3,acquire_booking_hold,200:-:Slot is already booked,14
+before-stress,50,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,52
+before-stress,50,S2,acquire_booking_hold,200:-:Slot is already booked,4
+before-stress,100,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,98
+before-stress,100,S2,acquire_booking_hold,200:-:Slot is already booked,10
+before-stress,200,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,33
+before-stress,200,S2,acquire_booking_hold,200:-:Slot is already booked,2
+before-stress,200,S2,acquire_booking_hold,500:55P03:CASHIER_WRITER_BUSY_RETRY,1
+before-stress,200,S4,quote_booking_extension,0:1000:EOF,25
+before-stress,200,S1,get_available_cities,0:1000:EOF,441
+before-stress,200,S1,discover_lounges,0:1000:EOF,383
+before-stress,200,S4,get_active_session_details,500:1500:An unexpected error occurred,1
+before-stress,200,S1,get_user_points_balance,0:1000:EOF,447
+before-stress,200,S1,search,0:1000:EOF,450
+before-stress,200,S2,acquire_booking_hold,0:1000:EOF,127
+before-stress,200,S1,lounge,0:1000:EOF,461
+before-stress,200,S2,create_my_booking_checkout,0:1000:EOF,4
+before-stress,200,S2,release_booking_hold,0:1000:EOF,8
+before-stress,200,S5,get_active_lounge_requests_page,0:1000:EOF,12
+before-stress,200,S5,get_lounge_live_shift_overview,0:1000:EOF,12
+before-stress,200,S1,get_room_slots_with_prices,0:1000:EOF,472
+before-stress,200,S1,promotions,0:1000:EOF,433
+before-stress,200,S4,place_canteen_order,0:1000:EOF,2
+before-stress,200,S5,get_live_bookings_with_items,0:1000:EOF,11
+before-stress,200,S4,get_active_session_details,0:1000:EOF,21
+before-stress,200,S2,quote_my_booking_checkout,0:1000:EOF,1
+before-stress,200,S1,lounge,0:1050:request timeout,14
+before-stress,200,S1,get_user_points_balance,0:1050:request timeout,6
+before-stress,200,S1,search,0:1050:request timeout,10
+before-stress,200,S1,get_room_slots_with_prices,0:1050:request timeout,3
+before-stress,200,S1,promotions,0:1050:request timeout,4
+before-stress,200,S1,discover_lounges,0:1050:request timeout,59
+before-stress,200,S2,create_my_booking_checkout,0:1050:request timeout,1
+before-stress,200,S1,get_available_cities,0:1050:request timeout,3
+before-stress,200,S2,release_booking_hold,0:1050:request timeout,1
+before-stress,200,S2,acquire_booking_hold,0:1050:request timeout,10
+before-stress,400,S1,get_user_points_balance,0:1050:request timeout,4
+before-stress,400,S1,search,0:1000:EOF,1352
+before-stress,400,S1,lounge,0:1000:EOF,1352
+before-stress,400,S1,get_room_slots_with_prices,0:1050:request timeout,8
+before-stress,400,S1,get_room_slots_with_prices,0:1000:EOF,1349
+before-stress,400,S5,get_live_bookings_with_items,0:1000:EOF,39
+before-stress,400,S5,get_active_lounge_requests_page,0:1000:EOF,42
+before-stress,400,S5,get_lounge_live_shift_overview,0:1000:EOF,40
+before-stress,400,S1,discover_lounges,0:1050:request timeout,57
+before-stress,400,S1,promotions,0:1000:EOF,1342
+before-stress,400,S1,get_available_cities,0:1000:EOF,1346
+before-stress,400,S2,acquire_booking_hold,0:1000:EOF,371
+before-stress,400,S1,get_user_points_balance,0:1000:EOF,1352
+before-stress,400,S4,get_active_session_details,0:1000:EOF,74
+before-stress,400,S4,quote_booking_extension,0:1000:EOF,78
+before-stress,400,S4,place_canteen_order,0:1000:EOF,19
+before-stress,400,S1,get_available_cities,0:1050:request timeout,9
+before-stress,400,S1,discover_lounges,0:1000:EOF,1293
+before-stress,400,S2,acquire_booking_hold,0:1050:request timeout,44
+before-stress,400,S1,promotions,0:1050:request timeout,12
+before-stress,400,S1,lounge,0:1050:request timeout,4
+before-stress,400,S1,search,0:1050:request timeout,4
+before-stress,400,S5,get_live_bookings_with_items,0:1050:request timeout,3
+before-stress,400,S4,get_active_session_details,0:1050:request timeout,4
+before-stress,400,S5,get_lounge_live_shift_overview,0:1050:request timeout,2
+before-stress,800,S2,acquire_booking_hold,0:1000:EOF,791
+before-stress,800,S1,discover_lounges,0:1000:EOF,2679
+before-stress,800,S1,promotions,0:1000:EOF,2685
+before-stress,800,S1,get_available_cities,0:1000:EOF,2680
+before-stress,800,S1,get_user_points_balance,0:1000:EOF,2680
+before-stress,800,S1,search,0:1000:EOF,2679
+before-stress,800,S1,lounge,0:1000:EOF,2677
+before-stress,800,S1,get_room_slots_with_prices,0:1000:EOF,2673
+before-stress,800,S4,get_active_session_details,0:1000:EOF,154
+before-stress,800,S4,quote_booking_extension,0:1000:EOF,157
+before-stress,800,S5,get_live_bookings_with_items,0:1000:EOF,80
+before-stress,800,S5,get_active_lounge_requests_page,0:1000:EOF,80
+before-stress,800,S5,get_lounge_live_shift_overview,0:1000:EOF,80
+before-stress,800,S4,place_canteen_order,0:1000:EOF,40
+before-stress,800,S1,get_room_slots_with_prices,0:1050:request timeout,8
+before-stress,800,S1,get_available_cities,0:1050:request timeout,14
+before-stress,800,S1,search,0:1050:request timeout,11
+before-stress,800,S1,get_user_points_balance,0:1050:request timeout,14
+before-stress,800,S4,get_active_session_details,0:1050:request timeout,4
+before-stress,800,S1,promotions,0:1050:request timeout,16
+before-stress,800,S1,discover_lounges,0:1050:request timeout,28
+before-stress,800,S1,lounge,0:1050:request timeout,8
+before-stress,800,S2,acquire_booking_hold,0:1050:request timeout,17
+before-stress,800,S4,quote_booking_extension,0:1050:request timeout,1
+before-stress,1000,S1,discover_lounges,0:1000:EOF,3352
+before-stress,1000,S2,acquire_booking_hold,0:1000:EOF,990
+before-stress,1000,S1,promotions,0:1000:EOF,3370
+before-stress,1000,S1,get_available_cities,0:1000:EOF,3374
+before-stress,1000,S1,get_user_points_balance,0:1000:EOF,3387
+before-stress,1000,S1,search,0:1000:EOF,3390
+before-stress,1000,S1,lounge,0:1000:EOF,3390
+before-stress,1000,S1,get_room_slots_with_prices,0:1000:EOF,3395
+before-stress,1000,S1,promotions,0:1050:request timeout,19
+before-stress,1000,S4,get_active_session_details,0:1000:EOF,198
+before-stress,1000,S4,quote_booking_extension,0:1000:EOF,198
+before-stress,1000,S4,place_canteen_order,0:1000:EOF,16
+before-stress,1000,S2,acquire_booking_hold,0:1050:request timeout,10
+before-stress,1000,S5,get_live_bookings_with_items,0:1000:EOF,99
+before-stress,1000,S5,get_active_lounge_requests_page,0:1000:EOF,100
+before-stress,1000,S5,get_lounge_live_shift_overview,0:1000:EOF,100
+before-stress,1000,S1,lounge,0:1050:request timeout,15
+before-stress,1000,S1,discover_lounges,0:1050:request timeout,31
+before-stress,1000,S1,get_available_cities,0:1050:request timeout,22
+before-stress,1000,S1,get_room_slots_with_prices,0:1050:request timeout,14
+before-stress,1000,S1,search,0:1050:request timeout,10
+before-stress,1000,S1,get_user_points_balance,0:1050:request timeout,9
+before-stress,1000,S4,get_active_session_details,0:1050:request timeout,2
+before-stress,1000,S5,get_live_bookings_with_items,0:1050:request timeout,1
+before-stress,1000,S4,quote_booking_extension,0:1050:request timeout,2
+after-default,150,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,1987
+after-default,150,S2,acquire_booking_hold,500:55P03:CASHIER_WRITER_BUSY_RETRY,17
+after-default,150,S2,create_my_booking_checkout,500:55P03:CASHIER_WRITER_BUSY_RETRY,1
+after-default,150,S2,acquire_booking_hold,0:1050:request timeout,1
+after-default,150,S3,acquire_booking_hold,200:-:Slot is temporarily held by another customer,2
+after-default,150,S1,discover_lounges,0:1000:EOF,1
+after-default,150,S3,acquire_booking_hold,200:-:Slot is already booked,37
+after-default,150,S2,acquire_booking_hold,200:-:Slot is already booked,30
+after-default,150,S2,create_my_booking_checkout,500:55000:BOOKING_HOLD_EXPIRED,8
+after-stress,25,S2,acquire_booking_hold,200:-:Slot is already booked,12
+after-stress,25,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,24
+after-stress,25,S3,acquire_booking_hold,200:-:Slot is temporarily held by another customer,7
+after-stress,25,S3,acquire_booking_hold,200:-:Slot is already booked,32
+after-stress,50,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,62
+after-stress,50,S2,acquire_booking_hold,200:-:Slot is already booked,6
+after-stress,100,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,99
+after-stress,100,S2,acquire_booking_hold,200:-:Slot is already booked,9
+after-stress,200,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,198
+after-stress,200,S2,acquire_booking_hold,200:-:Slot is already booked,6
+after-stress,200,S2,acquire_booking_hold,500:55P03:CASHIER_WRITER_BUSY_RETRY,2
+after-stress,400,S2,create_my_booking_checkout,400:P0001:CASH_ACTIVE_BOOKING_LIMIT_REACHED,68
+after-stress,400,S2,acquire_booking_hold,500:55P03:CASHIER_WRITER_BUSY_RETRY,4
+after-stress,400,S1,discover_lounges,0:1000:EOF,1092
+after-stress,400,S1,get_available_cities,0:1000:EOF,1119
+after-stress,400,S4,get_active_session_details,0:1000:EOF,46
+after-stress,400,S1,get_room_slots_with_prices,0:1000:EOF,1108
+after-stress,400,S1,get_user_points_balance,0:1000:EOF,1113
+after-stress,400,S1,search,0:1000:EOF,1130
+after-stress,400,S2,quote_my_booking_checkout,0:1000:EOF,10
+after-stress,400,S1,promotions,0:1000:EOF,1109
+after-stress,400,S2,release_booking_hold,0:1000:EOF,10
+after-stress,400,S2,create_my_booking_checkout,0:1000:EOF,8
+after-stress,400,S1,lounge,0:1000:EOF,1103
+after-stress,400,S2,acquire_booking_hold,0:1000:EOF,309
+after-stress,400,S5,get_live_bookings_with_items,0:1000:EOF,25
+after-stress,400,S2,acquire_booking_hold,200:-:Slot is already booked,1
+after-stress,400,S5,get_lounge_live_shift_overview,0:1000:EOF,25
+after-stress,400,S4,quote_booking_extension,0:1000:EOF,45
+after-stress,400,S4,place_canteen_order,0:1000:EOF,3
+after-stress,400,S5,get_active_lounge_requests_page,0:1000:EOF,24
+after-stress,400,S1,search,500:1500:An unexpected error occurred,5
+after-stress,400,S2,release_booking_hold,500:1500:An unexpected error occurred,1
+after-stress,400,S1,discover_lounges,500:1500:An unexpected error occurred,10
+after-stress,400,S2,acquire_booking_hold,500:1500:An unexpected error occurred,3
+after-stress,400,S1,lounge,500:1500:An unexpected error occurred,5
+after-stress,400,S1,get_room_slots_with_prices,500:1500:An unexpected error occurred,3
+after-stress,400,S1,promotions,500:1500:An unexpected error occurred,7
+after-stress,400,S1,get_available_cities,500:1500:An unexpected error occurred,5
+after-stress,400,S1,get_user_points_balance,500:1500:An unexpected error occurred,5
+after-stress,400,S1,discover_lounges,0:1050:request timeout,34
+after-stress,400,S1,promotions,0:1050:request timeout,8
+after-stress,400,S1,lounge,0:1050:request timeout,5
+after-stress,400,S1,search,0:1050:request timeout,1
+after-stress,400,S1,get_user_points_balance,0:1050:request timeout,6
+after-stress,400,S2,acquire_booking_hold,0:1050:request timeout,8
+after-stress,400,S1,get_available_cities,0:1050:request timeout,5
+after-stress,400,S1,get_room_slots_with_prices,0:1050:request timeout,1
+after-stress,800,S1,promotions,0:1000:EOF,2690
+after-stress,800,S1,get_available_cities,0:1000:EOF,2697
+after-stress,800,S1,discover_lounges,0:1000:EOF,2669
+after-stress,800,S1,get_user_points_balance,0:1000:EOF,2687
+after-stress,800,S1,search,0:1000:EOF,2695
+after-stress,800,S1,lounge,0:1000:EOF,2698
+after-stress,800,S1,get_room_slots_with_prices,0:1000:EOF,2703
+after-stress,800,S2,acquire_booking_hold,0:1000:EOF,796
+after-stress,800,S4,get_active_session_details,0:1000:EOF,155
+after-stress,800,S4,quote_booking_extension,0:1000:EOF,160
+after-stress,800,S4,place_canteen_order,0:1000:EOF,40
+after-stress,800,S5,get_live_bookings_with_items,0:1000:EOF,77
+after-stress,800,S5,get_active_lounge_requests_page,0:1000:EOF,79
+after-stress,800,S5,get_lounge_live_shift_overview,0:1000:EOF,79
+after-stress,800,S1,get_room_slots_with_prices,0:1050:request timeout,11
+after-stress,800,S1,search,0:1050:request timeout,14
+after-stress,800,S1,get_user_points_balance,0:1050:request timeout,20
+after-stress,800,S1,lounge,0:1050:request timeout,14
+after-stress,800,S1,promotions,0:1050:request timeout,20
+after-stress,800,S1,get_available_cities,0:1050:request timeout,10
+after-stress,800,S1,discover_lounges,0:1050:request timeout,36
+after-stress,800,S2,acquire_booking_hold,0:1050:request timeout,13
+after-stress,800,S4,get_active_session_details,0:1050:request timeout,7
+after-stress,800,S5,get_live_bookings_with_items,0:1050:request timeout,3
+after-stress,800,S4,place_canteen_order,0:1050:request timeout,1
+after-stress,800,S4,quote_booking_extension,0:1050:request timeout,2
+after-stress,800,S5,get_lounge_live_shift_overview,0:1050:request timeout,1
+after-stress,800,S5,get_active_lounge_requests_page,0:1050:request timeout,1
+after-stress,1000,S1,promotions,0:1000:EOF,3338
+after-stress,1000,S1,discover_lounges,0:1000:EOF,3335
+after-stress,1000,S1,get_available_cities,0:1000:EOF,3336
+after-stress,1000,S1,get_user_points_balance,0:1000:EOF,3339
+after-stress,1000,S2,acquire_booking_hold,0:1000:EOF,985
+after-stress,1000,S1,search,0:1000:EOF,3321
+after-stress,1000,S4,get_active_session_details,0:1000:EOF,200
+after-stress,1000,S1,lounge,0:1000:EOF,3329
+after-stress,1000,S4,quote_booking_extension,0:1000:EOF,200
+after-stress,1000,S1,get_room_slots_with_prices,0:1000:EOF,3318
+after-stress,1000,S5,get_live_bookings_with_items,0:1000:EOF,99
+after-stress,1000,S5,get_active_lounge_requests_page,0:1000:EOF,100
+after-stress,1000,S5,get_lounge_live_shift_overview,0:1000:EOF,99
+after-stress,1000,S4,place_canteen_order,0:1000:EOF,15
+after-stress,1000,S1,get_room_slots_with_prices,0:1050:request timeout,12
+after-stress,1000,S1,search,0:1050:request timeout,19
+after-stress,1000,S1,lounge,0:1050:request timeout,9
+after-stress,1000,S1,promotions,0:1050:request timeout,11
+after-stress,1000,S1,get_available_cities,0:1050:request timeout,9
+after-stress,1000,S1,discover_lounges,0:1050:request timeout,18
+after-stress,1000,S1,get_user_points_balance,0:1050:request timeout,6
+after-stress,1000,S5,get_live_bookings_with_items,0:1050:request timeout,1
+after-stress,1000,S2,acquire_booking_hold,0:1050:request timeout,10
+after-stress,1000,S5,get_lounge_live_shift_overview,0:1050:request timeout,1

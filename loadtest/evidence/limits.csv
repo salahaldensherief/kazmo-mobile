@@ -1,0 +1,17 @@
+run,step,db_samples,peak_db_clients,active,waiting,longest_tx_s,database_bytes,connected,join_callbacks_cumulative,failure_callbacks_cumulative,peak_observed_callbacks_per_s,first_rt_failure
+before-default,150,512,33,13,0,1.36,35042995,150,490,0,4,
+before-stress,25,30,32,4,0,0.277,35239603,25,85,0,4,
+before-stress,50,30,31,6,0,0.333,35206835,50,165,0,1,
+before-stress,100,30,31,9,0,0.436,35321523,100,325,0,2,
+before-stress,200,30,31,12,0,0.595,35747507,195,633,114,8,"1798569178887,fail,162,app_status,CHANNEL_ERROR,channel error: transport failure,158,515"
+before-stress,400,30,31,3,0,0.003,35747507,195,633,764,0,"1798569232291,fail,204,app_status,CHANNEL_ERROR,channel error: transport failure,195,633"
+before-stress,800,30,31,2,0,0.003,35747507,195,633,2064,0,"1798569292697,fail,411,app_status,CHANNEL_ERROR,channel error: transport failure,195,633"
+before-stress,1000,32,31,3,0,0.003,35747507,195,633,2714,0,"1798569352961,fail,803,app_status,CHANNEL_ERROR,channel error: transport failure,195,633"
+after-default,150,511,31,12,0,0.219,34821811,150,490,3,4,"1798581033340,fail,147,app_status,TIMED_OUT,TIMED_OUT,149,487"
+after-stress,25,30,31,3,0,0.009,35190451,25,85,0,4,
+after-stress,50,30,31,4,0,0.055,35255987,50,165,0,1,
+after-stress,100,30,31,5,0,0.069,35305139,100,325,0,2,
+after-stress,200,30,31,9,0,0.127,35665587,200,650,0,6,
+after-stress,400,30,31,10,0,0.123,35788467,200,650,650,9,"1798582000480,fail,201,app_status,CHANNEL_ERROR,channel error: transport failure,200,650"
+after-stress,800,30,31,2,0,0.004,35788467,200,650,1950,0,"1798582058816,fail,401,app_status,CHANNEL_ERROR,channel error: transport failure,200,650"
+after-stress,1000,31,31,3,0,0.011,35788467,200,650,2600,0,"1798582118956,fail,801,app_status,CHANNEL_ERROR,channel error: transport failure,200,650"
