@@ -82,7 +82,7 @@ class LoungeRoomComparison extends StatelessWidget {
                     children: facts.activities
                         .map(
                           (a) =>
-                              RoomDetailChip(label: a, themeColor: Colors.cyan),
+                              RoomDetailChip(label: a, themeColor: colors.accent),
                         )
                         .toList(),
                   ),

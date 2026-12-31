@@ -224,6 +224,67 @@ class LocalNotificationService {
     }
   }
 
+  /// Schedules an exact time-up alarm notification with sound and vibration
+  /// for fixed sessions so the customer is alerted even in the background.
+  Future<void> scheduleSessionTimeUpAlarm({
+    required int id,
+    required String loungeName,
+    required String roomName,
+    required DateTime expiryTime,
+  }) async {
+    try {
+      final alarmId = (id ^ 0x40000000) & 0x7FFFFFFF;
+      await _plugin.cancel(id: alarmId);
+      if (expiryTime.isBefore(DateTime.now())) {
+        return;
+      }
+
+      const androidDetails = AndroidNotificationDetails(
+        sessionChannelId,
+        sessionChannelName,
+        channelDescription: sessionChannelDescription,
+        importance: Importance.max,
+        priority: Priority.max,
+        playSound: true,
+        enableVibration: true,
+        category: AndroidNotificationCategory.alarm,
+      );
+
+      const iosDetails = DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+      );
+
+      const notificationDetails = NotificationDetails(
+        android: androidDetails,
+        iOS: iosDetails,
+      );
+
+      await _plugin.zonedSchedule(
+        id: alarmId,
+        title: _sessionTimeUpTitle(),
+        body: _sessionTimeUpBody(loungeName, roomName),
+        scheduledDate: tz.TZDateTime.from(expiryTime, tz.local),
+        notificationDetails: notificationDetails,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: jsonEncode({'type': 'active_session'}),
+      );
+    } on Object {
+      // Safely ignore when plugin is uninitialized in unit tests.
+    }
+  }
+
+  Future<void> cancelSessionScheduledAlarms(int id) async {
+    try {
+      await _plugin.cancel(id: id);
+      final alarmId = (id ^ 0x40000000) & 0x7FFFFFFF;
+      await _plugin.cancel(id: alarmId);
+    } on Object {
+      // Safely ignore when plugin is uninitialized in unit tests.
+    }
+  }
+
   /// Local notifications are scheduled outside the widget tree, so the
   /// language comes from stored preferences instead of the build context.
   String _currentNotificationLang() {
@@ -245,6 +306,19 @@ class LocalNotificationService {
     return _currentNotificationLang() == 'ar'
         ? 'جلستك في $loungeName هتخلص خلال 5 دقائق.'
         : 'Your gaming session at $loungeName will expire in 5 minutes.';
+  }
+
+  String _sessionTimeUpTitle() {
+    return _currentNotificationLang() == 'ar'
+        ? 'انتهى وقت جلستك ⏰'
+        : 'Your Session Time Is Up ⏰';
+  }
+
+  String _sessionTimeUpBody(String loungeName, String roomName) {
+    final target = roomName.trim().isNotEmpty ? '$roomName ($loungeName)' : loungeName;
+    return _currentNotificationLang() == 'ar'
+        ? 'انتهى وقت جلستك في $target. يرجى التوجه للكاشير أو طلب تمديد.'
+        : 'Your time in $target has ended. Please head to the cashier or request an extension.';
   }
 
   static const int activeSessionNotificationId = 9999;

@@ -7,6 +7,7 @@ enum MatchScreenStatus { initial, loading, success, failure }
 class TournamentMatchState extends Equatable {
   final MatchScreenStatus status;
   final TournamentMatchEntity? match;
+  final String? currentParticipantId;
   final int player1Score;
   final int player2Score;
   final XFile? proofFile;
@@ -19,6 +20,7 @@ class TournamentMatchState extends Equatable {
   const TournamentMatchState({
     this.status = MatchScreenStatus.initial,
     this.match,
+    this.currentParticipantId,
     this.player1Score = 0,
     this.player2Score = 0,
     this.proofFile,
@@ -32,6 +34,7 @@ class TournamentMatchState extends Equatable {
   TournamentMatchState copyWith({
     MatchScreenStatus? status,
     TournamentMatchEntity? match,
+    String? currentParticipantId,
     int? player1Score,
     int? player2Score,
     XFile? proofFile,
@@ -45,6 +48,7 @@ class TournamentMatchState extends Equatable {
     return TournamentMatchState(
       status: status ?? this.status,
       match: match ?? this.match,
+      currentParticipantId: currentParticipantId ?? this.currentParticipantId,
       player1Score: player1Score ?? this.player1Score,
       player2Score: player2Score ?? this.player2Score,
       proofFile: clearProofFile ? null : (proofFile ?? this.proofFile),
@@ -60,6 +64,7 @@ class TournamentMatchState extends Equatable {
   List<Object?> get props => [
     status,
     match,
+    currentParticipantId,
     player1Score,
     player2Score,
     proofFile?.path,

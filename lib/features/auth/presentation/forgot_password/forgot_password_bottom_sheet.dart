@@ -63,6 +63,7 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
         builder: (context, state) {
           final tokens = AppColorTokens.of(context);
           return SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,6 +141,12 @@ class ForgotPasswordBottomSheetContent extends StatelessWidget {
               onTap: () {
                 if (cubit.otpController.text.trim().length == 6) {
                   cubit.verifyOTP();
+                } else {
+                  GameHudToast.show(
+                    context,
+                    AppStrings.otpVerificationSubtitle.tr(),
+                    type: ToastType.error,
+                  );
                 }
               },
             ),

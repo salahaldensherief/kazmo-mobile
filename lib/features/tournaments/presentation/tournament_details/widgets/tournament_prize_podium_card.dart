@@ -92,15 +92,29 @@ class TournamentPrizePodiumCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: AppSpacingTokens.s4),
-          AppText(
-            text: '${prize.amount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
-            color: colors.ink,
-            variant: AppTextVariant.label,
-            fontWeight: FontWeight.w700,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+          if (prize.amount > 0) ...[
+            const SizedBox(height: AppSpacingTokens.s4),
+            AppText(
+              text:
+                  '${prize.amount.toStringAsFixed(0)} ${AppStrings.egp.tr()}',
+              color: colors.ink,
+              variant: AppTextVariant.label,
+              fontWeight: FontWeight.w700,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+          if (prize.points > 0) ...[
+            const SizedBox(height: AppSpacingTokens.s4),
+            AppText(
+              text: '+${prize.points} ${AppStrings.points.tr()}',
+              color: colors.inkSecondary,
+              variant: AppTextVariant.overline,
+              fontWeight: FontWeight.w600,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ],
       ),
     );

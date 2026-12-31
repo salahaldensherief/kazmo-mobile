@@ -130,6 +130,7 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
             buildWhen: (previous, current) =>
                 previous.status != current.status ||
                 previous.match != current.match ||
+                previous.currentParticipantId != current.currentParticipantId ||
                 previous.player1Score != current.player1Score ||
                 previous.player2Score != current.player2Score ||
                 previous.proofFile != current.proofFile ||
@@ -139,7 +140,7 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
             builder: (context, state) {
               final match = state.match;
               final roundTitle = match != null && match.roundNumber > 0
-                  ? '${AppStrings.round.tr()} ${match.roundNumber}'
+                  ? AppStrings.round.tr(args: ['${match.roundNumber}'])
                   : AppStrings.matchDetails.tr();
               final isLive = match?.status == MatchStatus.inProgress;
 
@@ -197,11 +198,20 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
     } on Object {
       currentUserId = null;
     }
-    final isPlayer1 = currentUserId != null && currentUserId == match.player1Id;
-    final isPlayer2 = currentUserId != null && currentUserId == match.player2Id;
+    final currentParticipantId = state.currentParticipantId;
+    final isPlayer1 =
+        (currentParticipantId != null &&
+            currentParticipantId == match.player1Id) ||
+        (currentUserId != null && currentUserId == match.player1Id);
+    final isPlayer2 =
+        (currentParticipantId != null &&
+            currentParticipantId == match.player2Id) ||
+        (currentUserId != null && currentUserId == match.player2Id);
     final isParticipant = isPlayer1 || isPlayer2;
     final isSubmitter =
-        currentUserId != null && currentUserId == match.submittedBy;
+        (currentUserId != null && currentUserId == match.submittedBy) ||
+        (currentParticipantId != null &&
+            currentParticipantId == match.submittedBy);
     final canConfirmOrDispute = isParticipant && !isSubmitter;
 
     final isEditable =
@@ -239,10 +249,6 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
                         ),
                       ],
                     ),
-                  ),
-                  PlaySpotStatusPill(
-                    label: AppStrings.checkedIn.tr(),
-                    tone: PlaySpotStatusTone.success,
                   ),
                 ],
               ),
@@ -335,7 +341,7 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
               const SizedBox(height: AppSpacingTokens.s8),
             ],
             AppButton(
-              variant: AppButtonVariant.primary,
+              variant: AppButtonVariant.success,
               block: true,
               loading: state.isConfirmingResult,
               content: ButtonContent(label: AppStrings.confirmResult.tr()),
@@ -346,7 +352,7 @@ class _TournamentMatchScreenState extends State<TournamentMatchScreen> {
             ),
             const SizedBox(height: AppSpacingTokens.s8),
             AppButton(
-              variant: AppButtonVariant.dangerOutline,
+              variant: AppButtonVariant.danger,
               block: true,
               loading: state.isSubmittingDispute,
               content: ButtonContent(label: AppStrings.disputeResult.tr()),

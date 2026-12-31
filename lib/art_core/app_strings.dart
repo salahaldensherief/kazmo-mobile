@@ -1,4 +1,10 @@
 class AppStrings {
+  static const String roomExtrasTitle = 'roomExtrasTitle';
+  static const String roomMenu = 'roomMenu';
+  static const String roomMenuAdded = 'roomMenuAdded';
+  static const String removeBookingRoom = 'removeBookingRoom';
+  static const String editBookingRooms = 'editBookingRooms';
+  static const String changeBookingDay = 'changeBookingDay';
   static const String cashMultiDeposit = 'cashMultiDeposit';
   static const String cashActiveLimit = 'cashActiveLimit';
   static const String cashRehab = 'cashRehab';
@@ -1266,4 +1272,21 @@ class AppStrings {
   static const String transferWhatsAppReferenceLine =
       "transferWhatsAppReferenceLine";
   static const String maxRoomsLimitReached = "maxRoomsLimitReached";
+  static const String sessionTimeUp = "sessionTimeUp";
+  static const String sessionTimeUpAlarmTitle = "sessionTimeUpAlarmTitle";
+  static const String sessionTimeUpAlarmBody = "sessionTimeUpAlarmBody";
+  static const String extensionConflictNotice = "extensionConflictNotice";
+  static const String extensionConflictMaxMinutes =
+      "extensionConflictMaxMinutes";
+  static const String extensionConflictNoMinutes = "extensionConflictNoMinutes";
+  static const String goToMyMatch = "goToMyMatch";
+  static const String tbdSlot = "tbdSlot";
+  static const String tournamentWins = "tournamentWins";
+  static const String matchDisputed = "matchDisputed";
+  static const String payAfterPlay = "payAfterPlay";
+  static const String removedFromFavorites = "removed_from_favorites";
+  static const String undo = "undo";
+  static const String otpIncomplete = "otp_incomplete";
+  static const String limitedOffer = "limitedOffer";
+  static const String maxTierReached = "maxTierReached";
 }

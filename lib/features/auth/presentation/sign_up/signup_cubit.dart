@@ -135,14 +135,25 @@ class SignupCubit extends Cubit<SignupState> {
 
   Future<void> signUpWithEmail() async {
     AppLogger.debug("SIGNUP_CUBIT: Signing up with email");
-    if (isClosed) return;
-
+    if (isClosed || state.status.isLoading) return;
+    emit(state.copyWith(status: SignupStatus.loading));
     final enteredCode = referralCodeController.text.trim();
     if (enteredCode.isNotEmpty) {
-      await sl<PreferenceManager>().savePendingReferralCode(enteredCode);
+      try {
+        await sl<PreferenceManager>().savePendingReferralCode(enteredCode);
+      } on Object {
+        if (!isClosed) {
+          emit(
+            state.copyWith(
+              status: SignupStatus.failure,
+              errorMessage: AppStrings.somethingWentWrong.tr(),
+            ),
+          );
+        }
+        return;
+      }
+      if (isClosed) return;
     }
-
-    emit(state.copyWith(status: SignupStatus.loading));
 
     final result = await _authRepository.signUpWithEmail(
       SignUpParams(
@@ -191,7 +202,7 @@ class SignupCubit extends Cubit<SignupState> {
 
   Future<void> verifySignupOTP(String otp) async {
     AppLogger.debug("SIGNUP_CUBIT: Verifying signup OTP");
-    if (isClosed) return;
+    if (isClosed || state.status.isLoading) return;
     emit(state.copyWith(status: SignupStatus.loading));
 
     final emailToUse = emailController.text.trim().isNotEmpty
@@ -239,35 +250,36 @@ class SignupCubit extends Cubit<SignupState> {
     );
   }
 
-  Future<void> resendSignupOTP() async {
+  Future<bool> resendSignupOTP() async {
+    if (isClosed || state.status.isLoading) return false;
     final email = emailController.text.trim().isNotEmpty
         ? emailController.text.trim()
         : (state.params.email ?? '');
     AppLogger.debug("SIGNUP_CUBIT: Resending signup OTP");
-    if (email.isEmpty) return;
-
+    if (email.isEmpty) return false;
+    emit(state.copyWith(status: SignupStatus.loading));
     final result = await _authRepository.resendSignupOTP(email);
-    result.fold(
+    if (isClosed) return false;
+    return result.fold(
       (failure) {
-        AppLogger.error("SIGNUP_CUBIT_ERROR (Resend OTP): ${failure.message}");
-        if (!isClosed) {
-          emit(
-            state.copyWith(
-              status: SignupStatus.failure,
-              errorMessage: failure.message,
-            ),
-          );
-        }
+        emit(
+          state.copyWith(
+            status: SignupStatus.failure,
+            errorMessage: failure.message,
+          ),
+        );
+        return false;
       },
       (_) {
-        AppLogger.debug("SIGNUP_CUBIT: Resent signup OTP successfully");
+        emit(state.copyWith(status: SignupStatus.initial));
+        return true;
       },
     );
   }
 
   Future<void> signUpWithGoogle() async {
     AppLogger.debug("SIGNUP_CUBIT: Signing up with Google");
-    if (isClosed) return;
+    if (isClosed || state.status.isLoading) return;
     emit(state.copyWith(status: SignupStatus.loading));
 
     final result = await _authRepository.signInWithGoogle();
@@ -311,7 +323,7 @@ class SignupCubit extends Cubit<SignupState> {
 
   Future<void> signUpWithFacebook() async {
     AppLogger.debug("SIGNUP_CUBIT: Signing up with Facebook");
-    if (isClosed) return;
+    if (isClosed || state.status.isLoading) return;
     emit(state.copyWith(status: SignupStatus.loading));
 
     final result = await _authRepository.signInWithFacebook();
@@ -353,7 +365,7 @@ class SignupCubit extends Cubit<SignupState> {
         ? userId
         : state.params.id;
     AppLogger.debug("SIGNUP_CUBIT: Completing profile for user: $targetUserId");
-    if (isClosed) return;
+    if (isClosed || state.status.isLoading) return;
     emit(state.copyWith(status: SignupStatus.loading));
     try {
       final result = await _authRepository.completeProfile(
@@ -391,7 +403,7 @@ class SignupCubit extends Cubit<SignupState> {
         emit(
           state.copyWith(
             status: SignupStatus.failure,
-            errorMessage: e.toString(),
+            errorMessage: AppStrings.somethingWentWrong.tr(),
           ),
         );
       }

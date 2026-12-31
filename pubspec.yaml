@@ -33,7 +33,6 @@ dependencies:
   flutter_cache_manager: ^3.4.1
   shimmer: ^4.0.0
   flutter_svg: ^2.0.10
-  smooth_page_indicator: ^3.0.0
   url_launcher: ^6.2.5
   share_plus: ^13.3.0
   flutter_tabler_icons: ^1.43.0
@@ -45,12 +44,7 @@ dependencies:
     sdk: flutter
   google_sign_in: ^7.2.0
   flutter_facebook_auth: ^7.1.6
-  webview_flutter: ^4.7.0
   image_picker: ^1.2.1
-  map_launcher: ^6.0.0
-
-  #  # Booking
-  table_calendar: ^3.1.2
 
   # Notifications
   firebase_messaging: ^16.6.0
@@ -64,7 +58,6 @@ dependencies:
   # Utils
   connectivity_plus: ^7.3.1
   package_info_plus: ^10.2.1
-  pretty_dio_logger: ^1.4.0
   logger: ^2.5.0
   http: ^1.6.0
   dartz: ^0.10.1
@@ -79,7 +72,6 @@ dependencies:
   qr_flutter: ^4.1.0
   firebase_core: ^4.14.0
   timezone: ^0.11.0
-  font_awesome_flutter: ^11.0.0
   flutter_native_splash: ^2.4.6
   live_activities: ^2.6.0
 
@@ -95,15 +87,15 @@ dev_dependencies:
 flutter_native_splash:
   color: "#F8F9FB"
   color_dark: "#0B0F17"
-  image: "assets/images/kazmo_splash_light.png"
-  image_dark: "assets/images/kazmo_splash_dark.png"
+  image: "assets/branding/kazmo_splash_wordmark_light.png"
+  image_dark: "assets/branding/kazmo_splash_wordmark_dark.png"
   fullscreen: true
 
   android_12:
     color: "#F8F9FB"
     color_dark: "#0B0F17"
-    image: "assets/images/kazmo_splash_android12_light.png"
-    image_dark: "assets/images/kazmo_splash_android12_dark.png"
+    image: "assets/branding/kazmo_splash_wordmark_android12_light.png"
+    image_dark: "assets/branding/kazmo_splash_wordmark_android12_dark.png"
 
   web: false
 

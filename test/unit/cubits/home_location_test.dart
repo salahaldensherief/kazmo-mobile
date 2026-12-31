@@ -123,6 +123,34 @@ void main() {
       verifyNever(() => pref.saveLatitude(any()));
     },
   );
+  test(
+    'refresh after travel drops Hamoul results even with a stale distance',
+    () async {
+      lat = '31.31';
+      lng = '31.15';
+      final venue = LoungeModel.fromJson({
+        'id': 'hamoul',
+        'latitude': 31.31,
+        'longitude': 31.15,
+        'distance_km': 0.486,
+      });
+      when(() => discover(any())).thenAnswer((_) async => Right([venue]));
+      await cubit.getHomeData();
+      expect(cubit.state.nearestLounges, [venue]);
+      when(
+        () => location.getCurrentLocation(),
+      ).thenAnswer((_) async => position(30.04, 31.24));
+      when(
+        () => location.getAddressFromLatLng(any(), any()),
+      ).thenAnswer((_) async => 'Cairo');
+      await cubit.refreshHome();
+      expect(cubit.state.currentAddress, 'Cairo');
+      expect(cubit.state.nearestLounges, isEmpty);
+      await cubit.selectCity('Hamoul');
+      expect(cubit.state.nearestLounges, [venue]);
+    },
+  );
+
   test('startup location selects and filters the matching city', () async {
     when(
       () => location.getCurrentLocation(),

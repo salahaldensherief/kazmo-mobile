@@ -30,10 +30,18 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     await loadUnreadCount();
   }
 
+  int _countVersion = 0;
+
   Future<void> loadUnreadCount() async {
     if (_inactive) return;
+    final version = ++_countVersion;
     final result = await _repository.getUnreadCount();
-    if (_inactive) return;
+    if (_inactive ||
+        version != _countVersion ||
+        _isMarkingAllAsRead ||
+        _inFlightMarkAsReadIds.isNotEmpty) {
+      return;
+    }
     result.fold((_) {}, (count) {
       if (!isClosed) {
         emit(state.copyWith(serverUnreadCount: count));
@@ -72,7 +80,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
     result.fold(
       (failure) {
-        if (!isClosed && !silent) {
+        if (!isClosed) {
           emit(
             state.copyWith(
               status: NotificationsStatus.error,
@@ -87,6 +95,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
           emit(
             state.copyWith(
               status: NotificationsStatus.success,
+              clearError: true,
               notifications: paginatedRes.items,
               page: paginatedRes.page,
               totalCount: paginatedRes.totalCount,
@@ -94,7 +103,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
               isLoadingMore: false,
             ),
           );
-          if (!silent && !isClosed) {
+          if (!isClosed) {
             _subscribeToNotifications();
           }
           unawaited(loadUnreadCount());
@@ -158,7 +167,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   }
 
   Future<void> refreshNotifications(String lang) async {
-    await loadNotifications(lang, silent: true);
+    await loadNotifications(lang, silent: state.notifications.isNotEmpty);
   }
 
   void _subscribeToNotifications() {
@@ -169,6 +178,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       if (lang != null) {
         final newNotification = NotificationModel.fromRawRecord(record, lang);
 
+        if (state.notifications.any((item) => item.id == newNotification.id)) {
+          return;
+        }
+        _countVersion++;
         // Add to list locally and increment server unread count (N-07)
         final updatedList = [newNotification, ...state.notifications];
         final nextUnread = newNotification.isRead
@@ -270,6 +283,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       return; // Already read, skip redundant update
     }
 
+    _countVersion++;
     _inFlightMarkAsReadIds.add(id);
 
     final previousServerUnread = state.serverUnreadCount;
@@ -284,6 +298,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
     emit(
       state.copyWith(
+        clearError: true,
         notifications: updatedList,
         serverUnreadCount: nextServerUnread,
       ),
@@ -304,7 +319,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         emit(
           state.copyWith(
             notifications: revertedList,
-            serverUnreadCount: previousServerUnread,
+            serverUnreadCount: previousServerUnread == null
+                ? null
+                : state.unreadCount + (previousServerUnread > 0 ? 1 : 0),
             errorMessage: failure.message,
           ),
         );
@@ -316,6 +333,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     if (_inactive || _isMarkingAllAsRead) return;
     if (state.unreadCount == 0) return; // Skip if all already read
 
+    _countVersion++;
     _isMarkingAllAsRead = true;
     final previousServerUnread = state.serverUnreadCount;
     final previousReadStates = {
@@ -326,7 +344,13 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         .map((n) => n.copyWith(isRead: true))
         .toList();
 
-    emit(state.copyWith(notifications: updatedList, serverUnreadCount: 0));
+    emit(
+      state.copyWith(
+        clearError: true,
+        notifications: updatedList,
+        serverUnreadCount: 0,
+      ),
+    );
 
     final result = await _repository.markAllAsRead();
     _isMarkingAllAsRead = false;
@@ -343,7 +367,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
                   ? notification
                   : notification.copyWith(isRead: previous);
             }).toList(),
-            serverUnreadCount: previousServerUnread,
+            serverUnreadCount: previousServerUnread == null
+                ? null
+                : state.unreadCount + previousServerUnread,
             errorMessage: failure.message,
           ),
         );

@@ -19,12 +19,16 @@ class CheckoutLateArrivalBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<CheckoutCubit, CheckoutState>(
       buildWhen: (previous, current) =>
-          previous.selectedMethod != current.selectedMethod,
+          previous.selectedMethod != current.selectedMethod ||
+          previous.serverQuote != current.serverQuote,
       builder: (context, state) {
         final isCash = state.selectedMethod == PaymentMethod.cash;
-        final graceMinutes = lounge.cashGracePeriodMinutes > 0
-            ? lounge.cashGracePeriodMinutes
-            : 10;
+        final serverGrace = state.serverQuote?['no_show_grace_minutes'];
+        final graceMinutes = (serverGrace is int && serverGrace > 0)
+            ? serverGrace
+            : (lounge.cashGracePeriodMinutes > 0
+                  ? lounge.cashGracePeriodMinutes
+                  : 15);
 
         return KazmoAlert(
           tone: KazmoAlertTone.warning,

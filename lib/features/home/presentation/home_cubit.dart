@@ -102,12 +102,11 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> refreshHome() async {
     _safeEmit(state.copyWith(status: HomeStatus.refreshing));
     await Future.wait([
-      _metadata.loadCities(),
+      _detectLocation(_metadata.loadCities(), refreshing: true),
       _metadata.loadPromotions(),
       _metadata.loadCategories(),
       _metadata.loadPoints(_pref.userId()),
       _tournaments.load(),
-      getHomeData(forceLoading: false),
     ]);
   }
 
@@ -151,9 +150,7 @@ class HomeCubit extends Cubit<HomeState> {
 
     // L-02: Apply search radius only when coordinates are present and no
     // explicit city filter overrides the area.
-    final effectiveRadiusKm =
-        (coordinates != null &&
-            (state.selectedCity == null || state.selectedCity!.isEmpty))
+    final effectiveRadiusKm = (coordinates != null && !_hasExplicitCity)
         ? state.searchRadiusKm
         : null;
 
@@ -209,9 +206,10 @@ class HomeCubit extends Cubit<HomeState> {
     GeoCoordinates? fetchedCoordinates,
   ) {
     _serverLoadedCoordinates = fetchedCoordinates;
+    final visible = _nearby(lounges, fetchedCoordinates);
     final updated = isLoadMore
-        ? [...state.nearestLounges, ...lounges]
-        : lounges;
+        ? [...state.nearestLounges, ...visible]
+        : visible;
     _safeEmit(
       state.copyWith(
         status: HomeStatus.success,
@@ -229,12 +227,29 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+  bool get _hasExplicitCity =>
+      _manualCitySelection && (state.selectedCity?.isNotEmpty ?? false);
+
+  List<LoungeModel> _nearby(List<LoungeModel> lounges, GeoCoordinates? origin) {
+    final radius = state.searchRadiusKm;
+    if (origin == null || radius == null || _hasExplicitCity) return lounges;
+    // Legacy discovery can omit radius support. Cached distances may refer to a previous origin.
+    return lounges.where((lounge) {
+      final point = GeoCoordinates.fromPair(lounge.lat, lounge.lng);
+      if (point != null) return origin.distanceInKilometersTo(point) <= radius;
+      return !lounge.distance.isFinite || lounge.distance <= radius;
+    }).toList();
+  }
+
   void _applyDistanceEstimates() {
     if (state.nearestLounges.isEmpty) return;
-    final lounges = _recalculate(
-      state.nearestLounges,
+    final lounges = _nearby(
+      _recalculate(
+        state.nearestLounges,
+        _location.coordinates,
+        sortByDistance: state.sortType == LoungeSortType.nearest,
+      ),
       _location.coordinates,
-      sortByDistance: state.sortType == LoungeSortType.nearest,
     );
     final next = state.copyWith(nearestLounges: lounges);
     if (next == state) return;
@@ -298,8 +313,9 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void _maybeResetManualCityOnTravel(GeoCoordinates current) {
-    if (!_manualCitySelection || _manualCityCoordinates == null) return;
-    final movedKm = _manualCityCoordinates!.distanceInKilometersTo(current);
+    final manualCoords = _manualCityCoordinates;
+    if (!_manualCitySelection || manualCoords == null) return;
+    final movedKm = manualCoords.distanceInKilometersTo(current);
     if (movedKm > _manualCityResetDistanceKm) {
       _manualCitySelection = false;
       _manualCityCoordinates = null;
@@ -308,8 +324,9 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> _detectLocation(
-    Future<List<Map<String, dynamic>>> citiesFuture,
-  ) async {
+    Future<List<Map<String, dynamic>>> citiesFuture, {
+    bool refreshing = false,
+  }) async {
     final token = ++_locationReadToken;
     final fix = await _locationService.getCurrentLocationWithStatus();
     if (isClosed || token != _locationReadToken) return;
@@ -326,6 +343,7 @@ class HomeCubit extends Cubit<HomeState> {
               _pref.getValue(CachingKey.currentAddress).trim().isNotEmpty,
         ),
       );
+      if (refreshing) await getHomeData(forceLoading: false);
       return;
     }
 
@@ -358,7 +376,9 @@ class HomeCubit extends Cubit<HomeState> {
         state.copyWith(currentAddress: address, isAddressOutdated: false),
       );
     }
-    if (moved || cityChanged) unawaited(getHomeData());
+    if (refreshing || moved || cityChanged) {
+      await getHomeData(forceLoading: !refreshing);
+    }
   }
 
   Future<void> fetchTournamentsData() => _tournaments.load();
@@ -421,7 +441,12 @@ class HomeCubit extends Cubit<HomeState> {
     String? address,
     List<Map<String, dynamic>> availableCities,
   ) {
-    if (_manualCitySelection || address == null) return false;
+    if (_manualCitySelection) return false;
+    if (address == null) {
+      final changed = state.selectedCity != null;
+      _safeEmit(state.copyWith(clearCity: true, isAddressOutdated: true));
+      return changed;
+    }
     final city = HomeCityMatcher.match(
       address,
       availableCities.map((item) => item['city']?.toString() ?? ''),

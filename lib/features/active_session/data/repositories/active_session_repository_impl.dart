@@ -10,6 +10,7 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/models/paginated_response.dart';
 import '../../../../core/utils/repository_helper.dart';
 import '../../domain/entities/active_session.dart';
+import '../../domain/entities/extension_availability.dart';
 import '../../domain/entities/order_item.dart';
 import '../../domain/entities/out_of_stock_item.dart';
 import '../../domain/entities/upsell_suggestion.dart';
@@ -86,6 +87,19 @@ class ActiveSessionRepositoryImpl
       () => _remoteDataSource.quoteExtension(
         bookingId: bookingId,
         requestedMinutes: requestedMinutes,
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, ExtensionAvailability?>> checkExtensionAvailability({
+    required String bookingId,
+    required int additionalMinutes,
+  }) async {
+    return await callRepository(
+      () => _remoteDataSource.checkExtensionAvailability(
+        bookingId: bookingId,
+        additionalMinutes: additionalMinutes,
       ),
     );
   }

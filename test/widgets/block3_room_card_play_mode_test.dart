@@ -128,7 +128,7 @@ void main() {
   });
 
   testWidgets(
-    '3a/3b KazmoRoomCard renders description, open-time label, and interactive collapsed play mode',
+    '3a/3b KazmoRoomCard keeps the description in details, open time in specs and modes interactive',
     (tester) async {
       tester.view.physicalSize = const Size(320, 860);
       tester.view.devicePixelRatio = 1;
@@ -161,8 +161,8 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text('4K screen with surround sound'), findsOneWidget);
-      expect(find.text('Open time · 120 EGP/hr'), findsOneWidget);
+      expect(find.text('4K screen with surround sound'), findsNothing);
+      expect(find.textContaining('Open time · 120 EGP/hr'), findsOneWidget);
       expect(find.text(AppStrings.singlePlay), findsOneWidget);
       expect(find.text(AppStrings.multiPlay), findsOneWidget);
 
@@ -173,7 +173,7 @@ void main() {
   );
 
   testWidgets(
-    '3b BookingActivitySelection lets player toggle play mode when room rates differ',
+    '3b BookingActivitySelection omits duplicate play mode when room rates differ',
     (tester) async {
       final cubit = _MockBookingCubit();
       final state = BookingState(
@@ -227,11 +227,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byType(PlaySpotFilterPill), findsNWidgets(2));
-      await tester.tap(find.text(AppStrings.multiPlay.tr()));
-      await tester.pumpAndSettle();
-
-      verify(() => cubit.selectPlayMode(PlayMode.multi)).called(1);
+      expect(find.byType(PlaySpotFilterPill), findsNothing);
+      verifyNever(() => cubit.selectPlayMode(PlayMode.multi));
     },
   );
 }

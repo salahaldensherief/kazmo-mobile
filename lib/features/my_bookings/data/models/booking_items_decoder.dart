@@ -2,13 +2,44 @@ class BookingItemsDecoder {
   static List<Map<String, dynamic>> decode(Map<String, dynamic> json) {
     final bookingItems = json['items'] ?? json['booking_items'];
     final orders = json['canteen_orders'];
-    return [
-      if (bookingItems is List)
-        for (final item in bookingItems.whereType<Map>()) _item(item),
-      if (orders is List)
-        for (final order in orders.whereType<Map>())
-          for (final item in _orderItems(order)) _item(item),
-    ];
+    final itemsList = <Map<String, dynamic>>[];
+
+    if (bookingItems is List) {
+      for (final item in bookingItems.whereType<Map>()) {
+        itemsList.add(_item(item));
+      }
+    }
+
+    // Mirror-subtract booking_items against canteen_orders so mirrored rows
+    // are never double-counted while legitimate repeated identical orders are preserved.
+    final mirrors = <(String, int, double), int>{};
+    (String, int, double)? keyOf(Map<String, dynamic> item) {
+      final id = item['id'] as String?;
+      if (id == null || id.isEmpty) return null;
+      return (id, item['quantity'] as int, item['total_price'] as double);
+    }
+
+    for (final item in itemsList) {
+      final key = keyOf(item);
+      if (key != null) mirrors[key] = (mirrors[key] ?? 0) + 1;
+    }
+
+    if (orders is List) {
+      for (final order in orders.whereType<Map>()) {
+        for (final item in _orderItems(order)) {
+          if (item['line_kind']?.toString() == 'combo_component') continue;
+          final normalized = _item(item);
+          final key = keyOf(normalized);
+          if (key != null && (mirrors[key] ?? 0) > 0) {
+            mirrors[key] = (mirrors[key] ?? 0) - 1;
+            continue;
+          }
+          itemsList.add(normalized);
+        }
+      }
+    }
+
+    return itemsList;
   }
 
   static Iterable<Map> _orderItems(Map order) {

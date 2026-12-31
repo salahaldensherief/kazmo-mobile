@@ -10,6 +10,7 @@ import 'package:kazmo/art_core/presentation/locale_cubit.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
+import 'package:kazmo/art_core/widgets/avatar/avatar_initials.dart';
 import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
@@ -443,17 +444,7 @@ class _HomeScrollView extends StatelessWidget {
     return clean.split(' ').first;
   }
 
-  static String _initials(String fullName) {
-    final parts = fullName
-        .trim()
-        .split(' ')
-        .where((part) => part.trim().isNotEmpty)
-        .toList();
-    if (parts.isEmpty) return '';
-    final first = parts.first.substring(0, 1);
-    final last = parts.length > 1 ? parts.last.substring(0, 1) : '';
-    return '$first$last'.toUpperCase();
-  }
+  static String _initials(String fullName) => avatarInitials(fullName);
 }
 
 class _HomeErrorView extends StatelessWidget {

@@ -40,7 +40,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     _revealController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 950),
+      duration: const Duration(milliseconds: 1750),
     );
 
     unawaited(_handleInitialization(_playReveal()));
@@ -80,10 +80,6 @@ class _SplashScreenState extends State<SplashScreen>
     }
 
     unawaited(_fetchUserLocation());
-    final minDisplayFuture = Future.wait<void>([
-      reveal,
-      Future<void>.delayed(const Duration(milliseconds: 1100)),
-    ]);
 
     final appStatusCubit = sl<AppStatusCubit>();
     final statusTypeFuture = appStatusCubit.checkAndListen().timeout(
@@ -91,8 +87,8 @@ class _SplashScreenState extends State<SplashScreen>
       onTimeout: () => AppStatusType.normal,
     );
 
-    final results = await Future.wait([minDisplayFuture, statusTypeFuture]);
-    final statusType = results[1] as AppStatusType;
+    await reveal;
+    final statusType = await statusTypeFuture;
 
     if (!mounted) return;
 

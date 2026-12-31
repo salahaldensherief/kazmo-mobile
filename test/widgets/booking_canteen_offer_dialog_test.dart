@@ -225,7 +225,15 @@ void main() {
     await tester.pumpAndSettle();
     await continueBooking(tester);
     expect(destination?.extras, [
-      {'id': 'water', 'name': 'Water', 'price': 18.0, 'quantity': 1},
+      {
+        'room_id': 'room',
+        'id': 'water',
+        'name': 'Water',
+        'name_ar': water.nameAr,
+        'name_en': water.nameEn,
+        'price': 18.0,
+        'quantity': 1,
+      },
     ]);
     expect(tester.takeException(), isNull);
   });

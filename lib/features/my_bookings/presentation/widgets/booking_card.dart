@@ -252,6 +252,14 @@ class _PaymentStatusRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final paymentStatus = booking.paymentStatus.toLowerCase();
+    final method = booking.paymentMethod?.toLowerCase();
+    final isCashPayLater =
+        method == 'cash' &&
+        (paymentStatus == 'unpaid' || paymentStatus.isEmpty) &&
+        (booking.status == BookingStatus.inProgress ||
+            booking.status == BookingStatus.upcoming ||
+            booking.status == BookingStatus.pending);
+
     final (payTone, payLabel) = switch (paymentStatus) {
       'paid' => (PlaySpotStatusTone.success, AppStrings.paid.tr()),
       'partial' || 'partially_paid' => (
@@ -263,10 +271,11 @@ class _PaymentStatusRow extends StatelessWidget {
         PlaySpotStatusTone.warning,
         AppStrings.verificationPending.tr(),
       ),
-      _ => (PlaySpotStatusTone.neutral, AppStrings.unpaid.tr()),
+      _ => isCashPayLater
+          ? (PlaySpotStatusTone.neutral, AppStrings.payAfterPlay.tr())
+          : (PlaySpotStatusTone.neutral, AppStrings.unpaid.tr()),
     };
 
-    final method = booking.paymentMethod?.toLowerCase();
     final methodLabel = switch (method) {
       'cash' => AppStrings.cashAtLounge.tr(),
       'mixed' => AppStrings.mixedPayment.tr(),
@@ -293,11 +302,6 @@ class _PaymentStatusRow extends StatelessWidget {
                 showDot: paymentStatus == 'paid' || paymentStatus == 'pending',
               ),
               PlaySpotStatusPill(label: methodLabel, tone: methodTone),
-              if (booking.isFirstBooking == true)
-                PlaySpotStatusPill(
-                  label: AppStrings.firstBooking.tr(),
-                  tone: PlaySpotStatusTone.accent,
-                ),
             ],
           ),
         ),

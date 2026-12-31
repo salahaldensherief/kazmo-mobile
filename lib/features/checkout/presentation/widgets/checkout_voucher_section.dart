@@ -134,35 +134,45 @@ class _VoucherField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
     return ValueListenableBuilder<TextEditingValue>(
       valueListenable: controller,
       builder: (context, value, _) {
         final code = value.text.trim();
+        final field = AppTextField(
+          controller: controller,
+          hint: AppStrings.checkoutVoucherCodeHint.tr(),
+          textInputType: TextInputType.visiblePassword,
+        );
+        final applyButton = AppButton(
+          variant: AppButtonVariant.soft,
+          block: textScale > 1.4,
+          content: ButtonContent(label: AppStrings.checkoutApply.tr()),
+          behavior: ButtonBehavior.tap(
+            isEnabled: code.isNotEmpty && !isBusy,
+            onTap: () => context.read<CheckoutCubit>().applyVoucher(code),
+          ),
+        );
+        if (textScale > 1.4) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              field,
+              const SizedBox(height: AppSpacingTokens.s8),
+              applyButton,
+            ],
+          );
+        }
         return Row(
           children: [
-            Expanded(
-              child: AppTextField(
-                controller: controller,
-                hint: AppStrings.checkoutVoucherCodeHint.tr(),
-                textInputType: TextInputType.visiblePassword,
-              ),
-            ),
+            Expanded(child: field),
             const SizedBox(width: AppSpacingTokens.s8),
-            SizedBox(
-              width: AppComponentTokens.voucherActionButtonWidth,
-              height: AppComponentTokens.fieldHeight,
-              child: Center(
-                child: AppButton(
-                  variant: AppButtonVariant.soft,
-                  block: true,
-                  content: ButtonContent(label: AppStrings.checkoutApply.tr()),
-                  behavior: ButtonBehavior.tap(
-                    isEnabled: code.isNotEmpty && !isBusy,
-                    onTap: () =>
-                        context.read<CheckoutCubit>().applyVoucher(code),
-                  ),
-                ),
+            ConstrainedBox(
+              constraints: const BoxConstraints(
+                minWidth: AppComponentTokens.voucherActionButtonWidth,
+                minHeight: AppComponentTokens.fieldHeight,
               ),
+              child: Center(child: applyButton),
             ),
           ],
         );

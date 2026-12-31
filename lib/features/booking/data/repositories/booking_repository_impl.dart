@@ -176,6 +176,11 @@ class BookingRepositoryImpl with RepositoryHelper implements BookingRepository {
   bool _isPriceChangedError(Object error) {
     if (error is! PostgrestException) return false;
     final code = error.code?.trim().toUpperCase() ?? '';
+    // Activity checkout uses SQLSTATE 40001 for a stale quote. Other
+    // serialization conflicts must retain their normal conflict handling.
+    if (code == '40001' && error.message.trim() == 'CHECKOUT_PRICE_CHANGED') {
+      return true;
+    }
     if (_priceChangedCodes.contains(code)) {
       return true;
     }

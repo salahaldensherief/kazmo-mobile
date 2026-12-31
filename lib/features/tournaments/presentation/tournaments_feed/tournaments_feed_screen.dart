@@ -11,7 +11,6 @@ import '../../../../art_core/theme/app_spacing_tokens.dart';
 import '../../../../art_core/widgets/buttons/app_button.dart';
 import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
 import '../../../../art_core/widgets/buttons/res/button_content.dart';
-import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
 import '../../../../art_core/widgets/chips/play_spot_filter_pill.dart';
 import '../../../../art_core/widgets/feedback/kazmo_alert.dart';
 import '../../../../art_core/widgets/layout/app_refresh_indicator.dart';
@@ -384,23 +383,6 @@ class _TournamentsFeedList extends StatelessWidget {
               const SizedBox(height: AppSpacingTokens.s12),
             ],
           ],
-          PlaySpotSurfaceCard(
-            tone: PlaySpotCardTone.subtle,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Icon(TablerIcons.info_circle, size: 18, color: tokens.ink2),
-                const SizedBox(width: AppSpacingTokens.s8),
-                Expanded(
-                  child: AppText(
-                    text: AppStrings.tournamentsAndEventsDesc.tr(),
-                    variant: AppTextVariant.caption,
-                    color: tokens.ink2,
-                  ),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );

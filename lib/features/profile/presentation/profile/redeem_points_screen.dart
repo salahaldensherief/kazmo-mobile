@@ -37,14 +37,15 @@ class RedeemPointsScreen extends StatelessWidget {
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
         if (state.status == ProfileStatus.redeemSuccess) {
-          final directCode = state.lastRedeemedVoucherCode?.trim();
-          final lastVoucher = state.myVouchers.isNotEmpty
-              ? state.myVouchers.last
-              : null;
-          final code = (directCode != null && directCode.isNotEmpty)
-              ? directCode
-              : (lastVoucher?['code']?.toString() ?? '');
-
+          final code = state.lastRedeemedVoucherCode?.trim() ?? '';
+          if (code.isEmpty) {
+            GameHudToast.show(
+              context,
+              AppStrings.rewardRedeemed.tr(),
+              type: ToastType.success,
+            );
+            return;
+          }
           AppDialog.show(
             context,
             type: AppDialogType.success,
@@ -53,7 +54,7 @@ class RedeemPointsScreen extends StatelessWidget {
             confirmText: AppStrings.copyCode.tr(),
             cancelText: AppStrings.myRewardsSnake.tr(),
             onConfirm: () {
-              if (code.isNotEmpty) {
+              if (context.mounted) {
                 Clipboard.setData(ClipboardData(text: code));
                 GameHudToast.show(
                   context,
@@ -99,6 +100,8 @@ class RedeemPointsScreen extends StatelessWidget {
                       previous.status != current.status ||
                       previous.user != current.user ||
                       previous.redemptionOptions != current.redemptionOptions ||
+                      previous.redemptionOptionsFailed !=
+                          current.redemptionOptionsFailed ||
                       previous.pointsBalance != current.pointsBalance,
                   builder: (context, state) {
                     if (state.status == ProfileStatus.loading &&
@@ -161,7 +164,14 @@ class RedeemPointsScreen extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: AppSpacingTokens.s12),
-                          if (state.redemptionOptions.isEmpty)
+                          if (state.redemptionOptions.isEmpty &&
+                              state.redemptionOptionsFailed)
+                            AppStateView.error(
+                              title: AppStrings.somethingWentWrong.tr(),
+                              onRetry: () =>
+                                  context.read<ProfileCubit>().getUserData(),
+                            )
+                          else if (state.redemptionOptions.isEmpty)
                             AppStateView.empty(
                               title: AppStrings.noRewardsAvailable.tr(),
                               icon: Icons.card_giftcard_rounded,

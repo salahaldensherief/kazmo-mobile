@@ -193,6 +193,32 @@ class TournamentsRemoteDataSourceImpl implements TournamentsRemoteDataSource {
       } on Object catch (e) {
         dev.log('[TOURNAMENTS_REMOTE] Batch prize pool fetch skipped: $e');
       }
+      try {
+        final ids = models.map((t) => t.id).toList();
+        final countsRes = await _client.rpc(
+          'get_tournament_participant_counts',
+          params: {'p_tournament_ids': ids},
+        );
+        if (countsRes is List) {
+          final countByTournament = <String, int>{};
+          for (final row in countsRes) {
+            if (row is Map) {
+              final tid = row['tournament_id']?.toString() ?? '';
+              final cnt = (row['registered_count'] as num?)?.toInt();
+              if (tid.isNotEmpty && cnt != null) {
+                countByTournament[tid] = cnt;
+              }
+            }
+          }
+          if (countByTournament.isNotEmpty) {
+            models = models
+                .map((m) => m.withRegisteredCount(countByTournament[m.id]))
+                .toList();
+          }
+        }
+      } on Object catch (e) {
+        dev.log('[TOURNAMENTS_REMOTE] Batch participant counts skipped: $e');
+      }
     }
 
     return models;
@@ -206,7 +232,23 @@ class TournamentsRemoteDataSourceImpl implements TournamentsRemoteDataSource {
           .select('*, cities:city_id(*), lounges:lounge_id(*)')
           .eq('id', tournamentId)
           .single();
-      return TournamentModel.fromJson(response);
+      var model = TournamentModel.fromJson(response);
+      try {
+        final countsRes = await _client.rpc(
+          'get_tournament_participant_counts',
+          params: {
+            'p_tournament_ids': [tournamentId],
+          },
+        );
+        if (countsRes is List && countsRes.isNotEmpty && countsRes.first is Map) {
+          final cnt = ((countsRes.first as Map)['registered_count'] as num?)
+              ?.toInt();
+          model = model.withRegisteredCount(cnt);
+        }
+      } on Object catch (e) {
+        dev.log('[TOURNAMENTS_REMOTE] Single participant count skipped: $e');
+      }
+      return model;
     } on Object catch (e) {
       dev.log('[TOURNAMENTS_REMOTE] Error in getTournamentById: $e');
       rethrow;

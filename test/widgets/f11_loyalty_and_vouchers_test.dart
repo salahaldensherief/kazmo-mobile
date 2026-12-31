@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_theme.dart';
 import 'package:kazmo/art_core/widgets/cards/kazmo_tier_card.dart';
 import 'package:kazmo/art_core/widgets/controls/kazmo_segmented_control.dart';
@@ -51,6 +52,52 @@ void main() {
       ),
     );
   }
+
+  test(
+    'a successful redemption without a code cannot reuse an old voucher',
+    () {
+      const before = ProfileState(lastRedeemedVoucherCode: 'OLD');
+      expect(
+        before
+            .copyWith(status: ProfileStatus.redeemSuccess)
+            .lastRedeemedVoucherCode,
+        isNull,
+      );
+    },
+  );
+
+  testWidgets('filtered history keeps later pages reachable', (tester) async {
+    final cubit = _MockProfileCubit();
+    when(
+      () => cubit.loadPointsHistory(refresh: any(named: 'refresh')),
+    ).thenAnswer((_) async {});
+    when(() => cubit.state).thenReturn(
+      const ProfileState(
+        status: ProfileStatus.success,
+        hasMorePointsHistory: true,
+        pointsHistory: [
+          {
+            'points': 20,
+            'type': 'booking',
+            'created_at': '2026-12-10T14:00:00Z',
+          },
+        ],
+      ),
+    );
+    await tester.pumpWidget(
+      wrap(
+        BlocProvider<ProfileCubit>.value(
+          value: cubit,
+          child: const PointsHistoryScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.redeem.tr()));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.pointsHistoryLoadMore.tr()), findsOneWidget);
+    expect(find.text(AppStrings.noPointsHistory.tr()), findsNothing);
+  });
 
   testWidgets('RedeemPointsScreen renders skeleton, empty, and reward cards', (
     tester,

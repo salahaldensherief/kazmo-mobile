@@ -83,12 +83,13 @@ class EditProfileCubit extends Cubit<EditProfileState> {
           final profileRes = await _profileRepository.getUserProfile();
           if (isClosed) return;
           profileRes.fold(
-            (_) {
+            (failure) {
               if (!isClosed) {
                 emit(
                   state.copyWith(
                     isUpdatingLocation: false,
-                    status: EditProfileStatus.locationUpdated,
+                    status: EditProfileStatus.error,
+                    errorMessage: failure.message,
                   ),
                 );
               }

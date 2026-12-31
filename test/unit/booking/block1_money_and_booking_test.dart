@@ -294,9 +294,24 @@ void main() {
         },
       );
 
-      test(
-        'unrelated error does NOT return PriceChangedFailure even if text mentions price',
-        () async {
+      for (final scenario in [
+        (
+          code: '40001',
+          message: 'CHECKOUT_PRICE_CHANGED',
+          matcher: isA<PriceChangedFailure>(),
+        ),
+        (
+          code: '40001',
+          message: 'serialization failure',
+          matcher: isA<StateConflictFailure>(),
+        ),
+        (
+          code: '22023',
+          message: 'PRICE_CHANGED mentioned in unrelated validation message',
+          matcher: isNot(isA<PriceChangedFailure>()),
+        ),
+      ]) {
+        test('checkout maps ${scenario.message}', () async {
           final remote = _MockBookingRemoteDataSource();
           final repo = BookingRepositoryImpl(remote);
 
@@ -312,11 +327,7 @@ void main() {
               transactionReference: any(named: 'transactionReference'),
             ),
           ).thenThrow(
-            const PostgrestException(
-              code: '22023',
-              message:
-                  'PRICE_CHANGED mentioned in unrelated validation message',
-            ),
+            PostgrestException(code: scenario.code, message: scenario.message),
           );
 
           final result = await repo.createBookingCheckout(
@@ -328,10 +339,10 @@ void main() {
 
           expect(result.isLeft(), isTrue);
           result.fold((failure) {
-            expect(failure, isNot(isA<PriceChangedFailure>()));
+            expect(failure, scenario.matcher);
           }, (_) => fail('Expected Left'));
-        },
-      );
+        });
+      }
     },
   );
 

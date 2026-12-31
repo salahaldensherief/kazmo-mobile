@@ -45,14 +45,18 @@ class LoungeBookingSelection extends Equatable {
   }
 
   List<Map<String, dynamic>> _extras() => [
-    for (final extra in state.extras)
-      if (extra.isAvailable && (state.selectedExtras[extra.id] ?? 0) > 0)
-        {
-          'id': extra.id,
-          'name': extra.name,
-          'price': extra.price,
-          'quantity': state.selectedExtras[extra.id],
-        },
+    for (final room in state.selectedRooms)
+      for (final extra in state.extras)
+        if (extra.isAvailable && (state.extrasFor(room.id)[extra.id] ?? 0) > 0)
+          {
+            'room_id': room.id,
+            'id': extra.id,
+            'name': extra.name,
+            'name_ar': extra.nameAr,
+            'name_en': extra.nameEn,
+            'price': extra.price,
+            'quantity': state.extrasFor(room.id)[extra.id],
+          },
   ];
 
   @override

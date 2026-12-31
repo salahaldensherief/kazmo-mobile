@@ -248,7 +248,7 @@ class _SessionCountdownText extends StatelessWidget {
         final remaining = endTime.difference(now);
         if (remaining.inSeconds <= 0) {
           return AppText(
-            text: AppStrings.overtime.tr(),
+            text: AppStrings.sessionTimeUp.tr(),
             variant: AppTextVariant.overline,
             color: subtleTextColor,
           );

@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/avatar/avatar_initials.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
@@ -173,15 +174,7 @@ class _AvatarSection extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<EditProfileCubit>();
         final name = state.user?.name ?? '';
-        final parts = name
-            .trim()
-            .split(RegExp(r'\s+'))
-            .where((p) => p.isNotEmpty)
-            .take(2)
-            .toList();
-        final initials = parts.isNotEmpty
-            ? parts.map((e) => e[0]).join().toUpperCase()
-            : 'K';
+        final initials = avatarInitials(name);
         final pickedPath = state.avatarFile?.path;
         final imageProvider = pickedPath != null && pickedPath.isNotEmpty
             ? FileImage(File(pickedPath))
@@ -192,14 +185,14 @@ class _AvatarSection extends StatelessWidget {
             GestureDetector(
               onTap: cubit.pickAvatar,
               child: KazmoAvatar(
-                size: 82,
+                size: 100,
                 tone: KazmoAvatarTone.purple,
                 initials: initials,
                 imageUrl: imageProvider == null ? state.user?.avatarUrl : null,
                 imageProvider: imageProvider,
                 badge: Container(
-                  width: 28,
-                  height: 28,
+                  width: 32,
+                  height: 32,
                   decoration: BoxDecoration(
                     color: tokens.accent,
                     shape: BoxShape.circle,
@@ -207,7 +200,7 @@ class _AvatarSection extends StatelessWidget {
                   ),
                   child: Icon(
                     Icons.camera_alt_rounded,
-                    size: 14,
+                    size: 16,
                     color: tokens.onAccent,
                   ),
                 ),

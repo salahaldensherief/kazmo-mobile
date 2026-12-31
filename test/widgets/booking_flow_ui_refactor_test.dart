@@ -1,3 +1,6 @@
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_extras_tray.dart';
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_booking_selection.dart';
+import 'package:kazmo/features/checkout/domain/services/checkout_payload_builder.dart';
 import 'package:kazmo/features/checkout/presentation/widgets/checkout_value_pair.dart';
 import 'package:kazmo/art_core/widgets/text/price_widget.dart';
 import 'package:kazmo/features/booking/presentation/widgets/booking_header.dart';
@@ -247,6 +250,94 @@ void main() {
     });
 
     tearDown(() async => cubit.close());
+
+    testWidgets(
+      'two 320dp room trays keep separate quantities through menu, payload and removal',
+      (tester) async {
+        final other = RoomModel.fromJson({...room.toJson(), 'id': 'room-2'});
+        cubit.emit(
+          cubit.state.copyWith(
+            rooms: [room, other],
+            selectedRoomIds: {room.id, other.id},
+          ),
+        );
+        await pumpApp(
+          tester,
+          BlocProvider<LoungeDetailsCubit>.value(
+            value: cubit,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  RoomExtrasTray(room: room),
+                  RoomExtrasTray(room: other),
+                ],
+              ),
+            ),
+          ),
+          locale: const Locale('ar'),
+          size: const Size(320, 844),
+          textScale: 1.6,
+        );
+        final trays = find.byType(RoomExtrasTray);
+        for (var i = 0; i < 2; i++) {
+          final plus = find
+              .descendant(
+                of: trays.at(i),
+                matching: find.byIcon(Icons.add_rounded),
+              )
+              .first;
+          await tester.ensureVisible(plus);
+          await tester.tap(plus);
+          await tester.pumpAndSettle();
+        }
+        cubit.updateExtraQuantity(coffee.id, 1, roomId: other.id);
+        await tester.pumpAndSettle();
+        expect(cubit.state.extraCount, 3);
+        expect(cubit.state.extrasTotal, 135);
+        final params = LoungeBookingSelection(cubit.state, lounge).params;
+        final checkout = CheckoutParams(
+          lounge: lounge,
+          rooms: [room, other],
+          date: DateTime(2030),
+          startTime: const TimeOfDay(hour: 12, minute: 0),
+          duration: 60,
+          originalRoomSubtotal: 200,
+          discountedRoomSubtotal: 200,
+          discountAmount: 0,
+          discountPercentage: 0,
+          addonsTotal: 135,
+          totalPrice: 335,
+          originalTotalPrice: 335,
+          addOns: params?.extras ?? [],
+        );
+        expect(CheckoutPayloadBuilder.buildExtraItems(checkout), [
+          {'room_id': room.id, 'extra_id': coffee.id, 'quantity': 1},
+          {'room_id': other.id, 'extra_id': coffee.id, 'quantity': 2},
+        ]);
+        final menu = find.text(AppStrings.roomMenu.tr()).last;
+        await tester.ensureVisible(menu);
+        await tester.tap(menu);
+        await tester.pumpAndSettle();
+        expect(find.byType(BookingCanteenPanel), findsOneWidget);
+        final minus = find
+            .descendant(
+              of: find.byType(BookingCanteenPanel),
+              matching: find.byIcon(Icons.remove_rounded),
+            )
+            .first;
+        await Scrollable.ensureVisible(tester.element(minus), alignment: .5);
+        await tester.pumpAndSettle();
+        expect(minus.hitTestable(), findsOneWidget);
+        await tester.tap(minus);
+        await tester.pumpAndSettle();
+        expect(cubit.state.extrasFor(other.id)[coffee.id], 1);
+        cubit.toggleRoomSelection(room.id);
+        expect(cubit.state.roomExtras, {
+          other.id: {coffee.id: 1},
+        });
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets(
       'displays available extras inline, supports 1-tap add/stepper, and updates live footer',
@@ -500,90 +591,125 @@ void main() {
 
   group('BookingBody & CheckoutBody hierarchy', () {
     for (final locale in [const Locale('ar'), const Locale('en')]) {
-      testWidgets(
-        'BookingBody renders Step 2 stepper and places TimeSlotGrid before DurationSelector ($locale)',
-        (tester) async {
-          final bookingCubit = MockBookingCubit();
-          final tomorrow = DateTime.now().add(const Duration(days: 1));
-          when(() => bookingCubit.state).thenReturn(
-            BookingState(
-              status: BookingStatus.success,
-              selectedDate: tomorrow,
-              startTime: const TimeOfDay(hour: 18, minute: 0),
-              durationMinutes: 60,
-              slotPrices: const [
-                RoomSlotPrice(
-                  slotStart: '18:00:00',
-                  slotEnd: '19:00:00',
-                  isAvailable: true,
-                  hourlyRate: 150,
-                  ruleType: 'standard',
-                  isPeak: false,
-                ),
+      for (final multi in [false, true]) {
+        testWidgets(
+          'Step 2 (multi=$multi) keeps independent play modes and reachable summary ($locale)',
+          (tester) async {
+            final bookingCubit = MockBookingCubit();
+            final tomorrow = DateTime.now().add(const Duration(days: 1));
+            when(() => bookingCubit.state).thenReturn(
+              BookingState(
+                status: BookingStatus.success,
+                selectedDate: tomorrow,
+                startTime: const TimeOfDay(hour: 18, minute: 0),
+                durationMinutes: 60,
+                slotPrices: const [
+                  RoomSlotPrice(
+                    slotStart: '18:00:00',
+                    slotEnd: '19:00:00',
+                    isAvailable: true,
+                    hourlyRate: 150,
+                    ruleType: 'standard',
+                    isPeak: false,
+                  ),
+                ],
+              ),
+            );
+            when(
+              () => bookingCubit.getMaxAvailableDurationMinutes(),
+            ).thenReturn(180);
+            when(() => bookingCubit.supportsOpenTime).thenReturn(false);
+            when(
+              () => bookingCubit.effectiveOpenTimeHourlyRate,
+            ).thenReturn(null);
+            when(() => bookingCubit.selectStartTime(any())).thenReturn(null);
+
+            final params = BookingDetailsParams(
+              lounge: lounge,
+              rooms: [
+                room,
+                if (multi)
+                  RoomModel.fromJson({
+                    ...room.toJson(),
+                    'id': 'other',
+                    'hourly_rate_single': 100,
+                    'hourly_rate_multi': 150,
+                  }),
               ],
-            ),
-          );
-          when(
-            () => bookingCubit.getMaxAvailableDurationMinutes(),
-          ).thenReturn(180);
-          when(() => bookingCubit.supportsOpenTime).thenReturn(false);
-          when(() => bookingCubit.effectiveOpenTimeHourlyRate).thenReturn(null);
-          when(() => bookingCubit.selectStartTime(any())).thenReturn(null);
+              selectedDate: tomorrow,
+              extras: const [],
+              playMode: 'single',
+            );
 
-          final params = BookingDetailsParams(
-            lounge: lounge,
-            rooms: [room],
-            selectedDate: tomorrow,
-            extras: const [],
-            playMode: 'single',
-          );
+            await pumpApp(
+              tester,
+              BlocProvider<BookingCubit>.value(
+                value: bookingCubit,
+                child: BookingBody(params: params),
+              ),
+              locale: locale,
+              size: const Size(320, 844),
+              textScale: 1.6,
+            );
 
-          await pumpApp(
-            tester,
-            BlocProvider<BookingCubit>.value(
-              value: bookingCubit,
-              child: BookingBody(params: params),
-            ),
-            locale: locale,
-            size: const Size(320, 844),
-            textScale: 1.6,
-          );
+            expect(find.byType(BookingFlowStepper), findsOneWidget);
+            final stepperY = tester
+                .getTopLeft(find.byType(BookingFlowStepper))
+                .dy;
+            final timeSlotY = tester.getTopLeft(find.byType(TimeSlotGrid)).dy;
+            final durationY = tester
+                .getTopLeft(find.byType(DurationSelector))
+                .dy;
 
-          expect(find.byType(BookingFlowStepper), findsOneWidget);
-          final stepperY = tester
-              .getTopLeft(find.byType(BookingFlowStepper))
-              .dy;
-          final timeSlotY = tester.getTopLeft(find.byType(TimeSlotGrid)).dy;
-          final durationY = tester.getTopLeft(find.byType(DurationSelector)).dy;
-
-          final roomsY = tester.getTopLeft(find.byType(BookingRoomsChips)).dy;
-          final headingY = tester.getTopLeft(find.byType(BookingHeader)).dy;
-          expect(stepperY, lessThan(roomsY));
-          expect(roomsY, lessThan(headingY));
-          expect(headingY, lessThan(timeSlotY));
-          expect(timeSlotY, lessThan(durationY));
-          final expand = find.text(AppStrings.bookingAllTimes.tr());
-          await tester.ensureVisible(expand);
-          await tester.tap(expand);
-          await tester.pumpAndSettle();
-          expect(find.text(AppStrings.bookingNearTime.tr()), findsOneWidget);
-          final collapse = find.text(AppStrings.bookingNearTime.tr());
-          await tester.ensureVisible(collapse);
-          await tester.tap(collapse);
-          await tester.pumpAndSettle();
-          expect(expand, findsOneWidget);
-          final summary = find.byType(BookingSessionSummary);
-          await tester.ensureVisible(summary);
-          await tester.pumpAndSettle();
-          expect(
-            tester.getBottomLeft(summary).dy,
-            lessThanOrEqualTo(
-              tester.getTopLeft(find.byType(BookingBottomBar)).dy,
-            ),
-          );
-          expect(tester.takeException(), isNull);
-        },
-      );
+            final roomsY = tester.getTopLeft(find.byType(BookingRoomsChips)).dy;
+            final headingY = tester.getTopLeft(find.byType(BookingHeader)).dy;
+            if (multi) {
+              expect(find.text(AppStrings.bookingAddRoom.tr()), findsNothing);
+              expect(find.text(AppStrings.commonTimes.tr()), findsOneWidget);
+              expect(find.text(AppStrings.multiPlay.tr()), findsNothing);
+            } else {
+              expect(find.text(AppStrings.bookingAddRoom.tr()), findsOneWidget);
+            }
+            expect(stepperY, lessThan(roomsY));
+            expect(roomsY, lessThan(headingY));
+            expect(headingY, lessThan(timeSlotY));
+            expect(timeSlotY, lessThan(durationY));
+            final expand = find.text(AppStrings.bookingAllTimes.tr());
+            await tester.ensureVisible(expand);
+            await tester.tap(expand);
+            await tester.pumpAndSettle();
+            expect(find.text(AppStrings.bookingNearTime.tr()), findsOneWidget);
+            final grid = tester.widget<GridView>(
+              find.descendant(
+                of: find.byType(TimeSlotGrid),
+                matching: find.byType(GridView),
+              ),
+            );
+            expect(
+              grid.childrenDelegate.estimatedChildCount,
+              lessThanOrEqualTo(12),
+            );
+            final collapse = find.text(AppStrings.bookingNearTime.tr());
+            await tester.ensureVisible(collapse);
+            await tester.tap(collapse);
+            await tester.pumpAndSettle();
+            expect(expand, findsOneWidget);
+            final summary = find.byType(BookingSessionSummary);
+            await Scrollable.ensureVisible(
+              tester.element(summary),
+              alignment: 1,
+            );
+            await tester.pumpAndSettle();
+            expect(
+              tester.getBottomLeft(summary).dy,
+              lessThanOrEqualTo(
+                tester.getTopLeft(find.byType(BookingBottomBar)).dy,
+              ),
+            );
+            expect(tester.takeException(), isNull);
+          },
+        );
+      }
     }
     for (final language in ['ar', 'en']) {
       testWidgets(

@@ -48,6 +48,7 @@ class CheckoutPayloadBuilder {
           item['item_id'];
 
       return <String, dynamic>{
+        if (item['room_id'] case final String roomId) 'room_id': roomId,
         'extra_id': extraId?.toString() ?? '',
         'quantity': (item['quantity'] as num?)?.toInt() ?? 1,
       };

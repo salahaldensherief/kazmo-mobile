@@ -37,7 +37,10 @@ class BookingJsonDecoder {
       roomId: json['room_id']?.toString() ?? roomData['id']?.toString(),
       loungeName: loungeData['name'] ?? '',
       loungeLocation: loungeData['location'] ?? '',
-      roomName: roomData['name_en'] ?? roomData['name'] ?? '',
+      // An occupied room can be hidden by RLS while its booking remains visible.
+      roomName: [roomData['name_en'], roomData['name'], json['room_name']]
+          .whereType<String>()
+          .firstWhere((name) => name.trim().isNotEmpty, orElse: () => ''),
       spaceType: roomData['space_types']?['label'],
       spaceTypeName: roomData['space_types']?['name'],
       controllersCount: (roomData['controllers_count'] as num?)?.toInt() ?? 0,

@@ -33,15 +33,17 @@ class BookingCardActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
+    final isLiveSession = booking.status == BookingStatus.inProgress;
     final showDirections =
-        isUpcoming || booking.mapsLink != null || booking.lat != null;
+        isUpcoming &&
+        !isLiveSession &&
+        (booking.mapsLink != null || booking.lat != null);
     final directions = DirectionsButton(
       lat: booking.lat,
       lng: booking.lng,
       isFullWidth: true,
       isPrimary: false,
     );
-    final isLiveSession = booking.status == BookingStatus.inProgress;
     final action = isLiveSession
         ? AppButton(
             variant: AppButtonVariant.primary,

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/core/error/failures.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../domain/repositories/tournaments_repository.dart';
 import '../../domain/usecases/get_tournament_details_usecase.dart';
@@ -27,10 +28,30 @@ class TournamentMatchCubit extends Cubit<TournamentMatchState> {
   }) async {
     emit(state.copyWith(status: MatchScreenStatus.loading));
 
+    String? currentUserId;
+    try {
+      currentUserId = Supabase.instance.client.auth.currentUser?.id;
+    } on Object {
+      currentUserId = null;
+    }
+
     final result = await _getTournamentDetailsUseCase.getMatchById(
       tournamentId,
       matchId,
     );
+
+    String? participantId = state.currentParticipantId;
+    if (currentUserId != null && currentUserId.isNotEmpty) {
+      final participantRes = await _repository.getUserParticipant(
+        tournamentId,
+        currentUserId,
+      );
+      participantRes.fold((_) {}, (participant) {
+        if (participant != null) {
+          participantId = participant.id;
+        }
+      });
+    }
 
     result.fold(
       (failure) {
@@ -56,6 +77,7 @@ class TournamentMatchCubit extends Cubit<TournamentMatchState> {
           state.copyWith(
             status: MatchScreenStatus.success,
             match: match,
+            currentParticipantId: participantId,
             player1Score: match.player1Score ?? 0,
             player2Score: match.player2Score ?? 0,
           ),

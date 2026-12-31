@@ -11,7 +11,6 @@ import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
 import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/features/app_status/domain/entities/app_status_entity.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -71,7 +70,6 @@ class ForceUpdateScreen extends StatelessWidget {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-                        const LogoWidget(size: KazmoLogoSize.large),
                         const SizedBox(height: AppSpacingTokens.s24),
                         Container(
                           width: 84,

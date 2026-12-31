@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:kazmo/art_core/theme/app_artwork_palette.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
@@ -79,14 +80,15 @@ class _MethodBadge extends StatelessWidget {
 
   const _MethodBadge({required this.kind});
 
-  /// Documented Vodafone Cash brand constant.
-  static const Color _vodafoneRed = Color(0xFFE60000);
-
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final (Color background, Color foreground, String label) = switch (kind) {
-      CheckoutMethodBadge.vodafoneCash => (_vodafoneRed, Colors.white, 'VF'),
+      CheckoutMethodBadge.vodafoneCash => (
+        AppArtworkPalette.vodafoneRed,
+        Colors.white,
+        'VF',
+      ),
       CheckoutMethodBadge.instaPay => (tokens.accentSoft, tokens.accent, 'IP'),
       CheckoutMethodBadge.cash => (tokens.successSoft, tokens.success, ''),
     };

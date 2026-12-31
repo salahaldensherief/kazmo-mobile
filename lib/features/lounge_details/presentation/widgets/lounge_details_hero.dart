@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
+import 'room_media.dart';
+import 'room_visual.dart';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
@@ -17,19 +20,26 @@ import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'package:kazmo/features/lounge_details/presentation/lounge_details/widgets/lounge_gallery_action.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_share.dart';
 
-/// 224 px photo hero for the lounge details screen with the back, share and
+/// Photo hero for the lounge details screen with the back, share and
 /// favourite overlay actions plus the name, hours and rating block.
 class LoungeDetailsHero extends StatelessWidget {
-  static const double height = 224;
+  static const double height = 256;
 
+  final Widget footer;
   final LoungeModel lounge;
+  final VoidCallback? onReviews;
   final String? heroTag;
 
-  const LoungeDetailsHero({super.key, required this.lounge, this.heroTag});
+  const LoungeDetailsHero({
+    super.key,
+    required this.lounge,
+    required this.footer,
+    this.onReviews,
+    this.heroTag,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
     final images = lounge.galleryImages;
     final imageUrl = images.isNotEmpty
         ? images.first
@@ -38,13 +48,21 @@ class LoungeDetailsHero extends StatelessWidget {
     final opens = lounge.opensAt.toAppTimeString(locale: localeCode).trim();
     final closes = lounge.closesAt.toAppTimeString(locale: localeCode).trim();
     final hasHours = opens.isNotEmpty && closes.isNotEmpty;
-    final location = (lounge.location ?? lounge.city ?? '').trim();
+    final location = [
+      (lounge.location ?? lounge.city ?? '').trim(),
+      lounge.getFormattedDistance(isArabic: localeCode == 'ar'),
+    ].where((s) => s.isNotEmpty).join(' · ');
     final topInset = MediaQuery.paddingOf(context).top;
     final hasOffer = lounge.isDiscountActive && lounge.discountPercentage > 0;
-    final heroHeight = height + topInset + (hasOffer ? 28.0 : 0.0);
+    final heroHeight =
+        height +
+        topInset +
+        (MediaQuery.textScalerOf(context).scale(1) > 1.3
+            ? AppSpacingTokens.s48
+            : 0);
 
     final heroPhotoStack = SizedBox(
-      height: heroHeight,
+      height: heroHeight + AppSpacingTokens.s32,
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -82,7 +100,7 @@ class LoungeDetailsHero extends StatelessWidget {
           PositionedDirectional(
             start: AppSpacingTokens.s16,
             end: AppSpacingTokens.s16,
-            bottom: hasOffer ? 42 : AppSpacingTokens.s16,
+            bottom: AppSpacingTokens.s32 + AppSpacingTokens.s8,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +116,7 @@ class LoungeDetailsHero extends StatelessWidget {
                 const SizedBox(height: AppSpacingTokens.s4),
                 AppText(
                   text: lounge.name,
-                  variant: AppTextVariant.heading,
+                  variant: AppTextVariant.display,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                   maxLines: 2,
@@ -129,26 +147,42 @@ class LoungeDetailsHero extends StatelessWidget {
                           color: Colors.white.withValues(alpha: 0.9),
                         ),
                       ),
-                    if (lounge.rating > 0) ...[
-                      Icon(Icons.star_rounded, size: 15, color: tokens.warning),
-                      const SizedBox(width: AppSpacingTokens.s4),
-                      AppText(
-                        text: lounge.rating.toStringAsFixed(1),
-                        variant: AppTextVariant.caption,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                        textDirection: TextDirection.ltr,
-                      ),
-                      if ((lounge.totalReviews ?? 0) > 0) ...[
-                        const SizedBox(width: AppSpacingTokens.s4),
-                        AppText(
-                          text: '(${lounge.totalReviews})',
-                          variant: AppTextVariant.caption,
-                          color: Colors.white.withValues(alpha: 0.78),
-                          textDirection: TextDirection.ltr,
+                    if (lounge.rating > 0)
+                      InkWell(
+                        onTap: onReviews,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minHeight: AppSpacingTokens.s48,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.star_rounded,
+                                size: 15,
+                                color: AppColorTokens.dark.warning,
+                              ),
+                              const SizedBox(width: AppSpacingTokens.s4),
+                              AppText(
+                                text: lounge.rating.toStringAsFixed(1),
+                                variant: AppTextVariant.caption,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.white,
+                                textDirection: TextDirection.ltr,
+                              ),
+                              if ((lounge.totalReviews ?? 0) > 0) ...[
+                                const SizedBox(width: AppSpacingTokens.s4),
+                                AppText(
+                                  text: '(${lounge.totalReviews})',
+                                  variant: AppTextVariant.caption,
+                                  color: Colors.white.withValues(alpha: 0.78),
+                                  textDirection: TextDirection.ltr,
+                                ),
+                              ],
+                            ],
+                          ),
                         ),
-                      ],
-                    ],
+                      ),
                   ],
                 ),
               ],
@@ -158,27 +192,63 @@ class LoungeDetailsHero extends StatelessWidget {
       ),
     );
 
-    if (!hasOffer) return heroPhotoStack;
-
-    final isArabic = localeCode == 'ar';
+    final isArabic = localeCode == "ar";
+    final colors = AppColorTokens.of(context);
     final discountTitle = lounge.getDiscountTitle(isArabic)?.trim();
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    final tint = Color.alphaBlend(
+      colors.accent.withValues(alpha: .11),
+      colors.canvas,
+    );
+    return Stack(
       children: [
         heroPhotoStack,
-        Transform.translate(
-          offset: const Offset(0, -26),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacingTokens.s16,
+        Padding(
+          padding: EdgeInsets.only(top: heroHeight - AppSpacingTokens.s4),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [tint, colors.canvas],
+                stops: const [0, .95],
+              ),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(AppRadiusTokens.heroBottom),
+              ),
+              border: Border(
+                top: BorderSide(color: colors.accent.withValues(alpha: .18)),
+              ),
+              boxShadow: [
+                AppElevationTokens.shadowBarLight.first.copyWith(
+                  color: colors.scrim.withValues(alpha: .22),
+                ),
+              ],
             ),
-            child: _HeroOfferDock(
-              percentage: lounge.discountPercentage,
-              title: (discountTitle != null && discountTitle.isNotEmpty)
-                  ? discountTitle
-                  : AppStrings.activeOffer.tr(),
-              subtitle: AppStrings.getDiscountNow.tr(
-                args: ['${lounge.discountPercentage}'],
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacingTokens.s16,
+                AppSpacingTokens.s8,
+                AppSpacingTokens.s16,
+                0,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (hasOffer) ...[
+                    const SizedBox(height: AppSpacingTokens.s8),
+                    _HeroOfferDock(
+                      percentage: lounge.discountPercentage,
+                      title: (discountTitle != null && discountTitle.isNotEmpty)
+                          ? discountTitle
+                          : AppStrings.activeOffer.tr(),
+                      subtitle: AppStrings.getDiscountNow.tr(
+                        args: ['${lounge.discountPercentage}'],
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacingTokens.s8),
+                  ],
+                  footer,
+                ],
               ),
             ),
           ),
@@ -343,18 +413,35 @@ class _HeroPhoto extends StatelessWidget {
   Widget _fallback(AppColorTokens tokens) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [tokens.surfaceRaised, tokens.live],
+        gradient: RadialGradient(
+          center: AlignmentDirectional(.65, -.1),
+          radius: .88,
+          colors: [
+            tokens.accentText,
+            tokens.accentPress,
+            AppColorTokens.dark.canvas,
+          ],
+          stops: const [0, .38, 1],
         ),
       ),
-      child: Center(
-        child: Icon(
-          Icons.nightlife_rounded,
-          size: 40,
-          color: Colors.white.withValues(alpha: 0.5),
-        ),
+      child: Stack(
+        children: [
+          PositionedDirectional(
+            end: -AppSpacingTokens.s8,
+            top: AppSpacingTokens.s32,
+            bottom: AppSpacingTokens.s48 + AppSpacingTokens.s32,
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: CustomPaint(
+                painter: _ControllerLighting(tokens),
+                child: Transform.rotate(
+                  angle: -.28,
+                  child: const RoomMedia(visual: RoomVisual.playstation),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -373,12 +460,95 @@ class _HeroScrim extends StatelessWidget {
           end: Alignment.bottomCenter,
           stops: const [0, 0.45, 1],
           colors: [
-            Colors.black.withValues(alpha: 0.16),
-            Colors.black.withValues(alpha: 0.12),
+            Colors.black.withValues(alpha: 0.4),
+            Colors.black.withValues(alpha: 0.08),
             Colors.black.withValues(alpha: 0.88),
           ],
         ),
       ),
     );
   }
+}
+
+/// Decorative lighting is confined to the fallback artwork, never venue photos.
+class _ControllerLighting extends CustomPainter {
+  const _ControllerLighting(this.colors);
+  final AppColorTokens colors;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final unit = size.shortestSide;
+    final center = size.center(Offset.zero);
+    final shadow = Rect.fromCenter(
+      center: center + Offset(0, unit * .42),
+      width: unit * .88,
+      height: unit * .13,
+    );
+    canvas.save();
+    canvas.translate(shadow.center.dx, shadow.center.dy);
+    canvas.scale(1, shadow.height / shadow.width);
+    canvas.drawCircle(
+      Offset.zero,
+      shadow.width / 2,
+      Paint()
+        ..shader =
+            RadialGradient(
+              colors: [
+                colors.scrim.withValues(alpha: .9),
+                colors.scrim.withValues(alpha: 0),
+              ],
+            ).createShader(
+              Rect.fromCircle(center: Offset.zero, radius: shadow.width / 2),
+            ),
+    );
+    canvas.restore();
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(-.35);
+    final stroke = Paint()..style = PaintingStyle.stroke;
+    for (final scale in [.56, .69, .82]) {
+      final ring = Rect.fromCenter(
+        center: Offset.zero,
+        width: unit * scale * 2,
+        height: unit * scale * 1.35,
+      );
+      stroke.shader = LinearGradient(
+        colors: [
+          colors.accent.withValues(alpha: 0),
+          colors.onAccent.withValues(alpha: .44),
+          colors.accent.withValues(alpha: .08),
+        ],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ).createShader(ring);
+      canvas.drawOval(ring, stroke);
+    }
+    for (final point in [
+      Offset(unit * .49, -unit * .18),
+      Offset(-unit * .37, -unit * .39),
+      Offset(-unit * .49, unit * .18),
+    ]) {
+      final halo = Rect.fromCircle(center: point, radius: AppSpacingTokens.s12);
+      canvas.drawCircle(
+        point,
+        halo.width / 2,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              colors.onAccent.withValues(alpha: .82),
+              colors.accent.withValues(alpha: 0),
+            ],
+          ).createShader(halo),
+      );
+      canvas.drawCircle(
+        point,
+        AppSpacingTokens.s4 / 2,
+        Paint()..color = colors.onAccent,
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_ControllerLighting oldDelegate) =>
+      colors != oldDelegate.colors;
 }

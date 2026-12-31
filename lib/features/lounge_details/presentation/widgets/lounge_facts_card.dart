@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kazmo/art_core/app_strings.dart';
-import 'package:kazmo/art_core/widgets/buttons/directions_button.dart';
 import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:kazmo/art_core/widgets/lists/kazmo_list_row.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
@@ -35,19 +34,15 @@ class LoungeFactsCard extends StatelessWidget {
           chevron: false,
           isLast: false,
         ),
-      KazmoListRow(
-        icon: Icons.near_me_outlined,
-        tone: KazmoListRowTone.accent,
-        label: AppStrings.loungeVisitSection.tr(),
-        subtitle: address.isEmpty ? null : address,
-        trailing: DirectionsButton(
-          lat: lounge.lat,
-          lng: lounge.lng,
-          compactInline: true,
+      if (address.isNotEmpty)
+        KazmoListRow(
+          icon: Icons.near_me_outlined,
+          tone: KazmoListRowTone.accent,
+          label: AppStrings.loungeVisitSection.tr(),
+          subtitle: address.isEmpty ? null : address,
+          chevron: false,
+          isLast: methods.isEmpty,
         ),
-        chevron: false,
-        isLast: methods.isEmpty,
-      ),
       if (methods.isNotEmpty)
         KazmoListRow(
           icon: Icons.account_balance_wallet_outlined,
@@ -59,6 +54,7 @@ class LoungeFactsCard extends StatelessWidget {
         ),
     ];
 
+    if (rows.isEmpty) return const SizedBox.shrink();
     return PlaySpotSurfaceCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -41,7 +41,7 @@ class _AmenityPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     return Container(
-      height: 28,
+      constraints: const BoxConstraints(minHeight: AppSpacingTokens.s32),
       padding: const EdgeInsetsDirectional.symmetric(
         horizontal: AppSpacingTokens.s12,
       ),
@@ -55,17 +55,19 @@ class _AmenityPill extends StatelessWidget {
         children: [
           Icon(
             leadingCheck ? Icons.check_rounded : _iconForAmenity(label),
-            size: 13,
-            color: leadingCheck ? tokens.success : tokens.success,
+            size: AppSpacingTokens.s16,
+            color: leadingCheck ? tokens.success : tokens.accentText,
           ),
           const SizedBox(width: AppSpacingTokens.s4),
-          AppText(
-            text: label,
-            variant: AppTextVariant.caption,
-            fontWeight: FontWeight.w600,
-            color: tokens.ink2,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          Flexible(
+            child: AppText(
+              text: label,
+              variant: AppTextVariant.caption,
+              fontWeight: FontWeight.w600,
+              color: tokens.ink2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ],
       ),
@@ -84,12 +86,19 @@ class _AmenityPill extends StatelessWidget {
       return Icons.coffee_outlined;
     }
     if (lower.contains('a/c') ||
-        lower.contains('ac') ||
+        lower == 'ac' ||
+        lower.contains('air condition') ||
         lower.contains('تكييف')) {
       return Icons.ac_unit_rounded;
     }
     if (lower.contains('park') || lower.contains('جراج')) {
       return Icons.local_parking_rounded;
+    }
+    if (lower.contains('sound') || lower.contains('صوت')) {
+      return Icons.graphic_eq_rounded;
+    }
+    if (lower.contains('screen') || lower.contains('شاشة')) {
+      return Icons.tv_rounded;
     }
     return Icons.sports_esports_outlined;
   }

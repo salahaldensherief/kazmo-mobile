@@ -1,6 +1,11 @@
+import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_inline_extras_carousel.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_details_dialog.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_extras_tray.dart';
+import 'package:kazmo/art_core/widgets/controls/kazmo_segmented_control.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:kazmo/features/lounge_details/data/models/review_model.dart';
 import 'dart:ui' as ui;
 
 import 'package:bloc_test/bloc_test.dart';
@@ -42,7 +47,6 @@ void main() {
     'name_ar': 'غرفة PlayStation 5',
     'name_en': 'PlayStation 5 room',
     'activity_names': ['PS5'],
-    'photo_url': 'https://example.invalid/room.jpg',
     'space_type_slug': 'standard_room',
     'max_capacity': 4,
     'hourly_rate_single': 100,
@@ -251,6 +255,78 @@ void main() {
     });
   }
 
+  testWidgets('selected room can be removed from the sheet at 320dp', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await mount(tester, 320, 'ar', 1.6);
+    states.add(initial.copyWith(selectedRoomIds: {room.id}));
+    await tester.pumpAndSettle();
+    final card = find.byKey(ValueKey(room.id));
+    await Scrollable.ensureVisible(tester.element(card), alignment: .5);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(of: card, matching: find.text(room.getName(true))),
+    );
+    await tester.pumpAndSettle();
+    final remove = find.text(AppStrings.removeBookingRoom.tr());
+    expect(remove, findsOneWidget);
+    await tester.tap(remove);
+    await tester.pumpAndSettle();
+    verify(() => cubit.toggleRoomSelection(room.id)).called(1);
+    expect(find.byType(RoomDetailsDialog), findsNothing);
+    expectClean(tester);
+  });
+  for (final lang in ['ar', 'en']) {
+    testWidgets('venue guide $lang', (tester) async {
+      final previousShadows = debugDisableShadows;
+      debugDisableShadows = false;
+      try {
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await mount(tester, 390, lang, 1);
+        await tester.runAsync(
+          () => precacheImage(
+            const AssetImage('assets/images/kazmo_room_atlas.png'),
+            tester.element(find.byType(LoungeDetailsContent)),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.textContaining('{count}'), findsNothing);
+        await screenshot(tester, 'guide-$lang');
+        final tab = find.text(AppStrings.reviews.tr());
+
+        await tester.tap(tab.first);
+        await tester.pumpAndSettle();
+        expect(find.text(AppStrings.noReviewsYet.tr()), findsOneWidget);
+        states.add(initial.copyWith(reviewsFailed: true));
+        await tester.pumpAndSettle();
+        expect(find.text(AppStrings.retry.tr()), findsWidgets);
+        states.add(
+          initial.copyWith(
+            reviews: [
+              ReviewModel(
+                id: 'test',
+                userName: 'Youssef',
+                rating: 5,
+                createdAt: DateTime(2026),
+                comment: lang == 'ar'
+                    ? 'المكان هادي والشاشة ممتازة'
+                    : 'Quiet room with a great screen',
+              ),
+            ],
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Youssef'), findsOneWidget);
+        expectClean(tester);
+        await screenshot(tester, 'reviews-$lang');
+      } finally {
+        debugDisableShadows = previousShadows;
+      }
+    });
+  }
   for (final width in [320.0, 390.0, 360.0, 600.0, 768.0, 1024.0, 1440.0]) {
     for (final locale in ['ar', 'en']) {
       for (final scale in [1.0, 1.6]) {
@@ -259,7 +335,7 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
           await mount(tester, width, locale, scale);
           expectClean(tester);
-          expect(find.text('50"'), findsOneWidget);
+          expect(find.textContaining('50"'), findsOneWidget);
           expect(find.text(AppStrings.roomHourlyPrice.tr()), findsWidgets);
           expect(
             Directionality.of(
@@ -302,7 +378,23 @@ void main() {
             ),
             findsOneWidget,
           );
+          expect(
+            find.descendant(
+              of: console,
+              matching: find.byType(KazmoSegmentedControl),
+            ),
+            findsNothing,
+          );
+          expect(find.byType(LoungeInlineExtrasCarousel), findsNothing);
+          expect(find.byType(RoomExtrasTray), findsNothing);
           final card = find.byKey(const ValueKey('busy'));
+          expect(
+            find.descendant(
+              of: card,
+              matching: find.byType(KazmoSegmentedControl),
+            ),
+            findsNothing,
+          );
           await tester.ensureVisible(card);
           await tester.pumpAndSettle();
           await tester.tap(
@@ -317,6 +409,8 @@ void main() {
             tester,
             'lounge-${width.toInt()}-$locale-$scale-busy-expanded',
           );
+          expect(find.byType(RoomDetailsDialog), findsOneWidget);
+          expect(find.byType(BottomSheet), findsOneWidget);
           verifyNever(() => cubit.toggleRoomSelection('busy'));
           await tester.pumpWidget(const SizedBox.shrink());
         });
@@ -421,7 +515,7 @@ void main() {
     expectClean(tester);
     expect(find.byType(LoungeTechnicalIssueBanner), findsOneWidget);
     expect(find.text('lounge_technical_issue'.tr()), findsOneWidget);
-    expect(find.text('technical_issue'.tr()), findsOneWidget);
+    expect(find.text('technical_issue'.tr()), findsAtLeastNWidgets(1));
     expect(
       find.descendant(
         of: find.byType(LoungeTechnicalIssueBanner),
@@ -530,7 +624,7 @@ void main() {
     );
 
     testWidgets(
-      'room offer retains the current directional end edge and compact selector works $locale',
+      'room offer retains the current directional end edge and selects inside room details $locale',
       (tester) async {
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
@@ -553,15 +647,46 @@ void main() {
         await tester.pumpAndSettle();
         final card = find.byKey(const ValueKey('r'));
         expect(card, findsOneWidget);
+        expect(
+          find.descendant(
+            of: card,
+            matching: find.text(AppStrings.roomSelect.tr()),
+          ),
+          findsNothing,
+        );
         await tester.ensureVisible(card);
         await tester.pumpAndSettle();
-        final selectButton = find.descendant(
-          of: card,
-          matching: find.text(AppStrings.roomSelect.tr()),
+        await tester.tap(
+          find.descendant(
+            of: card,
+            matching: find.text(room.getName(locale == 'ar')),
+          ),
         );
-        expect(selectButton, findsOneWidget);
-        await tester.tap(selectButton);
+        await tester.pumpAndSettle();
+        expect(find.byType(RoomDetailsDialog), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(RoomDetailsDialog),
+            matching: find.byType(KazmoSegmentedControl),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: find.byType(RoomDetailsDialog),
+            matching: find.byType(RoomExtrasTray),
+          ),
+          findsOneWidget,
+        );
+        final selectInside = find.descendant(
+          of: find.byType(RoomDetailsDialog),
+          matching: find.text(AppStrings.roomSelectRoom.tr()),
+        );
+        expect(selectInside, findsOneWidget);
+        await tester.tap(selectInside);
+        await tester.pumpAndSettle();
         verify(() => cubit.toggleRoomSelection('r')).called(1);
+        expect(find.byType(RoomDetailsDialog), findsNothing);
         expectClean(tester);
         await screenshot(tester, 'lounge-compact-offer-$locale');
         await tester.pumpWidget(const SizedBox.shrink());

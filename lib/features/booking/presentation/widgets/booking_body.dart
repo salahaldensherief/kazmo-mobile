@@ -57,27 +57,49 @@ class BookingBody extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const BookingFlowStepper(currentStep: 2),
+                    const SizedBox(height: AppSpacingTokens.s16),
+                    Semantics(
+                      header: true,
+                      child: AppText(
+                        text: AppStrings.selectedRooms.tr(),
+                        variant: AppTextVariant.subheading,
+                      ),
+                    ),
                     const SizedBox(height: AppSpacingTokens.s8),
                     BookingRoomsChips(rooms: params.rooms),
+                    if (params.rooms.any(
+                      (room) => room.activityOptions.isNotEmpty,
+                    )) ...[
+                      const SizedBox(height: AppSpacingTokens.s12),
+                      BookingActivitySelection(rooms: params.rooms),
+                    ],
                     const SizedBox(height: AppSpacingTokens.s24),
-                    BookingActivitySelection(
-                      rooms: params.rooms,
-                      roomPlayModes: params.roomPlayModes,
+                    BlocSelector<BookingCubit, BookingState, DateTime>(
+                      selector: (state) => state.selectedDate,
+                      builder: (_, date) => BookingHeader(selectedDate: date),
                     ),
-                    const SizedBox(height: AppSpacingTokens.s24),
-                    if (params.rooms.length > 1)
-                      AppText(
-                        text: AppStrings.commonTimes.tr(),
-                        variant: AppTextVariant.label,
-                      ),
-                    BookingHeader(selectedDate: params.selectedDate),
                     const SizedBox(height: AppSpacingTokens.s8),
+                    if (params.rooms.length > 1) ...[
+                      Semantics(
+                        header: true,
+                        child: AppText(
+                          text: AppStrings.commonTimes.tr(),
+                          variant: AppTextVariant.label,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s8),
+                    ],
                     TimeSlotGrid(
                       multiRoom: params.rooms.length > 1,
+                      onEditRooms: () => BookingRoomsChips.editSelection(
+                        context,
+                        params.rooms,
+                        null,
+                      ),
                       lounge: params.lounge,
                       focusSelection: true,
                     ),
-                    const SizedBox(height: AppSpacingTokens.s24),
+                    const Divider(height: AppSpacingTokens.s32),
                     const DurationSelector(),
                     const SizedBox(height: AppSpacingTokens.s12),
                     BookingSessionSummary(params: params),

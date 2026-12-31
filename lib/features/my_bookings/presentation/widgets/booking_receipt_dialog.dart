@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -217,7 +218,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                       const SizedBox(height: AppSpacingTokens.s8),
                       AppText(
                         text: AppStrings.receiptImageLoadError.tr(),
-                        color: Colors.white70,
+                        color: colors.onDarkSurface.withValues(alpha: 0.72),
                         variant: AppTextVariant.body,
                       ),
                     ],
@@ -229,10 +230,10 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
               top: 40,
               end: 16,
               child: CircleAvatar(
-                backgroundColor: Colors.black54,
+                backgroundColor: AppColorTokens.of(context).scrim,
                 child: IconButton(
                   tooltip: AppStrings.close.tr(),
-                  icon: const Icon(Icons.close_rounded, color: Colors.white),
+                  icon: Icon(Icons.close_rounded, color: colors.onDarkSurface),
                   onPressed: () => Navigator.pop(context),
                 ),
               ),
@@ -397,9 +398,7 @@ class _BookingReceiptDialogState extends State<BookingReceiptDialog> {
                                   vertical: AppSpacingTokens.s8,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(
-                                    0xFF0F172A,
-                                  ).withValues(alpha: 0.78),
+                                  color: AppColorTokens.of(context).scrim,
                                   borderRadius: BorderRadius.circular(999),
                                 ),
                                 child: Row(

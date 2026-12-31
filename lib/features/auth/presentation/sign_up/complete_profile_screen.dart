@@ -12,7 +12,6 @@ import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
 import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/art_core/widgets/text_field/app_text_field.dart';
@@ -86,11 +85,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       child: LanguageToggleWidget(isCompact: true),
                     ),
                     const SizedBox(height: AppSpacingTokens.s24),
-                    const LogoWidget(
-                      showWordmark: false,
-                      size: KazmoLogoSize.regular,
-                    ),
-                    const SizedBox(height: AppSpacingTokens.s16),
                     AppText(
                       text: AppStrings.completeProfile.tr(),
                       variant: AppTextVariant.heading,
@@ -110,7 +104,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       avatarFile: cubit.avatarFile,
                       imageUrl: state.params.avatarUrl,
                       onTap: cubit.pickAvatar,
-                      radius: 31,
+                      radius: 48,
                     ),
                     const SizedBox(height: AppSpacingTokens.s20),
                     PlaySpotSurfaceCard(

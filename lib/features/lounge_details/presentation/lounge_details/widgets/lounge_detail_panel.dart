@@ -54,8 +54,8 @@ class LoungeDetailPanel extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
-        tilePadding: const EdgeInsets.symmetric(horizontal: 12),
-        childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        tilePadding: const EdgeInsetsDirectional.symmetric(horizontal: 12),
+        childrenPadding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 12),
         iconColor: colors.accent,
         collapsedIconColor: colors.inkSecondary,
         leading: Container(

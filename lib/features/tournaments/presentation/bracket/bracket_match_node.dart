@@ -29,12 +29,47 @@ class BracketMatchNode extends StatelessWidget {
     final p1IsWinner = hasWinner && winnerId == match.player1Id;
     final p2IsWinner = hasWinner && winnerId == match.player2Id;
     final isLive = match.status == MatchStatus.inProgress;
+    final isPendingConfirm = match.status == MatchStatus.pendingConfirmation;
+    final isDisputed = match.status == MatchStatus.disputed;
 
-    final borderColor = isGrandFinal
+    final borderColor = isDisputed
+        ? colors.danger
+        : isPendingConfirm
+        ? colors.warning
+        : isGrandFinal
         ? colors.gold
         : isLive
         ? colors.accent
         : colors.borderStrong;
+    final showBanner = isLive || isGrandFinal || isPendingConfirm || isDisputed;
+    final bannerBg = isDisputed
+        ? colors.danger.withValues(alpha: 0.14)
+        : isPendingConfirm
+        ? colors.warning.withValues(alpha: 0.14)
+        : isGrandFinal
+        ? colors.goldSoft
+        : colors.accentSoft;
+    final bannerFg = isDisputed
+        ? colors.danger
+        : isPendingConfirm
+        ? colors.warning
+        : isGrandFinal
+        ? colors.gold
+        : (colors.isDark ? colors.secondaryAccent : colors.accent);
+    final bannerIcon = isDisputed
+        ? Icons.gavel_rounded
+        : isPendingConfirm
+        ? Icons.hourglass_top_rounded
+        : isGrandFinal
+        ? Icons.emoji_events_rounded
+        : Icons.fiber_manual_record_rounded;
+    final bannerText = isDisputed
+        ? AppStrings.matchDisputed.tr()
+        : isPendingConfirm
+        ? AppStrings.pendingConfirmation.tr()
+        : isGrandFinal
+        ? AppStrings.grandFinal.tr()
+        : AppStrings.liveNow.tr();
 
     return Material(
       color: colors.surface,
@@ -47,52 +82,42 @@ class BracketMatchNode extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: borderColor,
-              width: (isLive || isGrandFinal) ? 1.5 : 1.0,
+              width: showBanner ? 1.5 : 1.0,
             ),
             boxShadow: colors.cardShadow,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (isLive || isGrandFinal)
+              if (showBanner)
                 Container(
                   width: double.infinity,
                   padding: EdgeInsets.symmetric(
                     horizontal: AppSpacingTokens.s8,
                     vertical: AppSpacingTokens.s4,
                   ),
-                  color: isGrandFinal ? colors.goldSoft : colors.accentSoft,
+                  color: bannerBg,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            isGrandFinal
-                                ? Icons.emoji_events_rounded
-                                : Icons.fiber_manual_record_rounded,
-                            size: 11,
-                            color: isGrandFinal
-                                ? colors.gold
-                                : (colors.isDark
-                                      ? colors.secondaryAccent
-                                      : colors.accent),
-                          ),
-                          const SizedBox(width: AppSpacingTokens.s4),
-                          AppText(
-                            text: isGrandFinal
-                                ? AppStrings.grandFinal.tr()
-                                : AppStrings.liveNow.tr(),
-                            variant: AppTextVariant.overline,
-                            fontWeight: FontWeight.w700,
-                            color: isGrandFinal
-                                ? colors.gold
-                                : (colors.isDark
-                                      ? colors.secondaryAccent
-                                      : colors.accent),
-                          ),
-                        ],
+                      Flexible(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(bannerIcon, size: 11, color: bannerFg),
+                            const SizedBox(width: AppSpacingTokens.s4),
+                            Flexible(
+                              child: AppText(
+                                text: bannerText,
+                                variant: AppTextVariant.overline,
+                                fontWeight: FontWeight.w700,
+                                color: bannerFg,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       if (isLive && isGrandFinal)
                         AppText(
@@ -136,7 +161,7 @@ class BracketMatchNode extends StatelessWidget {
     final trimmed = name?.trim();
     final displayName = (trimmed != null && trimmed.isNotEmpty)
         ? trimmed
-        : (match.isBye ? AppStrings.bye.tr() : AppStrings.player.tr());
+        : (match.isBye ? AppStrings.bye.tr() : AppStrings.tbdSlot.tr());
 
     final rowBg = isWinner
         ? (isGrandFinal ? colors.goldSoft : colors.successSoft)

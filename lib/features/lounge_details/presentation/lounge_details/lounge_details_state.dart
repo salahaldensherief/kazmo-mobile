@@ -17,7 +17,30 @@ class LoungeDetailsState extends Equatable {
   final List<RoomModel> rooms;
   final List<ExtraModel> extras;
   final List<ReviewModel> reviews;
-  final Map<String, int> selectedExtras;
+  final bool reviewsFailed;
+
+  /// Empty key holds a basket browsed before the first room is selected.
+  final Map<String, Map<String, int>> roomExtras;
+  Map<String, int> extrasFor(String? id) =>
+      roomExtras[id ?? selectedRoomIds.firstOrNull ?? ''] ?? const {};
+  Map<String, int> get selectedExtras {
+    final totals = <String, int>{};
+    for (final basket in roomExtras.values) {
+      for (final item in basket.entries) {
+        totals[item.key] = (totals[item.key] ?? 0) + item.value;
+      }
+    }
+    return totals;
+  }
+
+  int get extraCount => selectedExtras.values.fold(0, (total, q) => total + q);
+  double get extrasTotal {
+    final quantities = selectedExtras;
+    return extras
+        .where((e) => e.isAvailable)
+        .fold(0.0, (total, e) => total + e.price * (quantities[e.id] ?? 0));
+  }
+
   final Set<String> selectedRoomIds;
   final DateTime? selectedDate;
   final List<String> bookedRoomIds;
@@ -41,7 +64,8 @@ class LoungeDetailsState extends Equatable {
     this.rooms = const [],
     this.extras = const [],
     this.reviews = const [],
-    this.selectedExtras = const {},
+    this.reviewsFailed = false,
+    this.roomExtras = const {},
     this.selectedRoomIds = const {},
     String? selectedRoomId,
     this.selectedDate,
@@ -80,7 +104,8 @@ class LoungeDetailsState extends Equatable {
     List<RoomModel>? rooms,
     List<ExtraModel>? extras,
     List<ReviewModel>? reviews,
-    Map<String, int>? selectedExtras,
+    bool? reviewsFailed,
+    Map<String, Map<String, int>>? roomExtras,
     Set<String>? selectedRoomIds,
     String? selectedRoomId,
     bool clearRoom = false,
@@ -107,6 +132,21 @@ class LoungeDetailsState extends Equatable {
       nextSelectedRoomIds = {selectedRoomId};
     }
 
+    final baskets = Map<String, Map<String, int>>.of(
+      roomExtras ?? this.roomExtras,
+    );
+    if (clearRoom) {
+      baskets.clear();
+    }
+    if (nextSelectedRoomIds.isNotEmpty && baskets.containsKey('')) {
+      final pending = baskets.remove('');
+      if (pending != null) baskets[nextSelectedRoomIds.first] = pending;
+    }
+    baskets.removeWhere(
+      (key, items) =>
+          items.isEmpty ||
+          (key.isNotEmpty && !nextSelectedRoomIds.contains(key)),
+    );
     return LoungeDetailsState(
       status: status ?? this.status,
       isDateLoading: isDateLoading ?? this.isDateLoading,
@@ -115,7 +155,8 @@ class LoungeDetailsState extends Equatable {
       rooms: rooms ?? this.rooms,
       extras: extras ?? this.extras,
       reviews: reviews ?? this.reviews,
-      selectedExtras: selectedExtras ?? this.selectedExtras,
+      reviewsFailed: reviewsFailed ?? this.reviewsFailed,
+      roomExtras: baskets,
       selectedRoomIds: nextSelectedRoomIds,
       selectedDate: selectedDate ?? this.selectedDate,
       bookedRoomIds: bookedRoomIds ?? this.bookedRoomIds,
@@ -190,7 +231,8 @@ class LoungeDetailsState extends Equatable {
     rooms,
     extras,
     reviews,
-    selectedExtras,
+    reviewsFailed,
+    roomExtras,
     selectedRoomIds,
     selectedDate,
     bookedRoomIds,

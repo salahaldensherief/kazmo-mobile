@@ -42,7 +42,11 @@ class KazmoAvatar extends StatelessWidget {
       KazmoAvatarTone.purple => tokens.onAccent,
       KazmoAvatarTone.photo => tokens.accent,
     };
-    final fontSize = size >= 58
+    final fontSize = size >= 92
+        ? 30.0
+        : size >= 68
+        ? 24.0
+        : size >= 58
         ? 20.0
         : size >= 44
         ? 16.0

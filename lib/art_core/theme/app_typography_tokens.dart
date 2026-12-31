@@ -11,66 +11,66 @@ abstract final class AppTypographyTokens {
   static const double arabicLineHeightDelta = 2.0;
   static const double arabicLetterSpacing = 0.0;
 
-  // ─── Display (28 / 36 / 700 — SHARED) ────────────────────────────────────
-  static const double displaySize = 28.0;
-  static const double displayLineHeight = 36.0;
+  // ─── Display (30 / 38 / 700 — SHARED) ────────────────────────────────────
+  static const double displaySize = 30.0;
+  static const double displayLineHeight = 38.0;
   static const FontWeight displayWeight = FontWeight.w700;
 
-  // ─── Heading (20 / 28 / 700 — SHARED) ────────────────────────────────────
-  static const double headingSize = 20.0;
-  static const double headingLineHeight = 28.0;
+  // ─── Heading (22 / 30 / 700 — SHARED) ────────────────────────────────────
+  static const double headingSize = 22.0;
+  static const double headingLineHeight = 30.0;
   static const FontWeight headingWeight = FontWeight.w700;
 
-  // ─── Title / Card (16 / 22 / 600 — SHARED) ───────────────────────────────
-  static const double titleSize = 16.0;
-  static const double titleLineHeight = 22.0;
+  // ─── Title / Card (17.5 / 24 / 600 — SHARED) ─────────────────────────────
+  static const double titleSize = 17.5;
+  static const double titleLineHeight = 24.0;
   static const FontWeight titleWeight = FontWeight.w600;
 
-  // ─── Subtitle (15 / 20 / 600 — DASHBOARD) ────────────────────────────────
-  static const double subtitleSize = 15.0;
-  static const double subtitleLineHeight = 20.0;
+  // ─── Subtitle (16 / 22 / 600 — DASHBOARD) ────────────────────────────────
+  static const double subtitleSize = 16.0;
+  static const double subtitleLineHeight = 22.0;
   static const FontWeight subtitleWeight = FontWeight.w600;
 
-  // ─── Body (14 / 20 / 400 — SHARED) ───────────────────────────────────────
-  static const double bodySize = 14.0;
-  static const double bodyLineHeight = 20.0;
+  // ─── Body (15 / 22 / 400 — SHARED) ───────────────────────────────────────
+  static const double bodySize = 15.0;
+  static const double bodyLineHeight = 22.0;
   static const FontWeight bodyWeight = FontWeight.w400;
 
-  // ─── Body Strong (14 / 20 / 600 — SHARED) ────────────────────────────────
-  static const double bodyStrongSize = 14.0;
-  static const double bodyStrongLineHeight = 20.0;
+  // ─── Body Strong (15 / 22 / 600 — SHARED) ────────────────────────────────
+  static const double bodyStrongSize = 15.0;
+  static const double bodyStrongLineHeight = 22.0;
   static const FontWeight bodyStrongWeight = FontWeight.w600;
 
-  // ─── Price (18 / 24 / 700 — SHARED) ──────────────────────────────────────
-  static const double priceSize = 18.0;
-  static const double priceLineHeight = 24.0;
+  // ─── Price (19.5 / 26 / 700 — SHARED) ────────────────────────────────────
+  static const double priceSize = 19.5;
+  static const double priceLineHeight = 26.0;
   static const FontWeight priceWeight = FontWeight.w700;
 
-  // ─── Label (13 / 16 / 600 — SHARED) ──────────────────────────────────────
-  static const double labelSize = 13.0;
-  static const double labelLineHeight = 16.0;
+  // ─── Label (14 / 18 / 600 — SHARED) ──────────────────────────────────────
+  static const double labelSize = 14.0;
+  static const double labelLineHeight = 18.0;
   static const FontWeight labelWeight = FontWeight.w600;
 
-  // ─── Caption (12 / 18 / 400 — SHARED) ────────────────────────────────────
-  static const double captionSize = 12.0;
-  static const double captionLineHeight = 18.0;
+  // ─── Caption (13 / 20 / 400 — SHARED) ────────────────────────────────────
+  static const double captionSize = 13.0;
+  static const double captionLineHeight = 20.0;
   static const FontWeight captionWeight = FontWeight.w400;
 
-  // ─── Overline (11 / 14 / 600 — SHARED) ───────────────────────────────────
-  static const double overlineSize = 11.0;
-  static const double overlineLineHeight = 14.0;
+  // ─── Overline (12 / 16 / 600 — SHARED) ───────────────────────────────────
+  static const double overlineSize = 12.0;
+  static const double overlineLineHeight = 16.0;
   static const FontWeight overlineWeight = FontWeight.w600;
 
-  // ─── Timer / Points Display (28 / 36 / 700 — MOBILE) ─────────────────────
-  static const double timerDisplaySize = 28.0;
-  static const double timerDisplayLineHeight = 36.0;
+  // ─── Timer / Points Display (29 / 37 / 700 — MOBILE) ─────────────────────
+  static const double timerDisplaySize = 29.0;
+  static const double timerDisplayLineHeight = 37.0;
   static const FontWeight timerDisplayWeight = FontWeight.w700;
 
   // ─── Wordmark (Orbitron 30; large 34 — SHARED) ───────────────────────────
   // Compact section headings, onboarding titles and the live session clock.
-  static const double sectionHeadingSize = 18;
-  static const double featureTitleSize = 24;
-  static const double liveClockSize = 32;
+  static const double sectionHeadingSize = 19.5;
+  static const double featureTitleSize = 25;
+  static const double liveClockSize = 33;
 
   static const double wordmarkSize = 30.0;
   static const double wordmarkLargeSize = 34.0;

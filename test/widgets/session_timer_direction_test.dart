@@ -13,11 +13,11 @@ void main() {
     await EasyLocalization.ensureInitialized();
   });
   for (final lang in ['ar', 'en']) {
-    for (final kind in ['remaining', 'overtime', 'elapsed']) {
+    for (final kind in ['remaining', 'timeUp', 'elapsed']) {
       testWidgets(
-        'native session clock $lang $kind keeps positive ordered components',
+        'native session clock $lang $kind keeps ordered components and clamps fixed expiry at 00:00:00',
         (tester) async {
-          final duration = kind == 'overtime'
+          final duration = kind == 'timeUp'
               ? -const Duration(hours: 50, minutes: 6, seconds: 43)
               : const Duration(hours: 2, minutes: 3, seconds: 4);
           await tester.pumpWidget(
@@ -48,13 +48,13 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          final clock = find.text(kind == 'overtime' ? '50:06:43' : '02:03:04');
+          final clock = find.text(kind == 'timeUp' ? '00:00:00' : '02:03:04');
           expect(clock, findsOneWidget);
           expect(tester.widget<Text>(clock).textDirection, TextDirection.ltr);
           final label = kind == 'elapsed'
               ? AppStrings.openTimeElapsed
-              : kind == 'overtime'
-              ? AppStrings.overtime
+              : kind == 'timeUp'
+              ? AppStrings.sessionTimeUp
               : AppStrings.remaining;
           expect(find.text(label.tr().toUpperCase()), findsOneWidget);
           expect(tester.takeException(), isNull);

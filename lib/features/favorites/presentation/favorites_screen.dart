@@ -64,7 +64,40 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               child: AppRefreshIndicator(
                 onRefresh: () =>
                     context.read<FavoritesCubit>().getFavoriteLounges(),
-                child: BlocBuilder<FavoritesCubit, FavoritesState>(
+                child: BlocConsumer<FavoritesCubit, FavoritesState>(
+                  listenWhen: (previous, current) =>
+                      current.removed != null ||
+                      (current.errorMessage != null &&
+                          current.status != FavoritesStatus.failure),
+                  listener: (context, state) {
+                    final removed = state.removed;
+                    final cubit = context.read<FavoritesCubit>();
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: AppText(
+                            text: removed == null
+                                ? AppStrings.somethingWentWrong.tr()
+                                : '${AppStrings.removedFromFavorites.tr()} — ${removed.name}',
+                          ),
+                          action: removed == null
+                              ? null
+                              : SnackBarAction(
+                                  label: AppStrings.undo.tr(),
+                                  onPressed: () async {
+                                    if (!cubit.isClosed &&
+                                        !cubit.isFavorite(removed.id)) {
+                                      await cubit.toggleFavorite(
+                                        removed.id,
+                                        removed,
+                                      );
+                                    }
+                                  },
+                                ),
+                        ),
+                      );
+                  },
                   buildWhen: (prev, curr) =>
                       prev.status != curr.status ||
                       prev.favoriteLounges != curr.favoriteLounges,

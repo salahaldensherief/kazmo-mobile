@@ -182,6 +182,9 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     when(() => cubit.requestExtension(any())).thenAnswer((_) async {});
+    when(
+      () => cubit.loadExtensionAvailability(any()),
+    ).thenAnswer((_) async => null);
     await mount(tester, 360, 'ar', 1.6);
     expect(find.byType(QuickActions), findsNothing);
     verifyNever(() => cubit.requestExtension(any()));

@@ -25,7 +25,6 @@ import '../widgets/tournament_details_payment_sheet.dart';
 import '../widgets/tournament_details_sticky_bar.dart';
 import 'tournament_details_cubit.dart';
 import 'tournament_details_state.dart';
-import 'widgets/tournament_prize_podium_card.dart';
 import 'widgets/tournament_prizes_tab.dart';
 
 class TournamentDetailsScreen extends StatefulWidget {
@@ -161,6 +160,10 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
                   onOpenDirections: hasDirections
                       ? () => _openVenueMap(tournament)
                       : null,
+                  onOpenMatch: (matchId) => context.pushNamed(
+                    RouterKeys.tournamentMatch,
+                    pathParameters: {'id': tournament.id, 'matchId': matchId},
+                  ),
                 ),
               ],
             );
@@ -199,26 +202,12 @@ class _TournamentDetailsScreenState extends State<TournamentDetailsScreen> {
           0,
           108,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TournamentBracketView(
-              matches: state.matches,
-              onMatchTap: (match) => context.pushNamed(
-                RouterKeys.tournamentMatch,
-                pathParameters: {'id': tournament.id, 'matchId': match.id},
-              ),
-            ),
-            if (state.prizes.isNotEmpty) ...[
-              const SizedBox(height: AppSpacingTokens.s16),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacingTokens.s16,
-                ),
-                child: TournamentPrizePodiumCard(prizes: state.prizes),
-              ),
-            ],
-          ],
+        child: TournamentBracketView(
+          matches: state.matches,
+          onMatchTap: (match) => context.pushNamed(
+            RouterKeys.tournamentMatch,
+            pathParameters: {'id': tournament.id, 'matchId': match.id},
+          ),
         ),
       ),
       _ => Padding(

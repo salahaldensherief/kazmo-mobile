@@ -62,7 +62,7 @@ class AnnouncementDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
     final img = imageUrl;
-    final hasAction = actionUrl != null && actionUrl!.isNotEmpty;
+    final hasAction = actionUrl?.trim().isNotEmpty ?? false;
 
     return Dialog(
       backgroundColor: Colors.transparent,

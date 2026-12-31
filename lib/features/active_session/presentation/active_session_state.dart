@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import '../domain/entities/active_session.dart';
+import '../domain/entities/extension_availability.dart';
 import '../domain/entities/canteen_combo.dart';
 import '../domain/entities/out_of_stock_item.dart';
 import '../domain/entities/upsell_suggestion.dart';
@@ -25,6 +26,7 @@ class ActiveSessionState extends Equatable {
   final ActionStatus orderStatus;
   final ActionStatus staffRequestStatus;
   final Map<int, double> extensionQuotes;
+  final Map<int, ExtensionAvailability> extensionAvailability;
   final String? errorMessage;
 
   const ActiveSessionState({
@@ -42,6 +44,7 @@ class ActiveSessionState extends Equatable {
     this.orderStatus = ActionStatus.initial,
     this.staffRequestStatus = ActionStatus.initial,
     this.extensionQuotes = const {},
+    this.extensionAvailability = const {},
     this.errorMessage,
   });
 
@@ -60,6 +63,7 @@ class ActiveSessionState extends Equatable {
     ActionStatus? orderStatus,
     ActionStatus? staffRequestStatus,
     Map<int, double>? extensionQuotes,
+    Map<int, ExtensionAvailability>? extensionAvailability,
     Object? errorMessage = _unchanged,
   }) {
     return ActiveSessionState(
@@ -84,6 +88,8 @@ class ActiveSessionState extends Equatable {
       orderStatus: orderStatus ?? this.orderStatus,
       staffRequestStatus: staffRequestStatus ?? this.staffRequestStatus,
       extensionQuotes: extensionQuotes ?? this.extensionQuotes,
+      extensionAvailability:
+          extensionAvailability ?? this.extensionAvailability,
       errorMessage: identical(errorMessage, _unchanged)
           ? this.errorMessage
           : errorMessage as String?,
@@ -106,6 +112,7 @@ class ActiveSessionState extends Equatable {
     orderStatus,
     staffRequestStatus,
     extensionQuotes,
+    extensionAvailability,
     errorMessage,
   ];
 }

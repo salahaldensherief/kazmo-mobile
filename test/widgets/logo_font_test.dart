@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 
 void main() {
-  testWidgets('KAZMO wordmark keeps K left of AZMO in Arabic', (tester) async {
+  testWidgets('KAZMO wordmark keeps KO left of KAZMO in Arabic', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: Directionality(
@@ -15,7 +17,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final mark = find.byKey(const ValueKey('kazmo-logo-mark'));
-    final azmo = find.text('AZMO');
+    final azmo = find.text('KAZMO');
     expect(mark, findsOneWidget);
     expect(azmo, findsOneWidget);
     expect(tester.getTopLeft(mark).dx, lessThan(tester.getTopLeft(azmo).dx));

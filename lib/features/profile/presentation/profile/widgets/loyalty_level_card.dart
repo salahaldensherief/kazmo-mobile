@@ -51,6 +51,8 @@ class LoyaltyLevelCard extends StatelessWidget {
             ? '${multiplier.toInt()}x'
             : '${multiplier.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '')}x';
 
+        final isTopTier = remaining <= 0;
+
         return KazmoTierCard(
           variant: compact
               ? KazmoTierCardVariant.compact
@@ -60,12 +62,14 @@ class LoyaltyLevelCard extends StatelessWidget {
           multiplier: multiplierText,
           points: formattedPoints,
           pointsLabel: AppStrings.points.tr(),
-          nextTierText: remaining > 0
-              ? AppStrings.nextLevelPoints.tr(args: [formattedRemaining])
-              : AppStrings.currentLevel.tr(),
+          nextTierText: isTopTier
+              ? AppStrings.maxTierReached.tr()
+              : AppStrings.nextLevelPoints.tr(args: [formattedRemaining]),
           progress: progressRatio,
-          progressLabel: '$formattedPoints / $formattedNext',
-          progressTrailingLabel: '${(progressRatio * 100).round()}%',
+          progressLabel: isTopTier ? null : '$formattedPoints / $formattedNext',
+          progressTrailingLabel: isTopTier
+              ? null
+              : '${(progressRatio * 100).round()}%',
           redeemLabel: compact ? null : AppStrings.redeemPoints.tr(),
           onRedeem: compact
               ? null

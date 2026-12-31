@@ -202,7 +202,7 @@ class _RemainingTime extends StatelessWidget {
         final remaining = endTime.difference(now);
         if (remaining.inSeconds <= 0) {
           return AppText(
-            text: AppStrings.overtime.tr(),
+            text: AppStrings.sessionTimeUp.tr(),
             variant: AppTextVariant.caption,
             color: subtle,
             maxLines: 1,

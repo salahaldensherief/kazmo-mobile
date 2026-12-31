@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../art_core/app_strings.dart';
 import '../../../../art_core/theme/app_color_tokens.dart';
@@ -83,9 +84,11 @@ class TournamentDetailsHero extends StatelessWidget {
       bottom: Radius.circular(AppRadiusTokens.heroBottom),
     );
 
-    return ClipRRect(
-      borderRadius: bottomRadius,
-      child: DecoratedBox(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: ClipRRect(
+        borderRadius: bottomRadius,
+        child: DecoratedBox(
         decoration: BoxDecoration(color: tokens.live),
         child: Stack(
           children: [
@@ -218,6 +221,7 @@ class TournamentDetailsHero extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

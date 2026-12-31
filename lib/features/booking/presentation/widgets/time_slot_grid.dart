@@ -1,6 +1,7 @@
+import 'booking_header.dart';
 import 'dart:async';
 
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,30 +29,13 @@ import 'booking_slot_availability.dart';
 import 'booking_waitlist_picker.dart';
 import 'time_slot_tile.dart';
 
-enum _TimePeriod {
-  all(AppStrings.all),
-  morning(AppStrings.morning),
-  afternoon(AppStrings.afternoon),
-  evening(AppStrings.evening);
-
-  const _TimePeriod(this.labelKey);
-
-  final String labelKey;
-
-  bool matches(TimeOfDay time) => switch (this) {
-    _TimePeriod.all => true,
-    _TimePeriod.morning => time.hour >= 6 && time.hour < 16,
-    _TimePeriod.afternoon => time.hour >= 16 && time.hour < 22,
-    _TimePeriod.evening => time.hour >= 22 || time.hour < 6,
-  };
-}
-
 /// Period filters plus the three-column slot grid, or the day-full empty state.
 class TimeSlotGrid extends StatefulWidget {
   final LoungeModel lounge;
   final DateTime? nowInstant;
   final bool focusSelection;
   final bool multiRoom;
+  final VoidCallback? onEditRooms;
 
   const TimeSlotGrid({
     super.key,
@@ -59,6 +43,7 @@ class TimeSlotGrid extends StatefulWidget {
     this.nowInstant,
     this.focusSelection = false,
     this.multiRoom = false,
+    this.onEditRooms,
   });
 
   @override
@@ -66,7 +51,8 @@ class TimeSlotGrid extends StatefulWidget {
 }
 
 class _TimeSlotGridState extends State<TimeSlotGrid> {
-  _TimePeriod _period = _TimePeriod.all;
+  static const _groupSize = 12;
+  (DateTime, TimeOfDay)? _group;
   final Set<String> _waitlistedSlotKeys = {};
   bool _waitlistBusy = false;
   bool _expanded = false;
@@ -87,6 +73,7 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
           previous.slotPrices != current.slotPrices ||
           previous.startTime != current.startTime ||
           previous.durationMinutes != current.durationMinutes ||
+          previous.isOpenTime != current.isOpenTime ||
           previous.selectedDate != current.selectedDate,
       builder: (context, state) {
         if (state.status == BookingStatus.loading &&
@@ -136,27 +123,43 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
                     ? AppStrings.commonEmpty
                     : AppStrings.bookingNoSlotsBody,
                 icon: Icons.event_busy_rounded,
-                actionLabel: bookedSlots.isEmpty
+                actionLabel: widget.multiRoom
+                    ? AppStrings.changeBookingDay
+                    : bookedSlots.isEmpty
                     ? null
                     : AppStrings.bookingJoinWaitlist,
-                onAction: bookedSlots.isEmpty
+                onAction: widget.multiRoom
+                    ? () => BookingHeader.pickDay(context)
+                    : bookedSlots.isEmpty
                     ? null
                     : () => _openWaitlistPicker(context, bookedSlots),
               ),
+              if (widget.multiRoom)
+                AppButton(
+                  variant: AppButtonVariant.secondary,
+                  content: ButtonContent(
+                    label: AppStrings.editBookingRooms.tr(),
+                  ),
+                  behavior: ButtonBehavior.tap(
+                    onTap:
+                        widget.onEditRooms ??
+                        () => Navigator.of(context).maybePop(),
+                  ),
+                ),
             ],
           );
         }
 
-        final periods = _TimePeriod.values
-            .where(
-              (period) =>
-                  period == _TimePeriod.all || slots.any(period.matches),
-            )
-            .toList(growable: false);
-        final activePeriod = periods.contains(_period)
-            ? _period
-            : _TimePeriod.all;
         final startTime = state.startTime;
+        final selectedRange = startTime == null
+            ? ''
+            : state.isOpenTime
+            ? BookingDateTimeFormat.timeOfDay(context, startTime)
+            : BookingDateTimeFormat.range(
+                context,
+                startTime,
+                state.durationMinutes,
+              );
         final selectedIndex =
             widget.focusSelection &&
                 startTime != null &&
@@ -170,17 +173,33 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
         final first = focused
             ? (selectedIndex - 2).clamp(0, slots.length - nearbyCount)
             : 0;
+        final firstAvailable = slots.indexWhere(
+          (slot) =>
+              bookableSlots.contains(slot) &&
+              !BookingSlotAvailability.isBooked(state, slot),
+        );
+        final chosen = _group;
+        final requested = chosen != null && chosen.$1 == state.selectedDate
+            ? slots.indexOf(chosen.$2)
+            : -1;
+        final anchor = requested >= 0
+            ? requested
+            : selectedIndex >= 0
+            ? selectedIndex
+            : firstAvailable < 0
+            ? 0
+            : firstAvailable;
+        final groupStart = anchor ~/ _groupSize * _groupSize;
         final visibleSlots = focused
             ? slots.sublist(first, first + nearbyCount)
-            : _visibleSlots(slots, activePeriod);
+            : slots.skip(groupStart).take(_groupSize).toList(growable: false);
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (focused && startTime != null)
               _SelectedSlotCaption(
-                label:
-                    '${AppStrings.slotSelected.tr()} · ${BookingDateTimeFormat.timeOfDay(context, startTime)}',
+                label: '${AppStrings.slotSelected.tr()} · $selectedRange',
               )
             else
               _SectionHeader(availableCount: availableCount),
@@ -193,13 +212,26 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
               ),
             ],
             const SizedBox(height: AppSpacingTokens.s8),
-            if (!focused)
-              _PeriodFilters(
-                periods: periods,
-                selected: activePeriod,
-                onSelected: (period) => setState(() => _period = period),
+            if (!focused && slots.length > _groupSize) ...[
+              Wrap(
+                spacing: AppSpacingTokens.s8,
+                runSpacing: AppSpacingTokens.s4,
+                children: [
+                  for (var i = 0; i < slots.length; i += _groupSize)
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: PlaySpotFilterPill(
+                        label: _groupLabel(context, slots, i),
+                        selected: i == groupStart,
+                        onTap: () => setState(
+                          () => _group = (state.selectedDate, slots[i]),
+                        ),
+                      ),
+                    ),
+                ],
               ),
-            const SizedBox(height: AppSpacingTokens.s8),
+              const SizedBox(height: AppSpacingTokens.s8),
+            ],
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -266,7 +298,7 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
                               slot) {
                         setState(() {
                           _expanded = false;
-                          _period = _TimePeriod.all;
+                          _group = null;
                         });
                       }
                     }
@@ -294,7 +326,7 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
                 behavior: ButtonBehavior.tap(
                   onTap: () => setState(() {
                     _expanded = focused;
-                    _period = _TimePeriod.all;
+                    _group = null;
                   }),
                 ),
               ),
@@ -304,7 +336,7 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
               _SelectedSlotCaption(
                 label:
                     '${AppStrings.slotSelected.tr()} · '
-                    '${BookingDateTimeFormat.timeOfDay(context, startTime)}',
+                    '$selectedRange',
               ),
             ],
           ],
@@ -313,10 +345,12 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
     );
   }
 
-  List<TimeOfDay> _visibleSlots(List<TimeOfDay> slots, _TimePeriod period) {
-    if (period == _TimePeriod.all) return slots;
-    final filtered = slots.where(period.matches).toList(growable: false);
-    return filtered.isEmpty ? slots : filtered;
+  String _groupLabel(BuildContext context, List<TimeOfDay> slots, int index) {
+    final end = (index + _groupSize - 1).clamp(index, slots.length - 1);
+    final start = BookingDateTimeFormat.timeOfDay(context, slots[index]);
+    return index == end
+        ? start
+        : '$start – ${BookingDateTimeFormat.timeOfDay(context, slots[end])}';
   }
 
   Future<void> _openWaitlistPicker(
@@ -437,38 +471,6 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-class _PeriodFilters extends StatelessWidget {
-  final List<_TimePeriod> periods;
-  final _TimePeriod selected;
-  final ValueChanged<_TimePeriod> onSelected;
-
-  const _PeriodFilters({
-    required this.periods,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    if (periods.length < 2) return const SizedBox.shrink();
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          for (var index = 0; index < periods.length; index++) ...[
-            if (index > 0) const SizedBox(width: AppSpacingTokens.s8),
-            PlaySpotFilterPill(
-              label: periods[index].labelKey.tr(),
-              selected: selected == periods[index],
-              onTap: () => onSelected(periods[index]),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
 class _SelectedSlotCaption extends StatelessWidget {
   final String label;
 
@@ -485,7 +487,7 @@ class _SelectedSlotCaption extends StatelessWidget {
           child: AppText(
             text: label,
             variant: AppTextVariant.caption,
-            color: tokens.ink2,
+            color: tokens.success,
           ),
         ),
       ],

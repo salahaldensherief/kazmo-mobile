@@ -223,6 +223,7 @@ class LoungeDetailsCubit extends Cubit<LoungeDetailsState> {
       await _updateBookings(
         updateParams,
         tournaments: tournaments,
+        reviewsFailed: loadedReviews == null,
         detailsEpoch: epoch,
         requestToken: _selectDateFetchToken,
       );
@@ -273,6 +274,7 @@ class LoungeDetailsCubit extends Cubit<LoungeDetailsState> {
     UpdateBookingsParams params, {
     List<TournamentEntity>? tournaments,
     int? requestToken,
+    bool? reviewsFailed,
     int? detailsEpoch,
   }) async {
     log("FETCHING BOOKINGS FOR DATE: ${params.date}");
@@ -360,6 +362,7 @@ class LoungeDetailsCubit extends Cubit<LoungeDetailsState> {
             rooms: params.rooms,
             extras: params.extras,
             reviews: params.reviews ?? state.reviews,
+            reviewsFailed: reviewsFailed,
             tournaments: tournaments ?? state.tournaments,
             bookedRoomIds: fullyBookedIds,
             bookedSlotsByRoom: bookedSlotsByRoom,
@@ -481,11 +484,13 @@ class LoungeDetailsCubit extends Cubit<LoungeDetailsState> {
     );
   }
 
-  void updateExtraQuantity(String extraId, int delta) {
+  void updateExtraQuantity(String extraId, int delta, {String? roomId}) {
+    final target = roomId ?? state.selectedRoomIds.firstOrNull ?? '';
+    if (target.isNotEmpty && !state.selectedRoomIds.contains(target)) return;
     unawaited(HapticFeedback.selectionClick());
-    final currentQty = state.selectedExtras[extraId] ?? 0;
+    final currentQty = state.extrasFor(target)[extraId] ?? 0;
     final newQty = (currentQty + delta).clamp(0, 99);
-    final updatedExtras = Map<String, int>.from(state.selectedExtras);
+    final updatedExtras = Map<String, int>.from(state.extrasFor(target));
 
     if (newQty == 0) {
       updatedExtras.remove(extraId);
@@ -493,12 +498,20 @@ class LoungeDetailsCubit extends Cubit<LoungeDetailsState> {
       updatedExtras[extraId] = newQty;
     }
 
-    emit(state.copyWith(selectedExtras: updatedExtras));
+    emit(
+      state.copyWith(roomExtras: {...state.roomExtras, target: updatedExtras}),
+    );
   }
 
-  void clearSelectedExtras() {
+  void clearSelectedExtras({String? roomId}) {
     if (state.selectedExtras.isEmpty) return;
-    emit(state.copyWith(selectedExtras: const {}));
+    emit(
+      state.copyWith(
+        roomExtras: roomId == null
+            ? const {}
+            : ({...state.roomExtras}..remove(roomId)),
+      ),
+    );
   }
 
   /// Check the live catalogue before offering food with a booking. Cached
@@ -513,9 +526,12 @@ class LoungeDetailsCubit extends Cubit<LoungeDetailsState> {
     return result.fold((_) => null, (extras) {
       final available = extras.where((extra) => extra.isAvailable).toList();
       final ids = available.map((extra) => extra.id).toSet();
-      final selected = Map<String, int>.from(state.selectedExtras)
-        ..removeWhere((id, _) => !ids.contains(id));
-      emit(state.copyWith(extras: available, selectedExtras: selected));
+      final selected = {
+        for (final basket in state.roomExtras.entries)
+          basket.key: Map.of(basket.value)
+            ..removeWhere((id, _) => !ids.contains(id)),
+      };
+      emit(state.copyWith(extras: available, roomExtras: selected));
       return available.isNotEmpty;
     });
   }

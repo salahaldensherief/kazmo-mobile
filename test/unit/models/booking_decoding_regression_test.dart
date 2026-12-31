@@ -2,6 +2,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kazmo/features/my_bookings/data/models/booking_model.dart';
 
 void main() {
+  test('hidden room retains its booking name in history and cache', () {
+    final booking = BookingModel.fromJson({
+      'id': 'b',
+      'room_id': 'r',
+      'rooms': null,
+      'room_name': 'PC 10',
+      'play_mode': 'single',
+      'date': '2026-12-30',
+      'start_time': '16:00:00',
+      'end_time': '17:00:00',
+    });
+    expect(booking.roomName, 'PC 10');
+    expect(BookingModel.fromJson(booking.toJson()).roomName, 'PC 10');
+  });
   test(
     'range dates, room identity and payment details survive decoder decomposition',
     () {

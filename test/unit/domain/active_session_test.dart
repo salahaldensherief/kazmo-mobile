@@ -12,7 +12,7 @@ import 'package:kazmo/features/active_session/data/models/canteen_menu_data_mode
 import 'package:kazmo/features/active_session/domain/entities/upsell_suggestion.dart';
 import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
 
-class FakeActiveSessionRepository implements ActiveSessionRepository {
+class FakeActiveSessionRepository extends ActiveSessionRepository {
   ActiveSession? mockSession;
   Failure? mockFailure;
 

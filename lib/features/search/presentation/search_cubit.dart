@@ -9,11 +9,16 @@ class SearchCubit extends Cubit<SearchState> {
 
   SearchCubit(this._searchLoungesUseCase) : super(const SearchState());
 
+  void invalidatePendingSearch() {
+    _requestToken++;
+  }
+
   Future<void> search({
     String query = '',
     bool isOpenOnly = false,
     String sortType = 'nearest',
   }) async {
+    if (isClosed) return;
     final requestToken = ++_requestToken;
 
     emit(state.copyWith(status: SearchStatus.loading, clearError: true));

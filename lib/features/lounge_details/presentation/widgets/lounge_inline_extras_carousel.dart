@@ -1,3 +1,4 @@
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_extras_scope.dart';
 import 'dart:math' as math;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -36,10 +37,11 @@ class _LoungeInlineExtrasCarouselState
 
   @override
   Widget build(BuildContext context) {
+    final room = RoomExtrasScope.of(context);
     return BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
       buildWhen: (previous, current) =>
           previous.extras != current.extras ||
-          previous.selectedExtras != current.selectedExtras,
+          previous.extrasFor(room?.id) != current.extrasFor(room?.id),
       builder: (context, state) {
         final items = state.extras.where((item) => item.isAvailable).toList();
         if (items.isEmpty) {
@@ -72,34 +74,64 @@ class _LoungeInlineExtrasCarouselState
                   .toList(growable: false);
         final selectedCount = items.fold<int>(
           0,
-          (sum, item) => sum + (state.selectedExtras[item.id] ?? 0),
+          (sum, item) => sum + (state.extrasFor(room?.id)[item.id] ?? 0),
         );
         final selectedTotal = items.fold<double>(
           0,
           (sum, item) =>
-              sum + item.price * (state.selectedExtras[item.id] ?? 0),
+              sum + item.price * (state.extrasFor(room?.id)[item.id] ?? 0),
         );
         final textScale = (MediaQuery.textScalerOf(context).scale(14) / 14)
             .clamp(1.0, 1.6);
         final tileHeight =
-            AppComponentTokens.inlineExtrasCarouselHeight *
+            (room == null
+                ? AppComponentTokens.inlineExtrasCarouselHeight
+                : AppComponentTokens.roomExtraTray) *
             math.max(1.0, textScale * 0.95);
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _ExtrasHeader(
-              selectedCount: selectedCount,
-              selectedTotal: selectedTotal,
-              showViewAll: widget.onViewAll != null && items.length > 3,
-              onViewAll: widget.onViewAll,
-              onClear: selectedCount > 0
-                  ? () =>
-                        context.read<LoungeDetailsCubit>().clearSelectedExtras()
-                  : null,
-              tokens: tokens,
-            ),
-            if (categories.length > 1) ...[
+            if (room != null)
+              Row(
+                children: [
+                  Expanded(
+                    child: AppText(
+                      text: AppStrings.roomExtrasTitle.tr(
+                        args: [
+                          room.getName(context.locale.languageCode == 'ar'),
+                        ],
+                      ),
+                      variant: AppTextVariant.label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  IntrinsicWidth(
+                    child: AppButton(
+                      variant: AppButtonVariant.ghost,
+                      content: ButtonContent(label: AppStrings.roomMenu.tr()),
+                      behavior: ButtonBehavior.tap(
+                        onTap: () => widget.onViewAll?.call(),
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            else
+              _ExtrasHeader(
+                selectedCount: selectedCount,
+                selectedTotal: selectedTotal,
+                showViewAll: widget.onViewAll != null,
+                onViewAll: widget.onViewAll,
+                onClear: selectedCount > 0
+                    ? () => context
+                          .read<LoungeDetailsCubit>()
+                          .clearSelectedExtras()
+                    : null,
+                tokens: tokens,
+              ),
+            if (room == null && categories.length > 1) ...[
               const SizedBox(height: AppSpacingTokens.s8),
               _InlineCategoryPills(
                 categories: categories,
@@ -108,19 +140,42 @@ class _LoungeInlineExtrasCarouselState
                     setState(() => _selectedCategory = category),
               ),
             ],
-            const SizedBox(height: AppSpacingTokens.s12),
+            if (room == null) const SizedBox(height: AppSpacingTokens.s12),
             SizedBox(
               height: tileHeight,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                clipBehavior: Clip.none,
-                itemCount: visibleItems.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(width: AppSpacingTokens.s12),
-                itemBuilder: (context, index) {
-                  final item = visibleItems[index];
-                  final quantity = state.selectedExtras[item.id] ?? 0;
-                  return _CompactExtraTile(item: item, quantity: quantity);
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final half = (box.maxWidth - AppSpacingTokens.s12) / 2;
+                  final tileWidth =
+                      half >= AppComponentTokens.roomExtraMinWidth * textScale
+                      ? math.min(
+                          half,
+                          AppComponentTokens.roomExtraWidth * textScale,
+                        )
+                      : math.min(
+                          box.maxWidth,
+                          AppComponentTokens.roomExtraWidth * textScale,
+                        );
+                  return ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    clipBehavior: Clip.hardEdge,
+                    itemCount: visibleItems.length,
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(width: AppSpacingTokens.s12),
+                    itemBuilder: (context, index) {
+                      final item = visibleItems[index];
+                      final quantity = state.extrasFor(room?.id)[item.id] ?? 0;
+                      return SizedBox(
+                        width: room == null
+                            ? AppComponentTokens.inlineExtrasCardWidth
+                            : tileWidth,
+                        child: _CompactExtraTile(
+                          item: item,
+                          quantity: quantity,
+                        ),
+                      );
+                    },
+                  );
                 },
               ),
             ),
@@ -324,6 +379,71 @@ class _CompactExtraTile extends StatelessWidget {
     final name = isArabic ? item.nameAr : item.nameEn;
     final priceLabel = _formatPrice(item.price);
     final isSelected = quantity > 0;
+    if (RoomExtrasScope.of(context) != null) {
+      return Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacingTokens.s8,
+          vertical: AppSpacingTokens.s4,
+        ),
+        decoration: BoxDecoration(
+          color: tokens.surface,
+          border: Border.all(
+            color: isSelected ? tokens.accentBorder : tokens.border,
+          ),
+          borderRadius: AppRadiusTokens.cardBorderRadius,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                SizedBox.square(
+                  dimension: AppComponentTokens.roomExtraPhoto,
+                  child: _CompactThumb(
+                    item: item,
+                    isSelected: isSelected,
+                    tokens: tokens,
+                  ),
+                ),
+                const SizedBox(width: AppSpacingTokens.s8),
+                Expanded(
+                  child: Tooltip(
+                    message: name,
+                    child: AppText(
+                      text: name,
+                      variant: AppTextVariant.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: AppText(
+                      text: [priceLabel, AppStrings.egpSymbol.tr()].join(' '),
+                      variant: AppTextVariant.caption,
+                      color: tokens.accentText,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: isSelected
+                      ? AppComponentTokens.roomStepperWidth
+                      : AppComponentTokens.minHitTarget,
+                  child: _TileControl(item: item, quantity: quantity),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
 
     return Container(
       width: AppComponentTokens.inlineExtrasCardWidth,
@@ -336,38 +456,40 @@ class _CompactExtraTile extends StatelessWidget {
           width: isSelected ? 1.5 : 1,
         ),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _CompactThumb(item: item, isSelected: isSelected, tokens: tokens),
-          const SizedBox(width: AppSpacingTokens.s12),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppText(
-                  text: name,
-                  variant: AppTextVariant.label,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.ink,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+          Stack(
+            children: [
+              Center(
+                child: _CompactThumb(
+                  item: item,
+                  isSelected: isSelected,
+                  tokens: tokens,
                 ),
-                const SizedBox(height: AppSpacingTokens.s4),
-                AppText(
-                  text: '$priceLabel ${AppStrings.egpSymbol.tr()}',
-                  variant: AppTextVariant.caption,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.accentText,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
+              ),
+              PositionedDirectional(
+                start: isSelected ? 0 : null,
+                bottom: 0,
+                end: 0,
+                child: _TileControl(item: item, quantity: quantity),
+              ),
+            ],
           ),
-          const SizedBox(width: AppSpacingTokens.s8),
-          _TileControl(item: item, quantity: quantity),
+          const SizedBox(height: AppSpacingTokens.s8),
+          AppText(
+            text: name,
+            variant: AppTextVariant.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          AppText(
+            text: [priceLabel, AppStrings.egpSymbol.tr()].join(' '),
+            variant: AppTextVariant.caption,
+            color: tokens.accentText,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ],
       ),
     );
@@ -394,9 +516,12 @@ class _CompactThumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final photo = RoomExtrasScope.of(context) == null
+        ? AppComponentTokens.inlineExtrasImageHeight
+        : AppComponentTokens.roomExtraPhoto;
     final fallback = Container(
-      width: AppComponentTokens.inlineExtrasImageHeight,
-      height: AppComponentTokens.inlineExtrasImageHeight,
+      width: double.infinity,
+      height: photo,
       decoration: BoxDecoration(
         color: isSelected ? tokens.accentSoft : tokens.surface2,
         borderRadius: AppRadiusTokens.controlBorderRadius,
@@ -415,8 +540,8 @@ class _CompactThumb extends StatelessWidget {
     if (item.imageUrl case final imageUrl?) {
       return AppImage(
         urlImg: imageUrl,
-        width: AppComponentTokens.inlineExtrasImageHeight,
-        height: AppComponentTokens.inlineExtrasImageHeight,
+        width: double.infinity,
+        height: photo,
         fit: BoxFit.cover,
         borderRadius: AppRadiusTokens.control,
         errorWidget: fallback,
@@ -445,14 +570,16 @@ class _TileControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final cubit = context.read<LoungeDetailsCubit>();
 
     if (quantity == 0) {
       return Semantics(
         button: true,
-        label: AppStrings.bookingCanteenOfferAddItem.tr(),
+        label: [
+          AppStrings.bookingCanteenOfferAddItem.tr(),
+          context.locale.languageCode == 'ar' ? item.nameAr : item.nameEn,
+        ].join(' '),
         child: InkWell(
-          onTap: () => cubit.updateExtraQuantity(item.id, 1),
+          onTap: () => RoomExtrasScope.adjust(context, item.id, 1),
           borderRadius: AppRadiusTokens.controlBorderRadius,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
@@ -464,15 +591,15 @@ class _TileControl extends StatelessWidget {
                 width: AppComponentTokens.buttonCompactHeight,
                 height: AppComponentTokens.buttonCompactHeight,
                 decoration: BoxDecoration(
-                  color: tokens.accentSoft,
-                  borderRadius: AppRadiusTokens.controlBorderRadius,
+                  color: tokens.accent,
+                  shape: BoxShape.circle,
                   border: Border.all(color: tokens.accentBorder),
                 ),
                 alignment: Alignment.center,
                 child: Icon(
                   Icons.add_rounded,
                   size: 20,
-                  color: tokens.accentText,
+                  color: tokens.onAccent,
                 ),
               ),
             ),
@@ -491,29 +618,29 @@ class _TileControl extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           _StepperButton(
-            tooltip: AppStrings.canteenRemoveItem.tr(),
+            tooltip: [AppStrings.canteenRemoveItem.tr(), item.name].join(' '),
             icon: Icons.remove_rounded,
             color: tokens.accentText,
-            onPressed: () => cubit.updateExtraQuantity(item.id, -1),
+            onPressed: () => RoomExtrasScope.adjust(context, item.id, -1),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacingTokens.s4,
-            ),
-            child: AppText(
-              text: '$quantity',
-              variant: AppTextVariant.label,
-              fontWeight: FontWeight.w700,
-              color: tokens.ink,
-              maxLines: 1,
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: AppText(
+                text: '$quantity',
+                variant: AppTextVariant.label,
+                fontWeight: FontWeight.w700,
+                color: tokens.ink,
+                maxLines: 1,
+              ),
             ),
           ),
           _StepperButton(
-            tooltip: AppStrings.canteenAddItem.tr(),
+            tooltip: [AppStrings.canteenAddItem.tr(), item.name].join(' '),
             icon: Icons.add_rounded,
             color: tokens.accentText,
             onPressed: quantity < 99
-                ? () => cubit.updateExtraQuantity(item.id, 1)
+                ? () => RoomExtrasScope.adjust(context, item.id, 1)
                 : null,
           ),
         ],
@@ -538,8 +665,8 @@ class _StepperButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: AppComponentTokens.chipHeight,
-      height: AppComponentTokens.buttonCompactHeight,
+      width: AppComponentTokens.buttonHeight,
+      height: AppComponentTokens.buttonHeight,
       child: IconButton(
         tooltip: tooltip,
         onPressed: onPressed,

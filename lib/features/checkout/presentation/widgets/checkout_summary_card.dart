@@ -1,3 +1,4 @@
+import 'package:kazmo/features/booking/presentation/widgets/room_extras_line.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,6 +33,7 @@ class CheckoutSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<CheckoutCubit, CheckoutState>(
       buildWhen: (previous, current) =>
+          previous.selectedMethod != current.selectedMethod ||
           previous.discountAmount != current.discountAmount ||
           previous.serverQuote != current.serverQuote,
       builder: (context, state) {
@@ -63,7 +65,8 @@ class CheckoutSummaryCard extends StatelessWidget {
         final total =
             (quote?['final_total'] as num?)?.toDouble() ??
             params.calculateFinalPrice(voucherDiscount);
-        final depositDue = state.serverDepositRequired
+        final isCashMethod = state.selectedMethod == PaymentMethod.cash;
+        final depositDue = (!isCashMethod && state.serverDepositRequired)
             ? state.serverTransferAmount
             : null;
         final breakdown = CheckoutPriceBreakdown.fromAmounts(
@@ -218,11 +221,35 @@ class _SummaryHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacingTokens.s8),
-        AppText(
-          text: CheckoutLabels.roomLine(params, isArabic),
-          variant: AppTextVariant.caption,
-          color: tokens.ink2,
-        ),
+        if (params.addOns.isNotEmpty && params.rooms.isNotEmpty)
+          for (final room in params.rooms) ...[
+            AppText(
+              text: [
+                room.getDisplayTitle(isArabic),
+                if (room.hasDistinctPlayModeRates && params.rooms.length > 1)
+                  (params.roomsBreakdown
+                                  .where((m) => m['roomId'] == room.id)
+                                  .firstOrNull?['playMode'] ==
+                              'multi'
+                          ? AppStrings.multiPlay
+                          : AppStrings.singlePlay)
+                      .tr(),
+              ].join(' · '),
+              variant: AppTextVariant.label,
+            ),
+            RoomExtrasLine(
+              items: params.addOns,
+              roomId: room.id,
+              primary: room.id == params.room.id,
+            ),
+            const SizedBox(height: AppSpacingTokens.s4),
+          ]
+        else
+          AppText(
+            text: CheckoutLabels.roomLine(params, isArabic),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
+          ),
         const SizedBox(height: AppSpacingTokens.s12),
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,

@@ -58,13 +58,15 @@ class HomeLoungeList extends StatelessWidget {
         }
 
         if (lounges.isEmpty) {
+          final selectedCity = state.selectedCity;
+          final searchRadiusKm = state.searchRadiusKm;
           final hasAreaFilter =
-              (state.selectedCity != null && state.selectedCity!.isNotEmpty) ||
+              (selectedCity != null && selectedCity.isNotEmpty) ||
               state.hasLocation;
           final hasRadiusFilter =
               state.hasLocation &&
-              (state.selectedCity == null || state.selectedCity!.isEmpty) &&
-              state.searchRadiusKm != null;
+              (selectedCity == null || selectedCity.isEmpty) &&
+              searchRadiusKm != null;
           final hasCategoryFilter = state.selectedCategoryIds.isNotEmpty;
 
           // L-02 & L-08: Distinguish radius-bounded empty state, area-filtered
@@ -75,7 +77,7 @@ class HomeLoungeList extends StatelessWidget {
 
           if (hasRadiusFilter) {
             emptyTitle = AppStrings.noLoungesWithinRadius.tr(
-              args: [state.searchRadiusKm!.toInt().toString()],
+              args: [searchRadiusKm.toInt().toString()],
             );
             actionLabel = AppStrings.searchFurther.tr();
             onAction = () => context.read<HomeCubit>().widenSearchRadius();

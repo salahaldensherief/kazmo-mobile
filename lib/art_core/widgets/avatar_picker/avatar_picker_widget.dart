@@ -25,7 +25,7 @@ class AvatarPickerWidget extends StatelessWidget {
     this.initials,
     this.showChangePhotoPill = false,
     required this.onTap,
-    this.radius = 38,
+    this.radius = 44,
   });
 
   @override
@@ -97,6 +97,8 @@ class AvatarPickerWidget extends StatelessWidget {
       );
     }
 
+    final isLarge = radius >= 40;
+    final badgeSize = isLarge ? 30.0 : 24.0;
     return GestureDetector(
       onTap: onTap,
       child: Stack(
@@ -133,18 +135,18 @@ class AvatarPickerWidget extends StatelessWidget {
                   )
                 : Icon(
                     Icons.add_rounded,
-                    size: 24,
+                    size: isLarge ? 32 : 24,
                     color: colors.isDark
                         ? colors.secondaryAccent
                         : colors.accent,
                   ),
           ),
           PositionedDirectional(
-            bottom: -2,
-            end: -2,
+            bottom: 0,
+            end: 0,
             child: Container(
-              width: 24,
-              height: 24,
+              width: badgeSize,
+              height: badgeSize,
               decoration: BoxDecoration(
                 color: colors.accent,
                 shape: BoxShape.circle,
@@ -153,7 +155,7 @@ class AvatarPickerWidget extends StatelessWidget {
               child: Icon(
                 Icons.camera_alt_rounded,
                 color: colors.onAccent,
-                size: 12,
+                size: isLarge ? 16 : 12,
               ),
             ),
           ),

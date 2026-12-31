@@ -1,11 +1,12 @@
 import 'dart:async';
 
-import 'package:cached_network_image/cached_network_image.dart';
+import 'room_media.dart';
+import 'room_visual.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo/art_core/app_strings.dart';
-import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
 import 'package:kazmo/art_core/widgets/navigation/kazmo_hero_overlay_button.dart';
@@ -15,10 +16,10 @@ import 'package:kazmo/features/home/data/models/lounge_model.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_share.dart';
 
-/// 210 px swipeable room photo hero with back, share and favourite actions plus
+/// 240 px swipeable room photo hero with back, share and favourite actions plus
 /// live photo-count and availability pills.
 class RoomDetailsHero extends StatefulWidget {
-  static const double height = 210;
+  static const double height = AppComponentTokens.roomDetailsGalleryHeight;
 
   final LoungeModel lounge;
   final RoomModel room;
@@ -41,7 +42,7 @@ class _RoomDetailsHeroState extends State<RoomDetailsHero> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
+    final visual = RoomVisual.resolve(widget.room, null);
     final images = widget.room.images.isNotEmpty
         ? widget.room.images
         : widget.lounge.galleryImages;
@@ -57,9 +58,9 @@ class _RoomDetailsHeroState extends State<RoomDetailsHero> {
         fit: StackFit.expand,
         children: [
           if (photoCount <= 1)
-            _RoomPhoto(
+            RoomMedia(
               imageUrl: photoCount == 0 ? null : images.first,
-              tokens: tokens,
+              visual: visual,
             )
           else
             PageView.builder(
@@ -71,7 +72,7 @@ class _RoomDetailsHeroState extends State<RoomDetailsHero> {
                 }
               },
               itemBuilder: (context, index) =>
-                  _RoomPhoto(imageUrl: images[index], tokens: tokens),
+                  RoomMedia(imageUrl: images[index], visual: visual),
             ),
           const IgnorePointer(child: _HeroScrim()),
           PositionedDirectional(
@@ -158,46 +159,6 @@ class _RoomFavoriteButton extends StatelessWidget {
             : Icons.favorite_border_rounded,
         semanticLabel: AppStrings.favorite.tr(),
         onTap: () => favoritesCubit.toggleFavorite(loungeId),
-      ),
-    );
-  }
-}
-
-class _RoomPhoto extends StatelessWidget {
-  final String? imageUrl;
-  final AppColorTokens tokens;
-
-  const _RoomPhoto({required this.tokens, this.imageUrl});
-
-  @override
-  Widget build(BuildContext context) {
-    final url = imageUrl;
-    if (url == null) return _fallback();
-    return CachedNetworkImage(
-      imageUrl: url,
-      fit: BoxFit.cover,
-      memCacheWidth: 960,
-      fadeInDuration: const Duration(milliseconds: 120),
-      placeholder: (context, value) => _fallback(),
-      errorWidget: (context, value, error) => _fallback(),
-    );
-  }
-
-  Widget _fallback() {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [tokens.surfaceRaised, tokens.live],
-        ),
-      ),
-      child: Center(
-        child: Icon(
-          Icons.chair_alt_rounded,
-          size: 40,
-          color: Colors.white.withValues(alpha: 0.5),
-        ),
       ),
     );
   }

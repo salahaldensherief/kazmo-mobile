@@ -10,6 +10,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:kazmo/art_core/assets_manager.dart';
+import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/presentation/locale_cubit.dart';
 import 'package:kazmo/art_core/theme/app_theme.dart';
 import 'package:kazmo/features/onboarding/presentation/onboarding_screen.dart';
@@ -34,36 +35,23 @@ void main() {
   });
 
   final cases = [
-    (
-      name: 'onboarding-390-ar-dark-1.0',
-      size: const Size(390, 844),
-      isArabic: true,
-      dark: true,
-      scale: 1.0,
-    ),
-    (
-      name: 'onboarding-390-en-light-1.0',
-      size: const Size(390, 844),
-      isArabic: false,
-      dark: false,
-      scale: 1.0,
-    ),
-    (
-      name: 'onboarding-320-ar-dark-1.6',
-      size: const Size(320, 568),
-      isArabic: true,
-      dark: true,
-      scale: 1.6,
-    ),
-    (
-      name: 'onboarding-320-en-light-1.6',
-      size: const Size(320, 568),
-      isArabic: false,
-      dark: false,
-      scale: 1.6,
-    ),
+    for (final size in const [
+      Size(360, 740),
+      Size(390, 844),
+      Size(1440, 900),
+      Size(320, 568),
+    ])
+      for (final ar in [true, false])
+        for (final dark in [true, false])
+          (
+            name:
+                'onboarding-${size.width.toInt()}-${ar ? 'ar' : 'en'}-${dark ? 'dark' : 'light'}',
+            size: size,
+            isArabic: ar,
+            dark: dark,
+            scale: size.width == 320 ? 1.6 : 1.0,
+          ),
   ];
-
   for (final c in cases) {
     testWidgets('onboarding renders cleanly: ${c.name}', (tester) async {
       tester.view.devicePixelRatio = 2.0;
@@ -115,24 +103,58 @@ void main() {
       await tester.runAsync(() async {
         final ctx = tester.element(find.byType(OnBoardingPage));
         await precacheImage(const AssetImage(AssetsManager.onboarding1), ctx);
+        await precacheImage(const AssetImage(AssetsManager.onboarding2), ctx);
+        await precacheImage(const AssetImage(AssetsManager.onboarding3), ctx);
       });
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
 
       final outDir = Platform.environment['KAZMO_VISUAL_DIR'];
-      if (outDir != null && outDir.isNotEmpty) {
-        final boundary =
-            captureKey.currentContext!.findRenderObject()!
-                as RenderRepaintBoundary;
+      Future<void> snap(int step) async {
+        if (outDir == null || outDir.isEmpty) return;
+        final boundary = captureKey.currentContext?.findRenderObject();
+        if (boundary is! RenderRepaintBoundary) {
+          throw StateError('Missing capture boundary');
+        }
         await tester.runAsync(() async {
           await Directory(outDir).create(recursive: true);
-          final image = await boundary.toImage(pixelRatio: 2.0);
-          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          await File(
-            '$outDir/${c.name}.png',
-          ).writeAsBytes(bytes!.buffer.asUint8List());
+          final image = await boundary.toImage();
+          try {
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            if (bytes == null) throw StateError('Missing pixels');
+            await File(
+              '$outDir/${c.name}-$step.png',
+            ).writeAsBytes(bytes.buffer.asUint8List());
+          } finally {
+            image.dispose();
+          }
         });
       }
+
+      final titles = [
+        AppStrings.onboardingTitle1,
+        AppStrings.onboardingTitle2,
+        AppStrings.tournamentsAndEvents,
+      ];
+      for (var i = 0; i < titles.length; i++) {
+        if (i > 0) {
+          await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+          await tester.pumpAndSettle();
+        }
+        expect(tester.takeException(), isNull);
+        expect(find.text(titles[i].tr()), findsOneWidget);
+        expect(
+          tester.getCenter(find.byKey(const ValueKey('onboarding-skip'))).dy,
+          lessThan(72),
+        );
+        await snap(i + 1);
+      }
+      await tester.tap(find.byKey(const ValueKey('onboarding-back')));
+      await tester.pumpAndSettle();
+      expect(find.text(titles[1].tr()), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   }
 }

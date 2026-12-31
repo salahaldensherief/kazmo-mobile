@@ -12,7 +12,6 @@ import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
 import 'package:kazmo/art_core/widgets/chips/play_spot_filter_pill.dart';
 import 'package:kazmo/art_core/widgets/feedback/kazmo_alert.dart';
-import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:kazmo/art_core/widgets/shimmer/base_shimmer.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
@@ -25,6 +24,9 @@ import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_sectio
 import 'package:kazmo/features/lounge_details/presentation/widgets/room_details_dialog.dart';
 
 /// `Rooms and stations` header, category pills and the vertical room list.
+/// Each card shows only room contents/specs and price; tapping a room opens
+/// RoomDetailsDialog where all options (play mode, controllers, extras, and
+/// room selection) live.
 class LoungeRoomsSection extends StatelessWidget {
   const LoungeRoomsSection({super.key});
 
@@ -37,6 +39,7 @@ class LoungeRoomsSection extends StatelessWidget {
           previous.availabilityLoadFailed != current.availabilityLoadFailed ||
           previous.rooms != current.rooms ||
           previous.selectedRoomIds != current.selectedRoomIds ||
+          previous.roomExtras != current.roomExtras ||
           previous.bookedRoomIds != current.bookedRoomIds ||
           previous.selectedCategory != current.selectedCategory ||
           previous.deviceCategories != current.deviceCategories ||
@@ -68,7 +71,7 @@ class LoungeRoomsSection extends StatelessWidget {
                     )
                   : null,
             ),
-            if (state.deviceCategories.isNotEmpty) ...[
+            if (state.deviceCategories.length > 1) ...[
               _CategoryPills(state: state, isArabic: isArabic),
               const SizedBox(height: AppSpacingTokens.s12),
             ],
@@ -126,6 +129,7 @@ class _RoomsList extends StatelessWidget {
             padding: EdgeInsetsDirectional.only(
               bottom: index == rooms.length - 1 ? 0 : AppSpacingTokens.s12,
             ),
+            key: ValueKey(rooms[index]),
             child: _RoomEntry(
               room: rooms[index],
               state: state,
@@ -173,16 +177,7 @@ class _RoomEntry extends StatelessWidget {
     );
     final name = room.getName(isArabic);
     final equipment = room.equipmentSummary ?? visual.labelKey?.tr();
-    final subtitle = [
-      if (equipment != null &&
-          !name.toLowerCase().contains(equipment.toLowerCase()) &&
-          !name.toLowerCase().contains(visual.name.toLowerCase()))
-        equipment,
-      if (roomType.isNotEmpty &&
-          !name.toLowerCase().contains(roomType.toLowerCase()))
-        roomType,
-      if (room.capacity > 0) capacityText,
-    ].join(' · ');
+    final subtitle = room.capacity > 0 ? capacityText : '';
     final description = room.getDescription(isArabic);
     final currentPlayMode = state.roomPlayModes[room.id] ?? 'single';
     final openTimeRate = room.openTimeRateFor(
@@ -194,23 +189,20 @@ class _RoomEntry extends StatelessWidget {
               ? '${AppStrings.openTimeDuration.tr()} · ${openTimeRate.toStringAsFixed(2)} ${AppStrings.egp.tr()}/${AppStrings.hourUnit.tr()}'
               : AppStrings.openTimeDuration.tr())
         : null;
-    final showPlayMode =
-        room.hasDistinctPlayModeRates && presentation.isSelected;
+    final selectedExtrasCount = state
+        .extrasFor(room.id)
+        .values
+        .fold<int>(0, (sum, q) => sum + q);
 
     return KazmoRoomCard(
       key: ValueKey(room.id),
       visual: visual,
+      typeLabel: roomType.isEmpty ? equipment : roomType,
+      imageCount: room.images.length,
       name: name,
       subtitle: subtitle,
       description: description.isNotEmpty ? description : null,
       openTimeLabel: openTimeLabel,
-      playMode: showPlayMode ? currentPlayMode : null,
-      onPlayModeChanged: showPlayMode
-          ? (mode) => context.read<LoungeDetailsCubit>().setRoomPlayMode(
-              room.id,
-              mode,
-            )
-          : null,
       imageUrl: room.images.isEmpty ? null : room.images.first,
       price: rate.effective,
       isStartingPrice: rate.isStartingPrice,
@@ -220,6 +212,7 @@ class _RoomEntry extends StatelessWidget {
       statusLabel: presentation.availabilityKey.tr(),
       nextSlotLabel: nextSlot,
       selected: presentation.isSelected,
+      selectedExtrasCount: selectedExtrasCount,
       booked: booked,
       selectable: selectable,
       onTap: lounge == null
@@ -230,23 +223,6 @@ class _RoomEntry extends StatelessWidget {
               room: room,
               cubit: context.read<LoungeDetailsCubit>(),
             ),
-      onSelect: selectable
-          ? () {
-              final cubit = context.read<LoungeDetailsCubit>();
-              if (LoungeDetailsCubit.wouldExceedRoomLimit(
-                cubit.state.selectedRoomIds,
-                room.id,
-              )) {
-                GameHudToast.show(
-                  context,
-                  AppStrings.maxRoomsLimitReached.tr(),
-                  type: ToastType.warning,
-                );
-                return;
-              }
-              cubit.toggleRoomSelection(room.id);
-            }
-          : null,
     );
   }
 }

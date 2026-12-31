@@ -1,21 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Exact KAZMO K mark scaled to 41% of 108dp (44.28dp tall), optically centered -->
-    <group
-        android:translateX="24.48"
-        android:translateY="25.86"
-        android:scaleX="0.9225"
-        android:scaleY="0.9225">
-        <path
-            android:fillColor="#FF000000"
-            android:pathData="M41,6 L54,6 L54,19 L41,19 Z" />
-        <path
-            android:fillColor="#FF000000"
-            android:fillType="evenOdd"
-            android:pathData="M12,12 L23,12 L23,23.5 L30,12 L43,12 L35,33 L43,54 L30,54 L23,42.5 L23,54 L12,54 Z M23,26.5 L35,33 L23,39.5 Z" />
-    </group>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+ <group android:scaleX="0.28" android:scaleY="0.28" android:translateX="25.16" android:translateY="40">
+ <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M18 0 46 0 39.7 35 76 0 112 0 59 50 94 100 58 100 34.3 65 28 100 0 100Z M122 0 185 0 202.04 22 191.96 78 167 100 104 100 89.6 80 91.76 68 111 50 98.24 32 100.4 20Z M135.68 24 165.68 24 172.88 34 167.12 66 156.32 76 126.32 76 119.12 66 124.88 34Z M87.42 31 101 50 80.58 69 67 50Z"/>
+ </group>
 </vector>

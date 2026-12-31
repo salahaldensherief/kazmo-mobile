@@ -16,6 +16,7 @@ import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_amenit
 import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_section_heading.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/room_details_footer_bar.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/room_details_hero.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_extras_tray.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/room_players_card.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/room_summary_card.dart';
 
@@ -59,24 +60,58 @@ class RoomDetailsView extends StatelessWidget {
             ? DateFormat('HH:mm', 'en').format(slots.first.start)
             : null;
         final showPlayMode = room.hasDistinctPlayModeRates;
+        String formatAmount(double value) => value == value.roundToDouble()
+            ? value.toInt().toString()
+            : value.toStringAsFixed(2);
+        String playModeLabel(String title, double? value) =>
+            value == null || value <= 0
+            ? title
+            : [title, formatAmount(value), AppStrings.egpSymbol.tr()].join(' ');
 
         final sections = <Widget>[
           RoomSummaryCard(
             room: room,
             isArabic: isArabic,
-            price: rate.effective,
-            originalPrice: rate.hasOffer ? rate.original : null,
-          ),
-          if (showPlayMode) ...[
-            LoungeSectionHeading(title: AppStrings.playMode.tr()),
-            KazmoSegmentedControl(
-              labels: [AppStrings.singlePlay.tr(), AppStrings.multiPlay.tr()],
-              selectedIndex: mode == 'multi' ? 1 : 0,
-              onChanged: (index) => context
-                  .read<LoungeDetailsCubit>()
-                  .setRoomPlayMode(room.id, index == 1 ? 'multi' : 'single'),
+            openRate: room.openTimeRateFor(
+              playMode: mode,
+              activityId: state.selectedActivityForRoom(room),
             ),
-          ],
+          ),
+          if (features.isNotEmpty)
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                LoungeSectionHeading(title: AppStrings.roomIncluded.tr()),
+                LoungeAmenities(amenities: features, leadingCheck: true),
+              ],
+            ),
+          if (showPlayMode)
+            PlaySpotSurfaceCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  LoungeSectionHeading(title: AppStrings.playMode.tr()),
+                  KazmoSegmentedControl(
+                    labels: [
+                      playModeLabel(
+                        AppStrings.singlePlay.tr(),
+                        room.hourlyRateSingle,
+                      ),
+                      playModeLabel(
+                        AppStrings.multiPlay.tr(),
+                        room.hourlyRateMulti,
+                      ),
+                    ],
+                    selectedIndex: mode == 'multi' ? 1 : 0,
+                    onChanged: (index) =>
+                        context.read<LoungeDetailsCubit>().setRoomPlayMode(
+                          room.id,
+                          index == 1 ? 'multi' : 'single',
+                        ),
+                  ),
+                ],
+              ),
+            ),
           RoomPlayersCard(
             room: room,
             extraControllers: controllers,
@@ -84,10 +119,7 @@ class RoomDetailsView extends StatelessWidget {
                 .read<LoungeDetailsCubit>()
                 .updateRoomExtraControllers(room.id, delta),
           ),
-          if (features.isNotEmpty) ...[
-            LoungeSectionHeading(title: AppStrings.roomIncluded.tr()),
-            LoungeAmenities(amenities: features, leadingCheck: true),
-          ],
+          if (!booked) RoomExtrasTray(room: room),
           PlaySpotSurfaceCard(
             tone: PlaySpotCardTone.subtle,
             child: Row(

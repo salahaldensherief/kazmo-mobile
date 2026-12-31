@@ -201,9 +201,10 @@ class AppDialog extends StatelessWidget {
         ],
         AppButton(
           block: true,
-          variant: isConfirm
-              ? AppButtonVariant.danger
-              : AppButtonVariant.primary,
+          variant: switch (type) {
+            AppDialogType.confirm || AppDialogType.error => AppButtonVariant.danger,
+            AppDialogType.success => AppButtonVariant.success,
+          },
           loading: busy,
           content: ButtonContent(
             label: (confirmText ?? AppStrings.continueText).tr(),

@@ -9,7 +9,6 @@ import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
 import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
-import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/features/app_status/domain/entities/app_status_entity.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -71,8 +70,6 @@ class MaintenanceScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       const Spacer(),
-                      const LogoWidget(size: KazmoLogoSize.large),
-                      const SizedBox(height: AppSpacingTokens.s32),
                       Container(
                         width: 120,
                         height: 120,

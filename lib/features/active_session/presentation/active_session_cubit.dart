@@ -11,6 +11,7 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/notifications/local_notification_service.dart';
 import '../../../../core/notifications/native_notification_service.dart';
 import '../domain/entities/active_session.dart';
+import '../domain/entities/extension_availability.dart';
 import '../domain/entities/order_item.dart';
 import '../domain/entities/out_of_stock_item.dart';
 import '../domain/entities/upsell_suggestion.dart';
@@ -134,6 +135,44 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
     return session.calculateExtensionCost(additionalMinutes);
   }
 
+  /// Checks server-side whether extending the active fixed session conflicts
+  /// with an upcoming booking or active hold on the same room.
+  Future<ExtensionAvailability?> loadExtensionAvailability(
+    int additionalMinutes,
+  ) async {
+    final session = state.session;
+    if (isClosed ||
+        session == null ||
+        session.isOpenTime ||
+        additionalMinutes <= 0) {
+      return null;
+    }
+    try {
+      final result = await _requestSessionExtensionUseCase.checkAvailability(
+        bookingId: session.bookingId,
+        additionalMinutes: additionalMinutes,
+      );
+      if (isClosed || state.session?.bookingId != session.bookingId) {
+        return null;
+      }
+      return result.fold<ExtensionAvailability?>((_) => null, (availability) {
+        if (availability != null) {
+          emit(
+            state.copyWith(
+              extensionAvailability: {
+                ...state.extensionAvailability,
+                additionalMinutes: availability,
+              },
+            ),
+          );
+        }
+        return availability;
+      });
+    } on Object catch (_) {
+      return null;
+    }
+  }
+
   /// S-16: Fetches authoritative server extension quote from quote_booking_extension.
   Future<double?> loadExtensionQuote(int requestedMinutes) async {
     final session = state.session;
@@ -249,7 +288,14 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
           dev.log(
             "[LIVESESSION_CUBIT] LOAD_ACTIVE_SESSION EMPTY: No session found",
           );
+          final prevBookingId = state.session?.bookingId;
           _clearSession();
+          if (prevBookingId != null) {
+            final notificationId = prevBookingId.hashCode.abs() & 0x7FFFFFFF;
+            LocalNotificationService.instance.cancelSessionScheduledAlarms(
+              notificationId,
+            );
+          }
           LocalNotificationService.instance.cancelActiveSessionNotification();
           NativeNotificationService.instance.cancelCustomNotification();
           PlaySpotLiveActivityService.instance.endActivity();
@@ -278,6 +324,7 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
           if (!session.isOpenTime) {
             for (final mins in const [15, 30, 60, 90]) {
               unawaited(loadExtensionQuote(mins));
+              unawaited(loadExtensionAvailability(mins));
             }
           } else {
             _startOpenTimeQuotePolling(session.bookingId);
@@ -294,6 +341,10 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
   }) {
     try {
       if (session.isOpenTime) {
+        final notificationId = session.bookingId.hashCode.abs() & 0x7FFFFFFF;
+        LocalNotificationService.instance.cancelSessionScheduledAlarms(
+          notificationId,
+        );
         LocalNotificationService.instance.cancelActiveSessionNotification();
         NativeNotificationService.instance.cancelCustomNotification();
         PlaySpotLiveActivityService.instance.endActivity();
@@ -313,11 +364,20 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
         );
 
         final notificationId = session.bookingId.hashCode.abs() & 0x7FFFFFFF;
+        final loungeLabel = session.loungeName.isNotEmpty
+            ? session.loungeName
+            : fallbackLounge;
         LocalNotificationService.instance.scheduleSessionExpiryWarning(
           id: notificationId,
-          loungeName: session.loungeName.isNotEmpty
-              ? session.loungeName
-              : fallbackLounge,
+          loungeName: loungeLabel,
+          expiryTime: deviceAdjustedEndTime,
+        );
+        LocalNotificationService.instance.scheduleSessionTimeUpAlarm(
+          id: notificationId,
+          loungeName: loungeLabel,
+          roomName: session.roomName.isNotEmpty
+              ? session.roomName
+              : session.deviceName,
           expiryTime: deviceAdjustedEndTime,
         );
       }
@@ -445,6 +505,10 @@ class ActiveSessionCubit extends Cubit<ActiveSessionState>
       roomName: session.roomName.isNotEmpty
           ? session.roomName
           : current?.roomName ?? '',
+    );
+    final notificationId = ended.bookingId.hashCode.abs() & 0x7FFFFFFF;
+    LocalNotificationService.instance.cancelSessionScheduledAlarms(
+      notificationId,
     );
     LocalNotificationService.instance.cancelActiveSessionNotification();
     NativeNotificationService.instance.cancelCustomNotification();

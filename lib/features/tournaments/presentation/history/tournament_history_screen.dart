@@ -136,17 +136,17 @@ class _HistoryContentList extends StatelessWidget {
     final completedCount = participations
         .where((p) => p.tournament?.status == TournamentStatus.completed)
         .length;
-    final confirmedCount = participations
+    final winsCount = participations
         .where(
           (p) =>
-              p.participant.checkedIn ||
-              p.participant.status == ParticipantStatus.confirmed,
+              p.tournament?.championParticipantId != null &&
+              p.tournament?.championParticipantId == p.participant.id,
         )
         .length;
 
     final grouped = <String, List<UserTournamentParticipationEntity>>{};
     for (final item in participations) {
-      final date = item.participant.createdAt ?? item.tournament?.startDate;
+      final date = item.tournament?.startDate ?? item.participant.createdAt;
       final monthKey = date != null
           ? DateFormat.yMMMM(locale).format(date)
           : AppStrings.tournaments.tr();
@@ -177,8 +177,8 @@ class _HistoryContentList extends StatelessWidget {
               const SizedBox(width: AppSpacingTokens.s8),
               Expanded(
                 child: KazmoStatTile(
-                  value: '$confirmedCount',
-                  label: AppStrings.confirmed.tr(),
+                  value: '$winsCount',
+                  label: AppStrings.tournamentWins.tr(),
                 ),
               ),
             ],

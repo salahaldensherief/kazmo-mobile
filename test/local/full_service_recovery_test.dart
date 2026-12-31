@@ -127,7 +127,10 @@ void main() {
       final completed = Completer<void>();
       final subscribed = Completer<void>();
       final channel = cashier
-          .channel('full-recovery-$booking')
+          .channel(
+            'full-recovery-$booking',
+            opts: const RealtimeChannelConfig(replicationReady: true),
+          )
           .onPostgresChanges(
             event: PostgresChangeEvent.update,
             schema: 'public',
@@ -151,9 +154,20 @@ void main() {
             },
           );
       addTearDown(() => cashier.removeChannel(channel));
+      // A channel join can precede PostgreSQL replication readiness.
+      channel.onSystemEvents((payload) {
+        if (!subscribed.isCompleted &&
+            payload is Map &&
+            const {
+              'system',
+              'postgres_changes',
+            }.contains(payload['extension']) &&
+            payload['status'] == 'ok') {
+          subscribed.complete();
+        }
+      });
       channel.subscribe((status, error) {
         if (subscribed.isCompleted) return;
-        if (status == RealtimeSubscribeStatus.subscribed) subscribed.complete();
         if (status == RealtimeSubscribeStatus.channelError ||
             status == RealtimeSubscribeStatus.timedOut) {
           subscribed.completeError(
@@ -164,6 +178,13 @@ void main() {
       await subscribed.future.timeout(const Duration(seconds: 20));
       // ignore: avoid_print
       print('Realtime subscription joined');
+      final visible = await cashier
+          .from('bookings')
+          .select('id,payment_status')
+          .eq('id', booking)
+          .single();
+      expect(visible['id'], booking);
+      expect(visible['payment_status'], 'unpaid');
       await cashier.rpc(
         'start_booking_session',
         params: {'p_booking_id': booking},

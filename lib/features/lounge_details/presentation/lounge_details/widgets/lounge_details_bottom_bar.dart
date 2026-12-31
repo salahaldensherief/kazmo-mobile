@@ -71,7 +71,12 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
           extra: next,
         );
         if (!mounted ||
-            result is! ({String? removeId, Map<String, String> modes})) {
+            result
+                is! ({
+                  String? removeId,
+                  DateTime date,
+                  Map<String, String> modes,
+                })) {
           return;
         }
         final cubit = context.read<LoungeDetailsCubit>();
@@ -81,8 +86,19 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
           }
         }
         final id = result.removeId;
-        if (id == null || !cubit.state.selectedRoomIds.contains(id)) return;
-        cubit.toggleRoomSelection(id);
+        if (id != null && cubit.state.selectedRoomIds.contains(id)) {
+          cubit.toggleRoomSelection(id);
+        }
+        if (!DateUtils.isSameDay(result.date, cubit.state.selectedDate)) {
+          await cubit.selectDate(result.date);
+          if (!mounted ||
+              cubit.isClosed ||
+              !DateUtils.isSameDay(result.date, cubit.state.selectedDate) ||
+              ModalRoute.of(context)?.isCurrent == false) {
+            return;
+          }
+        }
+        if (id == null) return;
         final updated = LoungeBookingSelection(
           cubit.state,
           cubit.state.lounge ?? widget.lounge,
@@ -145,7 +161,7 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
       BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
         buildWhen: (a, b) =>
             a.selectedRoomIds != b.selectedRoomIds ||
-            a.selectedExtras != b.selectedExtras ||
+            a.roomExtras != b.roomExtras ||
             a.roomPlayModes != b.roomPlayModes ||
             a.selectedCategory != b.selectedCategory ||
             a.discoverySelectionCleared != b.discoverySelectionCleared ||
@@ -183,15 +199,8 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
           final availableExtras = state.extras
               .where((extra) => extra.isAvailable)
               .toList();
-          final selectedExtrasCount = availableExtras.fold<int>(
-            0,
-            (sum, extra) => sum + (state.selectedExtras[extra.id] ?? 0),
-          );
-          final selectedExtrasTotal = availableExtras.fold<double>(
-            0,
-            (sum, extra) =>
-                sum + extra.price * (state.selectedExtras[extra.id] ?? 0),
-          );
+          final selectedExtrasCount = state.extraCount;
+          final selectedExtrasTotal = state.extrasTotal;
           final extrasLabel = selectedExtrasCount > 0
               ? '${AppStrings.extras.tr()} ($selectedExtrasCount)'
               : AppStrings.extras.tr();
@@ -225,18 +234,16 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
                                     .toggleRoomSelection(room.id),
                               ),
                             ),
+                          if (state.selectedRooms.length == 1 &&
+                              state.rooms.length > 1)
+                            AppText(
+                              text: AppStrings.roomHint.tr(),
+                              variant: AppTextVariant.caption,
+                              color: tokens.accentText,
+                            ),
                         ],
                       ),
                     ),
-                    if (state.selectedRooms.length == 1 &&
-                        state.rooms.length > 1) ...[
-                      const SizedBox(height: AppSpacingTokens.s4),
-                      AppText(
-                        text: AppStrings.roomHint.tr(),
-                        variant: AppTextVariant.caption,
-                        color: tokens.ink2,
-                      ),
-                    ],
                   ],
                 );
 

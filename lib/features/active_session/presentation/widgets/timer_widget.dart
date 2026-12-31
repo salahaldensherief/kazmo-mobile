@@ -26,9 +26,8 @@ class TimerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
-    // The label communicates overtime. Signed remainder components render as
-    // multiple minus signs and reorder in RTL; the clock is always a magnitude.
-    final displayed = remaining.abs();
+    final isTimeUp = labelOverride == null && remaining <= Duration.zero;
+    final displayed = isTimeUp ? Duration.zero : remaining.abs();
     final hours = displayed.inHours;
     final minutes = displayed.inMinutes.remainder(60);
     final seconds = displayed.inSeconds.remainder(60);
@@ -38,8 +37,8 @@ class TimerWidget extends StatelessWidget {
 
     final label =
         labelOverride ??
-        (remaining.isNegative
-            ? AppStrings.overtime.tr().toUpperCase()
+        (isTimeUp
+            ? AppStrings.sessionTimeUp.tr().toUpperCase()
             : AppStrings.remaining.tr().toUpperCase());
 
     return Center(

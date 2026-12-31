@@ -7,17 +7,6 @@ class AssetsManager {
   static const String cancelGif = '$_jsonPath/cancel_gif.gif';
   static const String congratsGif = '$_jsonPath/congrats.json';
   static const String giftsLoading = '$_jsonPath/gifts.gif';
-  static const String joystickIcon = '$_imagePath/playspot_mark_f2_light.svg';
-  static const String joystickProIcon =
-      '$_imagePath/playspot_mark_f2_light.svg';
-  static const String logoMarkF2Light =
-      '$_imagePath/playspot_mark_f2_light.svg';
-  static const String logoMarkF2Dark = '$_imagePath/playspot_mark_f2_dark.svg';
-  static const String logoWordmarkLightPro =
-      '$_imagePath/playspot_logo_light_pro.png';
-  static const String logoWordmarkDarkPro =
-      '$_imagePath/playspot_logo_dark_pro.png';
-  static const String appIconPro = '$_imagePath/playspot_icon_f2.png';
   static const String vodafoneCashLogo = '$_imagePath/vodafone_cash_logo.png';
   static const String instaPayLogo = '$_imagePath/InstaPay_Logo.png';
 
@@ -104,7 +93,6 @@ class AssetsManager {
   static const String horse = '$_imagePath/horse.png';
   static const String horseRun = '$_imagePath/horse_run.jpg';
 
-  static const String brandLogoMark = '$_imagePath/playspot_brand_logo.jpg';
   static const String onboarding1 = '$_imagePath/onboarding_lounges_new.jpg';
   static const String onboarding2 = '$_imagePath/onboarding_booking_new.jpg';
   static const String onboarding3 =
@@ -114,8 +102,6 @@ class AssetsManager {
   static const String boarding5 = '$_imagePath/boarding_5.PNG';
   static const String boarding6 = '$_imagePath/boarding_6.PNG';
   static const String successDiscount = '$_imagePath/success_discount.png';
-  static const String logoLightMode = '$_imagePath/logo_light_mode.png';
-  static const String logoDarkMode = '$_imagePath/logo_dark_mode.png';
   //========================================  icons   ===============================================
   static const String eye = '$_iconPath/eye.svg';
   static const String logoLight = '$_iconPath/logo_light.svg';

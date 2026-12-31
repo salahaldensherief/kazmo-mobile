@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'impact_painter.dart';
 
 import '../../theme/app_color_tokens.dart';
 import '../../theme/app_component_tokens.dart';
@@ -9,10 +10,7 @@ import '../text/app_text.dart';
 
 enum KazmoLogoSize { small, regular, large }
 
-/// Geometric KAZMO K prism mark + clean sans wordmark.
-///
-/// Horizontal lockup renders `[K mark] AZMO` (no duplicate K) in fixed LTR
-/// order; vertical and `textOnly` render `KAZMO`.
+/// IMPACT emblem and the full KAZMO wordmark.
 class LogoWidget extends StatefulWidget {
   final double? width;
   final double? height;
@@ -139,7 +137,7 @@ class _LogoWidgetState extends State<LogoWidget>
       );
     }
 
-    final wordmark = _wordmark(text: 'AZMO', ink: ink, fontSize: typeSize);
+    final wordmark = _wordmark(text: 'KAZMO', ink: ink, fontSize: typeSize);
 
     return _wrapPulse(
       Directionality(
@@ -148,8 +146,8 @@ class _LogoWidgetState extends State<LogoWidget>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Leave clearance past the accent square at x=54 on the 64-unit mark.
-            Align(widthFactor: .875, heightFactor: 1, child: mark),
+            mark,
+            const SizedBox(width: AppSpacingTokens.s8),
             if (widget.wordmarkProgress case final progress?)
               ClipRect(
                 child: Align(
@@ -197,14 +195,12 @@ class _LogoWidgetState extends State<LogoWidget>
       textDirection: TextDirection.ltr,
       child: SizedBox(
         key: const ValueKey('kazmo-logo-mark'),
-        width: markSize,
+        width: widget.showWordmark && !widget.vertical
+            ? markSize * 1.6
+            : markSize,
         height: markSize,
         child: CustomPaint(
-          painter: _KazmoMarkPainter(
-            kColor: kColor,
-            squareColor: tokens.accent,
-            revealProgress: widget.revealProgress.clamp(0.0, 1.0),
-          ),
+          painter: ImpactPainter(ink: kColor, accent: tokens.accent),
         ),
       ),
     );
@@ -227,66 +223,4 @@ class _LogoWidgetState extends State<LogoWidget>
       ),
     );
   }
-}
-
-class _KazmoMarkPainter extends CustomPainter {
-  final Color kColor;
-  final Color squareColor;
-  final double revealProgress;
-
-  const _KazmoMarkPainter({
-    required this.kColor,
-    required this.squareColor,
-    required this.revealProgress,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final sx = size.width / 64.0;
-    final sy = size.height / 64.0;
-    canvas.save();
-    canvas.scale(sx, sy);
-
-    // Phase 1 (0..0.4): accent cursor square settles from center to (41, 6)
-    final squareT = (revealProgress / 0.45).clamp(0.0, 1.0);
-    final sqX = 25.5 + (41.0 - 25.5) * squareT;
-    final sqY = 25.5 + (6.0 - 25.5) * squareT;
-    final sqPaint = Paint()..color = squareColor;
-    canvas.drawRect(Rect.fromLTWH(sqX, sqY, 13, 13), sqPaint);
-
-    // Phase 2 (0.25..1.0): geometric split-prism K wipes in cleanly
-    final kT = ((revealProgress - 0.2) / 0.8).clamp(0.0, 1.0);
-    if (kT > 0) {
-      canvas.save();
-      canvas.clipRect(Rect.fromLTWH(12, 12, 31 * kT, 42));
-      final path = Path()
-        ..fillType = PathFillType.evenOdd
-        ..moveTo(12, 12)
-        ..lineTo(23, 12)
-        ..lineTo(23, 23.5)
-        ..lineTo(30, 12)
-        ..lineTo(43, 12)
-        ..lineTo(35, 33)
-        ..lineTo(43, 54)
-        ..lineTo(30, 54)
-        ..lineTo(23, 42.5)
-        ..lineTo(23, 54)
-        ..lineTo(12, 54)
-        ..close()
-        ..moveTo(23, 26.5)
-        ..lineTo(35, 33)
-        ..lineTo(23, 39.5)
-        ..close();
-      canvas.drawPath(path, Paint()..color = kColor);
-      canvas.restore();
-    }
-
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant _KazmoMarkPainter oldDelegate) =>
-      oldDelegate.kColor != kColor ||
-      oldDelegate.squareColor != squareColor ||
-      oldDelegate.revealProgress != revealProgress;
 }

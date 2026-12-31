@@ -55,7 +55,7 @@ class TournamentHistoryCard extends StatelessWidget {
     final tournamentTitle = tournament?.title ?? AppStrings.tournaments.tr();
     final loungeName = tournament?.loungeName?.trim() ?? '';
     final gameName = tournament?.game.trim() ?? '';
-    final date = participant.createdAt ?? tournament?.startDate;
+    final date = tournament?.startDate ?? participant.createdAt;
     final formattedDate = date != null
         ? DateFormat.yMMMd(context.locale.toString()).format(date)
         : '—';
@@ -168,7 +168,9 @@ class TournamentHistoryCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               PlaySpotStatusPill(
-                label: participant.paymentStatus.toLocalizedName(),
+                label: participant.paymentStatus == PaymentStatus.approved
+                    ? AppStrings.paid.tr()
+                    : participant.paymentStatus.toLocalizedName(),
                 tone: _paymentTone(participant.paymentStatus),
               ),
               Row(

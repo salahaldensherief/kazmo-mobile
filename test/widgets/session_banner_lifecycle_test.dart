@@ -78,10 +78,15 @@ void main() {
           expect(find.text(AppStrings.sessionEnded.tr()), findsNothing);
           expect(
             find.textContaining(
-              (open ? AppStrings.openTimeElapsed : AppStrings.overtime).tr(),
+              (open ? AppStrings.openTimeElapsed : AppStrings.sessionTimeUp)
+                  .tr(),
             ),
             findsOneWidget,
           );
+          if (!open) {
+            expect(find.textContaining(AppStrings.overtime.tr()), findsNothing);
+            expect(find.textContaining('35'), findsNothing);
+          }
           final arc = find.descendant(
             of: find.byType(ActiveSessionBanner),
             matching: find.byType(CustomPaint),

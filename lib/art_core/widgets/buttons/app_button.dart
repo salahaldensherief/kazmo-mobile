@@ -19,6 +19,7 @@ enum AppButtonVariant {
   secondary,
   soft,
   ghost,
+  success,
   danger,
   dangerOutline,
   white,
@@ -321,6 +322,11 @@ class _AppButtonState extends State<AppButton>
         background: Colors.transparent,
         foreground: tokenColors.accentText,
         pressed: tokenColors.accentSoft,
+      ),
+      AppButtonVariant.success => _ButtonStyle(
+        background: tokenColors.success,
+        foreground: tokenColors.onAccent,
+        pressed: tokenColors.success,
       ),
       AppButtonVariant.danger => _ButtonStyle(
         background: tokenColors.danger,

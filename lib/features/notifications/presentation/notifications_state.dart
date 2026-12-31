@@ -37,11 +37,12 @@ class NotificationsState extends Equatable {
     int? serverUnreadCount,
     String? pendingActiveSessionKey,
     bool clearPendingActiveSession = false,
+    bool clearError = false,
   }) {
     return NotificationsState(
       notifications: notifications ?? this.notifications,
       status: status ?? this.status,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
       hasMore: hasMore ?? this.hasMore,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       page: page ?? this.page,

@@ -7,6 +7,7 @@ import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:kazmo/art_core/app_strings.dart';
+import 'package:kazmo/art_core/widgets/avatar/avatar_initials.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_component_tokens.dart';
@@ -34,20 +35,12 @@ class ProfileHeader extends StatelessWidget {
         final name = user?.name ?? AppStrings.guestUser.tr();
         final phone = user?.phone ?? '';
         final tier = state.loyaltyStatus?.currentLevel ?? '';
-        final parts = name
-            .trim()
-            .split(RegExp(r'\s+'))
-            .where((e) => e.isNotEmpty)
-            .take(2)
-            .toList();
-        final initials = parts.isNotEmpty
-            ? parts.map((e) => e[0]).join().toUpperCase()
-            : 'K';
+        final initials = avatarInitials(name);
 
         return Row(
           children: [
             KazmoAvatar(
-              size: AppComponentTokens.mobileAvatarLg,
+              size: 72,
               tone: KazmoAvatarTone.purple,
               initials: initials,
               imageUrl: user?.avatarUrl,

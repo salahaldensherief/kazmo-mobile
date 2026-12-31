@@ -37,7 +37,8 @@ class BookingFlowStepper extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final isTight = constraints.maxWidth < 310;
+          final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+          final isTight = constraints.maxWidth < 310 * textScale;
           return Row(
             children: [
               for (var i = 0; i < steps.length; i++) ...[

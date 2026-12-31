@@ -44,8 +44,9 @@ class KazmoMatchScoreboard extends StatelessWidget {
   });
 
   String _initials(String name) {
-    final parts = name.trim().split(RegExp(r'\s+'));
-    if (parts.isEmpty || parts.first.isEmpty) return 'P';
+    final cleaned = name.replaceAll(RegExp(r'[^\p{L}\p{N}\s]', unicode: true), ' ').trim();
+    final parts = cleaned.split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    if (parts.isEmpty) return 'P';
     if (parts.length == 1) return parts.first.substring(0, 1).toUpperCase();
     return (parts.first.substring(0, 1) + parts[1].substring(0, 1))
         .toUpperCase();
@@ -80,7 +81,7 @@ class KazmoMatchScoreboard extends StatelessWidget {
                   initials: _initials(player1Name),
                   avatarUrl: player1Avatar,
                   tone: KazmoAvatarTone.accent,
-                  statusText: AppStrings.checkedIn.tr(),
+                  statusText: '',
                   statusColor: tokens.success,
                   isEditable: isEditable,
                   onDecrement: onDecrementPlayer1,
@@ -123,7 +124,7 @@ class KazmoMatchScoreboard extends StatelessWidget {
                   initials: _initials(player2Name),
                   avatarUrl: player2Avatar,
                   tone: KazmoAvatarTone.soft,
-                  statusText: AppStrings.checkedIn.tr(),
+                  statusText: '',
                   statusColor: Colors.white.withValues(alpha: 0.65),
                   isEditable: isEditable,
                   onDecrement: onDecrementPlayer2,
@@ -191,15 +192,17 @@ class _ScoreboardPlayerColumn extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        const SizedBox(height: AppSpacingTokens.s4),
-        AppText(
-          text: statusText,
-          variant: AppTextVariant.overline,
-          color: statusColor,
-          textAlign: TextAlign.center,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
+        if (statusText.isNotEmpty) ...[
+          const SizedBox(height: AppSpacingTokens.s4),
+          AppText(
+            text: statusText,
+            variant: AppTextVariant.overline,
+            color: statusColor,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
         if (isEditable) ...[
           const SizedBox(height: AppSpacingTokens.s8),
           Row(

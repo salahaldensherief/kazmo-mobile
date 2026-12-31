@@ -23,6 +23,7 @@ class TournamentDetailsStickyBar extends StatelessWidget {
   final ValueChanged<bool> onOpenPaymentModal;
   final VoidCallback onConfirmWithdrawal;
   final VoidCallback? onOpenDirections;
+  final ValueChanged<String>? onOpenMatch;
 
   const TournamentDetailsStickyBar({
     super.key,
@@ -30,6 +31,7 @@ class TournamentDetailsStickyBar extends StatelessWidget {
     required this.onOpenPaymentModal,
     required this.onConfirmWithdrawal,
     this.onOpenDirections,
+    this.onOpenMatch,
   });
 
   @override
@@ -128,25 +130,31 @@ class TournamentDetailsStickyBar extends StatelessWidget {
     }
 
     if (participant != null && participant.checkedIn) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          KazmoAlert(
-            tone: KazmoAlertTone.success,
-            icon: TablerIcons.circle_check,
-            title: AppStrings.checkedIn.tr(),
-            body: AppStrings.cannotWithdrawAfterCheckIn.tr(),
-          ),
-          const SizedBox(height: AppSpacingTokens.s8),
-          _SecondaryActionsRow(
-            isWithdrawing: state.isWithdrawing,
-            canWithdraw: false,
-            onOpenDirections: onOpenDirections,
-            onConfirmWithdrawal: onConfirmWithdrawal,
-          ),
-        ],
+      final activeMatch = state.matches.cast<TournamentMatchEntity?>().firstWhere(
+        (m) =>
+            m != null &&
+            (m.player1Id == participant.id || m.player2Id == participant.id) &&
+            (m.status == MatchStatus.inProgress ||
+                m.status == MatchStatus.pendingConfirmation ||
+                m.status == MatchStatus.disputed ||
+                m.status == MatchStatus.scheduled),
+        orElse: () => null,
       );
+      final openMatch = onOpenMatch;
+      if (activeMatch != null && openMatch != null) {
+        return AppButton(
+          variant: AppButtonVariant.primary,
+          block: true,
+          content: ButtonContent(
+            label: AppStrings.goToMyMatch.tr(),
+            icon: const Icon(TablerIcons.swords, size: 18),
+          ),
+          behavior: ButtonBehavior.tap(
+            onTap: () => openMatch(activeMatch.id),
+          ),
+        );
+      }
+      return null;
     }
 
     if (participant != null &&
@@ -333,13 +341,11 @@ class TournamentDetailsStickyBar extends StatelessWidget {
 
 class _SecondaryActionsRow extends StatelessWidget {
   final bool isWithdrawing;
-  final bool canWithdraw;
   final VoidCallback? onOpenDirections;
   final VoidCallback onConfirmWithdrawal;
 
   const _SecondaryActionsRow({
     required this.isWithdrawing,
-    this.canWithdraw = true,
     required this.onOpenDirections,
     required this.onConfirmWithdrawal,
   });
@@ -372,8 +378,8 @@ class _SecondaryActionsRow extends StatelessWidget {
               label: AppStrings.withdrawFromTournament.tr(),
             ),
             behavior: ButtonBehavior.tap(
-              isEnabled: canWithdraw && !isWithdrawing,
-              onTap: canWithdraw ? onConfirmWithdrawal : null,
+              isEnabled: !isWithdrawing,
+              onTap: onConfirmWithdrawal,
             ),
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_extras_scope.dart';
 import 'package:kazmo/art_core/theme/app_component_tokens.dart';
 import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
@@ -28,10 +29,12 @@ class BookingCanteenPanel extends StatefulWidget {
     super.key,
     required this.onClose,
     this.onContinue,
+    this.titleOverride,
   });
 
   final ValueChanged<bool> onClose;
   final VoidCallback? onContinue;
+  final String? titleOverride;
 
   @override
   State<BookingCanteenPanel> createState() => _BookingCanteenPanelState();
@@ -43,6 +46,7 @@ class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
   @override
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
+    final room = RoomExtrasScope.of(context);
     return Material(
       color: colors.canvas,
       child: SafeArea(
@@ -52,7 +56,8 @@ class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
             constraints: const BoxConstraints(maxWidth: 600),
             child: BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
               buildWhen: (a, b) =>
-                  a.extras != b.extras || a.selectedExtras != b.selectedExtras,
+                  a.extras != b.extras ||
+                  a.extrasFor(room?.id) != b.extrasFor(room?.id),
               builder: (context, state) {
                 final items = state.extras
                     .where((item) => item.isAvailable)
@@ -77,12 +82,14 @@ class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
                           .toList();
                 final count = items.fold<int>(
                   0,
-                  (sum, item) => sum + (state.selectedExtras[item.id] ?? 0),
+                  (sum, item) =>
+                      sum + (state.extrasFor(room?.id)[item.id] ?? 0),
                 );
                 final total = items.fold<double>(
                   0,
                   (sum, item) =>
-                      sum + item.price * (state.selectedExtras[item.id] ?? 0),
+                      sum +
+                      item.price * (state.extrasFor(room?.id)[item.id] ?? 0),
                 );
                 final footer = _OfferFooter(
                   count: count,
@@ -107,6 +114,7 @@ class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
                               children: [
                                 const SizedBox(height: AppSpacingTokens.s12),
                                 _OfferHeader(
+                                  titleOverride: widget.titleOverride,
                                   onClose: () => widget.onClose(true),
                                 ),
                                 if (categories.length > 1) ...[
@@ -172,7 +180,8 @@ class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
                                 final item = visibleItems[index];
                                 return _OfferItem(
                                   item: item,
-                                  quantity: state.selectedExtras[item.id] ?? 0,
+                                  quantity:
+                                      state.extrasFor(room?.id)[item.id] ?? 0,
                                 );
                               },
                             ),
@@ -194,12 +203,15 @@ class _BookingCanteenPanelState extends State<BookingCanteenPanel> {
 }
 
 class _OfferHeader extends StatelessWidget {
-  const _OfferHeader({required this.onClose});
+  const _OfferHeader({required this.onClose, this.titleOverride});
   final VoidCallback onClose;
+  final String? titleOverride;
 
   @override
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
+    final customTitle = titleOverride?.trim();
+    final hasCustomTitle = customTitle != null && customTitle.isNotEmpty;
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 8, 8),
       child: Row(
@@ -224,17 +236,25 @@ class _OfferHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  text: AppStrings.bookingCanteenOfferTitle.tr(),
-                  variant: AppTextVariant.heading,
+                  text: hasCustomTitle
+                      ? customTitle
+                      : AppStrings.bookingCanteenOfferTitle.tr(),
+                  variant: hasCustomTitle
+                      ? AppTextVariant.subheading
+                      : AppTextVariant.heading,
                   fontWeight: FontWeight.w700,
                   color: colors.ink,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: AppSpacingTokens.s4),
-                AppText(
-                  text: AppStrings.bookingCanteenOfferSubtitle.tr(),
-                  variant: AppTextVariant.caption,
-                  color: colors.inkSecondary,
-                ),
+                if (!hasCustomTitle) ...[
+                  const SizedBox(height: AppSpacingTokens.s4),
+                  AppText(
+                    text: AppStrings.bookingCanteenOfferSubtitle.tr(),
+                    variant: AppTextVariant.caption,
+                    color: colors.inkSecondary,
+                  ),
+                ],
               ],
             ),
           ),
@@ -368,7 +388,7 @@ class _QuantityControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = PlaySpotColors.of(context);
-    final cubit = context.read<LoungeDetailsCubit>();
+
     if (quantity == 0) {
       return AppButton(
         content: ButtonContent(
@@ -387,7 +407,7 @@ class _QuantityControl extends StatelessWidget {
           ).copyWith(fontWeight: FontWeight.w700),
         ),
         behavior: ButtonBehavior.tap(
-          onTap: () => cubit.updateExtraQuantity(item.id, 1),
+          onTap: () => RoomExtrasScope.adjust(context, item.id, 1),
         ),
       );
     }
@@ -401,7 +421,7 @@ class _QuantityControl extends StatelessWidget {
         children: [
           IconButton(
             tooltip: AppStrings.canteenRemoveItem.tr(),
-            onPressed: () => cubit.updateExtraQuantity(item.id, -1),
+            onPressed: () => RoomExtrasScope.adjust(context, item.id, -1),
             constraints: const BoxConstraints(
               minWidth: AppComponentTokens.minHitTarget,
               minHeight: AppComponentTokens.minHitTarget,
@@ -417,7 +437,7 @@ class _QuantityControl extends StatelessWidget {
           IconButton(
             tooltip: AppStrings.canteenAddItem.tr(),
             onPressed: quantity < 99
-                ? () => cubit.updateExtraQuantity(item.id, 1)
+                ? () => RoomExtrasScope.adjust(context, item.id, 1)
                 : null,
             constraints: const BoxConstraints(
               minWidth: AppComponentTokens.minHitTarget,

@@ -29,6 +29,7 @@ class ProfileState extends Equatable {
   final bool hasMorePointsHistory;
   final bool isLoadingMorePointsHistory;
   final int pointsTotalCount;
+  final bool redemptionOptionsFailed;
   final bool pointsHistoryFailed;
   final LoyaltyStatusModel? loyaltyStatus;
   final List<LoyaltyMissionModel> loyaltyMissions;
@@ -49,6 +50,7 @@ class ProfileState extends Equatable {
     this.hasMorePointsHistory = true,
     this.isLoadingMorePointsHistory = false,
     this.pointsTotalCount = 0,
+    this.redemptionOptionsFailed = false,
     this.pointsHistoryFailed = false,
     this.loyaltyStatus,
     this.loyaltyMissions = const [],
@@ -70,6 +72,7 @@ class ProfileState extends Equatable {
     bool? hasMorePointsHistory,
     bool? isLoadingMorePointsHistory,
     int? pointsTotalCount,
+    bool? redemptionOptionsFailed,
     bool? pointsHistoryFailed,
     LoyaltyStatusModel? loyaltyStatus,
     List<LoyaltyMissionModel>? loyaltyMissions,
@@ -91,13 +94,16 @@ class ProfileState extends Equatable {
       isLoadingMorePointsHistory:
           isLoadingMorePointsHistory ?? this.isLoadingMorePointsHistory,
       pointsTotalCount: pointsTotalCount ?? this.pointsTotalCount,
+      redemptionOptionsFailed:
+          redemptionOptionsFailed ?? this.redemptionOptionsFailed,
       pointsHistoryFailed: pointsHistoryFailed ?? this.pointsHistoryFailed,
       loyaltyStatus: loyaltyStatus ?? this.loyaltyStatus,
       loyaltyMissions: loyaltyMissions ?? this.loyaltyMissions,
       referralStats: referralStats ?? this.referralStats,
       claimResult: claimResult ?? this.claimResult,
-      lastRedeemedVoucherCode:
-          lastRedeemedVoucherCode ?? this.lastRedeemedVoucherCode,
+      lastRedeemedVoucherCode: status == ProfileStatus.redeemSuccess
+          ? lastRedeemedVoucherCode
+          : lastRedeemedVoucherCode ?? this.lastRedeemedVoucherCode,
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }
@@ -115,6 +121,7 @@ class ProfileState extends Equatable {
     hasMorePointsHistory,
     isLoadingMorePointsHistory,
     pointsTotalCount,
+    redemptionOptionsFailed,
     pointsHistoryFailed,
     loyaltyStatus,
     loyaltyMissions,

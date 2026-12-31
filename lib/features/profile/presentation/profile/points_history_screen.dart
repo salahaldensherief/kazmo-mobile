@@ -81,20 +81,20 @@ class _PointsHistoryScreenState extends State<PointsHistoryScreen> {
               padding: const EdgeInsetsDirectional.symmetric(
                 horizontal: AppSpacingTokens.s16,
               ),
-              child: Row(
+              child: Wrap(
+                spacing: AppSpacingTokens.s8,
+                runSpacing: AppSpacingTokens.s8,
                 children: [
                   PlaySpotFilterPill(
                     label: AppStrings.all.tr(),
                     selected: _filter == _PointsFilter.all,
                     onTap: () => setState(() => _filter = _PointsFilter.all),
                   ),
-                  const SizedBox(width: AppSpacingTokens.s8),
                   PlaySpotFilterPill(
                     label: '+ ${AppStrings.points.tr()}',
                     selected: _filter == _PointsFilter.earned,
                     onTap: () => setState(() => _filter = _PointsFilter.earned),
                   ),
-                  const SizedBox(width: AppSpacingTokens.s8),
                   PlaySpotFilterPill(
                     label: AppStrings.redeem.tr(),
                     selected: _filter == _PointsFilter.redeemed,
@@ -157,7 +157,11 @@ class _PointsHistoryScreenState extends State<PointsHistoryScreen> {
                     };
                   }).toList();
 
-                  if (filtered.isEmpty) {
+                  // A matching entry may be on a later page. Keep paging and retry reachable.
+                  if (filtered.isEmpty &&
+                      !state.hasMorePointsHistory &&
+                      !state.pointsHistoryFailed &&
+                      !state.isLoadingMorePointsHistory) {
                     return Padding(
                       padding: const EdgeInsets.all(AppSpacingTokens.s16),
                       child: AppStateView.empty(

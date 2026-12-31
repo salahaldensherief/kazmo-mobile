@@ -12,8 +12,8 @@ abstract final class AppComponentTokens {
   static const double splashMarkCompactStart = 256 * 5 / 12;
   // The painted K occupies 42/64 of its canvas. Match Orbitron's cap height.
   static const double logoMarkToType = 7 / 6;
-  static const double splashWordmarkSize = 60;
-  static const double splashMarkEnd = splashWordmarkSize * logoMarkToType;
+  static const double splashWordmarkSize = 48;
+  static const double splashMarkEnd = 108;
 
   static const double phoneTopInset = 40;
   static const double stepperDetailsWidth = 152;
@@ -29,15 +29,22 @@ abstract final class AppComponentTokens {
   static const double activityCategoriesMinHeight = 118;
   static const double activityCategoriesMaxHeight = 122;
   static const double roomArchetypeBannerHeight = 54;
-  static const double roomDetailsGalleryHeight = 168;
+  static const double roomDetailsGalleryHeight = 240;
+  static const double roomCompareThumb = 72;
+  static const double roomExtraPhoto = 40;
+  static const double roomExtraMinWidth = 168;
+  static const double roomStepperWidth = 116;
+  static const double roomExtraWidth = 200;
+  static const double roomExtraTray = 104;
+  static const double roomBannerHeight = 144;
   static const double timelineCtaWidth = 120;
   static const double quickRebookListHeight = 280;
   static const double bracketConnectorWidth = 22;
   static const double bracketColumnWidth = 196;
   static const double liveClockRingSize = 220;
-  static const double inlineExtrasCarouselHeight = 88;
-  static const double inlineExtrasCardWidth = 256;
-  static const double inlineExtrasImageHeight = 56;
+  static const double inlineExtrasCarouselHeight = 184;
+  static const double inlineExtrasCardWidth = 136;
+  static const double inlineExtrasImageHeight = 104;
   static const double stepperBadgeSize = 22;
 
   // Shared primitives.

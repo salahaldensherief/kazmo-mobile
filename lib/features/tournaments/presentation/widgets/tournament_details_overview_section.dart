@@ -17,11 +17,11 @@ import '../../../../art_core/widgets/buttons/res/button_content.dart';
 import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
 import '../../../../art_core/widgets/feedback/kazmo_progress_bar.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
-import '../../../../art_core/widgets/text/price_widget.dart';
 import '../../domain/entities/tournament_entity.dart';
 
-/// Overview tab body for [TournamentDetailsScreen]: 4 info rows, overlapping
-/// players avatar stack + progress bar + deadline, and subtle check-in rule card.
+/// Overview tab body for [TournamentDetailsScreen]: capacity/schedule progress,
+/// directions button (when available), and localized description/rules card
+/// without repeating fields already displayed in [TournamentDetailsHero].
 class TournamentDetailsOverviewSection extends StatelessWidget {
   final TournamentEntity tournament;
   final TournamentParticipantEntity? userParticipant;
@@ -37,122 +37,81 @@ class TournamentDetailsOverviewSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final locale = context.locale.toString();
-    final isPaid = tournament.entryFee > 0;
-    final startDate = tournament.startDate;
-    final formattedDate = startDate != null
-        ? DateFormat.yMMMd(locale).add_jm().format(startDate)
-        : '—';
+    final isArabic = context.locale.languageCode == 'ar';
+    final rawRules = (isArabic ? tournament.rulesAr : tournament.rulesEn)
+            ?.trim() ??
+        tournament.rules?.trim();
+    final rawDesc = (isArabic
+                ? tournament.descriptionAr
+                : tournament.descriptionEn)
+            ?.trim() ??
+        tournament.description?.trim();
+    final detailsText = (rawRules != null && rawRules.isNotEmpty)
+        ? rawRules
+        : (rawDesc != null && rawDesc.isNotEmpty)
+        ? rawDesc
+        : null;
     final loungeName = tournament.loungeName?.trim();
     final hasLounge = loungeName != null && loungeName.isNotEmpty;
-    final rawRules = tournament.rules?.trim();
-    final checkInNote = (rawRules != null && rawRules.isNotEmpty)
-        ? rawRules
-        : (tournament.description?.trim().isNotEmpty ?? false)
-        ? tournament.description ?? ''
-        : AppStrings.noRulesProvided.tr();
-
-    final isPaymentApproved =
-        userParticipant?.paymentStatus == PaymentStatus.approved;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PlaySpotSurfaceCard(
-          tone: PlaySpotCardTone.padded,
-          child: Column(
-            children: [
-              _OverviewInfoRow(
-                icon: TablerIcons.device_gamepad,
-                label: AppStrings.filterByGame.tr(),
-                value: tournament.game,
-              ),
-              Divider(color: tokens.border, height: AppSpacingTokens.s24),
-              _OverviewInfoRow(
-                icon: TablerIcons.building,
-                label: AppStrings.loungeVenue.tr(),
-                value: hasLounge ? loungeName : '—',
-                trailing: onOpenDirections != null
-                    ? AppButton(
-                        variant: AppButtonVariant.soft,
-                        size: AppButtonSize.compact,
-                        content: ButtonContent(
-                          label: AppStrings.getDirections.tr(),
-                          icon: const Icon(TablerIcons.map_pin, size: 16),
-                        ),
-                        behavior: ButtonBehavior.tap(onTap: onOpenDirections),
-                      )
-                    : null,
-              ),
-              Divider(color: tokens.border, height: AppSpacingTokens.s24),
-              _OverviewInfoRow(
-                icon: TablerIcons.calendar_event,
-                label: AppStrings.tournamentDate.tr(),
-                value: formattedDate,
-              ),
-              Divider(color: tokens.border, height: AppSpacingTokens.s24),
-              _OverviewInfoRow(
-                icon: TablerIcons.ticket,
-                label: AppStrings.entryFee.tr(),
-                customValue: isPaid
-                    ? PriceWidget(
-                        price: tournament.entryFee,
-                        size: KazmoMoneySize.compact,
-                        color: tokens.ink,
-                      )
-                    : AppText(
-                        text: AppStrings.freeEntry.tr(),
-                        variant: AppTextVariant.bodyStrong,
-                        color: tokens.success,
-                      ),
-                trailing: PlaySpotStatusPill(
-                  label: isPaymentApproved
-                      ? AppStrings.confirmed.tr()
-                      : isPaid
-                      ? AppStrings.entryFee.tr()
-                      : AppStrings.freeEntry.tr(),
-                  tone: isPaymentApproved || !isPaid
-                      ? PlaySpotStatusTone.success
-                      : PlaySpotStatusTone.warning,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacingTokens.s12),
         _PlayersSummaryCard(
           tournament: tournament,
           userParticipant: userParticipant,
         ),
-        const SizedBox(height: AppSpacingTokens.s12),
-        PlaySpotSurfaceCard(
-          tone: PlaySpotCardTone.subtle,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Icon(TablerIcons.clock_check, size: 18, color: tokens.ink2),
-              const SizedBox(width: AppSpacingTokens.s12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AppText(
-                      text: AppStrings.tournamentRules.tr(),
-                      variant: AppTextVariant.bodyStrong,
-                      color: tokens.ink,
-                    ),
-                    const SizedBox(height: AppSpacingTokens.s4),
-                    AppText(
-                      text: checkInNote,
-                      variant: AppTextVariant.caption,
-                      color: tokens.ink2,
-                    ),
-                  ],
+        if (onOpenDirections != null && hasLounge) ...[
+          const SizedBox(height: AppSpacingTokens.s12),
+          PlaySpotSurfaceCard(
+            tone: PlaySpotCardTone.padded,
+            child: _OverviewInfoRow(
+              icon: TablerIcons.map_pin,
+              label: AppStrings.loungeVenue.tr(),
+              value: loungeName,
+              trailing: AppButton(
+                variant: AppButtonVariant.soft,
+                size: AppButtonSize.compact,
+                content: ButtonContent(
+                  label: AppStrings.getDirections.tr(),
+                  icon: const Icon(TablerIcons.map_pin, size: 16),
                 ),
+                behavior: ButtonBehavior.tap(onTap: onOpenDirections),
               ),
-            ],
+            ),
           ),
-        ),
+        ],
+        if (detailsText != null) ...[
+          const SizedBox(height: AppSpacingTokens.s12),
+          PlaySpotSurfaceCard(
+            tone: PlaySpotCardTone.subtle,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(TablerIcons.clock_check, size: 18, color: tokens.ink2),
+                const SizedBox(width: AppSpacingTokens.s12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppText(
+                        text: AppStrings.tournamentRules.tr(),
+                        variant: AppTextVariant.bodyStrong,
+                        color: tokens.ink,
+                      ),
+                      const SizedBox(height: AppSpacingTokens.s4),
+                      AppText(
+                        text: detailsText,
+                        variant: AppTextVariant.caption,
+                        color: tokens.ink2,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -162,14 +121,12 @@ class _OverviewInfoRow extends StatelessWidget {
   final IconData icon;
   final String label;
   final String? value;
-  final Widget? customValue;
   final Widget? trailing;
 
   const _OverviewInfoRow({
     required this.icon,
     required this.label,
     this.value,
-    this.customValue,
     this.trailing,
   });
 
@@ -177,7 +134,6 @@ class _OverviewInfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final resolvedTrailing = trailing;
-    final resolvedCustomValue = customValue;
 
     return Row(
       children: [
@@ -201,14 +157,13 @@ class _OverviewInfoRow extends StatelessWidget {
                 color: tokens.ink2,
               ),
               const SizedBox(height: AppSpacingTokens.s4),
-              resolvedCustomValue ??
-                  AppText(
-                    text: value ?? '—',
-                    variant: AppTextVariant.bodyStrong,
-                    color: tokens.ink,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+              AppText(
+                text: value ?? '—',
+                variant: AppTextVariant.bodyStrong,
+                color: tokens.ink,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             ],
           ),
         ),

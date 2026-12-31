@@ -300,8 +300,7 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
 
     // 1. Save lat/lng in local SharedPreferences for immediate distance calculations
     final pref = sl<PreferenceManager>();
-    await pref.saveLatitude(position.latitude);
-    await pref.saveLongitude(position.longitude);
+    await pref.saveCoordinates(position.latitude, position.longitude);
 
     // 2. Direct update to profiles table so coordinates are always persisted
     try {
@@ -320,7 +319,7 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
 
     // 3. Invoke update-user-location Edge Function to resolve city_id
     try {
-      await _supabase.functions
+      final response = await _supabase.functions
           .invoke(
             'update-user-location',
             body: {
@@ -329,15 +328,18 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
             },
           )
           .timeout(const Duration(seconds: 6));
+      final data = response.data;
+      if (data is Map && data['success'] == true && data['city_id'] != null) {
+        return;
+      }
     } on FunctionException catch (e) {
-      if (e.status == 422) {
-        AppLogger.debug('[Profile] City not in cities table yet.');
-      } else if (e.status == 401 || e.status == 403) {
+      if (e.status == 401 || e.status == 403) {
         throw AppException(AppStrings.sessionExpired.tr());
       }
-    } on Object catch (e) {
-      AppLogger.debug('[Profile] Edge function invoke exception: $e');
+    } on Object catch (_) {
+      throw AppException(AppStrings.locationUnavailable.tr());
     }
+    throw AppException(AppStrings.locationUnavailable.tr());
   }
 
   @override

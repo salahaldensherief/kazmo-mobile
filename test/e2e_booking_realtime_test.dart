@@ -55,13 +55,18 @@ void main() {
       addTearDown(cashierClient.dispose);
       await cashierClient.auth.setSession(cashierAcc['refresh_token']);
 
+      final writerParams = {
+        'p_lounge_id': loungeId,
+        'p_device_id': deviceId,
+        'p_online': true,
+      };
+      await cashierClient.rpc(
+        'bootstrap_offline_cashier',
+        params: writerParams,
+      );
       final refreshRes = await cashierClient.rpc(
         'refresh_cashier_writer',
-        params: {
-          'p_lounge_id': loungeId,
-          'p_device_id': deviceId,
-          'p_online': true,
-        },
+        params: writerParams,
       );
       expect(refreshRes, isNotNull);
 
@@ -136,7 +141,10 @@ void main() {
       final completerCompleted = Completer<String>();
 
       final channel = userClient
-          .channel('booking-watch-$bookingId')
+          .channel(
+            'booking-watch-$bookingId',
+            opts: const RealtimeChannelConfig(replicationReady: true),
+          )
           .onPostgresChanges(
             event: PostgresChangeEvent.all,
             schema: 'public',
@@ -160,11 +168,21 @@ void main() {
 
       addTearDown(() => userClient.removeChannel(channel));
       final subscribed = Completer<void>();
+      // A channel join can precede PostgreSQL replication readiness.
+      channel.onSystemEvents((payload) {
+        if (!subscribed.isCompleted &&
+            payload is Map &&
+            const {
+              'system',
+              'postgres_changes',
+            }.contains(payload['extension']) &&
+            payload['status'] == 'ok') {
+          subscribed.complete();
+        }
+      });
       channel.subscribe((status, error) {
         if (subscribed.isCompleted) return;
-        if (status == RealtimeSubscribeStatus.subscribed) {
-          subscribed.complete();
-        } else if (status == RealtimeSubscribeStatus.channelError ||
+        if (status == RealtimeSubscribeStatus.channelError ||
             status == RealtimeSubscribeStatus.timedOut ||
             status == RealtimeSubscribeStatus.closed) {
           subscribed.completeError(

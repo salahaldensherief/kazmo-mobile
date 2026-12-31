@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/models/paginated_response.dart';
 import '../entities/active_session.dart';
+import '../entities/extension_availability.dart';
 import '../entities/order_item.dart';
 import '../entities/upsell_suggestion.dart';
 import '../../data/models/canteen_menu_data_model.dart';
@@ -24,6 +25,10 @@ abstract class ActiveSessionRepository {
     required String bookingId,
     required int requestedMinutes,
   });
+  Future<Either<Failure, ExtensionAvailability?>> checkExtensionAvailability({
+    required String bookingId,
+    required int additionalMinutes,
+  }) async => const Right(null);
   Future<Either<Failure, void>> placeOrder(
     String bookingId,
     List<OrderItem> items,

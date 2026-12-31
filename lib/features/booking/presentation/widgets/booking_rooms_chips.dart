@@ -1,3 +1,4 @@
+import 'package:kazmo/features/lounge_details/presentation/lounge_details/lounge_details_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../booking_cubit.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -15,10 +16,15 @@ class BookingRoomsChips extends StatelessWidget {
 
   const BookingRoomsChips({super.key, required this.rooms});
 
-  void _edit(BuildContext context, String? removeId) {
+  static void editSelection(
+    BuildContext context,
+    List<RoomModel> rooms,
+    String? removeId,
+  ) {
     final state = context.read<BookingCubit>().state;
     Navigator.of(context).pop((
       removeId: removeId,
+      date: state.selectedDate,
       modes: <String, String>{
         for (final room in rooms)
           room.id: rooms.length == 1
@@ -46,16 +52,18 @@ class BookingRoomsChips extends StatelessWidget {
                   ? Icons.close
                   : Icons.meeting_room_outlined,
               onTap: rooms.length > 1
-                  ? () => _edit(context, rooms[index].id)
+                  ? () => editSelection(context, rooms, rooms[index].id)
                   : null,
             ),
           ],
-          const SizedBox(width: AppSpacingTokens.s8),
-          PlaySpotFilterPill(
-            label: AppStrings.bookingAddRoom.tr(),
-            icon: Icons.add_rounded,
-            onTap: () => _edit(context, null),
-          ),
+          if (rooms.length < LoungeDetailsCubit.maxSelectedRooms) ...[
+            const SizedBox(width: AppSpacingTokens.s8),
+            PlaySpotFilterPill(
+              label: AppStrings.bookingAddRoom.tr(),
+              icon: Icons.add_rounded,
+              onTap: () => editSelection(context, rooms, null),
+            ),
+          ],
         ],
       ),
     );

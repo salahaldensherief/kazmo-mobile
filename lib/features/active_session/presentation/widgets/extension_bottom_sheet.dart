@@ -10,6 +10,7 @@ import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
 import '../../../../art_core/widgets/buttons/res/button_content.dart';
 import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
 import '../../../../art_core/widgets/controls/kazmo_toggle.dart';
+import '../../../../art_core/widgets/feedback/kazmo_alert.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 import '../../../../art_core/widgets/text/price_widget.dart';
 import '../../domain/entities/active_session.dart';
@@ -34,12 +35,25 @@ class _ExtensionBottomSheetState extends State<ExtensionBottomSheet> {
   bool _submitted = false;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final cubit = context.read<ActiveSessionCubit>();
+      for (final mins in _durations) {
+        cubit.loadExtensionAvailability(mins);
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     return BlocBuilder<ActiveSessionCubit, ActiveSessionState>(
       buildWhen: (previous, current) =>
           previous.session != current.session ||
           previous.extensionQuotes != current.extensionQuotes ||
+          previous.extensionAvailability != current.extensionAvailability ||
           previous.extendStatus != current.extendStatus,
       builder: (context, state) {
         final session = state.session;
@@ -49,6 +63,11 @@ class _ExtensionBottomSheetState extends State<ExtensionBottomSheet> {
             session?.isExtensionPending != true;
         final submitting =
             _submitted || state.extendStatus == ActionStatus.loading;
+        final selectedAvailability = state.extensionAvailability[_minutes];
+        final hasConflict =
+            selectedAvailability != null && !selectedAvailability.available;
+        final conflictTime = selectedAvailability?.nextStartTime ?? '--:--';
+        final maxMins = selectedAvailability?.maxAvailableMinutes;
 
         return Padding(
           padding: const EdgeInsetsDirectional.symmetric(
@@ -79,7 +98,26 @@ class _ExtensionBottomSheetState extends State<ExtensionBottomSheet> {
                     price: cubit.calculateExtensionCost(minutes),
                     originalPrice: _originalPrice(session, minutes, cubit),
                     enabled: valid && !submitting,
-                    onSelected: () => setState(() => _minutes = minutes),
+                    onSelected: () {
+                      setState(() => _minutes = minutes);
+                      cubit.loadExtensionAvailability(minutes);
+                    },
+                  ),
+                  const SizedBox(height: AppSpacingTokens.s8),
+                ],
+                if (hasConflict) ...[
+                  KazmoAlert(
+                    key: const ValueKey('mobile-extension-conflict-alert'),
+                    tone: KazmoAlertTone.danger,
+                    icon: Icons.event_busy_rounded,
+                    title: AppStrings.extensionConflictNotice.tr(
+                      namedArgs: {'time': conflictTime},
+                    ),
+                    body: (maxMins != null && maxMins > 0)
+                        ? AppStrings.extensionConflictMaxMinutes.tr(
+                            namedArgs: {'minutes': '$maxMins'},
+                          )
+                        : AppStrings.extensionConflictNoMinutes.tr(),
                   ),
                   const SizedBox(height: AppSpacingTokens.s8),
                 ],
@@ -87,13 +125,13 @@ class _ExtensionBottomSheetState extends State<ExtensionBottomSheet> {
                 AppButton(
                   key: const ValueKey('extension-confirm'),
                   block: true,
-                  variant: AppButtonVariant.primary,
+                  variant: AppButtonVariant.success,
                   loading: submitting,
                   content: ButtonContent(
                     label: AppStrings.confirmExtension.tr(),
                   ),
                   behavior: ButtonBehavior.tap(
-                    isEnabled: valid && !submitting,
+                    isEnabled: valid && !submitting && !hasConflict,
                     onTap: _confirm,
                   ),
                 ),

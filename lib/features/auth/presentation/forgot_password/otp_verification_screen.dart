@@ -15,7 +15,6 @@ import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
-import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:kazmo/art_core/widgets/otp/app_otp_field.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
@@ -68,6 +67,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
     EasyLocalization.of(context);
     final tokens = AppColorTokens.of(context);
     final cubit = context.read<SignupCubit>();
+    final busy = context.select((SignupCubit c) => c.state.status.isLoading);
     final email = cubit.emailController.text.trim();
     return BlocListener<SignupCubit, SignupState>(
       listenWhen: (previous, current) => previous.status != current.status,
@@ -99,12 +99,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                   alignment: AlignmentDirectional.centerStart,
                   child: LanguageToggleWidget(isCompact: true),
                 ),
-                const SizedBox(height: AppSpacingTokens.s16),
-                const LogoWidget(
-                  showWordmark: false,
-                  size: KazmoLogoSize.regular,
-                ),
-                const SizedBox(height: AppSpacingTokens.s12),
+                const SizedBox(height: AppSpacingTokens.s24),
                 AppText(
                   text: AppStrings.verifyOTP.tr(),
                   variant: AppTextVariant.heading,
@@ -139,12 +134,12 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                 ),
                 const SizedBox(height: AppSpacingTokens.s12),
                 InkWell(
-                  onTap: _cooldownSeconds > 0
+                  onTap: busy || _cooldownSeconds > 0
                       ? null
                       : () async {
-                          await cubit.resendSignupOTP();
+                          final sent = await cubit.resendSignupOTP();
                           if (!context.mounted) return;
-                          if (cubit.state.status != SignupStatus.failure) {
+                          if (sent) {
                             _startCooldown();
                             GameHudToast.show(
                               context,
@@ -170,7 +165,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                               : AppStrings.resendOTP.tr(),
                           variant: AppTextVariant.label,
                           fontWeight: FontWeight.w600,
-                          color: _cooldownSeconds > 0
+                          color: busy || _cooldownSeconds > 0
                               ? tokens.ink2
                               : tokens.accent,
                         ),
@@ -193,7 +188,15 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                       behavior: ButtonBehavior.tap(
                         onTap: () {
                           final otp = _otpController.text.trim();
-                          if (otp.isNotEmpty) cubit.verifySignupOTP(otp);
+                          if (otp.length < 6) {
+                            GameHudToast.show(
+                              context,
+                              AppStrings.otpIncomplete.tr(),
+                              type: ToastType.error,
+                            );
+                            return;
+                          }
+                          cubit.verifySignupOTP(otp);
                         },
                       ),
                     );

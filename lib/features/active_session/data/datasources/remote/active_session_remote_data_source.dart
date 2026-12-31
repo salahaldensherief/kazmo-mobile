@@ -5,6 +5,7 @@ import 'package:kazmo/core/models/paginated_response.dart';
 import 'package:kazmo/features/lounge_details/data/models/extra_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../domain/entities/extension_availability.dart';
 import '../../models/active_session_model.dart';
 import 'active_session_watcher.dart';
 import '../../models/canteen_menu_data_model.dart';
@@ -27,6 +28,10 @@ abstract class ActiveSessionRemoteDataSource {
   Future<double?> quoteExtension({
     required String bookingId,
     required int requestedMinutes,
+  });
+  Future<ExtensionAvailability?> checkExtensionAvailability({
+    required String bookingId,
+    required int additionalMinutes,
   });
   Future<void> placeOrder(String bookingId, List<OrderItemModel> items);
   Future<List<ExtraModel>> getLoungeMenu(String loungeId);
@@ -383,6 +388,33 @@ class ActiveSessionRemoteDataSourceImpl
       return null;
     } on Object catch (e) {
       dev.log("[LIVESESSION_DS] QUOTE_BOOKING_EXTENSION RPC error: $e");
+      return null;
+    }
+  }
+
+  @override
+  Future<ExtensionAvailability?> checkExtensionAvailability({
+    required String bookingId,
+    required int additionalMinutes,
+  }) async {
+    try {
+      final res = await _client.rpc(
+        'check_booking_extension_availability',
+        params: {
+          'p_booking_id': bookingId,
+          'p_additional_minutes': additionalMinutes,
+        },
+      );
+      if (res is Map) {
+        return ExtensionAvailability.fromRpcJson(
+          Map<String, dynamic>.from(res),
+        );
+      }
+      return null;
+    } on Object catch (e) {
+      dev.log(
+        "[LIVESESSION_DS] CHECK_BOOKING_EXTENSION_AVAILABILITY RPC error: $e",
+      );
       return null;
     }
   }

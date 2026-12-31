@@ -9,20 +9,12 @@ import '../../../../../art_core/theme/app_color_tokens.dart';
 import '../../../../../art_core/theme/app_component_tokens.dart';
 import '../../../../../art_core/theme/app_radius_tokens.dart';
 import '../../../../../art_core/theme/app_spacing_tokens.dart';
-import '../../../../../art_core/widgets/controls/kazmo_toggle.dart';
 import '../../../../../art_core/widgets/text/app_text.dart';
 import '../../../../../art_core/widgets/text_field/app_text_field.dart';
 import '../signin_cubit.dart';
 
-class SignInForm extends StatefulWidget {
+class SignInForm extends StatelessWidget {
   const SignInForm({super.key});
-
-  @override
-  State<SignInForm> createState() => _SignInFormState();
-}
-
-class _SignInFormState extends State<SignInForm> {
-  bool _rememberMe = true;
 
   @override
   Widget build(BuildContext context) {
@@ -54,44 +46,31 @@ class _SignInFormState extends State<SignInForm> {
             validator: AppValidators.validatePassword,
           ),
           const SizedBox(height: AppSpacingTokens.s8),
-          SizedBox(
-            width: double.infinity,
-            child: Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: AppSpacingTokens.s8,
-              children: [
-                KazmoToggle(
-                  kind: KazmoToggleKind.checkbox,
-                  label: AppStrings.rememberMe.tr(),
-                  value: _rememberMe,
-                  onChanged: (value) => setState(() => _rememberMe = value),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: InkWell(
+              borderRadius: AppRadiusTokens.pillBorderRadius,
+              onTap: () => showForgotPasswordBottomSheet(context),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: AppComponentTokens.minHitTarget,
                 ),
-                InkWell(
-                  borderRadius: AppRadiusTokens.pillBorderRadius,
-                  onTap: () => showForgotPasswordBottomSheet(context),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minHeight: AppComponentTokens.minHitTarget,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacingTokens.s4,
-                      ),
-                      child: Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        widthFactor: 1,
-                        child: AppText(
-                          text: AppStrings.forgotPassword.tr(),
-                          variant: AppTextVariant.caption,
-                          color: tokens.accentText,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacingTokens.s4,
+                  ),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    widthFactor: 1,
+                    child: AppText(
+                      text: AppStrings.forgotPassword.tr(),
+                      variant: AppTextVariant.caption,
+                      color: tokens.accentText,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
-              ],
+              ),
             ),
           ),
         ],

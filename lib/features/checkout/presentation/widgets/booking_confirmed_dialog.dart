@@ -241,7 +241,13 @@ class _StatusPlate extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
     final confirmed = variant == BookingConfirmedVariant.confirmed;
-    final code = bookingCode;
+    final rawCode = bookingCode?.trim();
+    final isFullUuid =
+        rawCode != null &&
+        RegExp(
+          r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+        ).hasMatch(rawCode);
+    final code = isFullUuid ? '#${rawCode.substring(0, 8).toUpperCase()}' : rawCode;
     final qr = qrData;
     final slot = slotLabel;
 

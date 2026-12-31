@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/theme/app_typography_tokens.dart';
 import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/widgets/avatar/kazmo_avatar.dart';
 import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
@@ -349,12 +350,12 @@ void main() {
     expect(taps, 1);
   });
 
-  testWidgets('brand keeps K left of AZMO under RTL', (tester) async {
+  testWidgets('brand keeps KO left of KAZMO under RTL', (tester) async {
     await tester.pumpWidget(
       _app(const LogoWidget(), direction: TextDirection.rtl),
     );
     final k = find.byKey(const ValueKey('kazmo-logo-mark'));
-    final azmo = find.text('AZMO');
+    final azmo = find.text('KAZMO');
     expect(k, findsOneWidget);
     expect(azmo, findsOneWidget);
     expect(tester.getTopLeft(k).dx, lessThan(tester.getTopLeft(azmo).dx));
@@ -393,7 +394,17 @@ void main() {
     );
     final latin = tester.widget<Text>(find.text('English')).style!;
     expect(latin.fontFamily, 'Tajawal');
-    expect(latin.height, closeTo(20 / 14, 0.0001));
+    expect(
+      latin.height,
+      closeTo(
+        AppTypographyTokens.lineHeightMultiplier(
+          AppTypographyTokens.bodySize,
+          AppTypographyTokens.bodyLineHeight,
+          isArabic: false,
+        ),
+        0.0001,
+      ),
+    );
 
     await tester.pumpWidget(
       _app(
@@ -414,7 +425,17 @@ void main() {
     expect(arabic.fontFamily, 'Tajawal');
     expect(arabic.fontSize, latin.fontSize);
     expect(arabic.fontWeight, latin.fontWeight);
-    expect(arabic.height, closeTo(22 / 14, 0.0001));
+    expect(
+      arabic.height,
+      closeTo(
+        AppTypographyTokens.lineHeightMultiplier(
+          AppTypographyTokens.bodySize,
+          AppTypographyTokens.bodyLineHeight,
+          isArabic: true,
+        ),
+        0.0001,
+      ),
+    );
     expect(arabic.letterSpacing, 0.0);
   });
 }

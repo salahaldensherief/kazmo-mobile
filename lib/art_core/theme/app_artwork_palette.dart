@@ -10,11 +10,16 @@ abstract final class AppArtworkPalette {
     Color(0xFF8B5CF6),
   ];
 
-  // Loyalty tier medals
+  // Loyalty tier medals & VIP card obsidian backdrop
   static const Color tierBronze = Color(0xFFCD7F32);
   static const Color tierSilver = Color(0xFFCBD5E1);
   static const Color tierGold = Color(0xFFF59E0B);
   static const Color tierPlatinum = Color(0xFF38BDF8);
+  static const List<Color> tierCardGradient = [
+    Color(0xFF14192B),
+    Color(0xFF0E1322),
+    Color(0xFF0A0D18),
+  ];
 
   // Promo default fallback gradient
   static const List<Color> promoDefaultGradient = [
@@ -89,4 +94,14 @@ abstract final class AppArtworkPalette {
     Color(0xFF0F172A),
   ];
   static const Color tournamentCardBorder = Color(0xFF242F45);
+
+  // Full-bleed editorial onboarding obsidian canvas & liquid-glass highlights
+  static const Color onboardingObsidian = Color(0xFF080B14);
+  static const Color onboardingScrimMid = Color(0xB8080B14);
+  static const Color onboardingGlassSurface = Color(0x24FFFFFF);
+  static const Color onboardingGlassBorder = Color(0x2EFFFFFF);
+  static const Color onboardingLiveEmerald = Color(0xFF34D399);
+
+  // Payment brand mark pigment
+  static const Color vodafoneRed = Color(0xFFE60000);
 }

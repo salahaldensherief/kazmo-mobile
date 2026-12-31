@@ -1,3 +1,4 @@
+import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/widgets/images/app_images.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,12 @@ class PromoCard extends StatelessWidget {
     final isArabic = context.locale.languageCode == 'ar';
     final imageUrl = promo.imageUrl?.trim() ?? '';
     final hasImage = imageUrl.isNotEmpty;
-    final tag = promo.getTag(isArabic);
+    final rawTag = promo.getTag(isArabic).trim();
+    final tag =
+        (rawTag == 'عرض محدود' ||
+            rawTag.toLowerCase() == 'limited offer')
+        ? AppStrings.limitedOffer.tr()
+        : rawTag;
     final title = promo.getTitle(isArabic);
 
     final colors = promo.colors;

@@ -155,6 +155,7 @@ class ProfileCubit extends Cubit<ProfileState> {
               user: user,
               pointsBalance: points,
               totalBookingsCount: totalBookings,
+              redemptionOptionsFailed: optionsRes.isLeft(),
               redemptionOptions: optionsRes.fold(
                 (l) => state.redemptionOptions,
                 (r) => r,

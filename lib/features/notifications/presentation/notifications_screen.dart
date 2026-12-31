@@ -22,6 +22,7 @@ import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 
 import '../data/models/notification_model.dart';
+import 'notification_target.dart';
 import 'notifications_cubit.dart';
 import 'notifications_state.dart';
 import 'widgets/notification_item.dart';
@@ -65,7 +66,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
   }
 
-  void _handleNotificationTap(NotificationModel notification) {
+  Future<void> _handleNotificationTap(NotificationModel notification) async {
     context.read<NotificationsCubit>().markAsRead(notification.id);
 
     final data = notification.data ?? {};
@@ -73,12 +74,17 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
     if (type == NotificationType.booking) {
       if (data['event'] == 'waitlist_available') {
-        final loungeId = data['lounge_id']?.toString();
-        if (loungeId != null && loungeId.isNotEmpty) {
-          context.pushNamed(
+        final loungeId = notificationTarget(data, const [
+          'lounge_id',
+          'loungeId',
+        ]);
+        if (loungeId.isNotEmpty) {
+          await context.pushNamed(
             RouterKeys.loungeDetails,
             extra: {'loungeId': loungeId},
           );
+        } else {
+          context.goNamed(RouterKeys.home, extra: 1);
         }
         return;
       }
@@ -99,7 +105,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       final initialTab = isCancelled ? 2 : null;
 
       if (bookingId.isNotEmpty) {
-        context.pushNamed(
+        await context.pushNamed(
           RouterKeys.bookingDetails,
           pathParameters: {'id': bookingId},
           extra: {'initialTab': initialTab},
@@ -108,27 +114,37 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         context.goNamed(RouterKeys.home, extra: 1);
       }
     } else if (type == NotificationType.offer) {
-      final promoCode = _extractPromoCode(data, notification.body);
+      final promoCode = _extractPromoCode(data);
       if (promoCode.isNotEmpty) {
-        Clipboard.setData(ClipboardData(text: promoCode));
-        GameHudToast.show(
-          context,
-          AppStrings.promoCodeCopied.tr(args: [promoCode]),
-          type: ToastType.success,
-        );
+        try {
+          await Clipboard.setData(ClipboardData(text: promoCode));
+          if (!mounted) return;
+          GameHudToast.show(
+            context,
+            AppStrings.promoCodeCopied.tr(args: [promoCode]),
+            type: ToastType.success,
+          );
+        } on PlatformException {
+          if (!mounted) return;
+          GameHudToast.show(
+            context,
+            AppStrings.somethingWentWrong.tr(),
+            type: ToastType.error,
+          );
+        }
       }
-      context.pushNamed(RouterKeys.myVouchers);
+      if (mounted) await context.pushNamed(RouterKeys.myVouchers);
     } else if (type == NotificationType.loyalty) {
-      context.pushNamed(RouterKeys.redeemPoints);
+      await context.pushNamed(RouterKeys.redeemPoints);
     } else if (type == NotificationType.tournament) {
       final tournamentId = _extractTournamentId(data, notification.body);
       if (tournamentId.isNotEmpty) {
-        context.pushNamed(
+        await context.pushNamed(
           RouterKeys.tournamentDetails,
           pathParameters: {'id': tournamentId},
         );
       } else {
-        context.pushNamed(RouterKeys.tournaments);
+        await context.pushNamed(RouterKeys.tournaments);
       }
     } else if (type == NotificationType.canteen ||
         type == NotificationType.staff) {
@@ -137,7 +153,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         '${notification.body} ${notification.title}',
       );
       if (bookingId.isNotEmpty) {
-        context.pushNamed(RouterKeys.activeSession, extra: bookingId);
+        await context.pushNamed(RouterKeys.activeSession, extra: bookingId);
       } else {
         context.goNamed(RouterKeys.home, extra: 1);
       }
@@ -150,48 +166,32 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     }
   }
 
-  String _extractTournamentId(Map<String, dynamic> data, String textFallback) {
-    const keys = [
-      'tournament_id',
-      'tournamentId',
-      'entity_id',
-      'target_id',
-      'id',
-    ];
-    for (final key in keys) {
-      final val = data[key]?.toString().trim();
-      if (val != null && val.isNotEmpty && val != 'null') return val;
-    }
-    final uuidMatch = RegExp(
-      r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}',
-    ).firstMatch(textFallback);
-    return uuidMatch?.group(0) ?? '';
-  }
+  String _extractTournamentId(Map<String, dynamic> data, String textFallback) =>
+      notificationTarget(data, const [
+        'tournament_id',
+        'tournamentId',
+        'entity_id',
+        'target_id',
+        'id',
+      ], textFallback);
 
-  String _extractBookingId(Map<String, dynamic> data, String textFallback) {
-    const possibleKeys = [
-      'booking_id',
-      'bookingId',
-      'id',
-      'target_id',
-      'reference_id',
-      'entity_id',
-    ];
-    for (final key in possibleKeys) {
-      final val = data[key]?.toString().trim();
-      if (val != null && val.isNotEmpty && val != 'null') return val;
-    }
-    final uuidMatch = RegExp(
-      r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}',
-    ).firstMatch(textFallback);
-    return uuidMatch?.group(0) ?? '';
-  }
+  String _extractBookingId(Map<String, dynamic> data, String textFallback) =>
+      notificationTarget(data, const [
+        'booking_id',
+        'bookingId',
+        'target_id',
+        'reference_id',
+        'entity_id',
+        'id',
+      ], textFallback);
 
-  String _extractPromoCode(Map<String, dynamic> data, String textFallback) {
+  String _extractPromoCode(Map<String, dynamic> data) {
     const possibleKeys = ['promo_code', 'code', 'promoCode', 'coupon'];
     for (final key in possibleKeys) {
-      final val = data[key]?.toString().trim();
-      if (val != null && val.isNotEmpty && val != 'null') return val;
+      final raw = data[key];
+      if (raw is! String && raw is! int) continue;
+      final val = raw.toString().trim();
+      if (val.isNotEmpty && val.toLowerCase() != 'null') return val;
     }
     return '';
   }
@@ -242,8 +242,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             Expanded(
               child: BlocListener<NotificationsCubit, NotificationsState>(
                 listenWhen: (previous, current) =>
-                    previous.status != current.status &&
-                    current.status == NotificationsStatus.error,
+                    current.errorMessage != null &&
+                    (previous.errorMessage != current.errorMessage ||
+                        (previous.status != current.status &&
+                            current.status == NotificationsStatus.error)),
                 listener: (context, state) {
                   final err = state.errorMessage;
                   if (err != null && err.isNotEmpty) {

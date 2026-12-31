@@ -12,6 +12,7 @@ import '../../../../art_core/widgets/buttons/res/button_behavior.dart';
 import '../../../../art_core/widgets/buttons/res/button_content.dart';
 import '../../../../art_core/widgets/cards/play_spot_surface_card.dart';
 import '../../../../art_core/widgets/chips/play_spot_filter_pill.dart';
+import '../../../../art_core/widgets/feedback/kazmo_alert.dart';
 import '../../../../art_core/widgets/text/app_text.dart';
 import '../../../../art_core/widgets/text/price_widget.dart';
 import '../active_session_cubit.dart';
@@ -133,13 +134,36 @@ class _ExtensionPromptCardState extends State<ExtensionPromptCard> {
               BlocBuilder<ActiveSessionCubit, ActiveSessionState>(
                 buildWhen: (previous, current) =>
                     previous.extendStatus != current.extendStatus ||
-                    previous.extensionQuotes != current.extensionQuotes,
+                    previous.extensionQuotes != current.extensionQuotes ||
+                    previous.extensionAvailability !=
+                        current.extensionAvailability,
                 builder: (context, state) {
                   final loading = state.extendStatus == ActionStatus.loading;
+                  final availability =
+                      state.extensionAvailability[_selectedMinutes];
+                  final hasConflict =
+                      availability != null && !availability.available;
+                  final conflictTime = availability?.nextStartTime ?? '--:--';
+                  final maxMins = availability?.maxAvailableMinutes;
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      if (hasConflict) ...[
+                        KazmoAlert(
+                          tone: KazmoAlertTone.danger,
+                          icon: Icons.event_busy_rounded,
+                          title: AppStrings.extensionConflictNotice.tr(
+                            namedArgs: {'time': conflictTime},
+                          ),
+                          body: (maxMins != null && maxMins > 0)
+                              ? AppStrings.extensionConflictMaxMinutes.tr(
+                                  namedArgs: {'minutes': '$maxMins'},
+                                )
+                              : AppStrings.extensionConflictNoMinutes.tr(),
+                        ),
+                        const SizedBox(height: AppSpacingTokens.s8),
+                      ],
                       Row(
                         children: [
                           Expanded(
@@ -162,14 +186,14 @@ class _ExtensionPromptCardState extends State<ExtensionPromptCard> {
                       const SizedBox(height: AppSpacingTokens.s8),
                       AppButton(
                         block: true,
-                        variant: AppButtonVariant.primary,
+                        variant: AppButtonVariant.success,
                         size: AppButtonSize.compact,
                         loading: loading,
                         content: ButtonContent(
                           label: AppStrings.confirmExtensionTitle.tr(),
                         ),
                         behavior: ButtonBehavior.tap(
-                          isEnabled: !loading,
+                          isEnabled: !loading && !hasConflict,
                           onTap: () {
                             HapticFeedback.mediumImpact();
                             cubit.requestExtension(_selectedMinutes);

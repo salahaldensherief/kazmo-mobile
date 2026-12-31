@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
+import 'package:kazmo/art_core/theme/app_motion_tokens.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
-import 'package:kazmo/art_core/theme/app_elevation_tokens.dart';
 import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
@@ -75,18 +75,33 @@ class _KazmoDateChip extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: AppRadiusTokens.controlBorderRadius,
-          child: Container(
+          child: AnimatedContainer(
+            duration: AppMotionTokens.resolveDuration(
+              context,
+              AppMotionTokens.standard,
+            ),
+            curve: AppMotionTokens.standardCurve,
             padding: const EdgeInsetsDirectional.symmetric(
               horizontal: AppSpacingTokens.s4,
               vertical: AppSpacingTokens.s12,
             ),
             decoration: BoxDecoration(
-              color: selected ? tokens.accent : tokens.surface,
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
+                colors: selected
+                    ? [tokens.accent, tokens.accentPress]
+                    : [tokens.surfaceRaised, tokens.surface],
+              ),
               borderRadius: AppRadiusTokens.controlBorderRadius,
               border: Border.all(
-                color: selected ? tokens.accent : tokens.borderControl,
+                color: selected
+                    ? Color.alphaBlend(
+                        tokens.onAccent.withValues(alpha: .26),
+                        tokens.accent,
+                      )
+                    : tokens.borderControl,
               ),
-              boxShadow: selected ? const [] : AppElevationTokens.shadowCard,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,

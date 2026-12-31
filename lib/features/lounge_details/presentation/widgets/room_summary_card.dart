@@ -1,184 +1,110 @@
-import 'dart:ui' as ui;
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/theme/app_color_tokens.dart';
 import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
 import 'package:kazmo/art_core/theme/app_spacing_tokens.dart';
-import 'package:kazmo/art_core/widgets/badges/play_spot_status_pill.dart';
-import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/features/lounge_details/data/models/room_model.dart';
 
 import 'room_type_label.dart';
 
-/// Room identity card matching `screens-3x/room-details`:
-/// overline + title on start, accent hourly price on end, neutral pills,
-/// divider, and borderless 2x2 icon+label/value spec tiles.
 class RoomSummaryCard extends StatelessWidget {
   final RoomModel room;
-  final double price;
-  final double? originalPrice;
   final bool isArabic;
-
+  final double? openRate;
   const RoomSummaryCard({
     super.key,
     required this.room,
-    required this.price,
     required this.isArabic,
-    this.originalPrice,
+    this.openRate,
   });
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final activities = room.activityNames
+    final type = roomTypeLabel(room);
+    final equipment = room.activityNames
         .where((name) => name.trim().isNotEmpty)
-        .toList(growable: false);
-    final roomType = roomTypeLabel(room);
-    final overline = [
-      if (roomType.isNotEmpty) roomType,
-      if (activities.isNotEmpty) activities.first.toUpperCase(),
-    ].join(' · ');
-    final screenSize = room.screenSize.trim();
-    final capacity = AppStrings.roomCapacity.tr(
-      namedArgs: {'count': '${room.capacity}'},
-    );
-    final controllersLabel =
-        '${room.controllersCount} ${AppStrings.controllers.tr()}';
-    final priceNumber = price.truncateToDouble() == price
-        ? price.toInt().toString()
-        : price.toStringAsFixed(0);
-
-    return PlaySpotSurfaceCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (overline.isNotEmpty) ...[
-                      AppText(
-                        text: overline,
-                        variant: AppTextVariant.overline,
-                        color: tokens.inkMuted,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: AppSpacingTokens.s4),
-                    ],
-                    AppText(
-                      text: room.getName(isArabic),
-                      variant: AppTextVariant.heading,
-                      fontWeight: FontWeight.w700,
-                      color: tokens.ink,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Directionality(
-                    textDirection: ui.TextDirection.ltr,
-                    child: AppText(
-                      text: priceNumber,
-                      variant: AppTextVariant.heading,
-                      fontWeight: FontWeight.w700,
-                      color: tokens.accentText,
-                      style: const TextStyle(
-                        fontFeatures: [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacingTokens.s4),
-                  AppText(
-                    text:
-                        '${AppStrings.egp.tr()} / ${AppStrings.hourUnit.tr()}',
-                    variant: AppTextVariant.caption,
-                    color: tokens.inkMuted,
-                    maxLines: 1,
-                  ),
-                ],
-              ),
-            ],
+        .join(' · ');
+    final screen = room.screenSize.trim();
+    final description = room.getDescription(isArabic).trim();
+    final specs = [
+      if (equipment.isNotEmpty || type.isNotEmpty)
+        _SpecTile(
+          icon: Icons.sports_esports_outlined,
+          label: AppStrings.roomSpecActivity.tr(),
+          value: equipment.isEmpty ? type : equipment,
+        ),
+      if (screen.isNotEmpty && screen != '0')
+        _SpecTile(
+          icon: Icons.tv_rounded,
+          label: AppStrings.screen.tr(),
+          value: screen,
+        ),
+      if (room.controllersCount > 0)
+        _SpecTile(
+          icon: Icons.gamepad_outlined,
+          label: AppStrings.controllers.tr(),
+          value: room.controllersCount.toString(),
+        ),
+      if (room.openTimeEnabled)
+        _SpecTile(
+          icon: Icons.timer_outlined,
+          label: AppStrings.openTimeDuration.tr(),
+          value: openRate == null
+              ? AppStrings.roomAvailable.tr()
+              : [
+                  openRate?.toStringAsFixed(2),
+                  AppStrings.egp.tr(),
+                  '/',
+                  AppStrings.hourUnit.tr(),
+                ].join(' '),
+        ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppText(
+          text: room.getName(isArabic),
+          variant: AppTextVariant.heading,
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
+        ),
+        if (room.capacity > 0)
+          AppText(
+            text: AppStrings.roomCapacity.tr(
+              namedArgs: {'count': room.capacity.toString()},
+            ),
+            variant: AppTextVariant.caption,
+            color: tokens.ink2,
           ),
-          const SizedBox(height: AppSpacingTokens.s12),
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacingTokens.s8,
-            runSpacing: AppSpacingTokens.s8,
-            children: [
-              PlaySpotStatusPill(
-                label: capacity,
-                tone: PlaySpotStatusTone.neutral,
-              ),
-              if (room.controllersCount > 0)
-                PlaySpotStatusPill(
-                  label: controllersLabel,
-                  tone: PlaySpotStatusTone.neutral,
-                ),
-              if (screenSize.isNotEmpty)
-                PlaySpotStatusPill(
-                  label: screenSize,
-                  tone: PlaySpotStatusTone.neutral,
-                ),
-            ],
-          ),
-          const SizedBox(height: AppSpacingTokens.s12),
-          Divider(height: 1, color: tokens.border),
-          const SizedBox(height: AppSpacingTokens.s12),
-          Row(
-            children: [
-              Expanded(
-                child: _SpecTile(
-                  icon: Icons.people_outline_rounded,
-                  label: AppStrings.roomPlayers.tr(),
-                  value: capacity,
-                ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              Expanded(
-                child: _SpecTile(
-                  icon: Icons.sports_esports_outlined,
-                  label: AppStrings.controllers.tr(),
-                  value: room.controllersCount > 0
-                      ? '${room.controllersCount}'
-                      : '—',
-                ),
-              ),
-            ],
-          ),
+        if (description.isNotEmpty) ...[
           const SizedBox(height: AppSpacingTokens.s8),
-          Row(
-            children: [
-              Expanded(
-                child: _SpecTile(
-                  icon: Icons.tv_rounded,
-                  label: AppStrings.screen.tr(),
-                  value: screenSize.isEmpty ? '—' : screenSize,
-                ),
-              ),
-              const SizedBox(width: AppSpacingTokens.s8),
-              Expanded(
-                child: _SpecTile(
-                  icon: Icons.sports_esports_outlined,
-                  label: AppStrings.roomSpecActivity.tr(),
-                  value: activities.isEmpty ? '—' : activities.join(' · '),
-                ),
-              ),
-            ],
+          AppText(text: description, variant: AppTextVariant.body),
+        ],
+        if (specs.isNotEmpty) ...[
+          const SizedBox(height: AppSpacingTokens.s16),
+          LayoutBuilder(
+            builder: (context, box) {
+              final narrow = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+              return Wrap(
+                spacing: AppSpacingTokens.s8,
+                runSpacing: AppSpacingTokens.s8,
+                children: [
+                  for (final tile in specs)
+                    SizedBox(
+                      width: narrow
+                          ? box.maxWidth
+                          : (box.maxWidth - AppSpacingTokens.s8) / 2,
+                      child: tile,
+                    ),
+                ],
+              );
+            },
           ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -215,7 +141,7 @@ class _SpecTile extends StatelessWidget {
                   text: label,
                   variant: AppTextVariant.caption,
                   color: tokens.inkMuted,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -227,7 +153,7 @@ class _SpecTile extends StatelessWidget {
             variant: AppTextVariant.label,
             fontWeight: FontWeight.w700,
             color: tokens.ink,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
         ],

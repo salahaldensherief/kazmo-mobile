@@ -1,6 +1,4 @@
-import 'dart:ui' as ui;
-
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -21,418 +19,365 @@ import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/core/cache/preference_manager.dart';
 import 'package:kazmo/core/di.dart';
-
-class _OnboardingItem {
-  final String image;
-  final String title;
-  final String desc;
-
-  const _OnboardingItem({
-    required this.image,
-    required this.title,
-    required this.desc,
-  });
-}
+import 'onboarding_slide_data.dart';
+import 'widgets/onboarding_scene.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
 
 class OnBoardingPage extends StatefulWidget {
   const OnBoardingPage({super.key});
-
   @override
   State<OnBoardingPage> createState() => _OnBoardingPageState();
 }
 
 class _OnBoardingPageState extends State<OnBoardingPage> {
-  final PageController _pageController = PageController();
-  int _currentIndex = 0;
-  Locale? _lastLocale;
-  List<_OnboardingItem> _boardingData = const [];
-
-  void _updateBoardingDataIfNeeded(Locale locale) {
-    if (_lastLocale == locale && _boardingData.isNotEmpty) return;
-    _lastLocale = locale;
-    _boardingData = [
-      _OnboardingItem(
-        image: AssetsManager.onboarding1,
-        title: AppStrings.onboardingTitle1.tr(),
-        desc: AppStrings.onboardingDesc1.tr(),
-      ),
-      _OnboardingItem(
-        image: AssetsManager.onboarding2,
-        title: AppStrings.onboardingTitle2.tr(),
-        desc: AppStrings.onboardingDesc2.tr(),
-      ),
-      _OnboardingItem(
-        image: AssetsManager.onboarding3,
-        title: AppStrings.onboardingTitle3.tr(),
-        desc: AppStrings.onboardingDesc3.tr(),
-      ),
-    ];
+  late final _overlayTheme = AppTheme.buildDark();
+  final _pages = PageController();
+  bool _completing = false;
+  int _index = 0;
+  static const _slides = [
+    OnboardingSlideData(
+      image: AssetsManager.onboarding1,
+      title: AppStrings.onboardingTitle1,
+      description: AppStrings.onboardingDesc1,
+      teaserKind: OnboardingTeaserKind.arenaLive,
+    ),
+    OnboardingSlideData(
+      image: AssetsManager.onboarding2,
+      title: AppStrings.onboardingTitle2,
+      description: AppStrings.onboardingDesc2,
+      teaserKind: OnboardingTeaserKind.instantSlot,
+    ),
+    OnboardingSlideData(
+      image: AssetsManager.onboarding3,
+      title: AppStrings.tournamentsAndEvents,
+      description: AppStrings.tournamentsAndEventsDesc,
+      teaserKind: OnboardingTeaserKind.vipRewards,
+    ),
+  ];
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
   }
 
-  Future<void> _completeOnboarding() async {
+  Future<void> _finish() async {
+    if (_completing) return;
+    _completing = true;
     try {
       await sl<PreferenceManager>().saveIsFirstTime(false);
-    } on Object catch (error) {
-      AppLogger.debug(
-        'ONBOARDING_STORAGE_ERROR: Failed to save isFirstTime(false): $error',
-      );
+    } on Object {
+      AppLogger.debug('Onboarding preference could not be saved');
     }
     if (mounted) {
       context.goNamed(RouterKeys.signIn);
     }
   }
 
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
+  Future<void> _go(int index) async {
+    if (!_pages.hasClients ||
+        _completing ||
+        _pages.position.isScrollingNotifier.value) {
+      return;
+    }
+    final duration = AppMotionTokens.resolveDuration(
+      context,
+      AppMotionTokens.emphasized,
+    );
+    if (duration == Duration.zero) {
+      _pages.jumpToPage(index);
+      return;
+    }
+    await _pages.animateToPage(
+      index,
+      duration: duration,
+      curve: AppMotionTokens.standardCurve,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    return BlocBuilder<LocaleCubit, Locale>(
-      buildWhen: (previous, current) => previous != current,
-      builder: (context, locale) {
-        _updateBoardingDataIfNeeded(locale);
-        final data = _boardingData;
-        final isLast = _currentIndex == data.length - 1;
-        final slideNumber = '${_currentIndex + 1}'.padLeft(2, '0');
-        final totalSlides = '${data.length}'.padLeft(2, '0');
-        final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
-
-        final header = Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppSpacingTokens.s8,
-          runSpacing: AppSpacingTokens.s4,
-          children: [
-            const LogoWidget(size: KazmoLogoSize.small),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const LanguageToggleWidget(isCompact: true),
-                if (!isLast) ...[
-                  const SizedBox(width: AppSpacingTokens.s8),
-                  InkWell(
-                    onTap: _completeOnboarding,
-                    borderRadius: AppRadiusTokens.pillBorderRadius,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        minWidth: 48,
-                        minHeight: 48,
-                      ),
-                      child: Center(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacingTokens.s8,
-                          ),
-                          child: AppText(
-                            text: AppStrings.skip.tr(),
-                            variant: AppTextVariant.caption,
-                            fontWeight: FontWeight.w600,
-                            color: tokens.inkMuted,
+    final colors = AppColorTokens.of(context);
+    return Scaffold(
+      backgroundColor: colors.canvas,
+      body: BlocBuilder<LocaleCubit, Locale>(
+        buildWhen: (a, b) => a != b,
+        builder: (context, locale) {
+          final last = _index == _slides.length - 1;
+          final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+          return LayoutBuilder(
+            builder: (context, bounds) {
+              final wide = bounds.maxWidth >= 800 && bounds.maxHeight >= 460;
+              final pad = wide
+                  ? AppSpacingTokens.s48
+                  : bounds.maxWidth < 360
+                  ? AppSpacingTokens.s16
+                  : AppSpacingTokens.s24;
+              final compact = bounds.maxWidth < 360 || scale > 1.25;
+              final header = SizedBox(
+                height: AppSpacingTokens.s48 + AppSpacingTokens.s16,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: pad,
+                    vertical: AppSpacingTokens.s8,
+                  ),
+                  child: Row(
+                    children: [
+                      const Flexible(
+                        child: Align(
+                          heightFactor: 1,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: LogoWidget(
+                              size: KazmoLogoSize.small,
+                              showWordmark: false,
+                              width: AppSpacingTokens.s48,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ],
-        );
-
-        final carousel = ClipRRect(
-          borderRadius: AppRadiusTokens.dialogBorderRadius,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              PageView.builder(
-                controller: _pageController,
-                itemCount: data.length,
-                onPageChanged: (index) => setState(() => _currentIndex = index),
-                itemBuilder: (context, index) {
-                  final item = data[index];
-                  return Image.asset(
-                    item.image,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    height: double.infinity,
-                  );
-                },
-              ),
-              IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      stops: const [0.0, 0.45, 1.0],
-                      colors: [
-                        Colors.black.withValues(alpha: 0.16),
-                        Colors.black.withValues(alpha: 0.08),
-                        Colors.black.withValues(alpha: 0.82),
-                      ],
-                    ),
+                      const LanguageToggleWidget(isCompact: true),
+                      const SizedBox(width: AppSpacingTokens.s8),
+                      AppButton(
+                        key: const ValueKey('onboarding-skip'),
+                        variant: AppButtonVariant.ghost,
+                        content: ButtonContent(label: AppStrings.skip.tr()),
+                        behavior: ButtonBehavior.tap(onTap: _finish),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              PositionedDirectional(
-                top: AppSpacingTokens.s12,
-                start: AppSpacingTokens.s12,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacingTokens.s12,
-                    vertical: AppSpacingTokens.s4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.42),
-                    borderRadius: AppRadiusTokens.pillBorderRadius,
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.22),
-                    ),
-                  ),
-                  child: Directionality(
-                    textDirection: ui.TextDirection.ltr,
-                    child: AppText(
-                      text: '$slideNumber / $totalSlides',
-                      variant: AppTextVariant.overline,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
+              );
+              final controls = Padding(
+                padding: EdgeInsetsDirectional.fromSTEB(
+                  pad,
+                  AppSpacingTokens.s8,
+                  pad,
+                  AppSpacingTokens.s16,
                 ),
-              ),
-              PositionedDirectional(
-                start: AppSpacingTokens.s16,
-                end: AppSpacingTokens.s16,
-                bottom: AppSpacingTokens.s16,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+                child: Row(
                   children: [
-                    AppText(
-                      text: AppStrings.playSpot.tr(),
-                      variant: AppTextVariant.overline,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white.withValues(alpha: 0.82),
-                    ),
-                    const SizedBox(height: AppSpacingTokens.s4),
-                    AppText(
-                      text: AppStrings.onboardingCardCaption.tr(),
-                      variant: AppTextVariant.caption,
-                      color: Colors.white.withValues(alpha: 0.92),
+                    if (_index > 0) ...[
+                      AppButton(
+                        key: const ValueKey('onboarding-back'),
+                        variant: AppButtonVariant.iconOnly,
+                        semanticLabel: MaterialLocalizations.of(
+                          context,
+                        ).backButtonTooltip,
+                        content: const ButtonContent(
+                          icon: Icon(Icons.arrow_back_rounded),
+                        ),
+                        behavior: ButtonBehavior.tap(
+                          onTap: () => _go(_index - 1),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacingTokens.s12),
+                    ],
+                    Expanded(
+                      child: AppButton(
+                        key: const ValueKey('onboarding-next'),
+                        variant: AppButtonVariant.primary,
+                        block: true,
+                        content: ButtonContent(
+                          label:
+                              (last ? AppStrings.getStarted : AppStrings.next)
+                                  .tr(),
+                          trailingIcon: const Icon(Icons.arrow_forward_rounded),
+                        ),
+                        behavior: ButtonBehavior.tap(
+                          onTap: last ? _finish : () => _go(_index + 1),
+                        ),
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
-        );
-
-        final lowerContent = [
-          const SizedBox(height: AppSpacingTokens.s16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var index = 0; index < data.length; index++)
-                AnimatedContainer(
-                  duration: AppMotionTokens.resolveDuration(
-                    context,
-                    AppMotionTokens.fast,
-                  ),
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  width: index == _currentIndex ? 24 : 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: index == _currentIndex
-                        ? tokens.accent
-                        : tokens.borderStrong,
-                    borderRadius: AppRadiusTokens.pillBorderRadius,
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: AppSpacingTokens.s16),
-          AnimatedSwitcher(
-            duration: AppMotionTokens.resolveDuration(
-              context,
-              AppMotionTokens.standard,
-            ),
-            child: Column(
-              key: ValueKey(_currentIndex),
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppText(
-                  text: data[_currentIndex].title,
-                  variant: AppTextVariant.display,
-                  fontWeight: FontWeight.w700,
-                  color: tokens.ink,
-                ),
-                const SizedBox(height: AppSpacingTokens.s8),
-                AppText(
-                  text: data[_currentIndex].desc,
-                  variant: AppTextVariant.body,
-                  color: tokens.ink2,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppSpacingTokens.s16),
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacingTokens.s8,
-            runSpacing: AppSpacingTokens.s8,
-            children: [
-              _OnboardingFeatureChip(
-                icon: Icons.check_rounded,
-                label: AppStrings.onboardingChipInstant.tr(),
-                highlighted: true,
-              ),
-              _OnboardingFeatureChip(
-                icon: Icons.shield_outlined,
-                label: AppStrings.onboardingChipSecure.tr(),
-              ),
-              _OnboardingFeatureChip(
-                icon: Icons.star_outline_rounded,
-                label: AppStrings.onboardingChipPoints.tr(),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpacingTokens.s24),
-          AppButton(
-            variant: AppButtonVariant.primary,
-            block: true,
-            content: ButtonContent(
-              label: isLast ? AppStrings.getStarted.tr() : AppStrings.next.tr(),
-              trailingIcon: const Icon(Icons.arrow_forward_rounded),
-            ),
-            behavior: ButtonBehavior.tap(
-              onTap: () {
-                if (isLast) {
-                  _completeOnboarding();
-                } else {
-                  _pageController.nextPage(
-                    duration: AppMotionTokens.resolveDuration(
-                      context,
-                      AppMotionTokens.emphasized,
-                    ),
-                    curve: AppMotionTokens.resolveCurve(
-                      context,
-                      AppMotionTokens.standardCurve,
-                    ),
-                  );
-                }
-              },
-            ),
-          ),
-          const SizedBox(height: AppSpacingTokens.s8),
-        ];
-
-        return Scaffold(
-          backgroundColor: tokens.canvas,
-          body: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final useScrollable =
-                    constraints.maxHeight < 680 ||
-                    constraints.maxWidth < 340 ||
-                    textScale > 1.25;
-                if (useScrollable) {
-                  return SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacingTokens.s16,
-                      vertical: AppSpacingTokens.s12,
+              );
+              final pages = PageView.builder(
+                controller: _pages,
+                itemCount: _slides.length,
+                onPageChanged: (i) => setState(() => _index = i),
+                itemBuilder: (context, i) {
+                  final item = _slides[i];
+                  final copy = Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: pad,
+                      vertical: compact
+                          ? AppSpacingTokens.s8
+                          : AppSpacingTokens.s20,
                     ),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        header,
-                        const SizedBox(height: AppSpacingTokens.s12),
-                        AspectRatio(aspectRatio: 16 / 10, child: carousel),
-                        ...lowerContent,
+                        Row(
+                          children: [
+                            for (int step = 0; step < _slides.length; step++)
+                              Container(
+                                width: step == i
+                                    ? AppSpacingTokens.s32
+                                    : AppSpacingTokens.s8,
+                                height: AppSpacingTokens.s4,
+                                margin: const EdgeInsetsDirectional.only(
+                                  end: AppSpacingTokens.s4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: step == i
+                                      ? colors.accent
+                                      : colors.borderControl,
+                                  borderRadius:
+                                      AppRadiusTokens.pillBorderRadius,
+                                ),
+                              ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: compact
+                              ? AppSpacingTokens.s8
+                              : AppSpacingTokens.s16,
+                        ),
+                        _CopyBlock(key: ValueKey((locale, i)), slide: item),
                       ],
                     ),
                   );
-                }
-                return Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacingTokens.s16,
-                    vertical: AppSpacingTokens.s12,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      header,
-                      const SizedBox(height: AppSpacingTokens.s12),
-                      Expanded(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxHeight: 318),
-                          child: carousel,
+                  final scene = OnboardingScene(slide: item, wide: wide);
+                  if (wide) {
+                    return Row(
+                      children: [
+                        Expanded(child: scene),
+                        Expanded(child: SingleChildScrollView(child: copy)),
+                      ],
+                    );
+                  }
+                  return LayoutBuilder(
+                    builder: (context, area) {
+                      return SingleChildScrollView(
+                        child: Stack(
+                          children: [
+                            SizedBox(
+                              height: area.maxHeight * (compact ? .54 : .89),
+                              width: area.maxWidth,
+                              child: scene,
+                            ),
+                            ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minHeight: area.maxHeight,
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  SizedBox(
+                                    height:
+                                        area.maxHeight * (compact ? .38 : .58),
+                                  ),
+                                  copy,
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
+                      );
+                    },
+                  );
+                },
+              );
+              return SafeArea(
+                top: true,
+                child: Column(
+                  children: [
+                    if (wide) header,
+                    Expanded(
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          pages,
+                          if (!wide)
+                            Align(
+                              alignment: Alignment.topCenter,
+                              child: Theme(data: _overlayTheme, child: header),
+                            ),
+                        ],
                       ),
-                      ...lowerContent,
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
-        );
-      },
+                    ),
+                    Align(
+                      alignment: wide
+                          ? AlignmentDirectional.centerEnd
+                          : Alignment.center,
+                      child: FractionallySizedBox(
+                        widthFactor: wide ? .5 : 1,
+                        child: controls,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }
 
-class _OnboardingFeatureChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool highlighted;
-
-  const _OnboardingFeatureChip({
-    required this.icon,
-    required this.label,
-    this.highlighted = false,
-  });
-
+class _CopyBlock extends StatelessWidget {
+  final OnboardingSlideData slide;
+  const _CopyBlock({super.key, required this.slide});
   @override
   Widget build(BuildContext context) {
-    final tokens = AppColorTokens.of(context);
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 30),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacingTokens.s12,
-          vertical: AppSpacingTokens.s4,
-        ),
-        decoration: BoxDecoration(
-          color: highlighted ? tokens.accentSoft : tokens.surface,
-          borderRadius: AppRadiusTokens.pillBorderRadius,
-          border: Border.all(
-            color: highlighted ? tokens.accentBorder : tokens.border,
+    final colors = AppColorTokens.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          header: true,
+          liveRegion: true,
+          child: AppText(
+            text: slide.title.tr(),
+            variant:
+                MediaQuery.textScalerOf(
+                      context,
+                    ).scale(AppTextVariant.display.fontSize) >
+                    AppSpacingTokens.s32
+                ? AppTextVariant.heading
+                : AppTextVariant.display,
+            fontWeight: FontWeight.w700,
+            color: colors.ink,
           ),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 13,
-              color: highlighted ? tokens.accent : tokens.ink2,
+        const SizedBox(height: AppSpacingTokens.s12),
+        AppText(
+          text: slide.description.tr(),
+          variant: AppTextVariant.subheading,
+          color: colors.ink2,
+        ),
+        if (slide.teaserKind == OnboardingTeaserKind.vipRewards) ...[
+          const SizedBox(height: AppSpacingTokens.s16),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.accentSoft,
+              borderRadius: AppRadiusTokens.controlBorderRadius,
             ),
-            const SizedBox(width: AppSpacingTokens.s4),
-            Flexible(
-              child: AppText(
-                text: label,
-                variant: AppTextVariant.caption,
-                fontWeight: FontWeight.w600,
-                color: highlighted ? tokens.accent : tokens.ink2,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacingTokens.s12),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.stars_rounded, color: colors.accentText),
+                  const SizedBox(width: AppSpacingTokens.s8),
+                  Flexible(
+                    child: AppText(
+                      text: AppStrings.loyaltyMissions.tr(),
+                      variant: AppTextVariant.label,
+                      color: colors.accentText,
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
-      ),
+          ),
+        ],
+      ],
     );
   }
 }

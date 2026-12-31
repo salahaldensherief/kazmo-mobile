@@ -50,7 +50,7 @@ void main() {
     final staticWord = tester.getRect(
       find.descendant(
         of: find.byKey(const ValueKey('static')),
-        matching: find.text('AZMO'),
+        matching: find.text('KAZMO'),
       ),
     );
     final animMark = tester.getRect(
@@ -62,7 +62,7 @@ void main() {
     final animWord = tester.getRect(
       find.descendant(
         of: find.byKey(const ValueKey('anim')),
-        matching: find.text('AZMO'),
+        matching: find.text('KAZMO'),
       ),
     );
 

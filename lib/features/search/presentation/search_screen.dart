@@ -49,14 +49,16 @@ class _SearchScreenState extends State<SearchScreen> {
 
   void _onSearchChanged(String value) {
     _debounceTimer?.cancel();
+    context.read<SearchCubit>().invalidatePendingSearch();
+    setState(() => _searchQuery = value.trim());
     _debounceTimer = Timer(const Duration(milliseconds: 300), () {
       if (!mounted) return;
-      setState(() => _searchQuery = value.trim());
       _runSearch();
     });
   }
 
   void _runSearch() {
+    _debounceTimer?.cancel();
     final sortType = _sortFilterIndex == 1 ? 'top_rated' : 'nearest';
     unawaited(
       context.read<SearchCubit>().search(

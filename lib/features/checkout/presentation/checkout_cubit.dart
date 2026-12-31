@@ -1031,12 +1031,13 @@ class CheckoutCubit extends Cubit<CheckoutState> {
 
     String? reconciledId;
     reconcileResult.fold((_) {}, (id) => reconciledId = id);
-    if (reconciledId == null || reconciledId!.isEmpty) {
+    final validReconciledId = reconciledId;
+    if (validReconciledId == null || validReconciledId.isEmpty) {
       return false;
     }
 
     await _finalizeBookingSuccess(
-      primaryBookingId: reconciledId!,
+      primaryBookingId: validReconciledId,
       method: method,
       receiptFile: receiptFile,
       isReconciledPending: true,

@@ -136,7 +136,11 @@ class TournamentBracketView extends StatelessWidget {
                         SizedBox(
                           width: AppComponentTokens.bracketConnectorWidth,
                           child: Center(
-                            child: Container(color: colors.borderStrong),
+                            child: Container(
+                              width: AppComponentTokens.bracketConnectorWidth,
+                              height: 1.5,
+                              color: colors.borderStrong,
+                            ),
                           ),
                         ),
                       _buildRoundColumn(
@@ -271,6 +275,6 @@ class TournamentBracketView extends StatelessWidget {
     if (matchCount == 4) {
       return AppStrings.tournamentQuarterFinal.tr();
     }
-    return '${AppStrings.round.tr()} ${roundIndex + 1}';
+    return AppStrings.round.tr(args: ['${roundIndex + 1}']);
   }
 }

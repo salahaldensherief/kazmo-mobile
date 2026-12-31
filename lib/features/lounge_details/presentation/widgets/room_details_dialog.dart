@@ -1,4 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'room_extras_tray.dart';
+import 'room_visual.dart';
+import 'room_media.dart';
+import '../lounge_details/room_card_presentation.dart';
+import 'package:kazmo/art_core/theme/app_radius_tokens.dart';
+import 'room_type_label.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,9 +33,6 @@ import 'package:kazmo/features/lounge_details/presentation/widgets/lounge_sectio
 import 'package:kazmo/features/lounge_details/presentation/widgets/room_players_card.dart';
 import 'package:kazmo/features/lounge_details/presentation/widgets/room_summary_card.dart';
 
-/// Compact KAZMO modal dialog for Room Details, including a photo-gallery icon
-/// button so users can inspect room details & photos without leaving Lounge
-/// Details.
 class RoomDetailsDialog extends StatelessWidget {
   final LoungeModel lounge;
   final RoomModel room;
@@ -47,7 +49,16 @@ class RoomDetailsDialog extends StatelessWidget {
     required RoomModel room,
     required LoungeDetailsCubit cubit,
   }) {
-    return showDialog<void>(
+    return showModalBottomSheet<void>(
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      backgroundColor: AppColorTokens.of(context).canvas,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadiusTokens.dialog),
+        ),
+      ),
       context: context,
       builder: (_) => BlocProvider.value(
         value: cubit,
@@ -59,128 +70,194 @@ class RoomDetailsDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final screenHeight = MediaQuery.sizeOf(context).height;
-    final images = room.images.isNotEmpty ? room.images : lounge.galleryImages;
 
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(
-        horizontal: AppSpacingTokens.s16,
-        vertical: AppSpacingTokens.s24,
-      ),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: 440,
-          maxHeight: screenHeight * 0.86,
-        ),
-        child: Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: tokens.canvas,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: tokens.border),
-          ),
+    final images = room.images;
+
+    return FractionallySizedBox(
+      heightFactor: .9,
+      child: SafeArea(
+        top: false,
+        child: Material(
+          color: tokens.canvas,
           child: BlocBuilder<LoungeDetailsCubit, LoungeDetailsState>(
             buildWhen: (previous, current) =>
                 previous.roomPlayModes != current.roomPlayModes ||
                 previous.roomExtraControllers != current.roomExtraControllers ||
                 previous.selectedRoomIds != current.selectedRoomIds ||
+                previous.roomExtras != current.roomExtras ||
+                previous.extras != current.extras ||
                 previous.bookedRoomIds != current.bookedRoomIds ||
+                previous.isDateLoading != current.isDateLoading ||
+                previous.availabilityLoadFailed !=
+                    current.availabilityLoadFailed ||
+                previous.operatingStatus != current.operatingStatus ||
+                previous.status != current.status ||
+                previous.selectedDate != current.selectedDate ||
                 previous.lounge != current.lounge,
             builder: (context, state) {
               final isArabic = context.locale.languageCode == 'ar';
               final rate = RoomRatePresentation.fromState(room, state);
               final mode = state.roomPlayModes[room.id] ?? 'single';
               final controllers = state.roomExtraControllers[room.id] ?? 0;
-              final booked = state.bookedRoomIds.contains(room.id);
+              final availability = RoomCardPresentation.fromState(room, state);
+              final booked = !availability.isAvailable;
               final isSelected = state.selectedRoomIds.contains(room.id);
               final features = room
                   .getFeatures(isArabic)
                   .take(8)
                   .toList(growable: false);
-              final showPlayMode =
-                  room.supportsPlayModePricing ||
-                  room.hourlyRateMulti != room.hourlyRateSingle;
+              final showPlayMode = room.hasDistinctPlayModeRates;
+              final roomBasket = state.extrasFor(room.id);
+              final roomExtrasCount = roomBasket.values.fold<int>(
+                0,
+                (sum, qty) => sum + qty,
+              );
+              final roomExtrasTotal = state.extras
+                  .where((e) => e.isAvailable)
+                  .fold<double>(
+                    0,
+                    (sum, e) => sum + e.price * (roomBasket[e.id] ?? 0),
+                  );
+              String formatAmount(double value) =>
+                  value == value.roundToDouble()
+                  ? value.toInt().toString()
+                  : value.toStringAsFixed(2);
+              String playModeLabel(String title, double? value) =>
+                  value == null || value <= 0
+                  ? title
+                  : [
+                      title,
+                      formatAmount(value),
+                      AppStrings.egpSymbol.tr(),
+                    ].join(' ');
+              final roomExtrasNote = roomExtrasCount > 0 && roomExtrasTotal > 0
+                  ? AppStrings.inlineExtrasFooterSummary.tr(
+                      namedArgs: {
+                        'amount': formatAmount(roomExtrasTotal),
+                        'currency': AppStrings.egpSymbol.tr(),
+                        'count': '$roomExtrasCount',
+                      },
+                    )
+                  : null;
 
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _DialogPhotoHeader(
-                    room: room,
-                    images: images,
-                    booked: booked,
-                    onOpenGallery: images.isEmpty
-                        ? null
-                        : () => _openGallery(context, images),
-                    onClose: () => Navigator.of(context).pop(),
-                  ),
                   Flexible(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.all(AppSpacingTokens.s16),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          RoomSummaryCard(
+                          _DialogPhotoHeader(
                             room: room,
-                            isArabic: isArabic,
-                            price: rate.effective,
-                            originalPrice: rate.hasOffer ? rate.original : null,
+                            images: images,
+                            booked: booked,
+                            statusLabel: availability.availabilityKey.tr(),
+                            onOpenGallery: images.isEmpty
+                                ? null
+                                : (index) =>
+                                      _openGallery(context, images, index),
+                            onClose: () => Navigator.of(context).pop(),
                           ),
-                          if (showPlayMode) ...[
-                            const SizedBox(height: AppSpacingTokens.s24),
-                            LoungeSectionHeading(
-                              title: AppStrings.playMode.tr(),
-                            ),
-                            KazmoSegmentedControl(
-                              labels: [
-                                AppStrings.singlePlay.tr(),
-                                AppStrings.multiPlay.tr(),
-                              ],
-                              selectedIndex: mode == 'multi' ? 1 : 0,
-                              onChanged: (index) => context
-                                  .read<LoungeDetailsCubit>()
-                                  .setRoomPlayMode(
-                                    room.id,
-                                    index == 1 ? 'multi' : 'single',
-                                  ),
-                            ),
-                          ],
-                          const SizedBox(height: AppSpacingTokens.s16),
-                          RoomPlayersCard(
-                            room: room,
-                            extraControllers: controllers,
-                            onControllersDelta: (delta) => context
-                                .read<LoungeDetailsCubit>()
-                                .updateRoomExtraControllers(room.id, delta),
-                          ),
-                          if (features.isNotEmpty) ...[
-                            const SizedBox(height: AppSpacingTokens.s24),
-                            LoungeSectionHeading(
-                              title: AppStrings.roomIncluded.tr(),
-                            ),
-                            LoungeAmenities(
-                              amenities: features,
-                              leadingCheck: true,
-                            ),
-                          ],
-                          const SizedBox(height: AppSpacingTokens.s16),
-                          PlaySpotSurfaceCard(
-                            tone: PlaySpotCardTone.subtle,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
+                          Padding(
+                            padding: const EdgeInsets.all(AppSpacingTokens.s16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Icon(
-                                  Icons.info_outline_rounded,
-                                  size: 16,
-                                  color: tokens.accent,
+                                RoomSummaryCard(
+                                  room: room,
+                                  isArabic: isArabic,
+                                  openRate: room.openTimeRateFor(
+                                    playMode: mode,
+                                    activityId: state.selectedActivityForRoom(
+                                      room,
+                                    ),
+                                  ),
                                 ),
-                                const SizedBox(width: AppSpacingTokens.s8),
-                                Expanded(
-                                  child: AppText(
-                                    text: AppStrings.roomPriceDisclaimer.tr(),
-                                    variant: AppTextVariant.caption,
-                                    color: tokens.ink2,
+                                if (rate.hasOffer) ...[
+                                  const SizedBox(height: AppSpacingTokens.s12),
+                                  Align(
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: PlaySpotStatusPill(
+                                      label: AppStrings.activeOffer.tr(),
+                                      tone: PlaySpotStatusTone.success,
+                                    ),
+                                  ),
+                                ],
+                                if (showPlayMode) ...[
+                                  const SizedBox(height: AppSpacingTokens.s24),
+                                  LoungeSectionHeading(
+                                    title: AppStrings.playMode.tr(),
+                                  ),
+                                  KazmoSegmentedControl(
+                                    labels: [
+                                      playModeLabel(
+                                        AppStrings.singlePlay.tr(),
+                                        room.hourlyRateSingle,
+                                      ),
+                                      playModeLabel(
+                                        AppStrings.multiPlay.tr(),
+                                        room.hourlyRateMulti,
+                                      ),
+                                    ],
+                                    selectedIndex: mode == 'multi' ? 1 : 0,
+                                    onChanged: (index) => context
+                                        .read<LoungeDetailsCubit>()
+                                        .setRoomPlayMode(
+                                          room.id,
+                                          index == 1 ? 'multi' : 'single',
+                                        ),
+                                  ),
+                                ],
+                                const SizedBox(height: AppSpacingTokens.s16),
+                                RoomPlayersCard(
+                                  room: room,
+                                  extraControllers: controllers,
+                                  onControllersDelta: (delta) => context
+                                      .read<LoungeDetailsCubit>()
+                                      .updateRoomExtraControllers(
+                                        room.id,
+                                        delta,
+                                      ),
+                                ),
+                                if (!booked) ...[
+                                  const SizedBox(height: AppSpacingTokens.s24),
+                                  RoomExtrasTray(room: room),
+                                ],
+                                if (features.isNotEmpty) ...[
+                                  const SizedBox(height: AppSpacingTokens.s24),
+                                  LoungeSectionHeading(
+                                    title: AppStrings.roomIncluded.tr(),
+                                  ),
+                                  LoungeAmenities(
+                                    amenities: features,
+                                    leadingCheck: true,
+                                  ),
+                                ],
+                                const SizedBox(height: AppSpacingTokens.s16),
+                                PlaySpotSurfaceCard(
+                                  tone: PlaySpotCardTone.subtle,
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(
+                                        Icons.info_outline_rounded,
+                                        size: 16,
+                                        color: tokens.accent,
+                                      ),
+                                      const SizedBox(
+                                        width: AppSpacingTokens.s8,
+                                      ),
+                                      Expanded(
+                                        child: AppText(
+                                          text: AppStrings.roomPriceDisclaimer
+                                              .tr(),
+                                          variant: AppTextVariant.caption,
+                                          color: tokens.ink2,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ],
@@ -218,29 +295,35 @@ class RoomDetailsDialog extends StatelessWidget {
                               size: KazmoMoneySize.price,
                               color: tokens.ink,
                             ),
+                            if (roomExtrasNote != null)
+                              AppText(
+                                text: roomExtrasNote,
+                                variant: AppTextVariant.overline,
+                                fontWeight: FontWeight.w700,
+                                color: tokens.accentText,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                           ],
                         );
-                        final action = AppButton(
+                        final primaryAction = AppButton(
                           variant: booked
                               ? AppButtonVariant.secondary
-                              : (isSelected
-                                    ? AppButtonVariant.soft
-                                    : AppButtonVariant.primary),
+                              : AppButtonVariant.primary,
                           block: true,
                           content: ButtonContent(
                             maxLines: 2,
                             label: booked
-                                ? AppStrings.roomBusy.tr()
+                                ? availability.availabilityKey.tr()
                                 : (isSelected
-                                      ? AppStrings.roomSelected.tr()
+                                      ? AppStrings.done.tr()
                                       : AppStrings.roomSelectRoom.tr()),
                           ),
                           behavior: ButtonBehavior.tap(
                             isEnabled: !booked,
                             onTap: () {
+                              final cubit = context.read<LoungeDetailsCubit>();
                               if (!isSelected) {
-                                final cubit = context
-                                    .read<LoungeDetailsCubit>();
                                 if (LoungeDetailsCubit.wouldExceedRoomLimit(
                                   cubit.state.selectedRoomIds,
                                   room.id,
@@ -258,19 +341,50 @@ class RoomDetailsDialog extends StatelessWidget {
                             },
                           ),
                         );
+                        final removeAction = !booked && isSelected
+                            ? AppButton(
+                                variant: AppButtonVariant.soft,
+                                block: true,
+                                content: ButtonContent(
+                                  maxLines: 2,
+                                  label: AppStrings.removeBookingRoom.tr(),
+                                ),
+                                behavior: ButtonBehavior.tap(
+                                  onTap: () {
+                                    context
+                                        .read<LoungeDetailsCubit>()
+                                        .toggleRoomSelection(room.id);
+                                    Navigator.of(context).pop();
+                                  },
+                                ),
+                              )
+                            : null;
+                        final actions = removeAction == null
+                            ? primaryAction
+                            : Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  primaryAction,
+                                  const SizedBox(height: AppSpacingTokens.s8),
+                                  removeAction,
+                                ],
+                              );
                         final minWidth =
                             MediaQuery.textScalerOf(
                               context,
                             ).scale(AppTypographyTokens.bodySize) *
                             24;
-                        if (box.maxWidth < minWidth || rate.hasOffer) {
+                        if (box.maxWidth < minWidth ||
+                            rate.hasOffer ||
+                            removeAction != null) {
                           return Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               summary,
                               const SizedBox(height: AppSpacingTokens.s8),
-                              action,
+                              actions,
                             ],
                           );
                         }
@@ -278,7 +392,7 @@ class RoomDetailsDialog extends StatelessWidget {
                           children: [
                             Expanded(child: summary),
                             const SizedBox(width: AppSpacingTokens.s12),
-                            Expanded(child: action),
+                            Expanded(child: actions),
                           ],
                         );
                       },
@@ -293,12 +407,12 @@ class RoomDetailsDialog extends StatelessWidget {
     );
   }
 
-  void _openGallery(BuildContext context, List<String> images) {
+  void _openGallery(BuildContext context, List<String> images, int index) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => FullScreenGallery(
           images: images,
-          initialIndex: 0,
+          initialIndex: index,
           heroTag: 'room_gallery_${room.id}',
         ),
       ),
@@ -306,25 +420,40 @@ class RoomDetailsDialog extends StatelessWidget {
   }
 }
 
-class _DialogPhotoHeader extends StatelessWidget {
+class _DialogPhotoHeader extends StatefulWidget {
   final RoomModel room;
   final List<String> images;
   final bool booked;
-  final VoidCallback? onOpenGallery;
+  final String statusLabel;
+  final ValueChanged<int>? onOpenGallery;
   final VoidCallback onClose;
 
   const _DialogPhotoHeader({
     required this.room,
     required this.images,
     required this.booked,
+    required this.statusLabel,
     required this.onClose,
     this.onOpenGallery,
   });
 
   @override
+  State<_DialogPhotoHeader> createState() => _DialogPhotoHeaderState();
+}
+
+class _DialogPhotoHeaderState extends State<_DialogPhotoHeader> {
+  int index = 0;
+  @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final url = images.isEmpty ? null : images.first;
+    final images = widget.images;
+    final room = widget.room;
+    final booked = widget.booked;
+    final onClose = widget.onClose;
+    final onOpenGallery = widget.onOpenGallery == null
+        ? null
+        : () => widget.onOpenGallery?.call(index);
+
     final available = room.isEnabledForBooking && !booked;
 
     return SizedBox(
@@ -332,25 +461,21 @@ class _DialogPhotoHeader extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (url == null)
+          if (images.isEmpty)
             ColoredBox(
-              color: tokens.live,
-              child: Center(
-                child: Icon(
-                  Icons.chair_alt_rounded,
-                  size: 38,
-                  color: Colors.white.withValues(alpha: 0.45),
-                ),
-              ),
+              color: tokens.accentSoft,
+              child: RoomMedia(visual: RoomVisual.resolve(room, null)),
             )
           else
-            GestureDetector(
-              onTap: onOpenGallery,
-              child: CachedNetworkImage(
-                imageUrl: url,
-                fit: BoxFit.cover,
-                memCacheWidth: 840,
-                fadeInDuration: const Duration(milliseconds: 120),
+            PageView.builder(
+              itemCount: images.length,
+              onPageChanged: (i) => setState(() => index = i),
+              itemBuilder: (_, i) => GestureDetector(
+                onTap: onOpenGallery,
+                child: RoomMedia(
+                  imageUrl: images[i],
+                  visual: RoomVisual.resolve(room, null),
+                ),
               ),
             ),
           IgnorePointer(
@@ -369,6 +494,23 @@ class _DialogPhotoHeader extends StatelessWidget {
               ),
             ),
           ),
+          if (images.length > 1)
+            PositionedDirectional(
+              bottom: AppSpacingTokens.s4,
+              start: 0,
+              end: 0,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (var i = 0; i < images.length && i < 8; i++)
+                    Icon(
+                      Icons.circle,
+                      size: AppSpacingTokens.s8,
+                      color: i == index ? tokens.onAccent : tokens.inkMuted,
+                    ),
+                ],
+              ),
+            ),
           PositionedDirectional(
             top: AppSpacingTokens.s8,
             start: AppSpacingTokens.s8,
@@ -402,25 +544,29 @@ class _DialogPhotoHeader extends StatelessWidget {
                   GestureDetector(
                     onTap: onOpenGallery,
                     child: PlaySpotStatusPill(
-                      label:
-                          '1 / ${images.length} ${AppStrings.roomPhotos.tr()}',
+                      label: '${index + 1} / ${images.length}',
                       tone: PlaySpotStatusTone.darkSoft,
                       icon: Icons.photo_library_outlined,
                     ),
                   ),
+                if (roomTypeLabel(room).isNotEmpty)
+                  Flexible(
+                    child: PlaySpotStatusPill(
+                      label: roomTypeLabel(room),
+                      tone: PlaySpotStatusTone.darkSoft,
+                    ),
+                  ),
                 const Spacer(),
-                PlaySpotStatusPill(
-                  label:
-                      (available
-                              ? AppStrings.roomAvailable
-                              : AppStrings.roomBusy)
-                          .tr(),
-                  tone: available
-                      ? PlaySpotStatusTone.success
-                      : PlaySpotStatusTone.darkSoft,
-                  icon: available
-                      ? Icons.check_rounded
-                      : Icons.schedule_rounded,
+                Flexible(
+                  child: PlaySpotStatusPill(
+                    label: widget.statusLabel,
+                    tone: available
+                        ? PlaySpotStatusTone.success
+                        : PlaySpotStatusTone.darkSoft,
+                    icon: available
+                        ? Icons.check_rounded
+                        : Icons.schedule_rounded,
+                  ),
                 ),
               ],
             ),

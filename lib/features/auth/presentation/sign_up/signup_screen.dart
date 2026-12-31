@@ -101,7 +101,7 @@ class SignUpScreen extends StatelessWidget {
                           return AvatarPickerWidget(
                             avatarFile: activeCubit.avatarFile,
                             onTap: activeCubit.pickAvatar,
-                            radius: 22,
+                            radius: 44,
                           );
                         },
                       ),
@@ -149,6 +149,7 @@ class SignUpScreen extends StatelessWidget {
   }
 
   void _handleStateChange(BuildContext context, SignupState state) {
+    if (ModalRoute.of(context)?.isCurrent == false) return;
     if (state.status == SignupStatus.requiresOtp) {
       GameHudToast.show(
         context,
@@ -158,7 +159,8 @@ class SignUpScreen extends StatelessWidget {
       context.pushNamed(RouterKeys.verifySignupOTP);
       return;
     }
-    if (state.status == SignupStatus.successSocial || state.params.isNewUser) {
+    if (state.status == SignupStatus.successSocial ||
+        (state.status == SignupStatus.success && state.params.isNewUser)) {
       context.goNamed(RouterKeys.completeProfile, extra: state.params);
       return;
     }

@@ -182,6 +182,54 @@ class TournamentModel extends TournamentEntity {
     );
   }
 
+  TournamentModel withRegisteredCount(int? count) {
+    if (count == null) return this;
+    return TournamentModel(
+      id: id,
+      title: title,
+      titleAr: titleAr,
+      titleEn: titleEn,
+      description: description,
+      descriptionAr: descriptionAr,
+      descriptionEn: descriptionEn,
+      game: game,
+      cityId: cityId,
+      cityName: cityName,
+      loungeId: loungeId,
+      loungeName: loungeName,
+      latitude: latitude,
+      longitude: longitude,
+      mapsLink: mapsLink,
+      imageUrl: imageUrl,
+      bannerUrl: bannerUrl,
+      thumbnailUrl: thumbnailUrl,
+      status: status,
+      maxParticipants: maxParticipants,
+      registeredParticipantsCount: count,
+      bracketSize: bracketSize,
+      entryFee: entryFee,
+      totalPrizePool: totalPrizePool,
+      rules: rules,
+      rulesAr: rulesAr,
+      rulesEn: rulesEn,
+      startDate: startDate,
+      endDate: endDate,
+      registrationOpensAt: registrationOpensAt,
+      registrationClosesAt: registrationClosesAt,
+      paymentDeadlineMinutes: paymentDeadlineMinutes,
+      checkInOpensAt: checkInOpensAt,
+      checkInClosesAt: checkInClosesAt,
+      checkInDeadline: checkInDeadline,
+      championParticipantId: championParticipantId,
+      allowWaitlist: allowWaitlist,
+      currency: currency,
+      visibilityScope: visibilityScope,
+      visibilityRadiusKm: visibilityRadiusKm,
+      createdAt: createdAt,
+      updatedAt: updatedAt,
+    );
+  }
+
   TournamentModel withTotalPrizePool(double? prizePool) {
     return TournamentModel(
       id: id,

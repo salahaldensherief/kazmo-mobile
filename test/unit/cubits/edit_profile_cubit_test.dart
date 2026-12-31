@@ -60,6 +60,18 @@ void main() {
       expect(cubit.isClosed, isTrue);
     });
 
+    test('failed profile reload cannot confirm the saved city', () async {
+      when(
+        () => mockProfileRepository.updateUserLocation(),
+      ).thenAnswer((_) async => const Right(null));
+      when(
+        () => mockProfileRepository.getUserProfile(),
+      ).thenAnswer((_) async => const Left(NetworkFailure('offline')));
+      await cubit.updateLocation();
+      expect(cubit.state.status, EditProfileStatus.error);
+      expect(cubit.state.isUpdatingLocation, isFalse);
+    });
+
     test('late location profile does not write disposed controllers', () async {
       final response = Completer<Either<Failure, UserModel>>();
       when(

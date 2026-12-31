@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'package:kazmo/art_core/app_strings.dart';
+import 'package:easy_localization/easy_localization.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kazmo/art_core/utils/app_logger.dart';
@@ -69,7 +72,7 @@ class SignInCubit extends Cubit<LoginState> {
     required String email,
     required String password,
   }) async {
-    if (isClosed) return;
+    if (isClosed || state.status == LoginStatus.loading) return;
     emit(state.copyWith(status: LoginStatus.loading));
 
     try {
@@ -111,7 +114,7 @@ class SignInCubit extends Cubit<LoginState> {
         emit(
           state.copyWith(
             status: LoginStatus.failure,
-            errorMessage: e.toString(),
+            errorMessage: AppStrings.somethingWentWrong.tr(),
           ),
         );
       }
@@ -119,7 +122,7 @@ class SignInCubit extends Cubit<LoginState> {
   }
 
   Future<void> signInWithGoogle() async {
-    if (isClosed) return;
+    if (isClosed || state.status == LoginStatus.loading) return;
     emit(state.copyWith(status: LoginStatus.loading));
 
     try {
@@ -164,7 +167,7 @@ class SignInCubit extends Cubit<LoginState> {
         emit(
           state.copyWith(
             status: LoginStatus.failure,
-            errorMessage: e.toString(),
+            errorMessage: AppStrings.somethingWentWrong.tr(),
           ),
         );
       }
@@ -172,7 +175,7 @@ class SignInCubit extends Cubit<LoginState> {
   }
 
   Future<void> signInWithFacebook() async {
-    if (isClosed) return;
+    if (isClosed || state.status == LoginStatus.loading) return;
     emit(state.copyWith(status: LoginStatus.loading));
 
     try {
@@ -215,7 +218,7 @@ class SignInCubit extends Cubit<LoginState> {
         emit(
           state.copyWith(
             status: LoginStatus.failure,
-            errorMessage: e.toString(),
+            errorMessage: AppStrings.somethingWentWrong.tr(),
           ),
         );
       }

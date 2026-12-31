@@ -9,7 +9,6 @@ import 'package:kazmo/art_core/theme/play_spot_theme.dart';
 import 'package:kazmo/art_core/widgets/animations/play_spot_entrance.dart';
 import 'package:kazmo/art_core/widgets/buttons/back_button_widget.dart';
 import 'package:kazmo/art_core/widgets/buttons/language_toggle_widget.dart';
-import 'package:kazmo/art_core/widgets/logo/logo_widget.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 
 class AuthAppBar extends StatelessWidget {
@@ -77,8 +76,6 @@ class AuthAppBar extends StatelessWidget {
                 offsetY: 10,
                 child: Column(
                   children: [
-                    LogoWidget(showWordmark: false, width: 62),
-                    const SizedBox(height: AppSpacingTokens.s16),
                     AppText(
                       text: title ?? AppStrings.createAnAcc.tr(),
                       textAlign: TextAlign.center,

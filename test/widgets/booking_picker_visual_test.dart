@@ -159,10 +159,7 @@ void main() {
                           children: [
                             RoomCard(room: room),
                             if (showMode)
-                              BookingActivitySelection(
-                                rooms: [room],
-                                roomPlayModes: const {'r': 'single'},
-                              ),
+                              BookingActivitySelection(rooms: [room]),
                             TimeSlotGrid(lounge: lounge),
                           ],
                         ),
@@ -202,7 +199,7 @@ void main() {
   for (final width in [320.0, 390.0]) {
     for (final language in ['ar', 'en']) {
       for (final dark in [true, false]) {
-        testWidgets('interactive booking play mode $width $language $dark', (
+        testWidgets('no repeated booking play mode $width $language $dark', (
           tester,
         ) async {
           addTearDown(tester.view.resetPhysicalSize);
@@ -217,7 +214,7 @@ void main() {
                 of: mode,
                 matching: find.byType(PlaySpotFilterPill),
               ),
-              findsNWidgets(2),
+              findsNothing,
             );
           }
           expect(tester.takeException(), isNull);

@@ -22,7 +22,11 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
     : super(ForgotPasswordState.initial());
 
   Future<void> sendResetEmail() async {
-    if (state.status.isLoading) return;
+    if (isClosed ||
+        state.status.isLoading ||
+        state.step != ForgotPasswordStep.email) {
+      return;
+    }
 
     final email = emailController.text.trim();
     if (email.isEmpty) return;
@@ -31,6 +35,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
 
     final result = await _authRepository.sendPasswordResetEmail(email);
 
+    if (isClosed) return;
     result.fold(
       (failure) => emit(
         state.copyWith(
@@ -49,6 +54,11 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   }
 
   Future<void> verifyOTP() async {
+    if (isClosed ||
+        state.status.isLoading ||
+        state.step != ForgotPasswordStep.otp) {
+      return;
+    }
     final otp = otpController.text.trim();
     final email = state.email;
     if (otp.isEmpty || email == null) return;
@@ -60,6 +70,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
       otp: otp,
     );
 
+    if (isClosed) return;
     result.fold(
       (failure) => emit(
         state.copyWith(
@@ -77,6 +88,11 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
   }
 
   Future<void> resetPassword() async {
+    if (isClosed ||
+        state.status.isLoading ||
+        state.step != ForgotPasswordStep.reset) {
+      return;
+    }
     final password = passwordController.text.trim();
     final confirmPassword = confirmPasswordController.text.trim();
 
@@ -94,6 +110,7 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
 
     final result = await _authRepository.resetPassword(password);
 
+    if (isClosed) return;
     result.fold(
       (failure) => emit(
         state.copyWith(
