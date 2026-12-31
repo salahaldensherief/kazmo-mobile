@@ -102,16 +102,19 @@ class KazmoBottomNavigation extends StatelessWidget {
                               if (!stacked)
                                 const SizedBox(width: AppSpacingTokens.s4),
                               Flexible(
-                                child: AppText(
-                                  text: items[index].$2,
-                                  variant: AppTextVariant.caption,
-                                  fontWeight: index == selectedIndex
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
-                                  color: index == selectedIndex
-                                      ? tokens.onAccent
-                                      : tokens.ink2,
-                                  textAlign: TextAlign.center,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: AppText(
+                                    text: items[index].$2,
+                                    variant: AppTextVariant.caption,
+                                    fontWeight: index == selectedIndex
+                                        ? FontWeight.w600
+                                        : FontWeight.w400,
+                                    color: index == selectedIndex
+                                        ? tokens.onAccent
+                                        : tokens.ink2,
+                                    textAlign: TextAlign.center,
+                                  ),
                                 ),
                               ),
                             ],

@@ -9,16 +9,56 @@ import 'font_manager.dart';
 
 /// KAZMO typographic roles shared by Arabic and English.
 enum AppTextVariant {
-  caption(12, FontWeight.w400, 18),
-  label(13, FontWeight.w600, 16),
-  body(14, FontWeight.w400, 20),
-  bodyStrong(14, FontWeight.w600, 20),
-  subheading(16, FontWeight.w600, 22),
-  heading(20, FontWeight.w700, 28),
-  display(28, FontWeight.w700, 36),
-  price(18, FontWeight.w700, 24),
-  overline(11, FontWeight.w600, 14),
-  timer(28, FontWeight.w700, 36);
+  caption(
+    AppTypographyTokens.captionSize,
+    AppTypographyTokens.captionWeight,
+    AppTypographyTokens.captionLineHeight,
+  ),
+  label(
+    AppTypographyTokens.labelSize,
+    AppTypographyTokens.labelWeight,
+    AppTypographyTokens.labelLineHeight,
+  ),
+  body(
+    AppTypographyTokens.bodySize,
+    AppTypographyTokens.bodyWeight,
+    AppTypographyTokens.bodyLineHeight,
+  ),
+  bodyStrong(
+    AppTypographyTokens.bodyStrongSize,
+    AppTypographyTokens.bodyStrongWeight,
+    AppTypographyTokens.bodyStrongLineHeight,
+  ),
+  subheading(
+    AppTypographyTokens.titleSize,
+    AppTypographyTokens.titleWeight,
+    AppTypographyTokens.titleLineHeight,
+  ),
+  heading(
+    AppTypographyTokens.headingSize,
+    AppTypographyTokens.headingWeight,
+    AppTypographyTokens.headingLineHeight,
+  ),
+  display(
+    AppTypographyTokens.displaySize,
+    AppTypographyTokens.displayWeight,
+    AppTypographyTokens.displayLineHeight,
+  ),
+  price(
+    AppTypographyTokens.priceSize,
+    AppTypographyTokens.priceWeight,
+    AppTypographyTokens.priceLineHeight,
+  ),
+  overline(
+    AppTypographyTokens.overlineSize,
+    AppTypographyTokens.overlineWeight,
+    AppTypographyTokens.overlineLineHeight,
+  ),
+  timer(
+    AppTypographyTokens.timerDisplaySize,
+    AppTypographyTokens.timerDisplayWeight,
+    AppTypographyTokens.timerDisplayLineHeight,
+  );
 
   final double fontSize;
   final FontWeight fontWeight;
@@ -102,7 +142,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.caption,
-       fontSize = 12;
+       fontSize = AppTypographyTokens.captionSize;
 
   const AppText.label({
     super.key,
@@ -127,7 +167,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.label,
-       fontSize = 13;
+       fontSize = AppTypographyTokens.labelSize;
 
   const AppText.body({
     super.key,
@@ -152,7 +192,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.body,
-       fontSize = 14;
+       fontSize = AppTypographyTokens.bodySize;
 
   const AppText.bodyStrong({
     super.key,
@@ -177,7 +217,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.bodyStrong,
-       fontSize = 14;
+       fontSize = AppTypographyTokens.bodyStrongSize;
 
   const AppText.subheading({
     super.key,
@@ -202,7 +242,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.subheading,
-       fontSize = 16;
+       fontSize = AppTypographyTokens.titleSize;
 
   const AppText.heading({
     super.key,
@@ -227,7 +267,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.heading,
-       fontSize = 20;
+       fontSize = AppTypographyTokens.headingSize;
 
   const AppText.display({
     super.key,
@@ -252,7 +292,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.display,
-       fontSize = 28;
+       fontSize = AppTypographyTokens.displaySize;
 
   const AppText.price({
     super.key,
@@ -277,7 +317,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.price,
-       fontSize = 18;
+       fontSize = AppTypographyTokens.priceSize;
 
   const AppText.overline({
     super.key,
@@ -302,7 +342,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.overline,
-       fontSize = 11;
+       fontSize = AppTypographyTokens.overlineSize;
 
   const AppText.timer({
     super.key,
@@ -327,7 +367,7 @@ class AppText extends StatefulWidget {
     this.showMoreStyle,
     this.letterSpacing,
   }) : variant = AppTextVariant.timer,
-       fontSize = 28;
+       fontSize = AppTypographyTokens.timerDisplaySize;
 
   /// Resolves the effective [TextStyle] for [context] via [FontsManager].
   static TextStyle getStyle({

@@ -67,12 +67,12 @@ void main() {
       final body = tester.widget<Text>(find.text('body')).style;
       final caption = tester.widget<Text>(find.text('caption')).style;
       expect(body?.fontFamily, 'Tajawal');
-      expect(body?.fontSize, 14);
+      expect(body?.fontSize, 15);
       expect(body?.fontWeight, FontWeight.w400);
       expect(body?.letterSpacing, 0.0);
-      expect(body?.height, closeTo(22 / 14, 0.0001));
-      expect(caption?.fontSize, 12);
-      expect(caption?.height, closeTo(20 / 12, 0.0001));
+      expect(body?.height, closeTo(24 / 15, 0.0001));
+      expect(caption?.fontSize, 13);
+      expect(caption?.height, closeTo(22 / 13, 0.0001));
     },
   );
 
@@ -102,19 +102,19 @@ void main() {
 
     TextStyle? styleFor(String text) =>
         tester.widget<Text>(find.text(text)).style;
-    expect(styleFor('caption')?.fontSize, 12);
-    expect(styleFor('caption')?.height, closeTo(18 / 12, 0.0001));
-    expect(styleFor('label')?.fontSize, 13);
-    expect(styleFor('body')?.fontSize, 14);
+    expect(styleFor('caption')?.fontSize, 13);
+    expect(styleFor('caption')?.height, closeTo(20 / 13, 0.0001));
+    expect(styleFor('label')?.fontSize, 14);
+    expect(styleFor('body')?.fontSize, 15);
     expect(styleFor('body')?.fontWeight, FontWeight.w400);
-    expect(styleFor('bodyStrong')?.fontSize, 14);
+    expect(styleFor('bodyStrong')?.fontSize, 15);
     expect(styleFor('bodyStrong')?.fontWeight, FontWeight.w600);
-    expect(styleFor('subheading')?.fontSize, 16);
-    expect(styleFor('heading')?.fontSize, 20);
-    expect(styleFor('display')?.fontSize, 28);
-    expect(styleFor('price')?.fontSize, 18);
-    expect(styleFor('overline')?.fontSize, 11);
-    expect(styleFor('timer')?.fontSize, 28);
+    expect(styleFor('subheading')?.fontSize, 17.5);
+    expect(styleFor('heading')?.fontSize, 22);
+    expect(styleFor('display')?.fontSize, 30);
+    expect(styleFor('price')?.fontSize, 19.5);
+    expect(styleFor('overline')?.fontSize, 12);
+    expect(styleFor('timer')?.fontSize, 29);
     expect(
       styleFor('timer')?.fontFeatures,
       contains(const FontFeature.tabularFigures()),

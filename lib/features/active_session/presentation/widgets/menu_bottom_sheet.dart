@@ -321,14 +321,6 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
                   onSelected: (category) =>
                       setState(() => _selectedCategory = category),
                 ),
-                if (unavailable.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacingTokens.s8),
-                  KazmoAlert(
-                    tone: KazmoAlertTone.warning,
-                    icon: Icons.inventory_2_outlined,
-                    body: AppStrings.canteenStockLimited.tr(),
-                  ),
-                ],
                 const SizedBox(height: AppSpacingTokens.s8),
                 Flexible(
                   child: ListView(
@@ -337,6 +329,14 @@ class _MenuBottomSheetState extends State<MenuBottomSheet> {
                       bottom: AppSpacingTokens.s12,
                     ),
                     children: [
+                      if (unavailable.isNotEmpty) ...[
+                        const SizedBox(height: AppSpacingTokens.s8),
+                        KazmoAlert(
+                          tone: KazmoAlertTone.warning,
+                          icon: Icons.inventory_2_outlined,
+                          body: AppStrings.canteenStockLimited.tr(),
+                        ),
+                      ],
                       if (showCombos) ...[
                         _SectionLabel(label: AppStrings.combos.tr()),
                         for (final combo in combos)

@@ -37,7 +37,7 @@ class KazmoMetaGrid extends StatelessWidget {
               MediaQuery.textScalerOf(
                     context,
                   ).scale(AppTypographyTokens.overlineSize) *
-                  9;
+                  8;
           if (stacked) {
             return Table(
               defaultVerticalAlignment: TableCellVerticalAlignment.middle,

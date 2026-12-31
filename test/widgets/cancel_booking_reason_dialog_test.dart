@@ -61,7 +61,10 @@ void main() {
     expect(find.text('Please enter a cancellation reason'), findsOneWidget);
     expect(result, isNull);
 
-    await tester.tap(find.byKey(const ValueKey(AppStrings.cancelReasonOther)));
+    final other = find.byKey(const ValueKey(AppStrings.cancelReasonOther));
+    await tester.ensureVisible(other);
+    await tester.pumpAndSettle();
+    await tester.tap(other);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Family emergency');
     await tester.tap(find.text('Yes, Cancel'));

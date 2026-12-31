@@ -121,9 +121,9 @@ void main() {
       final latin = AppTypographyTokens.body(isArabic: false);
       final arabic = AppTypographyTokens.body(isArabic: true);
 
-      expect(latin.height, closeTo(20.0 / 14.0, 0.0001));
+      expect(latin.height, closeTo(22.0 / 15.0, 0.0001));
       expect(latin.letterSpacing, isNull);
-      expect(arabic.height, closeTo(22.0 / 14.0, 0.0001));
+      expect(arabic.height, closeTo(24.0 / 15.0, 0.0001));
       expect(arabic.letterSpacing, 0.0);
     });
 
