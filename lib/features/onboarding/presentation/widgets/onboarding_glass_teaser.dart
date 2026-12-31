@@ -72,15 +72,6 @@ class OnboardingGlassTeaser extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppArtworkPalette.onboardingLiveEmerald,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppArtworkPalette.onboardingLiveEmerald.withValues(
-                      alpha: 0.7,
-                    ),
-                    blurRadius: 8,
-                    spreadRadius: 1,
-                  ),
-                ],
               ),
             ),
             const SizedBox(width: AppSpacingTokens.s8),

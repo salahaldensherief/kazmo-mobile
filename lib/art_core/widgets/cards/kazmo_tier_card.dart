@@ -55,7 +55,6 @@ class KazmoTierCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final isFull = variant == KazmoTierCardVariant.full;
     final tierAccent = _tierAccentColor(tokens);
     final brightAccent = Color.lerp(tierAccent, Colors.white, 0.32) ?? tierAccent;
@@ -74,13 +73,6 @@ class KazmoTierCard extends StatelessWidget {
           color: tierAccent.withValues(alpha: 0.44),
           width: 1.2,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: tierAccent.withValues(alpha: isDark ? 0.16 : 0.12),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-        ],
       ),
       child: Stack(
         children: [
@@ -108,7 +100,7 @@ class KazmoTierCard extends StatelessWidget {
             top: 0,
             left: 0,
             right: 0,
-            height: 1.5,
+            height: AppSpacingTokens.s4 / 2,
             child: IgnorePointer(
               child: DecoratedBox(
                 decoration: BoxDecoration(
@@ -131,8 +123,8 @@ class KazmoTierCard extends StatelessWidget {
               child: Opacity(
                 opacity: 0.06,
                 child: SizedBox(
-                  width: 152,
-                  height: 74,
+                  width: AppSpacingTokens.s48 * 3,
+                  height: AppSpacingTokens.s24 * 3,
                   child: CustomPaint(
                     painter: ImpactPainter(
                       ink: Colors.white,
@@ -221,7 +213,7 @@ class KazmoTierCard extends StatelessWidget {
                                           overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
-                                      const SizedBox(width: 2),
+                                      const SizedBox(width: AppSpacingTokens.s4),
                                     ],
                                     Icon(
                                       Icons.chevron_right_rounded,
@@ -250,11 +242,9 @@ class KazmoTierCard extends StatelessWidget {
                       child: AppText(
                         text: points,
                         fontSize: isFull ? 36 : 30,
-                        height: 1.05,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: Colors.white,
                         style: const TextStyle(
-                          letterSpacing: -0.8,
                           fontFeatures: [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -369,7 +359,7 @@ class _GlowingTierProgressBar extends StatelessWidget {
     return ClipRRect(
       borderRadius: AppRadiusTokens.pillBorderRadius,
       child: SizedBox(
-        height: 6,
+        height: AppSpacingTokens.s8,
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -381,12 +371,6 @@ class _GlowingTierProgressBar extends StatelessWidget {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(colors: [startColor, endColor]),
                   borderRadius: AppRadiusTokens.pillBorderRadius,
-                  boxShadow: [
-                    BoxShadow(
-                      color: startColor.withValues(alpha: 0.55),
-                      blurRadius: 8,
-                    ),
-                  ],
                 ),
               ),
             ),

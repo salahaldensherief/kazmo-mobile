@@ -138,7 +138,7 @@ class TournamentBracketView extends StatelessWidget {
                           child: Center(
                             child: Container(
                               width: AppComponentTokens.bracketConnectorWidth,
-                              height: 1.5,
+                              height: AppSpacingTokens.s4 / 2,
                               color: colors.borderStrong,
                             ),
                           ),

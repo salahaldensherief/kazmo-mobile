@@ -63,16 +63,6 @@ class OnboardingStoryProgress extends StatelessWidget {
                                     ? tokens.accent
                                     : tokens.onAccent.withValues(alpha: 0.78),
                                 borderRadius: AppRadiusTokens.pillBorderRadius,
-                                boxShadow: i == currentIndex
-                                    ? [
-                                        BoxShadow(
-                                          color: tokens.accent.withValues(
-                                            alpha: 0.75,
-                                          ),
-                                          blurRadius: 10,
-                                        ),
-                                      ]
-                                    : null,
                               ),
                             ),
                           ),
