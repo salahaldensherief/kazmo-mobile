@@ -5,6 +5,7 @@ import 'core/constants/app_config.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -23,6 +24,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:kazmo/firebase_options.dart';
 
 import 'art_core/router/app_router.dart';
+import 'art_core/router/router_keys.dart';
 import 'package:kazmo/core/services/play_spot_secure_storage.dart';
 import 'package:kazmo/core/services/secure_supabase_auth_options.dart';
 import 'package:kazmo/features/auth/domain/repositories/auth_repository.dart';
@@ -42,7 +44,10 @@ import 'core/services/deep_link_service.dart';
 import 'core/datasources/local/app_cache_local_data_source.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb) {
+    FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  }
   validateLocalAcceptanceTarget(
     enabled: localAcceptance,
     url: AppConfig.supabaseUrl,
@@ -116,7 +121,7 @@ void main() async {
     ),
   );
 
-  _initPostAppServices();
+  _initLightweightStartupServices();
 }
 
 Future<void> _safeInitSupabase() async {
@@ -148,8 +153,27 @@ Future<void> _safeInitSupabase() async {
   }
 }
 
-void _initPostAppServices() {
+bool _postSplashServicesStarted = false;
+
+/// Pure-Dart listeners that must be attached immediately at launch without
+/// firing heavy native plugin channels during the splash reveal animation.
+void _initLightweightStartupServices() {
   if (localAcceptance) return;
+  try {
+    sl<DeepLinkService>().handleInitialPlatformRoute();
+    sl<DeepLinkService>().attachToRouteInformationProvider(
+      _appRouter.router.routeInformationProvider,
+    );
+  } on Object catch (e, st) {
+    AppLogger.error('DEEP LINK LISTENER INIT EXCEPTION', e, st);
+  }
+}
+
+/// Heavy native/plugin startup work deferred until the splash reveal finishes
+/// so cold-launch frame stalls do not skip the Flutter splash animation.
+void _initPostSplashServices() {
+  if (localAcceptance || _postSplashServicesStarted) return;
+  _postSplashServicesStarted = true;
   try {
     LocalNotificationService.instance
         .initialize()
@@ -174,15 +198,6 @@ void _initPostAppServices() {
   }
 
   try {
-    sl<DeepLinkService>().handleInitialPlatformRoute();
-    sl<DeepLinkService>().attachToRouteInformationProvider(
-      _appRouter.router.routeInformationProvider,
-    );
-  } on Object catch (e, st) {
-    AppLogger.error('DEEP LINK LISTENER INIT EXCEPTION', e, st);
-  }
-
-  try {
     PlaySpotLiveActivityService.instance.init().catchError((
       Object e,
       StackTrace st,
@@ -201,7 +216,7 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
-final _appRouter = AppRouter();
+final _appRouter = AppRouter(onSplashComplete: _initPostSplashServices);
 
 final _arTheme = AppTheme.buildDark(fontFamily: 'Tajawal');
 
@@ -216,6 +231,18 @@ class _MyAppState extends State<MyApp> {
   void initState() {
     super.initState();
     ThemeModeController.instance.load();
+    // If router redirect bypassed SplashScreen (e.g. banned user), ensure the
+    // preserved native splash is still dismissed and deferred services start.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final path =
+          _appRouter.router.routerDelegate.currentConfiguration.uri.path;
+      if (path != RouterKeys.splash) {
+        if (!kIsWeb) {
+          FlutterNativeSplash.remove();
+        }
+        _initPostSplashServices();
+      }
+    });
   }
 
   @override
@@ -271,7 +298,10 @@ class _MyAppState extends State<MyApp> {
                     : _enTheme,
                 themeMode: mode,
                 scrollBehavior: const MaterialScrollBehavior().copyWith(
-                  physics: const BouncingScrollPhysics(),
+                  overscroll: false,
+                  physics: const BouncingScrollPhysics(
+                    parent: AlwaysScrollableScrollPhysics(),
+                  ),
                 ),
                 routerConfig: _appRouter.router,
                 builder: (context, child) {

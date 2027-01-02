@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:kazmo/art_core/theme/app_component_tokens.dart';
-import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
+import 'package:kazmo/art_core/widgets/shimmer/base_shimmer.dart';
 import 'room_visual.dart';
 
 class RoomMedia extends StatelessWidget {
@@ -48,9 +48,10 @@ class RoomMedia extends StatelessWidget {
                 imageUrl: url,
                 fit: BoxFit.cover,
                 memCacheWidth: 840,
-                placeholder: (_, url) => const KazmoSkeleton(
-                  variant: KazmoSkeletonVariant.list,
-                  rows: 1,
+                placeholder: (_, url) => const BaseShimmer(
+                  width: double.infinity,
+                  height: double.infinity,
+                  borderRadius: 0,
                 ),
                 errorWidget: (_, url, error) => art,
               ),

@@ -81,8 +81,9 @@ class _TournamentHistoryScreenState extends State<TournamentHistoryScreen> {
                                     .read<TournamentHistoryCubit>()
                                     .loadHistory(),
                                 child: ListView(
-                                  physics:
-                                      const AlwaysScrollableScrollPhysics(),
+                                  physics: const BouncingScrollPhysics(
+                                    parent: AlwaysScrollableScrollPhysics(),
+                                  ),
                                   children: [
                                     SizedBox(
                                       height: constraints.maxHeight,

@@ -22,8 +22,7 @@ class KazmoBottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = AppColorTokens.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final activeBackground = isDark ? tokens.accent : tokens.live;
+    final activeBackground = tokens.accent;
 
     final scale = MediaQuery.textScalerOf(context).scale(1);
     final stacked = MediaQuery.sizeOf(context).width < 360 || scale > 1.15;

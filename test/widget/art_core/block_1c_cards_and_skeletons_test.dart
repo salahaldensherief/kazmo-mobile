@@ -8,6 +8,8 @@ import 'package:kazmo/art_core/widgets/cards/lounge_card.dart';
 import 'package:kazmo/art_core/widgets/cards/search_lounge_card.dart';
 import 'package:kazmo/art_core/widgets/shimmer/base_shimmer.dart';
 import 'package:kazmo/art_core/widgets/shimmer/kazmo_skeleton.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_media.dart';
+import 'package:kazmo/features/lounge_details/presentation/widgets/room_visual.dart';
 
 Widget _app(
   Widget child, {
@@ -159,6 +161,34 @@ void main() {
       expect(find.byType(KazmoSkeleton), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
+  });
+
+  testWidgets('list skeleton and room media placeholder do not overflow 72px', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _app(
+        const Column(
+          children: [
+            SizedBox(
+              width: 72,
+              child: KazmoSkeleton(variant: KazmoSkeletonVariant.list, rows: 1),
+            ),
+            SizedBox.square(
+              dimension: 72,
+              child: RoomMedia(
+                imageUrl: 'https://example.invalid/room.jpg',
+                visual: RoomVisual.room,
+              ),
+            ),
+          ],
+        ),
+        disableAnimations: true,
+      ),
+    );
+    await tester.pump();
+    expect(find.byType(BaseShimmer), findsAtLeastNWidgets(2));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('shimmer is static when animations are disabled', (tester) async {

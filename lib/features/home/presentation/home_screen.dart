@@ -25,7 +25,6 @@ import 'package:kazmo/core/di.dart';
 import 'package:kazmo/core/services/location_service.dart';
 import 'package:kazmo/features/home/presentation/home_cubit.dart';
 import 'package:kazmo/features/home/presentation/home_state.dart';
-import 'package:kazmo/features/home/presentation/widgets/kazmo_home_activity_filter.dart';
 import 'package:kazmo/features/home/presentation/widgets/kazmo_home_city_pills.dart';
 import 'package:kazmo/features/home/presentation/widgets/kazmo_home_empty_view.dart';
 import 'package:kazmo/features/home/presentation/widgets/kazmo_home_header.dart';
@@ -259,7 +258,6 @@ class _HomeScrollView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isArabic = context.locale.languageCode == 'ar';
     final address = (state.currentAddress ?? currentLocation).trim();
     final showLocationAction =
         state.locationStatus == LocationFixStatus.permissionDenied ||
@@ -278,7 +276,9 @@ class _HomeScrollView extends StatelessWidget {
       onRefresh: () => context.read<HomeCubit>().refreshHome(),
       child: CustomScrollView(
         controller: scrollController,
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         slivers: [
           if (showOffline)
             SliverToBoxAdapter(
@@ -373,7 +373,6 @@ class _HomeScrollView extends StatelessWidget {
                 0,
               ),
               child: KazmoSegmentedControl(
-                fixedPrimary: true,
                 labels: [
                   state.hasLocation
                       ? AppStrings.nearest.tr()
@@ -397,16 +396,6 @@ class _HomeScrollView extends StatelessWidget {
               trailing: lounges.isNotEmpty
                   ? AppStrings.loungesCountLabel.tr(
                       args: [lounges.length.toString()],
-                    )
-                  : null,
-              action: state.categories.isNotEmpty
-                  ? KazmoHomeActivityFilter(
-                      categories: state.categories,
-                      selectedCategoryIds: state.selectedCategoryIds,
-                      isArabic: isArabic,
-                      onChanged: context
-                          .read<HomeCubit>()
-                          .setActivityCategories,
                     )
                   : null,
             ),

@@ -1,4 +1,3 @@
-import 'package:kazmo/features/home/presentation/widgets/kazmo_home_activity_filter.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -135,19 +134,12 @@ void main() {
                             KazmoHomeSectionHeader(
                               text: isArabic ? 'جميع الصالات' : 'All lounges',
                               trailing: isArabic ? '4 صالات' : '4 lounges',
-                              action: KazmoHomeActivityFilter(
-                                categories: const [],
-                                selectedCategoryIds: const [],
-                                isArabic: isArabic,
-                                onChanged: (_) {},
-                              ),
                             ),
                             Padding(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: AppSpacingTokens.s16,
                               ),
                               child: KazmoSegmentedControl(
-                                fixedPrimary: true,
                                 labels: isArabic
                                     ? const ['الأقرب', 'الأعلى تقييماً']
                                     : const ['Nearest', 'Top Rated'],

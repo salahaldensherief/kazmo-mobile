@@ -182,7 +182,7 @@ void main() {
     expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
   });
 
-  testWidgets('bottom nav uses live in light and accent in dark', (
+  testWidgets('bottom nav uses primary accent in light and dark', (
     tester,
   ) async {
     final items = [(Icons.home_rounded, 'Home')];
@@ -198,7 +198,10 @@ void main() {
     var box = tester.widget<AnimatedContainer>(
       find.byKey(const ValueKey('bottom-nav-0')),
     );
-    expect((box.decoration! as BoxDecoration).color, AppColorTokens.light.live);
+    expect(
+      (box.decoration as BoxDecoration?)?.color,
+      AppColorTokens.light.accent,
+    );
 
     await tester.pumpWidget(
       _app(
@@ -215,7 +218,7 @@ void main() {
       find.byKey(const ValueKey('bottom-nav-0')),
     );
     expect(
-      (box.decoration! as BoxDecoration).color,
+      (box.decoration as BoxDecoration?)?.color,
       AppColorTokens.dark.accent,
     );
   });

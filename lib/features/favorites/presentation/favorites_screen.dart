@@ -14,6 +14,7 @@ import 'package:kazmo/art_core/widgets/cards/lounge_card.dart';
 import 'package:kazmo/art_core/widgets/layout/app_refresh_indicator.dart';
 import 'package:kazmo/art_core/widgets/layout/app_state_view.dart';
 import 'package:kazmo/art_core/widgets/navigation/kazmo_app_bar.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:kazmo/art_core/widgets/shimmer/base_shimmer.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 
@@ -66,37 +67,15 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                     context.read<FavoritesCubit>().getFavoriteLounges(),
                 child: BlocConsumer<FavoritesCubit, FavoritesState>(
                   listenWhen: (previous, current) =>
-                      current.removed != null ||
-                      (current.errorMessage != null &&
-                          current.status != FavoritesStatus.failure),
+                      current.errorMessage != null &&
+                      current.errorMessage != previous.errorMessage &&
+                      current.status != FavoritesStatus.failure,
                   listener: (context, state) {
-                    final removed = state.removed;
-                    final cubit = context.read<FavoritesCubit>();
-                    ScaffoldMessenger.of(context)
-                      ..hideCurrentSnackBar()
-                      ..showSnackBar(
-                        SnackBar(
-                          content: AppText(
-                            text: removed == null
-                                ? AppStrings.somethingWentWrong.tr()
-                                : '${AppStrings.removedFromFavorites.tr()} — ${removed.name}',
-                          ),
-                          action: removed == null
-                              ? null
-                              : SnackBarAction(
-                                  label: AppStrings.undo.tr(),
-                                  onPressed: () async {
-                                    if (!cubit.isClosed &&
-                                        !cubit.isFavorite(removed.id)) {
-                                      await cubit.toggleFavorite(
-                                        removed.id,
-                                        removed,
-                                      );
-                                    }
-                                  },
-                                ),
-                        ),
-                      );
+                    GameHudToast.show(
+                      context,
+                      AppStrings.somethingWentWrong.tr(),
+                      type: ToastType.error,
+                    );
                   },
                   buildWhen: (prev, curr) =>
                       prev.status != curr.status ||
@@ -120,7 +99,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       return LayoutBuilder(
                         builder: (context, constraints) =>
                             SingleChildScrollView(
-                              physics: const AlwaysScrollableScrollPhysics(),
+                              physics: const BouncingScrollPhysics(
+                                parent: AlwaysScrollableScrollPhysics(),
+                              ),
                               child: ConstrainedBox(
                                 constraints: BoxConstraints(
                                   minHeight: constraints.maxHeight,
@@ -159,7 +140,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         .where((lounge) => !lounge.isOpen)
                         .toList();
                     return CustomScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
+                      physics: const BouncingScrollPhysics(
+                        parent: AlwaysScrollableScrollPhysics(),
+                      ),
                       slivers: [
                         for (final (title, lounges) in [
                           (AppStrings.openNow.tr(), open),

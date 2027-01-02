@@ -187,7 +187,9 @@ class _TournamentsFeedScreenState extends State<TournamentsFeedScreen> {
                             .read<TournamentsFeedCubit>()
                             .loadTournaments(isRefresh: true),
                         child: ListView(
-                          physics: const AlwaysScrollableScrollPhysics(),
+                          physics: const BouncingScrollPhysics(
+                            parent: AlwaysScrollableScrollPhysics(),
+                          ),
                           children: [
                             SizedBox(
                               height: constraints.maxHeight,

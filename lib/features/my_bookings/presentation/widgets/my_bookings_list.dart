@@ -49,7 +49,9 @@ class MyBookingsList extends StatelessWidget {
       child: bookings.isEmpty
           ? LayoutBuilder(
               builder: (context, constraints) => SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
+                physics: const BouncingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Padding(
@@ -73,7 +75,9 @@ class MyBookingsList extends StatelessWidget {
             )
           : ListView.separated(
               key: ValueKey((tabIndex, target, pinned >= 0)),
-              physics: const AlwaysScrollableScrollPhysics(),
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
               padding: EdgeInsetsDirectional.fromSTEB(
                 AppSpacingTokens.s16,
                 AppSpacingTokens.s16,
@@ -99,7 +103,6 @@ class MyBookingsList extends StatelessWidget {
                   key: cardKey,
                   child: BookingCard(
                     booking: booking,
-                    isHighlighted: booking.id == highlightedBookingId,
                     isCancelling: booking.id == cancellingBookingId,
                     onCancel: () => onCancelBooking(booking.id),
                   ),

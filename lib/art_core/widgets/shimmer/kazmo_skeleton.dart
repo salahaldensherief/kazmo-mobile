@@ -70,39 +70,47 @@ class _ListSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        for (var index = 0; index < rows; index++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacingTokens.s12),
-            child: Row(
-              children: [
-                const _Bar(
-                  width: 52,
-                  height: 52,
-                  radius: AppRadiusTokens.control,
-                ),
-                const SizedBox(width: AppSpacingTokens.s12),
-                const Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _Bar(height: 14),
-                      SizedBox(height: AppSpacingTokens.s8),
-                      _Bar(height: 12, width: 140),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: AppSpacingTokens.s12),
-                const _Bar(
-                  width: 48,
-                  height: 48,
-                  radius: AppRadiusTokens.control,
-                ),
-              ],
-            ),
-          ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact =
+            constraints.hasBoundedWidth && constraints.maxWidth < 160;
+        return Column(
+          children: [
+            for (var index = 0; index < rows; index++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacingTokens.s12),
+                child: compact
+                    ? const _Bar(height: 52, radius: AppRadiusTokens.control)
+                    : Row(
+                        children: [
+                          const _Bar(
+                            width: 52,
+                            height: 52,
+                            radius: AppRadiusTokens.control,
+                          ),
+                          const SizedBox(width: AppSpacingTokens.s12),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _Bar(height: 14),
+                                SizedBox(height: AppSpacingTokens.s8),
+                                _Bar(height: 12, width: 140),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacingTokens.s12),
+                          const _Bar(
+                            width: 48,
+                            height: 48,
+                            radius: AppRadiusTokens.control,
+                          ),
+                        ],
+                      ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

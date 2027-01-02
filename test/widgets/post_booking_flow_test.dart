@@ -8,6 +8,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:kazmo/art_core/app_strings.dart';
 import 'package:kazmo/art_core/router/router_keys.dart';
 import 'package:kazmo/art_core/theme/app_theme.dart';
+import 'package:kazmo/art_core/widgets/cards/play_spot_surface_card.dart';
 import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/images/app_images.dart';
 import 'package:kazmo/core/constants/booking_status.dart';
@@ -129,7 +130,7 @@ void main() {
   );
 
   testWidgets(
-    '2a: MyBookingsScreen forces refresh for a distant target and highlights target booking when highlightedBookingId is passed',
+    '2a: MyBookingsScreen forces refresh and brings distant target into view without highlight border',
     (tester) async {
       final cubit = _MockMyBookingsCubit();
       final other = _sampleBooking(id: 'bk-other-1', loungeName: 'Other Club');
@@ -174,15 +175,15 @@ void main() {
 
       final cards = tester.widgetList<BookingCard>(find.byType(BookingCard));
       expect(cards.first.booking.id, 'bk-target-99');
-      final targetCard = cards.firstWhere(
-        (c) => c.booking.id == 'bk-target-99',
+      final targetSurface = tester.widget<PlaySpotSurfaceCard>(
+        find
+            .descendant(
+              of: find.byType(BookingCard).first,
+              matching: find.byType(PlaySpotSurfaceCard),
+            )
+            .first,
       );
-      final otherCard = cards.firstWhere((c) => c.booking.id == 'bk-other-1');
-      expect(targetCard.isHighlighted, isTrue);
-      expect(otherCard.isHighlighted, isFalse);
-
-      // Flush BookingCard's 3-second highlight timer before teardown.
-      await tester.pump(const Duration(seconds: 4));
+      expect(targetSurface.selected, isFalse);
     },
   );
 

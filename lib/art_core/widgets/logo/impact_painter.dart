@@ -132,8 +132,12 @@ class ImpactPainter extends CustomPainter {
     final vortexX = 84.0 + gap / 2.0;
 
     // Crisp impact punch right when K & O lock around the diamond.
-    final punchUp = Curves.easeOut.transform(((t - 0.77) / 0.06).clamp(0.0, 1.0));
-    final punchDown = Curves.easeOut.transform(((t - 0.83) / 0.14).clamp(0.0, 1.0));
+    final punchUp = Curves.easeOut.transform(
+      ((t - 0.77) / 0.06).clamp(0.0, 1.0),
+    );
+    final punchDown = Curves.easeOut.transform(
+      ((t - 0.83) / 0.14).clamp(0.0, 1.0),
+    );
     final punch = 1.0 + 0.045 * (punchUp - punchDown);
 
     final baseScale = (size.width / 206.0).clamp(0.0, size.height / 100.0);
@@ -197,7 +201,9 @@ class ImpactPainter extends CustomPainter {
 
     // 3. Central energy core that builds while sucking A, Z, M in, then snaps into _dot.
     if (t > 0.25 && t < 0.78) {
-      final suctionPeak = math.sin(((t - 0.25) / 0.53).clamp(0.0, 1.0) * math.pi);
+      final suctionPeak = math.sin(
+        ((t - 0.25) / 0.53).clamp(0.0, 1.0) * math.pi,
+      );
       final coreScale = 0.25 + 0.55 * suctionPeak;
       final glowPaint = Paint()
         ..color = accent.withValues(alpha: 0.35 * suctionPeak)
@@ -210,7 +216,10 @@ class ImpactPainter extends CustomPainter {
       canvas.translate(-84, -50);
       canvas.drawPath(
         _dot,
-        Paint()..color = accent.withValues(alpha: (0.85 * suctionPeak).clamp(0.0, 1.0)),
+        Paint()
+          ..color = accent.withValues(
+            alpha: (0.85 * suctionPeak).clamp(0.0, 1.0),
+          ),
       );
       canvas.restore();
     }
@@ -273,7 +282,8 @@ class ImpactPainter extends CustomPainter {
 
     final baseOffsetX = gap / 2.0 - 174.0;
     final origCenterX = letterCenterX + baseOffsetX;
-    final currCenterX = ui.lerpDouble(origCenterX, vortexX, pull) ?? origCenterX;
+    final currCenterX =
+        ui.lerpDouble(origCenterX, vortexX, pull) ?? origCenterX;
 
     // Stretch horizontally into the suction pull before collapsing into the center.
     final stretchX =
@@ -330,11 +340,12 @@ class ImpactReveal extends StatelessWidget {
                 0.78,
                 curve: Curves.easeInOutCubic,
               ).transform(t);
-              // Matches the 224.0dp x 40.43dp native splash KAZMO wordmark on
-              // frame 0 so the native-to-Flutter handoff has zero jump, then
-              // expands smoothly into the final K•O hero lockup.
+              // Matches the 172.0dp x 31.05dp native splash KAZMO wordmark on
+              // frame 0 (inside Android 12's 192dp circular icon mask) so the
+              // native-to-Flutter handoff has zero jump, then expands smoothly
+              // into the final K•O hero lockup.
               return CustomPaint(
-                size: Size(224.0 + 64.0 * grow, 40.43 + 46.57 * grow),
+                size: Size(172.0 + 116.0 * grow, 31.05 + 55.95 * grow),
                 painter: ImpactPainter(
                   progress: t,
                   ink: tokens.ink,

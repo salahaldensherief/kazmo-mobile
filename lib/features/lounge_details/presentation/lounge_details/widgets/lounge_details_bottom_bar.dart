@@ -13,6 +13,7 @@ import 'package:kazmo/art_core/widgets/buttons/app_button.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_behavior.dart';
 import 'package:kazmo/art_core/widgets/buttons/res/button_content.dart';
 import 'package:kazmo/art_core/widgets/layout/sticky_bottom_bar.dart';
+import 'package:kazmo/art_core/widgets/notifications/game_hud_toast.dart';
 import 'package:kazmo/art_core/widgets/text/app_text.dart';
 import 'package:kazmo/art_core/widgets/text/price_widget.dart';
 import 'package:kazmo/features/home/data/models/lounge_model.dart';
@@ -331,8 +332,10 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
     }
     if (!context.mounted) return;
     if (hasCanteen == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: AppText(text: AppStrings.canteenRefreshError.tr())),
+      GameHudToast.show(
+        context,
+        AppStrings.canteenRefreshError.tr(),
+        type: ToastType.error,
       );
       return;
     }
@@ -367,8 +370,10 @@ class _LoungeDetailsBottomBarState extends State<LoungeDetailsBottomBar> {
       }
       if (!context.mounted) return;
       if (hasCanteen == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: AppText(text: AppStrings.canteenRefreshError.tr())),
+        GameHudToast.show(
+          context,
+          AppStrings.canteenRefreshError.tr(),
+          type: ToastType.error,
         );
         return;
       }

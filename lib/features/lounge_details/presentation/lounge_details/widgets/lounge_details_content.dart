@@ -114,7 +114,9 @@ class LoungeDetailsContent extends StatelessWidget {
                       .getLoungeDetails(lounge.id),
                   child: CustomScrollView(
                     controller: controller,
-                    physics: const AlwaysScrollableScrollPhysics(),
+                    physics: const BouncingScrollPhysics(
+                      parent: AlwaysScrollableScrollPhysics(),
+                    ),
                     slivers: [
                       SliverToBoxAdapter(
                         child: LoungeDetailsHero(

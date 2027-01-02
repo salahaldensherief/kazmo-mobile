@@ -53,6 +53,10 @@ void main() {
               expect(tester.getCenter(painted).dx, closeTo(width / 2, 1));
               expect(tester.getCenter(painted).dy, closeTo(320, 1));
               expect(tester.getSize(painted).width, lessThanOrEqualTo(width));
+              if (step.$1 == 0.0 && !step.$2) {
+                expect(tester.getSize(painted).width, closeTo(172.0, 0.5));
+                expect(tester.getSize(painted).height, closeTo(31.05, 0.5));
+              }
               expect(tester.takeException(), isNull);
             }
           },

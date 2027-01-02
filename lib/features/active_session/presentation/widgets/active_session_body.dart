@@ -65,7 +65,9 @@ class ActiveSessionBody extends StatelessWidget {
           return AppRefreshIndicator(
             onRefresh: () => _refresh(context),
             child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
                   minHeight: MediaQuery.sizeOf(context).height * 0.7,
@@ -83,7 +85,9 @@ class ActiveSessionBody extends StatelessWidget {
         return AppRefreshIndicator(
           onRefresh: () => _refresh(context),
           child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
+            physics: const BouncingScrollPhysics(
+              parent: AlwaysScrollableScrollPhysics(),
+            ),
             padding: const EdgeInsetsDirectional.fromSTEB(
               AppSpacingTokens.s16,
               AppSpacingTokens.s4,

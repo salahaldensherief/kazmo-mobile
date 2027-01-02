@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:developer' as dev;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
@@ -21,45 +23,86 @@ import '../../../core/services/location_service.dart';
 
 class SplashScreen extends StatefulWidget {
   final bool isRelaunch;
+  final VoidCallback? onRevealComplete;
 
-  const SplashScreen({super.key, this.isRelaunch = false});
+  const SplashScreen({
+    super.key,
+    this.isRelaunch = false,
+    this.onRevealComplete,
+  });
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
+  static const Duration _revealDuration = Duration(milliseconds: 1750);
+  // Clamp each frame step so a cold-start JIT/GC stall on the main thread
+  // cannot swallow the 1.75s reveal animation in a single jump.
+  static const Duration _maxFrameDelta = Duration(milliseconds: 50);
+
   late final AnimationController _revealController;
+  Ticker? _revealTicker;
 
   @override
   void initState() {
     super.initState();
 
-    _safeRemoveNativeSplash();
-
     _revealController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1750),
+      duration: _revealDuration,
     );
 
     unawaited(_handleInitialization(_playReveal()));
   }
 
   Future<void> _playReveal() async {
-    // Startup work can delay the first rendered frame. Never let a wall-clock
-    // timer navigate away before the visible reveal has finished.
+    // 1. Paint frame 0 (static KAZMO wordmark matching the native splash).
     await WidgetsBinding.instance.endOfFrame;
     if (!mounted) return;
+
+    // 2. Dismiss the preserved native splash only once frame 0 is on screen,
+    //    then wait one settled frame so the animation starts visibly in view.
+    if (!widget.isRelaunch) {
+      await _removeNativeSplashAndSettle();
+      if (!mounted) return;
+    }
+
     if (MediaQuery.disableAnimationsOf(context)) {
       _revealController.value = 1;
       return;
     }
-    try {
-      await _revealController.forward().orCancel;
-    } on TickerCanceled {
-      // Disposed while another route took over.
-    }
+
+    final completer = Completer<void>();
+    Duration? lastElapsed;
+    var accumulatedMs = 0.0;
+    final totalMs = _revealDuration.inMilliseconds.toDouble();
+
+    final ticker = createTicker((elapsed) {
+      if (!mounted) {
+        _revealTicker?.stop();
+        if (!completer.isCompleted) completer.complete();
+        return;
+      }
+      final previous = lastElapsed;
+      final rawDelta = previous == null ? Duration.zero : elapsed - previous;
+      lastElapsed = elapsed;
+
+      final clampedMs = rawDelta > _maxFrameDelta
+          ? _maxFrameDelta.inMilliseconds.toDouble()
+          : rawDelta.inMilliseconds.toDouble();
+      accumulatedMs = (accumulatedMs + clampedMs).clamp(0.0, totalMs);
+      _revealController.value = accumulatedMs / totalMs;
+
+      if (accumulatedMs >= totalMs) {
+        _revealTicker?.stop();
+        if (!completer.isCompleted) completer.complete();
+      }
+    });
+    _revealTicker = ticker;
+    unawaited(ticker.start());
+    await completer.future;
   }
 
   Future<void> _handleInitialization(Future<void> reveal) async {
@@ -79,8 +122,6 @@ class _SplashScreenState extends State<SplashScreen>
       return;
     }
 
-    unawaited(_fetchUserLocation());
-
     final appStatusCubit = sl<AppStatusCubit>();
     final statusTypeFuture = appStatusCubit.checkAndListen().timeout(
       const Duration(seconds: 4),
@@ -88,6 +129,11 @@ class _SplashScreenState extends State<SplashScreen>
     );
 
     await reveal;
+    // Start deferred plugin/location services only after the reveal animation
+    // completes so cold-start channel bursts never stall splash frames.
+    widget.onRevealComplete?.call();
+    unawaited(_fetchUserLocation());
+
     final statusType = await statusTypeFuture;
 
     if (!mounted) return;
@@ -159,24 +205,24 @@ class _SplashScreenState extends State<SplashScreen>
     }
   }
 
-  void _safeRemoveNativeSplash() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+  Future<void> _removeNativeSplashAndSettle() async {
+    if (!mounted) return;
+    final size = View.of(context).physicalSize;
+    if (size.width <= 0 || size.height <= 0) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
       if (!mounted) return;
-      final size = View.of(context).physicalSize;
-      if (size.width > 0 && size.height > 0) {
+    }
+    if (!kIsWeb) {
+      try {
         FlutterNativeSplash.remove();
-      } else {
-        Future.delayed(const Duration(milliseconds: 100), () {
-          if (mounted) {
-            FlutterNativeSplash.remove();
-          }
-        });
-      }
-    });
+      } on Object catch (_) {}
+    }
+    await WidgetsBinding.instance.endOfFrame;
   }
 
   @override
   void dispose() {
+    _revealTicker?.dispose();
     _revealController.dispose();
     super.dispose();
   }

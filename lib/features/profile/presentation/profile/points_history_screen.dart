@@ -176,7 +176,9 @@ class _PointsHistoryScreenState extends State<PointsHistoryScreen> {
                         .read<ProfileCubit>()
                         .loadPointsHistory(refresh: true),
                     child: ListView.separated(
-                      physics: const AlwaysScrollableScrollPhysics(),
+                      physics: const BouncingScrollPhysics(
+                        parent: AlwaysScrollableScrollPhysics(),
+                      ),
                       padding: const EdgeInsetsDirectional.fromSTEB(
                         AppSpacingTokens.s16,
                         AppSpacingTokens.s8,

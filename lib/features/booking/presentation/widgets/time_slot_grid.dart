@@ -428,9 +428,11 @@ class _TimeSlotGridState extends State<TimeSlotGrid> {
 
   void _showWaitlistMessage(String key) {
     if (!mounted) return;
-    ScaffoldMessenger.of(
+    GameHudToast.show(
       context,
-    ).showSnackBar(SnackBar(content: AppText(text: key.tr())));
+      key.tr(),
+      type: key == AppStrings.waitlistFailed ? ToastType.error : ToastType.info,
+    );
   }
 }
 

@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kazmo/art_core/theme/app_color_tokens.dart';
+import 'package:kazmo/art_core/theme/app_theme.dart';
 import 'package:kazmo/art_core/widgets/controls/kazmo_segmented_control.dart';
 
 void main() {
   for (final direction in TextDirection.values) {
     testWidgets(
-      'Sort follows selection and respects reduced motion $direction',
+      'Sort follows selection, uses white surface pill in light mode and respects reduced motion $direction',
       (tester) async {
         var selected = 0;
         var reduce = false;
         Widget screen() => MaterialApp(
+          theme: AppTheme.lightTheme,
           home: Scaffold(
             body: MediaQuery(
               data: MediaQueryData(disableAnimations: reduce),
@@ -18,7 +21,6 @@ void main() {
                 child: SizedBox(
                   width: 288,
                   child: KazmoSegmentedControl(
-                    fixedPrimary: true,
                     labels: const ['Nearest', 'Top Rated'],
                     selectedIndex: selected,
                     onChanged: (value) => selected = value,
@@ -30,6 +32,11 @@ void main() {
         );
         await tester.pumpWidget(screen());
         final indicator = find.byKey(const ValueKey('segment-indicator'));
+        final indicatorBox = tester.widget<DecoratedBox>(indicator);
+        expect(
+          (indicatorBox.decoration as BoxDecoration).color,
+          AppColorTokens.light.surface,
+        );
         final second = find.byKey(const ValueKey('segment-1'));
         final start = tester.getCenter(indicator).dx;
         final end = tester.getCenter(second).dx;

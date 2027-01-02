@@ -29,6 +29,16 @@ class GameHudToast extends StatefulWidget {
     this.action,
   });
 
+  static OverlayEntry? _activeEntry;
+
+  static void dismiss() {
+    final current = _activeEntry;
+    _activeEntry = null;
+    if (current != null && current.mounted) {
+      current.remove();
+    }
+  }
+
   static void show(
     BuildContext? context,
     String message, {
@@ -45,6 +55,8 @@ class GameHudToast extends StatefulWidget {
       }
       if (overlayState == null || !overlayState.mounted) return;
 
+      dismiss();
+
       late OverlayEntry overlayEntry;
       overlayEntry = OverlayEntry(
         builder: (ctx) => PositionedDirectional(
@@ -57,11 +69,15 @@ class GameHudToast extends StatefulWidget {
             duration: duration,
             action: action,
             onDismiss: () {
+              if (_activeEntry == overlayEntry) {
+                _activeEntry = null;
+              }
               if (overlayEntry.mounted) overlayEntry.remove();
             },
           ),
         ),
       );
+      _activeEntry = overlayEntry;
       overlayState.insert(overlayEntry);
     });
   }

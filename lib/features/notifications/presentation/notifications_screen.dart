@@ -289,7 +289,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         child: LayoutBuilder(
                           builder: (context, constraints) =>
                               SingleChildScrollView(
-                                physics: const AlwaysScrollableScrollPhysics(),
+                                physics: const BouncingScrollPhysics(
+                                  parent: AlwaysScrollableScrollPhysics(),
+                                ),
                                 child: ConstrainedBox(
                                   constraints: BoxConstraints(
                                     minHeight: constraints.maxHeight,
@@ -322,7 +324,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       onRefresh: _onRefresh,
                       child: ListView.builder(
                         controller: _scrollController,
-                        physics: const AlwaysScrollableScrollPhysics(),
+                        physics: const BouncingScrollPhysics(
+                          parent: AlwaysScrollableScrollPhysics(),
+                        ),
                         padding: const EdgeInsets.all(AppSpacingTokens.s16),
                         itemCount:
                             groupedRows.length +

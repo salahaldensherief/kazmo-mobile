@@ -81,6 +81,7 @@ class AppRouter {
 
   StreamSubscription<AuthState>? _authStateSubscription;
   final Future<void> Function()? _onSessionEnded;
+  final VoidCallback? _onSplashComplete;
   GoRouter? _activeRouterOverride;
   GoRouterState? _lastHomeState;
   int _homeTabRequestVersion = 0;
@@ -88,7 +89,9 @@ class AppRouter {
   AppRouter({
     Stream<AuthState>? authStateStream,
     Future<void> Function()? onSessionEnded,
-  }) : _onSessionEnded = onSessionEnded {
+    VoidCallback? onSplashComplete,
+  }) : _onSessionEnded = onSessionEnded,
+       _onSplashComplete = onSplashComplete {
     _setupNotificationHandler();
     _setupAuthStateListener(authStateStream: authStateStream);
   }
@@ -328,7 +331,10 @@ class AppRouter {
             pageBuilder: (context, state) => _buildPage(
               context: context,
               state: state,
-              child: SplashScreen(isRelaunch: state.extra == 'relaunch'),
+              child: SplashScreen(
+                isRelaunch: state.extra == 'relaunch',
+                onRevealComplete: _onSplashComplete,
+              ),
             ),
           ),
           GoRoute(

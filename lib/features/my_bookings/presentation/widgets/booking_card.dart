@@ -22,14 +22,12 @@ import 'booking_card_schedule_strip.dart';
 class BookingCard extends StatefulWidget {
   final BookingModel booking;
   final VoidCallback? onCancel;
-  final bool isHighlighted;
   final bool isCancelling;
 
   const BookingCard({
     super.key,
     required this.booking,
     this.onCancel,
-    this.isHighlighted = false,
     this.isCancelling = false,
   });
 
@@ -38,37 +36,20 @@ class BookingCard extends StatefulWidget {
 }
 
 class _BookingCardState extends State<BookingCard> {
-  bool _showHighlight = false;
-  Timer? _highlightTimer;
   Timer? _countdownTimer;
 
   @override
   void initState() {
     super.initState();
-    if (widget.isHighlighted) {
-      _showHighlight = true;
-      _startHighlightTimer();
-    }
     _manageCountdownTimer();
   }
 
   @override
   void didUpdateWidget(covariant BookingCard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isHighlighted && !oldWidget.isHighlighted) {
-      setState(() => _showHighlight = true);
-      _startHighlightTimer();
-    }
     if (widget.booking != oldWidget.booking) {
       _manageCountdownTimer();
     }
-  }
-
-  void _startHighlightTimer() {
-    _highlightTimer?.cancel();
-    _highlightTimer = Timer(const Duration(seconds: 3), () {
-      if (mounted) setState(() => _showHighlight = false);
-    });
   }
 
   void _manageCountdownTimer() {
@@ -82,7 +63,6 @@ class _BookingCardState extends State<BookingCard> {
 
   @override
   void dispose() {
-    _highlightTimer?.cancel();
     _countdownTimer?.cancel();
     super.dispose();
   }
@@ -97,7 +77,6 @@ class _BookingCardState extends State<BookingCard> {
 
     return PlaySpotSurfaceCard(
       padding: const EdgeInsets.all(AppSpacingTokens.s16),
-      selected: _showHighlight,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -271,9 +250,10 @@ class _PaymentStatusRow extends StatelessWidget {
         PlaySpotStatusTone.warning,
         AppStrings.verificationPending.tr(),
       ),
-      _ => isCashPayLater
-          ? (PlaySpotStatusTone.neutral, AppStrings.payAfterPlay.tr())
-          : (PlaySpotStatusTone.neutral, AppStrings.unpaid.tr()),
+      _ =>
+        isCashPayLater
+            ? (PlaySpotStatusTone.neutral, AppStrings.payAfterPlay.tr())
+            : (PlaySpotStatusTone.neutral, AppStrings.unpaid.tr()),
     };
 
     final methodLabel = switch (method) {
